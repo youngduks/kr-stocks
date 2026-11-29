@@ -1,8 +1,16 @@
 {
   "category": "hynix",
-  "updated_at": "2026-11-29T08:03:37.522Z",
-  "count": 11,
+  "updated_at": "2026-11-29T17:15:38.046Z",
+  "count": 7,
   "items": [
+    {
+      "title": "\"삼전닉스 저평가, 메모리 안 끝나\" [한경 프리미엄9 TODAY]",
+      "link": "https://www.hankyung.com/article/2026112972821",
+      "source": "한국경제",
+      "ts": 1795944234000,
+      "pub": "Sun, 29 Nov 2026 18:23:54 +0900",
+      "sentiment": "neutral"
+    },
     {
       "title": "11월 넷째주 '메가딜' 성사 스타트업은…바이오·반도체에 '뭉칫돈'",
       "link": "https://www.mt.co.kr/future/2026/11/29/2026112913220164225",
@@ -14,22 +22,6 @@
       "image": "https://thumb.mt.co.kr/06/2026/11/2026112913220164225_1.jpg"
     },
     {
-      "title": "반도체 호황의 역설…'천수답 경제'에 갇힌 한국",
-      "link": "https://www.hankyung.com/article/202611296660i",
-      "source": "한국경제",
-      "ts": 1795935602000,
-      "pub": "Sun, 29 Nov 2026 16:00:02 +0900",
-      "sentiment": "neutral"
-    },
-    {
-      "title": "'연금개미 픽' 바뀌었다...상반기엔 반도체, 하반기엔 대표지수",
-      "link": "https://www.hankyung.com/article/202611274027i",
-      "source": "한국경제",
-      "ts": 1795926182000,
-      "pub": "Sun, 29 Nov 2026 13:23:02 +0900",
-      "sentiment": "neutral"
-    },
-    {
       "title": "한은 \"반도체 호황이 더한 576조원…내년부터 내수 뒷받침\"",
       "link": "https://www.yna.co.kr/view/AKR20261127144900002",
       "source": "연합뉴스 경제",
@@ -38,24 +30,6 @@
       "sentiment": "neutral",
       "desc": "(서울=연합뉴스) 한지훈 기자 = 올해 반도체 호황에 힘입어 국내 기업의 부가가치가 과거 추세보다 약 576조원 늘어나고, 이로 인한 소득 개선...",
       "image": "https://img.yna.co.kr/photo/yna/YH/2026/11/17/PYH2026111717360001300_P2.jpg"
-    },
-    {
-      "title": "반도체가 만든 576조원…가계 귀속은 41조 뿐",
-      "link": "https://www.hankyung.com/article/202611275414i",
-      "source": "한국경제",
-      "ts": 1795921201000,
-      "pub": "Sun, 29 Nov 2026 12:00:01 +0900",
-      "sentiment": "neutral"
-    },
-    {
-      "title": "반도체 호황에 576조 더 벌었지만…가계 몫 7%, 기업에 57%",
-      "link": "https://www.mt.co.kr/economy/2026/11/29/2026112909280584104",
-      "source": "머니투데이",
-      "ts": 1795921200000,
-      "pub": "Sun, 29 Nov 2026 12:00:00 +0900",
-      "sentiment": "neutral",
-      "desc": "반도체 호황으로 기업의 초과 부가가치가 10년 추세를 웃도는 576조원에 이를 것으로 예상되는 가운데 가계에는 41조원(7%)만 분배된다는 분석이 나왔다. 성과급·배당, 정부 이전지출 등이 본격화되는 내년 이후에야 소비 파급효과를 기대할 수 있단 설명이다. 29일 한국",
-      "image": "https://thumb.mt.co.kr/06/2026/11/2026112909280584104_1.jpg"
     },
     {
       "title": "엔비디아 복귀한 젠슨 황, 개발자회의 GTC 기조발표는 없을 듯",
@@ -96,16 +70,6 @@
       "sentiment": "neutral",
       "desc": "(서울=연합뉴스) 박초롱 기자 = 인공지능(AI) 확산에 힘입어 사상 최대 실적 행진을 이어가는 국내 반도체 업계의 내년 경영 환경에 불확실성이...",
       "image": "https://img.yna.co.kr/photo/cms/2026/10/29/29/PCM20261029000029990_P2.jpg"
-    },
-    {
-      "title": "샌디스크 16%↑…메모리주, '이익절벽' 우려 속 주간 반등",
-      "link": "https://www.yna.co.kr/view/AKR20261128008900009",
-      "source": "연합뉴스 국제",
-      "ts": 1795815721000,
-      "pub": "Sat, 28 Nov 2026 06:42:01 +0900",
-      "sentiment": "negative",
-      "desc": "(서울=연합뉴스) 정주호 기자 = 미국 뉴욕증시에서 메모리 반도체주가 27일(현지시간) 급반등하며 20일 폭락분의 상당 부분을 되돌렸지만 202...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/11/26/PRU20261126052801009_P2.jpg"
     }
   ]
 }

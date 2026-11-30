@@ -82,3 +82,28 @@ export function themeTags(type: string): ThemeTag[] {
   const t = type || "";
   return THEME_TAGS.filter((tag) => THEME_KEYWORDS[tag].some((k) => t.includes(k)));
 }
+
+// 나라 코드(ISO 3166-1 alpha-2) — /pick JSON-LD address.addressCountry 용. 국내 지역 카테고리 → KR, 일본 → JP,
+// 괌·하와이·동남아는 낱말 대응표로 나라를 정함. 대응표에 없으면 undefined(address 에서 나라를 빼고 넣음).
+const KR_CATEGORIES: RegionCategory[] = ["서울·경기·인천", "강원", "충청·전라·경상", "부산", "제주"];
+const OVERSEAS_COUNTRY: [string[], string][] = [
+  [["괌"], "GU"],
+  [["사이판"], "MP"],
+  [["미국", "하와이", "호놀룰루", "와이키키"], "US"],
+  [["필리핀", "세부", "보라카이"], "PH"],
+  [["베트남", "푸꾸옥", "다낭", "나트랑", "냐짱"], "VN"],
+  [["태국", "방콕", "푸껫", "푸켓"], "TH"],
+  [["인도네시아", "발리"], "ID"],
+  [["말레이시아", "코타키나발루"], "MY"],
+  [["싱가포르"], "SG"],
+];
+
+export function stayCountry(region: string): string | undefined {
+  const cat = regionCategory(region);
+  if (KR_CATEGORIES.includes(cat)) return "KR";
+  if (cat === "일본") return "JP";
+  if (cat !== "괌·하와이·동남아") return undefined;
+  const tokens = tokensOf(region || "");
+  for (const [keys, cc] of OVERSEAS_COUNTRY) if (tokens.some((t) => keys.some((k) => t.startsWith(k)))) return cc;
+  return undefined;
+}

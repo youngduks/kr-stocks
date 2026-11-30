@@ -31,6 +31,10 @@ export type Stay = {
   thumb: string;
   links: StayLink[];
   added: string;
+  /** price_check.checked 원본(YYYY-MM-DD) — 체크인 날짜가 지나도 남김. /pick dateModified·갱신일 계산용 */
+  checkedAt?: string;
+  /** 링크가 호텔 단독 예약이 아니라 패키지 상품인 플랫폼(price_check.prices.<플랫폼>.kind == "package") — 버튼에 '패키지' 표기 */
+  packagePlatforms: string[];
   priceCheck?: StayPriceCheckView;
 };
 
@@ -46,6 +50,18 @@ function rawUrls(): string[] {
 }
 
 const str = (v: unknown, max = 300) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+
+/**
+ * 긴 소개문 — 상한을 넘을 때만 마지막 문장 끝(. ! ? 。)에서 자르고 "…".
+ * 2026-11-30: 예전 200자 자르기가 16번 패키지 고지 등 9곳 문장을 중간에서 잘랐음 → 상한 1000자.
+ */
+function clipText(v: unknown, max: number): string {
+  const t = typeof v === "string" ? v.trim() : "";
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "), cut.lastIndexOf("。"));
+  return `${end > max / 2 ? cut.slice(0, end + 1) : cut.trimEnd()} …`;
+}
 
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 const isDate = (v: unknown): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
@@ -93,6 +109,15 @@ function priceCheckView(pc: any, today: string): StayPriceCheckView | undefined 
 }
 
 /** 수기 입력 데이터라 필드 누락·오타에 관대하게 — no·name 없는 행만 버림. 썸네일·링크는 https 만. */
+/** price_check.prices 중 kind == "package" 인 플랫폼 — 가격 기록 날짜와 상관없이 링크 성격이라 늘 표기 */
+function packagePlatformsOf(pc: any): string[] {
+  const prices = pc?.prices && typeof pc.prices === "object" ? pc.prices : {};
+  return Object.entries<any>(prices)
+    .filter(([, p]) => p?.kind === "package")
+    .map(([platform]) => str(platform, 20))
+    .filter(Boolean);
+}
+
 function normalize(row: any, today: string): Stay | null {
   const no = Number(row?.no);
   const name = str(row?.name, 80);
@@ -109,10 +134,12 @@ function normalize(row: any, today: string): Stay | null {
     region: str(row?.region, 40),
     type: str(row?.type, 80), // 테마 칩(lib/stayCategory.ts)이 type 글자로 분류 — 20자에선 뒷부분 키워드가 잘림
     hook_title: str(row?.hook_title, 120),
-    summary: str(row?.summary, 200),
+    summary: clipText(row?.summary, 1000),
     thumb: thumb.startsWith("https://") ? thumb : "",
     links,
     added: str(row?.added, 20),
+    ...(isDate(row?.price_check?.checked) ? { checkedAt: row.price_check.checked } : {}),
+    packagePlatforms: packagePlatformsOf(row?.price_check),
     priceCheck: priceCheckView(row?.price_check, today),
   };
 }

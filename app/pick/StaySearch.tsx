@@ -70,10 +70,11 @@ export function StaySearch({ stays, prices }: { stays: Stay[]; prices: Record<nu
     setQ("");
   };
 
-  const rows = (list: Item[]) => (
+  // 숙소 이름 제목: 지역 묶음(h3) 아래면 h4, 묶음 없는 목록이면 h3
+  const rows = (list: Item[], heading: "h3" | "h4" = "h3") => (
     <ul className="mt-3 space-y-3">
       {list.map(({ stay }) => (
-        <StayRow key={stay.no} stay={stay} price={prices[stay.no]} />
+        <StayRow key={stay.no} stay={stay} price={prices[stay.no]} heading={heading} />
       ))}
     </ul>
   );
@@ -138,7 +139,7 @@ export function StaySearch({ stays, prices }: { stays: Stay[]; prices: Record<nu
                 {r}
                 <span className="ds-meta num font-semibold">{list.length}곳</span>
               </h3>
-              {rows(list)}
+              {rows(list, "h4")}
             </section>
           );
         })

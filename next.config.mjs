@@ -8,6 +8,14 @@ const nextConfig = {
   //   /samsung 등 종목 짧은 주소 → 종목 상세, /private·/korea·/us·/global → 시세 허브의 해당 카드
   async redirects() {
     return [
+      // www → apex 영구 이동(2026-11-30 GEO 1단계: 중복 호스트 제거). 호스팅 설정이 아니라 코드에 둬서 Vercel·Cloudflare(OpenNext) 공통.
+      // permanent: true 는 308 → statusCode: 301 로 고정(검색엔진·오래된 클라이언트 호환).
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.kr-stocks.com" }],
+        destination: "https://kr-stocks.com/:path*",
+        statusCode: 301,
+      },
       { source: "/samsung", destination: "/korea/samsung", permanent: true },
       { source: "/hynix", destination: "/korea/hynix", permanent: true },
       { source: "/hyundai", destination: "/korea/hyundai", permanent: true },

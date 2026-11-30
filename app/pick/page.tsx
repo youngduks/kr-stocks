@@ -5,87 +5,205 @@ import { getPickRanks, type PickRank } from "@/lib/shoppingStats";
 import { getStayPriceViews, type StayPriceView } from "@/lib/stayPrices";
 import { StayMiniCard, StayRow, intro } from "./StayCard";
 import { StaySearch } from "./StaySearch";
+import { stayCountry } from "@/lib/stayCategory";
 
 // 줍줍파파 인스타 프로필 링크 전용 랜딩 — 헤더 메뉴엔 넣지 않음, 광고(AdSlot) 없음.
 // 숙소 데이터: data/stays.json(GitHub raw 런타임 fetch, lib/stays.ts).
-// TOP 7/20: /shopping/go?pick=<no> 클릭 집계(lib/shoppingStats.ts).
+// TOP 7/20: /shopping/go?pick=<no> 클릭 집계(lib/shoppingStats.ts). 2026-11-30부터 TOP 목록은 소개문 대신 이름·지역 + 아래 전체 카드 앵커(예약 링크·가격은 그대로).
 // 카드 가격 줄: data/stay_prices.json(쿠팡트래블 조회 기록 요약, lib/stayPrices.ts).
 // 2026-10-07: ISR(revalidate)과 Upstash의 no-store fetch가 충돌해 재생성이 매번 실패(STALE 고정)하던 문제 →
 // 요청 시 렌더로 전환. Redis는 getPickRanks의 메모리 5분 캐시로 인스턴스당 5분에 2명령 수준, stays.json은 fetch 데이터 캐시 5분.
+// 2026-11-30 GEO 1단계: 발행 주체를 줍줍파파로(JSON-LD @graph Organization·sameAs, og:site_name, author),
+// 상단 운영자·고르는 기준 블록, 제목·설명·머리말에 숙소 수·갱신일(stays.json에서 계산), 카드 지역·유형 표시.
 export const dynamic = "force-dynamic";
 
 const PICK_URL = "https://kr-stocks.com/pick";
-// TITLE = 화면 h1 문구 그대로(검색 결과 제목 = 페이지 제목). 사이트 접미사 "· KR Stocks"는 주식 브랜드라 붙이지 않음.
-const TITLE = "아이랑 숙소 PICK — 줍줍스테이·줍줍파파";  // 10/21 대표님 B안: 인스타(줍줍스테이)·유튜브/블로그(줍줍파파) 함께
-const LEAD = "직접 고른 아이랑 가기 좋은 숙소만 모았어요. 영상 번호로 찾아보세요.";
-// 설명은 화면에 실제로 있는 것만: TOP 7/20 순위, 번호·이름 검색, 예약 버튼(쿠팡·트립닷컴), 버튼 아래 같은 날짜 가격 확인 줄
-const DESC =
-  "줍줍스테이·줍줍파파가 직접 고른 아이랑 가기 좋은 숙소 모음. 오늘·이번 주 가장 많이 본 숙소 순위, 번호·이름 검색, 숙소별 쿠팡·트립닷컴 예약 링크와 같은 날짜 가격 확인 기록을 한 페이지에서 볼 수 있어요.";
+const ORG_ID = `${PICK_URL}#jubjubpapa`;
+const SITE_NAME = "줍줍파파 숙소 PICK";
+// 운영자 채널 — JSON-LD sameAs 와 화면 운영자 블록 링크가 같은 목록(유튜브 채널 제목 '줍줍파파 JubJubPapa' 11/30 확인)
+const CHANNELS = [
+  { label: "인스타그램 @jubjub.stay", href: "https://www.instagram.com/jubjub.stay/" },
+  { label: "유튜브 줍줍파파", href: "https://www.youtube.com/channel/UC3AxhxabpB271RUyViJdEig" },
+  { label: "네이버 블로그 줍줍파파", href: "https://blog.naver.com/jubjubpapa" },
+];
+const QUESTION_WORDS = "아이랑 호캉스·실내 수영장·일본 가족 호텔";
 const DISCLOSURE = "이 페이지의 링크는 쿠팡 파트너스·트립닷컴 제휴 링크로, 예약 시 일정액의 수수료를 받을 수 있어요.";
 
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESC,
-  keywords: ["줍줍스테이", "줍줍파파", "아이랑 숙소", "아이와 가볼만한 숙소", "키즈 펜션", "가족 여행 숙소", "숙소 추천"],
-  // openGraph·twitter는 루트 값을 통째로 덮으므로 siteName·locale을 다시 적고, 트위터 카드도 주식 문구가 새지 않게 지정.
-  // OG 이미지: public/og/pick.png(1200x630, 10/21 — 루트 주식 이미지 상속 안 함)
-  openGraph: {
-    title: TITLE,
-    description: DESC,
-    url: PICK_URL,
-    type: "website",
-    siteName: "KR Stocks",
-    locale: "ko_KR",
-    images: [{ url: "https://kr-stocks.com/og/pick.png", width: 1200, height: 630, alt: "아이랑 숙소 PICK — 키즈풀·조식·객실까지 확인한 숙소, 같은 날짜 쿠팡·트립닷컴 가격 비교" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESC,
-    images: ["https://kr-stocks.com/og/pick.png"],
-  },
-  alternates: {
-    canonical: PICK_URL,
-  },
-};
+const isDate = (v: unknown): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
+
+type PickStats = { count: number; kr: number; jp: number; overseas: number; published?: string; modified?: string };
+
+/** 숙소 수·나라별 수·첫 등록일·갱신일(added·가격 확인일 중 가장 최근) — 렌더 시각은 쓰지 않음 */
+function pickStats(stays: Stay[]): PickStats {
+  const dates = stays.flatMap((s) => [s.added, s.checkedAt]).filter(isDate).sort();
+  const added = stays.map((s) => s.added).filter(isDate).sort();
+  let kr = 0, jp = 0, overseas = 0;
+  for (const s of stays) {
+    const cc = stayCountry(s.region);
+    if (cc === "KR") kr++;
+    else if (cc === "JP") jp++;
+    else if (cc) overseas++;
+  }
+  return { count: stays.length, kr, jp, overseas, published: added[0], modified: dates[dates.length - 1] };
+}
+
+/** "2026년 11월 30일" */
+function dateKo(d: string): string {
+  const [y, m, day] = d.split("-").map(Number);
+  return `${y}년 ${m}월 ${day}일`;
+}
+
+/** "국내 41곳·일본 23곳·해외 4곳" (0곳은 뺌) */
+function breakdown(st: PickStats): string {
+  return [
+    st.kr ? `국내 ${st.kr}곳` : "",
+    st.jp ? `일본 ${st.jp}곳` : "",
+    st.overseas ? `해외 ${st.overseas}곳` : "",
+  ]
+    .filter(Boolean)
+    .join("·");
+}
+
+// TITLE: 사이트 접미사 "· KR Stocks"는 주식 브랜드라 붙이지 않음(absolute).
+function titleOf(st: PickStats): string {
+  return st.count
+    ? `아이랑 숙소 PICK ${st.count}곳 — ${QUESTION_WORDS} | 줍줍파파`
+    : `아이랑 숙소 PICK — ${QUESTION_WORDS} | 줍줍파파`;
+}
+
+// 설명은 화면에 실제로 있는 것만: 숙소 수·나라별 수, 아이 이용 조건, 예약 링크(쿠팡·트립닷컴), 조회일 가격, 갱신일
+function descOf(st: PickStats): string {
+  const head = st.count
+    ? `아이 키우는 아빠 줍줍파파가 고른 아이랑 호캉스 숙소 ${st.count}곳(${breakdown(st)}).`
+    : "아이 키우는 아빠 줍줍파파가 고른 아이랑 호캉스 숙소 모음.";
+  return (
+    `${head} 실내 수영장 이용 나이·수심 같은 아이 조건, 온천, 일본 가족 호텔 정보를 공식 안내 기준으로 적고 ` +
+    `쿠팡·트립닷컴 예약 링크와 조회일 가격을 함께 정리했어요.${st.modified ? ` ${dateKo(st.modified)} 갱신.` : ""}`
+  );
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const st = pickStats(await getStays()); // fetch 데이터 캐시·요청 내 중복 제거로 page 렌더와 같은 응답을 씀
+  const title = titleOf(st);
+  const description = descOf(st);
+  return {
+    title: { absolute: title },
+    description,
+    keywords: ["줍줍스테이", "줍줍파파", "아이랑 숙소", "아이랑 호캉스", "실내 수영장 호텔", "키즈풀 호텔", "일본 가족 호텔", "가족 여행 숙소"],
+    authors: [{ name: "줍줍파파", url: PICK_URL }],
+    // openGraph·twitter는 루트 값을 통째로 덮으므로 siteName·locale을 다시 적고, 트위터 카드도 주식 문구가 새지 않게 지정.
+    // OG 이미지: public/og/pick.png(1200x630, 10/21 — 루트 주식 이미지 상속 안 함)
+    openGraph: {
+      title,
+      description,
+      url: PICK_URL,
+      type: "website",
+      siteName: SITE_NAME,
+      locale: "ko_KR",
+      images: [{ url: "https://kr-stocks.com/og/pick.png", width: 1200, height: 630, alt: "아이랑 숙소 PICK — 키즈풀·조식·객실까지 확인한 숙소, 같은 날짜 쿠팡·트립닷컴 가격 비교" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["https://kr-stocks.com/og/pick.png"],
+    },
+    alternates: {
+      canonical: PICK_URL,
+    },
+  };
+}
+
+/** "인천 영종도(인천공항 셔틀 약 10분)" → "인천 영종도" */
+const regionName = (region: string) => region.replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
 
 /**
- * 구조화 데이터 — 화면의 "📚 숙소 리스트"(번호 오름차순 전체)와 같은 순서·같은 문구만.
- * name = 카드 숙소 이름, description = 카드 한 줄 소개(intro), image = 카드 썸네일, url = 리스트 행 앵커(#stay-N).
- * 가격·평점·리뷰·주소는 넣지 않음(가격 줄은 조건·확인일이 숙소마다 달라 화면 문구와 1:1로 맞추기 어렵고, 평점·주소는 화면에 없음).
- * 제휴 링크도 넣지 않음. publisher/isPartOf 는 홈(app/page.tsx)에서 선언한 전역 @id 참조.
+ * 구조화 데이터 — 한 블록 @graph: 줍줍파파 Organization(sameAs 인스타·유튜브·블로그) ← author·publisher ← CollectionPage → ItemList.
+ * 숙소 항목은 화면의 "📚 숙소 리스트"(번호 오름차순 전체)와 같은 순서·같은 문구만:
+ * name = 카드 숙소 이름, description = 카드 소개(intro), address = 카드 지역 줄의 region(+나라 코드), image = 썸네일, url = 카드 앵커(#stay-N).
+ * 가격(Offer·priceRange)·별점·Review는 넣지 않음 — 조회일 가격이 현재가로 읽히고, 별점 근거가 없음. 제휴 링크도 넣지 않음.
+ * 주식 브랜드(홈의 #website·#organization) 참조는 두지 않음 — /pick 발행 주체는 줍줍파파.
  */
-function pickJsonLd(stays: Stay[]) {
-  return {
-    "@context": "https://schema.org",
+function pickJsonLd(stays: Stay[], st: PickStats, title: string, description: string) {
+  const org = {
+    "@type": "Organization",
+    "@id": ORG_ID,
+    name: "줍줍파파",
+    alternateName: "줍줍스테이",
+    url: PICK_URL,
+    description: "아이 키우는 아빠가 인스타그램 릴스·유튜브 쇼츠로 아이랑 가기 좋은 숙소를 소개하는 채널",
+    sameAs: CHANNELS.map((c) => c.href),
+  };
+  const page = {
     "@type": "CollectionPage",
     "@id": `${PICK_URL}#page`,
     url: PICK_URL,
-    name: TITLE,
-    description: LEAD,
+    name: title,
+    description,
     inLanguage: "ko-KR",
-    isPartOf: { "@id": "https://kr-stocks.com/#website" },
-    publisher: { "@id": "https://kr-stocks.com/#organization" },
-    mainEntity: {
-      "@type": "ItemList",
-      name: "숙소 리스트",
-      numberOfItems: stays.length,
-      itemListElement: stays.map((s, i) => {
-        const description = intro(s);
-        return {
-          "@type": "ListItem",
-          position: i + 1,
-          item: {
-            "@type": "LodgingBusiness",
-            name: s.name,
-            ...(description ? { description } : {}),
-            ...(s.thumb ? { image: s.thumb } : {}),
-            url: `${PICK_URL}#stay-${s.no}`,
-          },
-        };
-      }),
-    },
+    ...(st.published ? { datePublished: st.published } : {}),
+    ...(st.modified ? { dateModified: st.modified } : {}),
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    mainEntity: { "@id": `${PICK_URL}#list` },
   };
+  const list = {
+    "@type": "ItemList",
+    "@id": `${PICK_URL}#list`,
+    name: "숙소 리스트",
+    numberOfItems: stays.length,
+    itemListElement: stays.map((s, i) => {
+      const text = intro(s);
+      const cc = stayCountry(s.region);
+      const region = regionName(s.region);
+      return {
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "LodgingBusiness",
+          name: s.name,
+          ...(text ? { description: text } : {}),
+          ...(region || cc
+            ? {
+                address: {
+                  "@type": "PostalAddress",
+                  ...(region ? { addressRegion: region } : {}),
+                  ...(cc ? { addressCountry: cc } : {}),
+                },
+              }
+            : {}),
+          ...(s.thumb ? { image: s.thumb } : {}),
+          url: `${PICK_URL}#stay-${s.no}`,
+        },
+      };
+    }),
+  };
+  return { "@context": "https://schema.org", "@graph": [org, page, list] };
+}
+
+/** 상단 운영자·고르는 기준 — 직접 묵었다는 표현은 쓰지 않음(사실 확인 전) */
+function AboutCurator() {
+  return (
+    <section className="mt-3 ds-tile text-[13.5px] leading-relaxed text-text-muted" style={{ padding: "12px 14px" }} aria-labelledby="pick-about">
+      <h2 id="pick-about" className="text-[14px] font-extrabold text-text">
+        운영자·고르는 기준
+      </h2>
+      <p className="mt-1">아이 키우는 아빠 줍줍파파가 인스타그램 릴스·유튜브 쇼츠에서 소개한 숙소를 영상 번호 그대로 모아 둔 곳이에요.</p>
+      <p>고르는 기준은 호텔 공식 안내로 확인한 아이 이용 조건이에요. 수영장 이용 나이·수심, 보호자 동반 규정 같은 것을 봐요.</p>
+      <p>바깥 수영장처럼 계절에 따라 쉬는 시설과 휴관일, 최근 사고·공지도 함께 점검해요.</p>
+      <p>가격은 조회한 날 기준으로 적어 두어서, 예약할 때 가격과 다를 수 있어요.</p>
+      <p className="mt-1">
+        {CHANNELS.map((c, i) => (
+          <span key={c.href}>
+            {i > 0 && " · "}
+            <a href={c.href} target="_blank" rel="noopener me" className="underline">
+              {c.label}
+            </a>
+          </span>
+        ))}
+      </p>
+    </section>
+  );
 }
 
 /** 클릭 순위 → 숙소. 집계가 모자라면(또는 없으면) 번호 내림차순으로 채움. */
@@ -120,19 +238,36 @@ export default async function PickPage() {
     : [{ today: [] as PickRank[], week: [] as PickRank[] }, {} as Record<number, StayPriceView>];
   const top7 = rankWithFallback(ranks.today, stays, 7);
   const top20 = rankWithFallback(ranks.week, stays, 20);
+  const st = pickStats(stays);
+  const title = titleOf(st);
+  const description = descOf(st);
 
   return (
     <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-5 pb-12">
       <h1 className="text-[24px] font-extrabold tracking-tight leading-tight">
-        아이랑 숙소 PICK
-        <span className="block text-[17px] font-bold text-text-muted mt-1">— 줍줍스테이·줍줍파파</span>
+        아이랑 숙소 PICK{st.count > 0 && ` ${st.count}곳`}
+        <span className="block text-[17px] font-bold text-text-muted mt-1">{QUESTION_WORDS} — 줍줍스테이·줍줍파파</span>
       </h1>
-      <p className="ds-explain mt-1">{LEAD}</p>
+      <p className="ds-explain mt-1">
+        {st.count > 0
+          ? `국내 호텔·리조트부터 실내 수영장·온천이 있는 일본 가족 호텔까지, 아이랑 호캉스 가기 좋은 숙소 ${st.count}곳(${breakdown(st)})을 모았어요. 영상 번호로 찾아보세요.`
+          : "아이랑 호캉스 가기 좋은 숙소를 모으는 중이에요."}
+        {st.modified && (
+          <>
+            {" "}
+            <time dateTime={st.modified} className="text-text-dim">
+              {dateKo(st.modified)} 갱신
+            </time>
+          </>
+        )}
+      </p>
       {stays.length > 0 && (
         <script
           type="application/ld+json"
           // 숙소 이름·소개에 "<"가 들어가도 script 태그가 닫히지 않게 이스케이프
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(pickJsonLd([...stays].sort((a, b) => a.no - b.no))).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(pickJsonLd([...stays].sort((a, b) => a.no - b.no), st, title, description)).replace(/</g, "\\u003c"),
+          }}
         />
       )}
 
@@ -140,6 +275,8 @@ export default async function PickPage() {
       <p className="mt-3 ds-tile text-[13px] leading-relaxed text-text-muted" style={{ padding: "10px 14px" }} role="note">
         <b className="text-text">제휴 고지</b> · {DISCLOSURE}
       </p>
+
+      <AboutCurator />
 
       {stays.length === 0 ? (
         <div className="ds-card mt-6 text-center py-10">

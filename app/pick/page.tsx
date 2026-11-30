@@ -6,6 +6,9 @@ import { getStayPriceViews, type StayPriceView } from "@/lib/stayPrices";
 import { StayMiniCard, StayRow, intro } from "./StayCard";
 import { StaySearch } from "./StaySearch";
 import { stayCountry } from "@/lib/stayCategory";
+import { CHANNELS, DISCLOSURE, ORG_ID, PICK_URL, SITE_NAME, dateKo, isDate, jsonLdHtml, pickOrgNode, regionName } from "@/lib/pick";
+import { PICK_TOPICS, topicPath } from "@/lib/pickTopics";
+import { DisclosureNote } from "./PickParts";
 
 // 줍줍파파 인스타 프로필 링크 전용 랜딩 — 헤더 메뉴엔 넣지 않음, 광고(AdSlot) 없음.
 // 숙소 데이터: data/stays.json(GitHub raw 런타임 fetch, lib/stays.ts).
@@ -15,21 +18,11 @@ import { stayCountry } from "@/lib/stayCategory";
 // 요청 시 렌더로 전환. Redis는 getPickRanks의 메모리 5분 캐시로 인스턴스당 5분에 2명령 수준, stays.json은 fetch 데이터 캐시 5분.
 // 2026-11-30 GEO 1단계: 발행 주체를 줍줍파파로(JSON-LD @graph Organization·sameAs, og:site_name, author),
 // 상단 운영자·고르는 기준 블록, 제목·설명·머리말에 숙소 수·갱신일(stays.json에서 계산), 카드 지역·유형 표시.
+// 2026-11-30 GEO 2·3단계: 카드·TOP 목록 숙소 이름 → 숙소 페이지(/pick/stay/N), 머리말 아래 "질문으로 찾기"(주제 페이지 3개).
+//   발행 주체·채널·제휴 고지 상수는 lib/pick.ts 로 옮겨 숙소·주제 페이지와 같이 씀.
 export const dynamic = "force-dynamic";
 
-const PICK_URL = "https://kr-stocks.com/pick";
-const ORG_ID = `${PICK_URL}#jubjubpapa`;
-const SITE_NAME = "줍줍파파 숙소 PICK";
-// 운영자 채널 — JSON-LD sameAs 와 화면 운영자 블록 링크가 같은 목록(유튜브 채널 제목 '줍줍파파 JubJubPapa' 11/30 확인)
-const CHANNELS = [
-  { label: "인스타그램 @jubjub.stay", href: "https://www.instagram.com/jubjub.stay/" },
-  { label: "유튜브 줍줍파파", href: "https://www.youtube.com/channel/UC3AxhxabpB271RUyViJdEig" },
-  { label: "네이버 블로그 줍줍파파", href: "https://blog.naver.com/jubjubpapa" },
-];
 const QUESTION_WORDS = "아이랑 호캉스·실내 수영장·일본 가족 호텔";
-const DISCLOSURE = "이 페이지의 링크는 쿠팡 파트너스·트립닷컴 제휴 링크로, 예약 시 일정액의 수수료를 받을 수 있어요.";
-
-const isDate = (v: unknown): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
 
 type PickStats = { count: number; kr: number; jp: number; overseas: number; published?: string; modified?: string };
 
@@ -45,12 +38,6 @@ function pickStats(stays: Stay[]): PickStats {
     else if (cc) overseas++;
   }
   return { count: stays.length, kr, jp, overseas, published: added[0], modified: dates[dates.length - 1] };
-}
-
-/** "2026년 11월 30일" */
-function dateKo(d: string): string {
-  const [y, m, day] = d.split("-").map(Number);
-  return `${y}년 ${m}월 ${day}일`;
 }
 
 /** "국내 41곳·일본 23곳·해외 4곳" (0곳은 뺌) */
@@ -114,9 +101,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/** "인천 영종도(인천공항 셔틀 약 10분)" → "인천 영종도" */
-const regionName = (region: string) => region.replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
-
 /**
  * 구조화 데이터 — 한 블록 @graph: 줍줍파파 Organization(sameAs 인스타·유튜브·블로그) ← author·publisher ← CollectionPage → ItemList.
  * 숙소 항목은 화면의 "📚 숙소 리스트"(번호 오름차순 전체)와 같은 순서·같은 문구만:
@@ -125,15 +109,7 @@ const regionName = (region: string) => region.replace(/\([^)]*\)/g, "").replace(
  * 주식 브랜드(홈의 #website·#organization) 참조는 두지 않음 — /pick 발행 주체는 줍줍파파.
  */
 function pickJsonLd(stays: Stay[], st: PickStats, title: string, description: string) {
-  const org = {
-    "@type": "Organization",
-    "@id": ORG_ID,
-    name: "줍줍파파",
-    alternateName: "줍줍스테이",
-    url: PICK_URL,
-    description: "아이 키우는 아빠가 인스타그램 릴스·유튜브 쇼츠로 아이랑 가기 좋은 숙소를 소개하는 채널",
-    sameAs: CHANNELS.map((c) => c.href),
-  };
+  const org = pickOrgNode();
   const page = {
     "@type": "CollectionPage",
     "@id": `${PICK_URL}#page`,
@@ -266,15 +242,29 @@ export default async function PickPage() {
           type="application/ld+json"
           // 숙소 이름·소개에 "<"가 들어가도 script 태그가 닫히지 않게 이스케이프
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(pickJsonLd([...stays].sort((a, b) => a.no - b.no), st, title, description)).replace(/</g, "\\u003c"),
+            __html: jsonLdHtml(pickJsonLd([...stays].sort((a, b) => a.no - b.no), st, title, description)),
           }}
         />
       )}
 
       {/* 제휴 고지 — 공정위 추천·보증 심사지침: 게시물 첫 부분에 눈에 띄게 */}
-      <p className="mt-3 ds-tile text-[13px] leading-relaxed text-text-muted" style={{ padding: "10px 14px" }} role="note">
-        <b className="text-text">제휴 고지</b> · {DISCLOSURE}
-      </p>
+      <DisclosureNote />
+
+      {/* 질문으로 찾기 — 질문형 주제 페이지(data/pick_topics.json) */}
+      <nav aria-labelledby="pick-topics" className="mt-3">
+        <h2 id="pick-topics" className="text-[14px] font-extrabold text-text">
+          질문으로 찾기
+        </h2>
+        <ul className="mt-1.5 flex flex-wrap gap-2">
+          {PICK_TOPICS.map((t) => (
+            <li key={t.slug}>
+              <Link href={topicPath(t.slug)} prefetch={false} className="ds-chip !h-9 !px-3 !text-[13.5px] underline-offset-2 hover:underline">
+                {t.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <AboutCurator />
 

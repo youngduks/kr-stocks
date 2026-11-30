@@ -1,8 +1,14 @@
 import type { MetadataRoute } from "next";
 import { SYMBOLS } from "@/lib/universe";
 import { RESEARCH } from "@/lib/research";
+import { getStays } from "@/lib/stays";
+import { canonicalNo, stayModified } from "@/lib/pick";
+import { PICK_TOPICS } from "@/lib/pickTopics";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// 2026-11-30 GEO 2·3단계: 숙소 페이지(/pick/stay/N, stays.json 전체)·질문형 주제 페이지 추가 → stays.json 을 읽으려고 async.
+// 숙소 페이지 lastModified = added·가격 확인일 중 최신(렌더 시각 아님), 주제 페이지 = pick_topics.json modified.
+// stays.json 을 못 읽으면 숙소 페이지 줄만 빠지고 나머지는 그대로.
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = "https://kr-stocks.com";
   const now = new Date();
 
@@ -150,5 +156,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return [home, ...hubs, ...symbolPages, ...guides, ...enPages];
+  const stays = await getStays();
+  const pickPages: MetadataRoute.Sitemap = [
+    ...PICK_TOPICS.map((t) => ({
+      url: `${base}/pick/${t.slug}`,
+      lastModified: new Date(`${t.modified}T00:00:00+09:00`),
+      changeFrequency: "weekly" as const,
+      priority: 0.6, // 질문형 주제 페이지(서울 키즈풀·오사카·도쿄 실내 수영장)
+    })),
+    ...[...stays]
+      .filter((s) => canonicalNo(s, stays) === s.no) // 같은 숙소 다른 영상(2→38, 9→40)은 canonical 주소만
+      .sort((a, b) => a.no - b.no)
+      .map((s) => {
+        const d = stayModified(s);
+        return {
+          url: `${base}/pick/stay/${s.no}`,
+          ...(d ? { lastModified: new Date(`${d}T00:00:00+09:00`) } : {}),
+          changeFrequency: "weekly" as const,
+          priority: 0.5, // 숙소별 페이지
+        };
+      }),
+  ];
+
+  return [home, ...hubs, ...symbolPages, ...guides, ...enPages, ...pickPages];
 }

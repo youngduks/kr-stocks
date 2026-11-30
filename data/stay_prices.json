@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-30T04:34:33+09:00",
- "basis_date": "2026-11-30",
+ "generated_at": "2026-12-01T04:35:38+09:00",
+ "basis_date": "2026-12-01",
  "note": "쿠팡트래블 성인2·객실1·1박 체크인 기준, 세금/봉사료 포함 표기 금액. 상태 '확정'인 날만 사용.",
  "stale_after_days": 8,
  "stays": {
@@ -11,16 +11,16 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-27",
-   "age_days": 3,
+   "age_days": 4,
    "stale": false,
    "range_start": "2026-11-27",
    "range_end": "2027-01-25",
    "range_days": 60,
    "confirmed_days": 60,
    "week_lowest": {
-    "date": "2026-11-30",
-    "weekday": "월",
-    "price_krw": 364089,
+    "date": "2026-12-01",
+    "weekday": "화",
+    "price_krw": 379037,
     "room_name": "디럭스 트윈베드"
    },
    "range_lowest": {
@@ -289,15 +289,15 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-02",
-   "age_days": 28,
+   "age_days": 29,
    "stale": true,
    "range_start": "2026-11-02",
    "range_end": "2026-12-31",
    "range_days": 60,
    "confirmed_days": 47,
    "week_lowest": {
-    "date": "2026-11-30",
-    "weekday": "월",
+    "date": "2026-12-01",
+    "weekday": "화",
     "price_krw": 229400,
     "room_name": "S20_스테이_클린A_워터파크 2인"
    },
@@ -515,7 +515,7 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-03",
-   "age_days": 27,
+   "age_days": 28,
    "stale": true,
    "range_start": "2026-11-03",
    "range_end": "2027-01-01",
@@ -709,7 +709,7 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-18",
-   "age_days": 12,
+   "age_days": 13,
    "stale": true,
    "range_start": "2026-11-18",
    "range_end": "2027-01-16",
@@ -983,7 +983,7 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-05",
-   "age_days": 25,
+   "age_days": 26,
    "stale": true,
    "range_start": "2026-11-05",
    "range_end": "2027-01-03",
@@ -1253,16 +1253,16 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-06",
-   "age_days": 24,
+   "age_days": 25,
    "stale": true,
    "range_start": "2026-11-06",
    "range_end": "2027-01-04",
    "range_days": 60,
    "confirmed_days": 56,
    "week_lowest": {
-    "date": "2026-11-30",
-    "weekday": "월",
-    "price_krw": 563200,
+    "date": "2026-12-02",
+    "weekday": "수",
+    "price_krw": 598400,
     "room_name": "Banyan Room, 1 King Bed (No relaxation pool in room)"
    },
    "range_lowest": {
@@ -1515,7 +1515,7 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-14",
-   "age_days": 16,
+   "age_days": 17,
    "stale": true,
    "range_start": "2026-11-14",
    "range_end": "2027-01-12",
@@ -1705,17 +1705,17 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-15",
-   "age_days": 15,
+   "age_days": 16,
    "stale": true,
    "range_start": "2026-11-15",
    "range_end": "2027-01-13",
    "range_days": 60,
    "confirmed_days": 44,
    "week_lowest": {
-    "date": "2026-11-30",
-    "weekday": "월",
-    "price_krw": 264568,
-    "room_name": "Deluxe Twin"
+    "date": "2026-12-02",
+    "weekday": "수",
+    "price_krw": 316938,
+    "room_name": "디럭스 더블 - 씨메르 및 원더박스"
    },
    "range_lowest": {
     "date": "2026-11-30",
@@ -1919,7 +1919,7 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-16",
-   "age_days": 14,
+   "age_days": 15,
    "stale": true,
    "range_start": "2026-11-16",
    "range_end": "2027-01-14",
@@ -2185,15 +2185,15 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-10-09",
-   "age_days": 52,
+   "age_days": 53,
    "stale": true,
    "range_start": "2026-10-09",
    "range_end": "2026-12-07",
    "range_days": 60,
    "confirmed_days": 36,
    "week_lowest": {
-    "date": "2026-11-30",
-    "weekday": "월",
+    "date": "2026-12-01",
+    "weekday": "화",
     "price_krw": 129000,
     "room_name": "디럭스 더블"
    },
@@ -2360,7 +2360,7 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-10-16",
-   "age_days": 45,
+   "age_days": 46,
    "stale": true,
    "range_start": "2026-10-16",
    "range_end": "2026-12-14",
@@ -2634,7 +2634,7 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-10-30",
-   "age_days": 31,
+   "age_days": 32,
    "stale": true,
    "range_start": "2026-10-30",
    "range_end": "2026-12-28",
@@ -2900,7 +2900,7 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-10-31",
-   "age_days": 30,
+   "age_days": 31,
    "stale": true,
    "range_start": "2026-10-31",
    "range_end": "2026-12-29",
@@ -3178,15 +3178,15 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-20",
-   "age_days": 10,
+   "age_days": 11,
    "stale": true,
    "range_start": "2026-11-20",
    "range_end": "2027-01-18",
    "range_days": 60,
    "confirmed_days": 35,
    "week_lowest": {
-    "date": "2026-11-30",
-    "weekday": "월",
+    "date": "2026-12-01",
+    "weekday": "화",
     "price_krw": 288000,
     "room_name": "디럭스 더블 or 트윈(마운틴뷰)"
    },
@@ -3349,15 +3349,15 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-24",
-   "age_days": 6,
+   "age_days": 7,
    "stale": false,
    "range_start": "2026-11-24",
    "range_end": "2027-01-22",
    "range_days": 60,
    "confirmed_days": 57,
    "week_lowest": {
-    "date": "2026-11-30",
-    "weekday": "월",
+    "date": "2026-12-01",
+    "weekday": "화",
     "price_krw": 120000,
     "room_name": "25평 더블 - 미취사객실"
    },
@@ -3608,7 +3608,7 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-19",
-   "age_days": 11,
+   "age_days": 12,
    "stale": true,
    "range_start": "2026-11-19",
    "range_end": "2027-01-17",
@@ -3875,17 +3875,17 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-28",
-   "age_days": 2,
+   "age_days": 3,
    "stale": false,
    "range_start": "2026-11-28",
    "range_end": "2027-01-26",
    "range_days": 60,
    "confirmed_days": 60,
    "week_lowest": {
-    "date": "2026-11-30",
-    "weekday": "월",
-    "price_krw": 89000,
-    "room_name": "체크인 시 랜덤 배정(Room Only)"
+    "date": "2026-12-01",
+    "weekday": "화",
+    "price_krw": 89705,
+    "room_name": "스탠다드 더블 발코니파셜오션뷰(Room Only)"
    },
    "range_lowest": {
     "date": "2026-11-29",
@@ -4146,15 +4146,15 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-29",
-   "age_days": 1,
+   "age_days": 2,
    "stale": false,
    "range_start": "2026-11-29",
    "range_end": "2027-01-27",
    "range_days": 60,
    "confirmed_days": 56,
    "week_lowest": {
-    "date": "2026-11-30",
-    "weekday": "월",
+    "date": "2026-12-01",
+    "weekday": "화",
     "price_krw": 197000,
     "room_name": "호텔 슈페리어(클린/스탠다드/패트)"
    },
@@ -4401,15 +4401,15 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-30",
-   "age_days": 0,
+   "age_days": 1,
    "stale": false,
    "range_start": "2026-11-30",
    "range_end": "2027-01-28",
    "range_days": 60,
    "confirmed_days": 55,
    "week_lowest": {
-    "date": "2026-11-30",
-    "weekday": "월",
+    "date": "2026-12-01",
+    "weekday": "화",
     "price_krw": 156000,
     "room_name": "호텔슈페리어(스탠다드/패밀리트윈)"
    },
@@ -4652,7 +4652,7 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-12",
-   "age_days": 18,
+   "age_days": 19,
    "stale": true,
    "range_start": "2026-11-12",
    "range_end": "2027-01-10",
@@ -4823,15 +4823,15 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-02",
-   "age_days": 28,
+   "age_days": 29,
    "stale": true,
    "range_start": "2026-11-02",
    "range_end": "2026-12-31",
    "range_days": 60,
    "confirmed_days": 47,
    "week_lowest": {
-    "date": "2026-11-30",
-    "weekday": "월",
+    "date": "2026-12-01",
+    "weekday": "화",
     "price_krw": 229400,
     "room_name": "S20_스테이_클린A_워터파크 2인"
    },
@@ -5049,7 +5049,7 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-16",
-   "age_days": 14,
+   "age_days": 15,
    "stale": true,
    "range_start": "2026-11-16",
    "range_end": "2027-01-14",
@@ -5315,15 +5315,15 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-21",
-   "age_days": 9,
+   "age_days": 10,
    "stale": true,
    "range_start": "2026-11-21",
    "range_end": "2027-01-19",
    "range_days": 60,
    "confirmed_days": 51,
    "week_lowest": {
-    "date": "2026-11-30",
-    "weekday": "월",
+    "date": "2026-12-01",
+    "weekday": "화",
     "price_krw": 146000,
     "room_name": "호텔 슈페리어 (클린/스탠다드/더블)"
    },
@@ -5550,16 +5550,16 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-22",
-   "age_days": 8,
-   "stale": false,
+   "age_days": 9,
+   "stale": true,
    "range_start": "2026-11-22",
    "range_end": "2027-01-20",
    "range_days": 60,
    "confirmed_days": 47,
    "week_lowest": {
-    "date": "2026-11-30",
-    "weekday": "월",
-    "price_krw": 209000,
+    "date": "2026-12-02",
+    "weekday": "수",
+    "price_krw": 220000,
     "room_name": "디럭스 킹 가든뷰"
    },
    "range_lowest": {
@@ -5769,15 +5769,15 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-23",
-   "age_days": 7,
+   "age_days": 8,
    "stale": false,
    "range_start": "2026-11-23",
    "range_end": "2027-01-21",
    "range_days": 60,
    "confirmed_days": 60,
    "week_lowest": {
-    "date": "2026-11-30",
-    "weekday": "월",
+    "date": "2026-12-01",
+    "weekday": "화",
     "price_krw": 261366,
     "room_name": "디럭스 시티뷰 킹"
    },
@@ -6033,6 +6033,185 @@
     ]
    ]
   },
+  "65": {
+   "no": 65,
+   "name": "메리어트관 제주신화월드 호텔 앤 리조트",
+   "pid": "30000000044812",
+   "source": "쿠팡트래블",
+   "query": "성인2·객실1·1박, 체크인 기준",
+   "collected_on": "2026-12-01",
+   "age_days": 0,
+   "stale": false,
+   "range_start": "2026-12-01",
+   "range_end": "2027-01-29",
+   "range_days": 60,
+   "confirmed_days": 37,
+   "week_lowest": {
+    "date": "2026-12-01",
+    "weekday": "화",
+    "price_krw": 209000,
+    "room_name": "디럭스 트윈+미니바+빅3 무료"
+   },
+   "range_lowest": {
+    "date": "2026-12-01",
+    "weekday": "화",
+    "price_krw": 209000,
+    "room_name": "디럭스 트윈+미니바+빅3 무료",
+    "same_price_days": 15
+   },
+   "range_mean_krw": 233378,
+   "change_vs_prev": null,
+   "days": [
+    [
+     "2026-12-01",
+     209000
+    ],
+    [
+     "2026-12-02",
+     209000
+    ],
+    [
+     "2026-12-03",
+     209000
+    ],
+    [
+     "2026-12-06",
+     209000
+    ],
+    [
+     "2026-12-07",
+     209000
+    ],
+    [
+     "2026-12-09",
+     209000
+    ],
+    [
+     "2026-12-10",
+     209000
+    ],
+    [
+     "2026-12-11",
+     220000
+    ],
+    [
+     "2026-12-12",
+     220000
+    ],
+    [
+     "2026-12-14",
+     209000
+    ],
+    [
+     "2026-12-15",
+     209000
+    ],
+    [
+     "2026-12-16",
+     209000
+    ],
+    [
+     "2026-12-17",
+     209000
+    ],
+    [
+     "2026-12-18",
+     220000
+    ],
+    [
+     "2026-12-19",
+     220000
+    ],
+    [
+     "2026-12-20",
+     209000
+    ],
+    [
+     "2026-12-21",
+     209000
+    ],
+    [
+     "2026-12-22",
+     209000
+    ],
+    [
+     "2026-12-23",
+     209000
+    ],
+    [
+     "2026-12-24",
+     264000
+    ],
+    [
+     "2026-12-25",
+     308000
+    ],
+    [
+     "2026-12-26",
+     308000
+    ],
+    [
+     "2026-12-27",
+     242000
+    ],
+    [
+     "2026-12-28",
+     242000
+    ],
+    [
+     "2026-12-29",
+     242000
+    ],
+    [
+     "2026-12-30",
+     264000
+    ],
+    [
+     "2026-12-31",
+     352000
+    ],
+    [
+     "2027-01-01",
+     286000
+    ],
+    [
+     "2027-01-02",
+     264000
+    ],
+    [
+     "2027-01-14",
+     220000
+    ],
+    [
+     "2027-01-15",
+     242000
+    ],
+    [
+     "2027-01-16",
+     242000
+    ],
+    [
+     "2027-01-18",
+     220000
+    ],
+    [
+     "2027-01-21",
+     220000
+    ],
+    [
+     "2027-01-22",
+     242000
+    ],
+    [
+     "2027-01-28",
+     220000
+    ],
+    [
+     "2027-01-29",
+     242000
+    ]
+   ]
+  },
   "66": {
    "no": 66,
    "name": "소노캄 경주",
@@ -6040,15 +6219,15 @@
    "source": "쿠팡트래블",
    "query": "성인2·객실1·1박, 체크인 기준",
    "collected_on": "2026-11-26",
-   "age_days": 4,
+   "age_days": 5,
    "stale": false,
    "range_start": "2026-11-26",
    "range_end": "2027-01-24",
    "range_days": 60,
    "confirmed_days": 46,
    "week_lowest": {
-    "date": "2026-11-30",
-    "weekday": "월",
+    "date": "2026-12-01",
+    "weekday": "화",
     "price_krw": 207000,
     "room_name": "패밀리(취사/뷰프리/1더블, 2싱글)"
    },

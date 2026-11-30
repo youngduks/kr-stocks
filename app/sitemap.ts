@@ -1,13 +1,16 @@
 import type { MetadataRoute } from "next";
 import { SYMBOLS } from "@/lib/universe";
 import { RESEARCH } from "@/lib/research";
-import { getStays } from "@/lib/stays";
+import { getStaysOrLocal } from "@/lib/stays";
 import { canonicalNo, stayModified } from "@/lib/pick";
 import { PICK_TOPICS } from "@/lib/pickTopics";
 
 // 2026-11-30 GEO 2·3단계: 숙소 페이지(/pick/stay/N, stays.json 전체)·질문형 주제 페이지 추가 → stays.json 을 읽으려고 async.
 // 숙소 페이지 lastModified = added·가격 확인일 중 최신(렌더 시각 아님), 주제 페이지 = pick_topics.json modified.
 // stays.json 을 못 읽으면 숙소 페이지 줄만 빠지고 나머지는 그대로.
+// 빌드 때 한 번 굳지 않게 5분마다 다시 생성(숙소 추가·자료 읽기 일시 실패 대비)
+export const revalidate = 300;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = "https://kr-stocks.com";
   const now = new Date();
@@ -156,7 +159,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const stays = await getStays();
+  const stays = await getStaysOrLocal();
   const pickPages: MetadataRoute.Sitemap = [
     ...PICK_TOPICS.map((t) => ({
       url: `${base}/pick/${t.slug}`,

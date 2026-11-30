@@ -145,29 +145,48 @@ function normalize(row: any, today: string): Stay | null {
 }
 
 /** 번호 내림차순(최신 먼저). 같은 번호가 두 번 있으면 앞의 것만. */
+function parseStays(data: unknown): Stay[] | null {
+  if (!Array.isArray(data)) return null;
+  const seen = new Set<number>();
+  const today = kstToday();
+  const stays: Stay[] = [];
+  for (const row of data) {
+    const s = normalize(row, today);
+    if (s && !seen.has(s.no)) {
+      seen.add(s.no);
+      stays.push(s);
+    }
+  }
+  return stays.sort((a, b) => b.no - a.no);
+}
+
 export async function getStays(): Promise<Stay[]> {
   for (const url of rawUrls()) {
     try {
       const res = await fetch(url, { next: { revalidate: STAYS_REVALIDATE } });
       if (!res.ok) continue;
-      const data = await res.json();
-      if (!Array.isArray(data)) continue;
-      const seen = new Set<number>();
-      const today = kstToday();
-      const stays: Stay[] = [];
-      for (const row of data) {
-        const s = normalize(row, today);
-        if (s && !seen.has(s.no)) {
-          seen.add(s.no);
-          stays.push(s);
-        }
-      }
-      return stays.sort((a, b) => b.no - a.no);
+      const stays = parseStays(await res.json());
+      if (stays) return stays;
     } catch {
       /* 다음 후보 */
     }
   }
   return [];
+}
+
+/**
+ * getStays + 빌드한 커밋의 data/stays.json 대체(2026-11-30). sitemap 처럼 빌드 때 한 번 만드는 곳에서
+ * GitHub raw 읽기가 한 번 실패하면 숙소 줄이 통째로 빠진 채 굳는 것을 막음(11/30 운영 sitemap 숙소 0개).
+ */
+export async function getStaysOrLocal(): Promise<Stay[]> {
+  const stays = await getStays();
+  if (stays.length) return stays;
+  try {
+    const { readFileSync } = await import("node:fs");
+    return parseStays(JSON.parse(readFileSync(`${process.cwd()}/data/stays.json`, "utf8"))) ?? [];
+  } catch {
+    return [];
+  }
 }
 
 /** 아웃바운드 링크 — /shopping/go 경유(화이트리스트 + 채널·pick별 클릭 집계). */

@@ -3,9 +3,9 @@
   "ticker": "005380",
   "name_ko": "현대차",
   "name_en": "Hyundai Motor",
-  "updated_at": "2026-11-26T17:34:44.390Z",
+  "updated_at": "2026-11-30T19:59:24.517Z",
   "consensus": {
-    "avg_target_krw": 496400
+    "avg_target_krw": 486250
   },
   "history": [
     {
@@ -207,15 +207,19 @@
     {
       "date": "2026-11-26",
       "avg_target_krw": 496400
+    },
+    {
+      "date": "2026-11-30",
+      "avg_target_krw": 486250
     }
   ],
   "naver_snapshot": {
     "opinion_score": 4,
     "opinion_label": "매수",
-    "avg_target_krw": 496400,
+    "avg_target_krw": 486250,
     "high_52w_krw": 787000,
     "low_52w_krw": 240500,
     "source": "m.stock.naver.com",
-    "fetched_at": "2026-11-26T17:34:44.390Z"
+    "fetched_at": "2026-11-30T19:59:24.517Z"
   }
 }

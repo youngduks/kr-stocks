@@ -14,6 +14,15 @@
 - [줍줍파파 숙소 PICK](https://kr-stocks.com/pick): 아이랑 가기 좋은 숙소 모음 — 번호별 숙소, 클릭 순위, 예약 링크, 같은 날짜 가격 확인 기록
 - [줍줍쇼핑 핫딜](https://kr-stocks.com/shopping): 쿠팡·토스쇼핑 핫딜 모음
 
+## 아이랑 숙소 PICK (줍줍파파)
+
+- [아이랑 숙소 PICK 전체 목록](https://kr-stocks.com/pick): 아이 키우는 아빠 줍줍파파가 인스타그램 릴스·유튜브 쇼츠에서 소개한 숙소를 영상 번호 그대로 모은 목록. 수영장 이용 나이·수심, 보호자 동반 규정 같은 아이 조건을 호텔 공식 안내 기준으로 적음
+- 숙소별 페이지: `https://kr-stocks.com/pick/stay/<영상 번호>` — 이름·지역·유형·소개·조회일 가격 기록·예약 링크(제휴). 예: [포시즌스 호텔 오사카](https://kr-stocks.com/pick/stay/73), [힐튼 도쿄 베이](https://kr-stocks.com/pick/stay/56). 전체 주소는 [sitemap](https://kr-stocks.com/sitemap.xml)에 있음
+- [서울 키즈풀 있는 호텔](https://kr-stocks.com/pick/seoul-kids-pool): 키즈풀·유아풀 수심·아이 나이 조건·운영 시간·휴관일 비교표와 자주 묻는 질문
+- [오사카 아이랑 실내 수영장 호텔](https://kr-stocks.com/pick/osaka-indoor-pool): 아이 나이 조건·운영 시간 비교표와 자주 묻는 질문
+- [도쿄 아이랑 실내 수영장 호텔(디즈니 리조트 오피셜 호텔 포함)](https://kr-stocks.com/pick/tokyo-indoor-pool): 물 온도·아이 나이 조건·휴장일 비교표와 자주 묻는 질문
+- 표의 시설 정보에는 확인일이 붙어 있고, 근거가 없는 칸은 "-"로 비워 둠
+
 ## 데이터 정책
 
 - 시세: 정규장이 닫힌 시간의 가격은 해외 거래소 무기한 선물(perp) 시세이며 실제 주식 가격이 아닙니다. 비상장 회사 가격은 선물 시장에서 형성된 기업가치 추정치입니다. 각 카드에 기준 시각이나 계산 기간을 표시합니다.

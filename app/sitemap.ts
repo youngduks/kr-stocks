@@ -1,13 +1,26 @@
 import type { MetadataRoute } from "next";
 import { SYMBOLS } from "@/lib/universe";
 import { RESEARCH } from "@/lib/research";
-import { getStaysOrLocal } from "@/lib/stays";
+import { getStays, parseStays, type Stay } from "@/lib/stays";
 import { canonicalNo, stayModified } from "@/lib/pick";
 import { PICK_TOPICS } from "@/lib/pickTopics";
 
 // 2026-11-30 GEO 2·3단계: 숙소 페이지(/pick/stay/N, stays.json 전체)·질문형 주제 페이지 추가 → stays.json 을 읽으려고 async.
 // 숙소 페이지 lastModified = added·가격 확인일 중 최신(렌더 시각 아님), 주제 페이지 = pick_topics.json modified.
 // stays.json 을 못 읽으면 숙소 페이지 줄만 빠지고 나머지는 그대로.
+// GitHub raw 읽기가 한 번 실패하면 숙소 줄이 통째로 빠진 채 굳음(11/30 운영 sitemap 숙소 0개) → 빌드한 커밋의 data/stays.json 대체.
+// node:fs 는 서버 전용이라 화면 코드도 부르는 lib/stays.ts 가 아니라 여기에 둠.
+async function staysOrLocal(): Promise<Stay[]> {
+  const stays = await getStays();
+  if (stays.length) return stays;
+  try {
+    const { readFileSync } = await import("node:fs");
+    return parseStays(JSON.parse(readFileSync(`${process.cwd()}/data/stays.json`, "utf8"))) ?? [];
+  } catch {
+    return [];
+  }
+}
+
 // 빌드 때 한 번 굳지 않게 5분마다 다시 생성(숙소 추가·자료 읽기 일시 실패 대비)
 export const revalidate = 300;
 
@@ -159,7 +172,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const stays = await getStaysOrLocal();
+  const stays = await staysOrLocal();
   const pickPages: MetadataRoute.Sitemap = [
     ...PICK_TOPICS.map((t) => ({
       url: `${base}/pick/${t.slug}`,

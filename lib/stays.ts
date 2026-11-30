@@ -145,7 +145,8 @@ function normalize(row: any, today: string): Stay | null {
 }
 
 /** 번호 내림차순(최신 먼저). 같은 번호가 두 번 있으면 앞의 것만. */
-function parseStays(data: unknown): Stay[] | null {
+/** stays.json 배열 → Stay[] (중복 번호 제거, 번호 내림차순). 배열이 아니면 null */
+export function parseStays(data: unknown): Stay[] | null {
   if (!Array.isArray(data)) return null;
   const seen = new Set<number>();
   const today = kstToday();
@@ -172,21 +173,6 @@ export async function getStays(): Promise<Stay[]> {
     }
   }
   return [];
-}
-
-/**
- * getStays + 빌드한 커밋의 data/stays.json 대체(2026-11-30). sitemap 처럼 빌드 때 한 번 만드는 곳에서
- * GitHub raw 읽기가 한 번 실패하면 숙소 줄이 통째로 빠진 채 굳는 것을 막음(11/30 운영 sitemap 숙소 0개).
- */
-export async function getStaysOrLocal(): Promise<Stay[]> {
-  const stays = await getStays();
-  if (stays.length) return stays;
-  try {
-    const { readFileSync } = await import("node:fs");
-    return parseStays(JSON.parse(readFileSync(`${process.cwd()}/data/stays.json`, "utf8"))) ?? [];
-  } catch {
-    return [];
-  }
 }
 
 /** 아웃바운드 링크 — /shopping/go 경유(화이트리스트 + 채널·pick별 클릭 집계). */

@@ -1,25 +1,52 @@
 {
   "category": "hynix",
-  "updated_at": "2026-11-30T04:54:26.714Z",
-  "count": 7,
+  "updated_at": "2026-11-30T16:21:16.565Z",
+  "count": 8,
   "items": [
     {
-      "title": "'반도체 4대 국책사업 석권' 한국공학대, 2027학년도 정시 504명 모집",
-      "link": "https://www.mt.co.kr/policy/2026/11/30/2026113012553171902",
-      "source": "머니투데이",
-      "ts": 1796011893000,
-      "pub": "Mon, 30 Nov 2026 13:11:33 +0900",
-      "sentiment": "neutral",
-      "desc": "수능 100%로 504명 선발…성적 분포 따라 '일반학생1·2' 전략 지원 반도체 20년 투자·4대 국책사업 석권…대·중견기업 취업률 약 40% 실험·실습 50% 이상·TU 리서치파크…'피지컬 AI' 현장형 인재 양성 한국공학대학교가 2027학년도 정시모집을 통해 총 ",
-      "image": "https://thumb.mt.co.kr/06/2026/11/2026113012553171902_1.jpg"
+      "title": "모건스탠리, 브로드컴 최선호주 선정…메모리보다 방어력 커[월가 업&다운]",
+      "link": "https://www.hankyung.com/article/202611300260i",
+      "source": "한국경제",
+      "ts": 1796049481000,
+      "pub": "Mon, 30 Nov 2026 23:38:01 +0900",
+      "sentiment": "neutral"
     },
     {
-      "title": "서학 초고수, 기술주 갈아타… 스페이스X·엔비디아 사고, 마이크론·SK하닉 ADR 팔아",
-      "link": "https://www.hankyung.com/article/202611308796i",
+      "title": "동일토건, '용인반도체클러스터 동일하이빌 파크밸리 2단지' 분양",
+      "link": "https://www.hankyung.com/article/202611300231i",
       "source": "한국경제",
-      "ts": 1796009834000,
-      "pub": "Mon, 30 Nov 2026 12:37:14 +0900",
+      "ts": 1796044906000,
+      "pub": "Mon, 30 Nov 2026 22:21:46 +0900",
       "sentiment": "neutral"
+    },
+    {
+      "title": "11월 D램 가격 1.8% 상승…낸드는 23개월 만에 하락 전환",
+      "link": "https://www.yna.co.kr/view/AKR20261130168000003",
+      "source": "연합뉴스 경제",
+      "ts": 1796034376000,
+      "pub": "Mon, 30 Nov 2026 19:26:16 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 임성호 기자 = 인공지능(AI) 수요 확대로 11월 D램 가격이 상승세를 이어가며 역대 최고치를 경신했지만, 가격 상승 폭은 ...",
+      "image": "https://img.yna.co.kr/photo/cms/2026/11/23/90/PCM20261123000090089_P2.jpg"
+    },
+    {
+      "title": "아이티엠반도체 \"종속회사에 335억원 출자\"",
+      "link": "https://www.yna.co.kr/view/AKR20261130143700008",
+      "source": "연합뉴스 경제",
+      "ts": 1796024157000,
+      "pub": "Mon, 30 Nov 2026 16:35:57 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 코스닥 상장사 아이티엠반도체[084850]는 2차전지 보호회로 등의 제조 및 판매 종속회사(ITM SEMICONDUCTOR V..."
+    },
+    {
+      "title": "TSMC \"1.4나노 공정 기술, 고객사 반도체 설계 구현 준비 갖춰\"",
+      "link": "https://www.yna.co.kr/view/AKR20261130099300009",
+      "source": "연합뉴스 국제",
+      "ts": 1796018007000,
+      "pub": "Mon, 30 Nov 2026 14:53:27 +0900",
+      "sentiment": "neutral",
+      "desc": "(타이베이=연합뉴스) 김철문 통신원 = 세계 최대 파운드리(반도체 위탁생산) 업체인 대만 TSMC가 1.4나노(나노미터·10억분의 1m) 공정과...",
+      "image": "https://img.yna.co.kr/photo/cms/2022/09/09/37/PCM20220909000037009_P2.jpg"
     },
     {
       "title": "한은 \"반도체 호황 국내파급 제한적…미국 수요 꺾이면 큰 충격\"",
@@ -30,14 +57,6 @@
       "sentiment": "neutral",
       "desc": "(서울=연합뉴스) 한지훈 기자 = 최근 우리나라 반도체 호황이 일부 국가와 품목에 의존하고 있고 국내 성과도 특정 산업과 기업에 집중돼 있다는 ...",
       "image": "https://img.yna.co.kr/photo/yna/YH/2026/11/17/PYH2026111717420001300_P2.jpg"
-    },
-    {
-      "title": "마이크론 이익 전망 -0.41%…\"AI 밸류체인 첫 균열\"",
-      "link": "https://www.hankyung.com/article/202611308322i",
-      "source": "한국경제",
-      "ts": 1796004093000,
-      "pub": "Mon, 30 Nov 2026 11:01:33 +0900",
-      "sentiment": "neutral"
     },
     {
       "title": "아마존의 AI 칩 트레이니엄…엔비디아와 경쟁 가능할까",
@@ -58,16 +77,6 @@
       "sentiment": "neutral",
       "desc": "(도쿄=연합뉴스) 조성미 특파원 = 일본 반도체 소재 기업 스미토모화학이 반도체 세정 공정에 쓰이는 고순도 화학약품 개발을 위한 전용 실험 설비...",
       "image": "https://img.yna.co.kr/photo/cms/2018/06/04/01/C0A8CA3D00000163C8699DC700028104_P2.jpeg"
-    },
-    {
-      "title": "엔비디아 복귀한 젠슨 황, 개발자회의 GTC 기조발표는 없을 듯",
-      "link": "https://www.yna.co.kr/view/AKR20261129025500091",
-      "source": "연합뉴스 국제",
-      "ts": 1795920097000,
-      "pub": "Sun, 29 Nov 2026 11:41:37 +0900",
-      "sentiment": "neutral",
-      "desc": "(샌프란시스코=연합뉴스) 권영전 특파원 = 젠슨 황이 엔비디아 최고경영자(CEO)로 복귀했지만 다음 달 미국 워싱턴DC에서 열리는 개발자 회의인...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/11/24/PRU20261124223901009_P2.jpg"
     }
   ]
 }

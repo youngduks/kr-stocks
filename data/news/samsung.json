@@ -1,43 +1,25 @@
 {
   "category": "samsung",
-  "updated_at": "2026-11-30T16:21:16.564Z",
-  "count": 4,
+  "updated_at": "2026-12-01T07:24:01.282Z",
+  "count": 2,
   "items": [
     {
-      "title": "모건스탠리, 브로드컴 최선호주 선정…메모리보다 방어력 커[월가 업&다운]",
-      "link": "https://www.hankyung.com/article/202611300260i",
-      "source": "한국경제",
-      "ts": 1796049481000,
-      "pub": "Mon, 30 Nov 2026 23:38:01 +0900",
-      "sentiment": "neutral"
-    },
-    {
-      "title": "\"삼전닉스 지나치게 저평가\"…대만서 나온 韓증시 반등론",
-      "link": "https://www.hankyung.com/article/2026113002147",
-      "source": "한국경제",
-      "ts": 1796041759000,
-      "pub": "Mon, 30 Nov 2026 21:29:19 +0900",
-      "sentiment": "neutral"
-    },
-    {
-      "title": "11월 D램 가격 1.8% 상승…낸드는 23개월 만에 하락 전환",
-      "link": "https://www.yna.co.kr/view/AKR20261130168000003",
+      "title": "삼전닉스, 출렁이다 0.8∼1.9%↑…4거래일 연속 상승(종합)",
+      "link": "https://www.yna.co.kr/view/AKR20261201039851008",
       "source": "연합뉴스 경제",
-      "ts": 1796034376000,
-      "pub": "Mon, 30 Nov 2026 19:26:16 +0900",
+      "ts": 1796107798000,
+      "pub": "Tue, 1 Dec 2026 15:49:58 +0900",
       "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 임성호 기자 = 인공지능(AI) 수요 확대로 11월 D램 가격이 상승세를 이어가며 역대 최고치를 경신했지만, 가격 상승 폭은 ...",
-      "image": "https://img.yna.co.kr/photo/cms/2026/11/23/90/PCM20261123000090089_P2.jpg"
+      "desc": "(서울=연합뉴스) 황철환 기자 = 삼성전자[005930]와 SK하이닉스[000660]가 1일 4거래일 연속 강세로 정규장 거래를 마감했다.",
+      "image": "https://img.yna.co.kr/photo/cms/2026/06/24/43/PCM20260624000043990_P2.jpg"
     },
     {
-      "title": "외국인 '3개월여만 최대' 2.8조 순매수…삼전닉스, 7∼11% 급등(종합)",
-      "link": "https://www.yna.co.kr/view/AKR20261130033251008",
-      "source": "연합뉴스 경제",
-      "ts": 1796021879000,
-      "pub": "Mon, 30 Nov 2026 15:57:59 +0900",
-      "sentiment": "positive",
-      "desc": "(서울=연합뉴스) 황철환 기자 = 삼성전자[005930]와 SK하이닉스[000660]가 30일 외국인의 강한 순매수에 힘입어 각각 7%와 11%...",
-      "image": "https://img.yna.co.kr/photo/yna/YH/2026/11/30/PYH2026113017880001300_P2.jpg"
+      "title": "낸드값 23개월 만에 하락 전환…11월 D램 값은 1.8% 상승",
+      "link": "https://www.hankyung.com/article/202612011926i",
+      "source": "한국경제",
+      "ts": 1796105011000,
+      "pub": "Tue, 01 Dec 2026 15:03:31 +0900",
+      "sentiment": "neutral"
     }
   ]
 }

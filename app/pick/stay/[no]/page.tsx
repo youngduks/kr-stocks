@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getStays, type Stay } from "@/lib/stays";
+import type { Stay } from "@/lib/stays";
+import { getStaysWithLocal } from "@/lib/staysServer";
 import { getStayPriceViews } from "@/lib/stayPrices";
 import { regionCategory } from "@/lib/stayCategory";
 import {
@@ -34,21 +35,14 @@ import { CuratorLine, DisclosureNote, PickFooter } from "../../PickParts";
 //   notFound() 를 불러도 상태 코드가 200(soft 404)이 됨(2026-11-30 로컬 확인). 종목 페이지([category]/[slug])와 같은 이유·같은 방식.
 //   대가: 새 숙소 페이지는 다음 빌드부터 생김. 숙소 추가 커밋은 'feat(pick): PICK N …'(재빌드 됨)이라 지금 흐름에선 문제없음 —
 //   'chore(data): auto-update' 로 숙소를 추가하면 재빌드가 건너뛰어져 그 숙소 페이지가 다음 배포 전까지 404.
+//   2026-12-02: 'feat(pick)' 빌드여도 raw(CDN 캐시)가 묵어 새 번호가 빠졌음 → 번호 목록·본문 모두 getStaysWithLocal(빌드 커밋 파일 보충).
 export const revalidate = 300; // lib/stays.ts STAYS_REVALIDATE 와 같게(세그먼트 설정은 리터럴이어야 함)
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  let nos = (await getStays()).map((s) => s.no);
-  if (!nos.length) {
-    // 빌드 중 GitHub raw 를 못 읽으면 숙소 페이지가 통째로 404 가 되지 않게 — 빌드한 커밋의 data/stays.json 번호로 대신(빌드 때만 실행)
-    try {
-      const { readFileSync } = await import("node:fs");
-      const rows = JSON.parse(readFileSync(`${process.cwd()}/data/stays.json`, "utf8"));
-      nos = Array.isArray(rows) ? rows.map((r: any) => Number(r?.no)).filter((n: number) => Number.isInteger(n) && n > 0) : [];
-    } catch {
-      nos = [];
-    }
-  }
+  // 번호 목록 = GitHub raw + 빌드한 커밋의 data/stays.json(새 번호 보충) — 2026-12-02 묵은 raw 로 78~81 이 빠져 404 났던 것 방지.
+  //   raw 읽기 실패 시에도 로컬 파일 전체로 대체. 합치는 규칙: lib/stays.ts mergeStays. load·sitemap 도 같은 함수를 씀.
+  const nos = (await getStaysWithLocal()).map((s) => s.no);
   return Array.from(new Set(nos)).map((no) => ({ no: String(no) }));
 }
 
@@ -56,7 +50,8 @@ type Props = { params: { no: string } };
 
 async function load(param: string): Promise<{ stay: Stay; stays: Stay[] } | null> {
   if (!/^[1-9]\d{0,5}$/.test(param)) return null;
-  const stays = await getStays();
+  // generateStaticParams 와 같은 합본 — 빌드·재생성 때 raw 가 묵어도 새 번호 본문을 찾음(못 찾으면 notFound → 404)
+  const stays = await getStaysWithLocal();
   const stay = stays.find((s) => s.no === Number(param));
   return stay ? { stay, stays } : null;
 }

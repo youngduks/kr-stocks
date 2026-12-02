@@ -161,6 +161,29 @@ export function parseStays(data: unknown): Stay[] | null {
   return stays.sort((a, b) => b.no - a.no);
 }
 
+/**
+ * GitHub raw(remote) + 빌드한 커밋의 data/stays.json(local) 합치기 — 순수 함수(fs 없음, 화면 코드에서 import 해도 안전).
+ * 빌드 커밋 스냅샷(정적 import)과 합치는 곳은 서버 전용 lib/staysServer.ts 의 getStaysWithLocal().
+ *
+ * 2026-12-02 사고: stay_finalize 가 stays.json 커밋·push 직후 Vercel 빌드가 돌면 raw(CDN 캐시 ~5분)가 예전 파일을 줘서
+ *   새 번호(78~81)가 generateStaticParams 목록에서 빠짐 → dynamicParams=false 라 404, 다음 코드 커밋 빌드까지 지속.
+ * 규칙:
+ *   1) remote 가 비었으면(raw 읽기 실패) local 전체.
+ *   2) 같은 번호가 양쪽에 있으면 remote(최신) 우선.
+ *   3) local 에만 있는 번호는 remote 최대 번호보다 큰 것만 보충 — 묵은 raw 에서 빠지는 건 '뒤에 붙인 새 번호'뿐이라서.
+ *      remote 최대 번호 이하인데 local 에만 있는 번호 = raw(main)에서 내린 숙소(예: 17번) → 되살리지 않음.
+ *      (빌드 뒤 'chore(data): auto-update' 로 숙소를 내려 local 이 main 보다 뒤처진 경우도 내린 번호가 살아나지 않게)
+ *   한계: 묵은 raw 와 같은 커밋에서 숙소를 내렸다면 raw 가 갱신될 때까지(≤5분) 그 번호가 남음 — 원래 동작과 같음.
+ */
+export function mergeStays(remote: Stay[], local: Stay[]): Stay[] {
+  if (!remote.length) return [...local].sort((a, b) => b.no - a.no);
+  const maxRemote = Math.max(...remote.map((s) => s.no));
+  const seen = new Set(remote.map((s) => s.no));
+  const extra = local.filter((s) => s.no > maxRemote && !seen.has(s.no));
+  if (!extra.length) return remote;
+  return [...remote, ...extra].sort((a, b) => b.no - a.no);
+}
+
 export async function getStays(): Promise<Stay[]> {
   for (const url of rawUrls()) {
     try {

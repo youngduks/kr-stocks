@@ -3,15 +3,10 @@
   "ticker": "005380",
   "name_ko": "현대차",
   "name_en": "Hyundai Motor",
-  "updated_at": "2026-12-02T14:20:09.419+09:00",
+  "updated_at": "2026-12-03T18:45:37.706+09:00",
   "source": "naver_mstock_trend",
   "note": "추정 매매대금 = 종가 × 순매매량 (±5% 정확도)",
   "daily": [
-    {
-      "date": "2026-11-25",
-      "foreign_won": -2860940000,
-      "institutional_won": 25022625000
-    },
     {
       "date": "2026-11-26",
       "foreign_won": -21615831000,
@@ -31,11 +26,16 @@
       "date": "2026-12-01",
       "foreign_won": 9331729000,
       "institutional_won": -12882726000
+    },
+    {
+      "date": "2026-12-02",
+      "foreign_won": -522065000,
+      "institutional_won": -44813735000
     }
   ],
   "cumulative_5d": {
-    "foreign_won": 5423399000,
-    "institutional_won": 37339141000,
-    "retail_won": -42762540000
+    "foreign_won": 7762274000,
+    "institutional_won": -32497219000,
+    "retail_won": 24734945000
   }
 }

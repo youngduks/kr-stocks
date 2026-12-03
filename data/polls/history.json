@@ -1,6 +1,19 @@
 {
   "polls": [
     {
+      "pollId": "market-updown-2026-12-03",
+      "date": "2026-12-03",
+      "dateLabel": "12/3 (목)",
+      "question": "12/3(목) 한국 증시, 오를까요 내릴까요?",
+      "yesLabel": "📈 상승",
+      "noLabel": "📉 하락",
+      "yes": 7,
+      "no": 3,
+      "outcome": "up",
+      "outcomeDetail": "코스피 상승 — 삼성전자 +4.69%, SK하이닉스 +5.85%, 현대차 +3.88%",
+      "resolvedAt": "2026-12-03T08:18:47.024Z"
+    },
+    {
       "pollId": "market-updown-2026-12-02",
       "date": "2026-12-02",
       "dateLabel": "12/2 (수)",

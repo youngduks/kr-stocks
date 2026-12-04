@@ -3,6 +3,8 @@ import "./fonts.css";
 import "./globals.css";
 import { ThemeProvider, THEME_INIT_SCRIPT } from "@/components/ThemeProvider";
 import { NOADS_INIT_SCRIPT } from "@/lib/noads";
+import { AUTOADS_ENABLED } from "@/lib/adsPolicy";
+import { AutoAds } from "@/components/AutoAds";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kr-stocks.com"),
@@ -99,14 +101,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
         />
-        {/* Google AdSense 사이트 소유권 확인 전용 meta — 광고 로더(adsbygoogle.js)는 전역 로드 X.
-            오클릭/무효트래픽 방지(2026-09): 스크립트는 components/AdSlot 이 수동 슬롯 ID + 프로덕션 도메인일 때만 주입. */}
+        {/* Google AdSense 사이트 소유권 확인 전용 meta — 광고 로더(adsbygoogle.js)는 서버 HTML 에 넣지 않음.
+            오클릭/무효트래픽 방지(2026-09): 스크립트는 components/AdSlot(수동 슬롯 ID) 또는 components/AutoAds(플래그 켜짐)가
+            프로덕션 도메인·외부 방문자일 때만 클라이언트에서 주입. */}
         <meta name="google-adsense-account" content="ca-pub-5171852166925849" />
+        {/* 2026-12-04 자동광고 재개 준비: 빌드 플래그 NEXT_PUBLIC_AUTOADS=1 일 때만 표시 + 전역 로더 동작(components/AutoAds).
+            로더 자체는 HTML 에 없음(엣지 캐시 공유 HTML) — 수화 뒤 클라이언트가 noads·webdriver·호스트·제외 경로를 판정해 1회 주입.
+            이 meta 는 운영 확인용(curl 로 켜짐/꺼짐 확인, autoads_kill.py 도 확인). */}
+        {AUTOADS_ENABLED && <meta name="krs-autoads" content="on" />}
       </head>
       <body className="min-h-screen bg-bg text-text">
         <ThemeProvider>
           {children}
         </ThemeProvider>
+        {/* 전역 자동광고 로더(기본 꺼짐) + 제외 경로 보호(스크립트가 이미 있는 문서에서 제외 경로로 가면 전체 페이지 이동) */}
+        <AutoAds enabled={AUTOADS_ENABLED} />
       </body>
     </html>
   );

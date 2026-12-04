@@ -2,12 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { applyNoadsParam, isInternalVisitor } from "@/lib/noads";
+import { ADSENSE_CLIENT, ensureAdsenseScript, isAutoAdsExcludedPath } from "@/lib/adsPolicy";
 
 /**
  * 광고 슬롯 (2026-09 Phase A — 오클릭 방지 설계).
  *
  * 배경: AdSense 가 '반복 클릭(무효 트래픽)' 사유로 ~10/28 까지 정지됨.
  *  - 전역 adsbygoogle 로더 제거. AdSense 스크립트는 이 컴포넌트가 '수동 슬롯 ID'가 있을 때만 주입.
+ *    (2026-12-04: 빌드 플래그 NEXT_PUBLIC_AUTOADS=1 이면 components/AutoAds 도 같은 스크립트를 넣음 — 문서당 1회,
+ *     자동광고 제외 경로에서는 수동 슬롯도 AdSense 대신 AdFit. 정책: lib/adsPolicy.ts)
  *  - 슬롯 ID 는 NEXT_PUBLIC_ADSENSE_SLOT_* 환경변수 (미설정 = AdSense 미로드).
  *  - 봇/프리뷰/로컬에서는 어떤 광고 스크립트도 로드하지 않음:
  *      navigator.webdriver, 비-프로덕션 빌드(VERCEL_ENV !== 'production'), *.vercel.app, localhost.
@@ -17,8 +20,6 @@ import { applyNoadsParam, isInternalVisitor } from "@/lib/noads";
  *  - 뷰포트 근처에 오기 전엔 로드하지 않음(IntersectionObserver) + 첫 화면 안에서 마운트되면 스크롤 전까지 보류.
  */
 
-const ADSENSE_CLIENT = "ca-pub-5171852166925849";
-const ADSENSE_SRC = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
 const ADFIT_SRC = "https://t1.kakaocdn.net/kas/static/ba.min.js";
 
 /** next.config.mjs 에서 빌드 시점 VERCEL_ENV 를 인라인 (Vercel 외 빌드 = "development"). */
@@ -58,14 +59,17 @@ export function adsAllowed(): boolean {
   return host === "kr-stocks.com" || host === "www.kr-stocks.com";
 }
 
-function ensureAdsenseScript() {
-  if (document.querySelector('script[data-krs-adsense="1"]')) return;
-  const s = document.createElement("script");
-  s.async = true;
-  s.src = ADSENSE_SRC;
-  s.crossOrigin = "anonymous";
-  s.setAttribute("data-krs-adsense", "1");
-  document.head.appendChild(s);
+// AdSense 스크립트 주입은 lib/adsPolicy.ensureAdsenseScript — 전역 자동광고 로더(components/AutoAds)와 같은 표시를 써서 문서당 1회.
+
+/**
+ * 이 화면에서 AdSense(수동 슬롯)를 써도 되는가? (2026-12-04)
+ * 공식 문서상 자동광고는 "any AdSense ad unit code" 로도 동작 → 자동광고 제외 경로(/pick·/shopping·/community·/poll)
+ * 에서는 수동 슬롯이라도 adsbygoogle.js 를 넣지 않고 AdFit 대체만 쓴다(플래그와 무관).
+ */
+function adsenseSlotAllowedHere(adsenseSlot?: string): boolean {
+  if (!adsenseSlot) return false;
+  if (typeof window === "undefined") return false;
+  return !isAutoAdsExcludedPath(window.location.pathname);
 }
 
 export function AdSlot({ adsenseSlot, adfitMobile, adfitDesktop, className }: AdSlotProps) {
@@ -84,7 +88,7 @@ export function AdSlot({ adsenseSlot, adfitMobile, adfitDesktop, className }: Ad
   // 로드 게이트: 허용 환경 + 뷰포트 근접 + (첫 화면 밖 or 사용자가 스크롤함)
   useEffect(() => {
     if (!adsAllowed()) return;
-    const hasAdsense = !!adsenseSlot;
+    const hasAdsense = adsenseSlotAllowedHere(adsenseSlot);
     const hasAdfit = !!(adfitMobile || adfitDesktop);
     if (!hasAdsense && !hasAdfit) return;
     const el = wrapRef.current;
@@ -122,7 +126,7 @@ export function AdSlot({ adsenseSlot, adfitMobile, adfitDesktop, className }: Ad
     const box = boxRef.current;
     const h = isDesktop ? DESKTOP_H : MOBILE_H;
 
-    if (adsenseSlot) {
+    if (adsenseSlot && adsenseSlotAllowedHere(adsenseSlot)) {
       const w = isDesktop ? 728 : 320;
       const ins = document.createElement("ins");
       ins.className = "adsbygoogle";

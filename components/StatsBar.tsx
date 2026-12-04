@@ -97,17 +97,32 @@ export function StatsBar({ compact = false }: { compact?: boolean } = {}) {
     };
   }, []);
 
-  if (!stats || (stats.online === 0 && stats.total === 0)) return null;
+  const hasStats = !!stats && !(stats.online === 0 && stats.total === 0);
 
   if (compact) {
+    // 자리 고정(2026-12-04, CLS): 예전엔 응답 전 null → 응답 뒤 글자가 붙으며 헤더 메타 줄(flex-wrap)이
+    //   좁은 폰(360px)에서 한 줄 늘어나 본문 전체가 ~0.8초 뒤 22px 밀렸음(Playwright 실측 CLS 0.021).
+    //   → 가장 긴 형태의 자리표시 글자(invisible)와 실제 글자를 같은 그리드 칸에 겹쳐 너비를 처음부터 확보.
+    //   fmt() 는 1,000 이상을 '1.2k'·'1.2M' 으로 줄이므로 '999'·'999.9k' 가 최대 너비.
     return (
-      <span className="tabular whitespace-nowrap">
-        {t.online} <b className="text-text-muted">{fmt(stats.online, locale)}</b>
-        {t.unit} · {t.total} <b className="text-text-muted">{fmt(stats.total, locale)}</b>
-        {t.unit}
+      <span className="tabular whitespace-nowrap inline-grid">
+        <span aria-hidden="true" className="invisible col-start-1 row-start-1">
+          {t.online} <b>999</b>
+          {t.unit} · {t.total} <b>999.9k</b>
+          {t.unit}
+        </span>
+        {hasStats && stats && (
+          <span className="col-start-1 row-start-1">
+            {t.online} <b className="text-text-muted">{fmt(stats.online, locale)}</b>
+            {t.unit} · {t.total} <b className="text-text-muted">{fmt(stats.total, locale)}</b>
+            {t.unit}
+          </span>
+        )}
       </span>
     );
   }
+
+  if (!hasStats || !stats) return null;
 
   return (
     <div className="flex items-center gap-2 text-[11px] tabular leading-tight">

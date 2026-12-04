@@ -59,7 +59,8 @@ export function KoreaStocksCard({
 }) {
   if (rows.length === 0) return null;
   return (
-    <section id="korea" className={`ds-card scroll-mt-20 ${className}`} style={{ padding: "8px 20px" }} aria-labelledby="kr-stocks-h">
+    // krs-zone-quotes: 애드센스 '영역 제외'용 고정 선택자(시세 목록 사이 인페이지 광고 방지) — 유지할 것(2026-12-04)
+    <section id="korea" className={`ds-card scroll-mt-20 krs-zone-quotes ${className}`} style={{ padding: "8px 20px" }} aria-labelledby="kr-stocks-h">
       <div className="flex items-center justify-between gap-3 pt-3 pb-1">
         <h2 id="kr-stocks-h" className="text-[17px] font-extrabold">
           한국 주식

@@ -169,7 +169,8 @@ export function PollWidget({
   };
 
   return (
-    <section className="ds-card mb-6" aria-busy={!loaded}>
+    // krs-zone-poll: 애드센스 화면 '영역 제외(Excluded areas)'용 고정 선택자 — 디자인을 바꿔도 이 class 는 유지(2026-12-04)
+    <section className="ds-card mb-6 krs-zone-poll" aria-busy={!loaded}>
       <div className="flex items-center justify-between gap-3">
         <div className="ds-eyebrow truncate">{title}</div>
         <span className="ds-pill ds-pill-flat num shrink-0">{loaded ? `${total}명 참여` : "— 명 참여"}</span>

@@ -10,7 +10,8 @@ import type { DealPreview } from "@/lib/dealsPreview";
 export function DealsPreviewCard({ deals, className = "mt-4" }: { deals: DealPreview[]; className?: string }) {
   if (deals.length === 0) return null;
   return (
-    <section className={`ds-card ${className}`} style={{ padding: "8px 20px" }} aria-labelledby="deals-h">
+    // krs-zone-deals: 애드센스 '영역 제외'용 고정 선택자(제휴 링크 옆 광고 방지) — 유지할 것(2026-12-04)
+    <section className={`ds-card krs-zone-deals ${className}`} style={{ padding: "8px 20px" }} aria-labelledby="deals-h">
       <div className="flex items-center justify-between pt-3 pb-1">
         <h2 id="deals-h" className="text-[17px] font-extrabold">
           오늘의 핫딜

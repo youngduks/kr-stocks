@@ -1,8 +1,26 @@
 {
   "category": "samsung",
-  "updated_at": "2026-12-04T15:28:54.474Z",
-  "count": 6,
+  "updated_at": "2026-12-04T22:50:51.064Z",
+  "count": 8,
   "items": [
+    {
+      "title": "\"삼성전자, 美 냉각업체 모덱서스 20조원 인수 막바지\"",
+      "link": "https://www.yna.co.kr/view/AKR20261205012700009",
+      "source": "연합뉴스 국제",
+      "ts": 1796422605000,
+      "pub": "Sat, 5 Dec 2026 07:16:45 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 정주호 기자 = 삼성전자가 미국 데이터센터 냉각시스템 업체 모덱서스 솔루션스(Modexus Solutions)를 약 150억달...",
+      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/05/AKR20261205012700009_01_i_P2.jpg"
+    },
+    {
+      "title": "\"솔리다임, 450억달러 규모 美뉴욕 낸드공장 계획 철회\"",
+      "link": "https://www.hankyung.com/article/2026120408861",
+      "source": "한국경제",
+      "ts": 1796403480000,
+      "pub": "Sat, 05 Dec 2026 01:58:00 +0900",
+      "sentiment": "neutral"
+    },
     {
       "title": "\"SK하이닉스, 美뉴욕주 60조원 규모 낸드 공장 계획 철회\"(종합)",
       "link": "https://www.yna.co.kr/view/AKR20261204175051072",

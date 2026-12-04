@@ -1,8 +1,112 @@
 {
   "category": "hynix",
-  "updated_at": "2026-12-04T15:28:54.474Z",
-  "count": 13,
+  "updated_at": "2026-12-04T22:50:51.064Z",
+  "count": 21,
   "items": [
+    {
+      "title": "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락…나스닥 2.4%↓(종합)",
+      "link": "https://www.yna.co.kr/view/AKR20261205008951072",
+      "source": "연합뉴스 국제",
+      "ts": 1796423127000,
+      "pub": "Sat, 5 Dec 2026 07:25:27 +0900",
+      "sentiment": "negative",
+      "desc": "(뉴욕=연합뉴스) 임수정 특파원 = 엔비디아의 분기보고서 제출 지연 전망과 오픈AI의 매출 목표 달성 난항 보도 등 인공지능(AI) 관련 악재가...",
+      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/05/AKR20261205008951072_01_i_P2.jpg"
+    },
+    {
+      "title": "엔비디아 분기보고서 지연까지 겹악재…주가 7.8% 급락",
+      "link": "https://www.mt.co.kr/world/2026/12/05/2026120507140024201",
+      "source": "머니투데이",
+      "ts": 1796422657000,
+      "pub": "Sat, 05 Dec 2026 07:17:37 +0900",
+      "sentiment": "negative",
+      "desc": "인공지능(AI) 대장주 엔비디아가 회계연도 3분기 보고서를 마감 시한까지 제출하지 못할 수 있다는 관측이 불거지면서 4일(현지시간) 뉴욕증시에서 주가가 급락했다. 젠슨 황 최고경영자(CEO)의 불륜 스캔들로 불거진 의회 차원의 규제 조사 관련 리스크와 맞물려 투자심리가",
+      "image": "https://thumb.mt.co.kr/06/2026/12/2026120507140024201_1.jpg"
+    },
+    {
+      "title": "엔비디아 7.8% 급락…오픈AI 매출 우려까지 덮쳐 [뉴욕증시 브리핑]",
+      "link": "https://www.hankyung.com/article/2026120509717",
+      "source": "한국경제",
+      "ts": 1796422105000,
+      "pub": "Sat, 05 Dec 2026 07:08:25 +0900",
+      "sentiment": "negative"
+    },
+    {
+      "title": "트럼프, TSMC 美공장 기공식서 \"반도체 지배해야 미래 지배\"",
+      "link": "https://www.yna.co.kr/view/AKR20261205010100071",
+      "source": "연합뉴스 국제",
+      "ts": 1796421583000,
+      "pub": "Sat, 5 Dec 2026 06:59:43 +0900",
+      "sentiment": "neutral",
+      "desc": "(워싱턴=연합뉴스) 이유미 특파원 = 도널드 트럼프 미국 대통령은 4일(현지시간) 반도체 산업과 관련해 \"이 기술을 지배하는 자가 미래를 지배한...",
+      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/05/AKR20261205010100071_01_i_P2.jpg"
+    },
+    {
+      "title": "엔비디아·오픈AI 겹악재에 비명…나스닥 2.37% 급락[뉴욕마감]",
+      "link": "https://www.mt.co.kr/world/2026/12/05/2026120506502665085",
+      "source": "머니투데이",
+      "ts": 1796421253000,
+      "pub": "Sat, 05 Dec 2026 06:54:13 +0900",
+      "sentiment": "negative",
+      "desc": "뉴욕증시 3대 지수가 인공지능(AI) 관련주 투매에 일제히 하락 마감했다. 엔비디아의 분기보고서 제출 지연 전망과 오픈AI의 매출 부진 보도가 겹치면서 기술주가 크게 밀렸다. 이날 뉴욕증권거래소에서 S&P500 지수는 전장보다 108.91포인트(1.47%) 하락한 72",
+      "image": "https://thumb.mt.co.kr/06/2026/12/2026120506502665085_1.jpg"
+    },
+    {
+      "title": "오픈AI·엔비디아 악재에 AI 인프라주 급락",
+      "link": "https://www.yna.co.kr/view/AKR20261205010000009",
+      "source": "연합뉴스 국제",
+      "ts": 1796420632000,
+      "pub": "Sat, 5 Dec 2026 06:43:52 +0900",
+      "sentiment": "negative",
+      "desc": "(서울=연합뉴스) 정주호 기자 = 오픈AI의 매출 성장 정체가 부각되면서 오픈AI에 대한 의존도가 높은 인공지능(AI) 인프라 업체들의 주가가 ...",
+      "image": "https://img.yna.co.kr/photo/reuters/2026/12/05/PRU20261205012701009_P2.jpg"
+    },
+    {
+      "title": "엔비디아 8% 급락…AI 수익성 우려에 나스닥 2.3% 하락 [월가 업&다운]",
+      "link": "https://www.hankyung.com/article/202612050956i",
+      "source": "한국경제",
+      "ts": 1796419411000,
+      "pub": "Sat, 05 Dec 2026 06:23:31 +0900",
+      "sentiment": "negative"
+    },
+    {
+      "title": "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락…나스닥 2.4%↓",
+      "link": "https://www.yna.co.kr/view/AKR20261205008900072",
+      "source": "연합뉴스 국제",
+      "ts": 1796418892000,
+      "pub": "Sat, 5 Dec 2026 06:14:52 +0900",
+      "sentiment": "negative",
+      "desc": "(뉴욕=연합뉴스) 임수정 특파원 = 엔비디아의 분기보고서 제출 지연 전망과 오픈AI의 매출 부진 보도 등 인공지능(AI) 관련 악재가 잇따르면서...",
+      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/05/AKR20261205008900072_01_i_P2.jpg"
+    },
+    {
+      "title": "엔비디아, 분기보고서 제출 마감시한 넘길듯…주가 7%대 급락",
+      "link": "https://www.yna.co.kr/view/AKR20261205005600091",
+      "source": "연합뉴스 국제",
+      "ts": 1796414409000,
+      "pub": "Sat, 5 Dec 2026 05:00:09 +0900",
+      "sentiment": "negative",
+      "desc": "(샌프란시스코=연합뉴스) 권영전 특파원 = 최고경영자(CEO) 위기를 겪고 있는 엔비디아가 분기보고서도 법정 제출 마감 시한을 넘길 것이라는 관...",
+      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/04/PAF20261204123701009_P2.jpg"
+    },
+    {
+      "title": "\"솔리다임, 450억달러 규모 美뉴욕 낸드공장 계획 철회\"",
+      "link": "https://www.hankyung.com/article/2026120408861",
+      "source": "한국경제",
+      "ts": 1796403480000,
+      "pub": "Sat, 05 Dec 2026 01:58:00 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "트럼프 \"TSMC, 텍사스에도 반도체 공장 하나 지을 듯\"",
+      "link": "https://www.yna.co.kr/view/AKR20261205000700071",
+      "source": "연합뉴스 국제",
+      "ts": 1796398503000,
+      "pub": "Sat, 5 Dec 2026 00:35:03 +0900",
+      "sentiment": "neutral",
+      "desc": "(워싱턴=연합뉴스) 이유미 특파원 = 도널드 트럼프 미국 대통령은 4일(현지시간) 세계 최대 파운드리(반도체 위탁생산) 업체인 대만 TSMC가 ...",
+      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/05/AKR20261205000700071_01_i_P2.jpg"
+    },
     {
       "title": "\"SK하이닉스, 美뉴욕주 60조원 규모 낸드 공장 계획 철회\"(종합)",
       "link": "https://www.yna.co.kr/view/AKR20261204175051072",
@@ -14,12 +118,12 @@
       "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/04/AKR20261204175051072_01_i_P2.jpg"
     },
     {
-      "title": "SK하이닉스 美 뉴욕주 공장 철회 왜?…ADR 주가 5%대 하락",
-      "link": "https://www.hankyung.com/article/202612040890i",
+      "title": "엔비디아 7% 급락…오픈AI 성장 둔화 우려에 뉴욕증시 출렁[월가 업&다운]",
+      "link": "https://www.hankyung.com/article/202612040894i",
       "source": "한국경제",
-      "ts": 1796395339000,
-      "pub": "Fri, 04 Dec 2026 23:42:19 +0900",
-      "sentiment": "neutral"
+      "ts": 1796396094000,
+      "pub": "Fri, 04 Dec 2026 23:54:54 +0900",
+      "sentiment": "negative"
     },
     {
       "title": "트럼프 \"젠슨황 물러나면 반도체도 없어…잃고 싶지 않다\"",
@@ -96,36 +200,6 @@
       "sentiment": "neutral",
       "desc": "(서울=연합뉴스) 한상용 기자 = 인공지능(AI) 반도체 설계 기업 딥엑스는 4일 서울 코엑스에서 열린 제63회 무역의 날 기념식에서 '200만...",
       "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/04/AKR20261204078000017_01_i_P2.jpg"
-    },
-    {
-      "title": "엔비디아 \"핵심 인력 이탈을 막아라\"…주식 보상",
-      "link": "https://www.yna.co.kr/view/AKR20261204053300009",
-      "source": "연합뉴스 국제",
-      "ts": 1796346790000,
-      "pub": "Fri, 4 Dec 2026 10:13:10 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 이성한 기자 = 엔비디아가 주가 급락에 따른 핵심 인력의 이탈을 막기 위해 일부 직원들에게 2년 뒤 현금화할 수 있는 주식 보...",
-      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/04/PAF20261204057901009_P2.jpg"
-    },
-    {
-      "title": "\"美상무, 엔비디아 밀수 수사 방해…부하들은 FBI에 사건 이첩\"",
-      "link": "https://www.yna.co.kr/view/AKR20261204045000009",
-      "source": "연합뉴스 국제",
-      "ts": 1796345294000,
-      "pub": "Fri, 4 Dec 2026 09:48:14 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 고일환 기자 = 하워드 러트닉 미국 상무부 장관이 엔비디아의 인공지능(AI) 반도체 중국 밀수 의혹에 대한 수사를 방해했다는 ...",
-      "image": "https://img.yna.co.kr/photo/etc/up/2026/03/27/PUP20260327003701009_P2.jpg"
-    },
-    {
-      "title": "\"엔비디아칩으로 훈련한 中위성, 이란 美기지 공격에 활용\"",
-      "link": "https://www.yna.co.kr/view/AKR20261204015600091",
-      "source": "연합뉴스 국제",
-      "ts": 1796337467000,
-      "pub": "Fri, 4 Dec 2026 07:37:47 +0900",
-      "sentiment": "neutral",
-      "desc": "(샌프란시스코=연합뉴스) 권영전 특파원 = 엔비디아의 반도체가 미군 기지를 표적으로 삼은 이란 소유 중국산 위성의 인공지능(AI) 훈련에 사용된...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/03/PRU20261203021401009_P2.jpg"
     }
   ]
 }

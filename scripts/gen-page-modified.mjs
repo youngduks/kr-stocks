@@ -28,7 +28,7 @@ const ROUTES = {
   "/news": ["app/news"],
   "/korea/hynix/buyback": ["app/korea/hynix/buyback", "components/BuybackChart.tsx", "lib/buyback.ts"],
   // 종목 상세(/[category]/[slug]) 공통 — 종목별 자료 날짜는 sitemap.ts 가 더함
-  "symbol": ["app/[category]/[slug]/page.tsx", "lib/universe.ts", "data/universe_map.json"],
+  "symbol": ["app/[category]/[slug]/page.tsx", "lib/universe.ts", "data/universe_map.json", "lib/usStockExtras.ts", "components/UsStockFacts.tsx"],
   "/korea/kospi-night": ["app/korea/kospi-night", "lib/ewy.ts"],
   "/korea/koru": ["app/korea/koru", "lib/leverageEtf.ts", "components/LeverageEtfChart.tsx"],
   "/research": ["app/research/page.tsx", "lib/research.ts"],

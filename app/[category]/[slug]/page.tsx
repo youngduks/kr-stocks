@@ -22,6 +22,10 @@ import nextDynamic from "next/dynamic";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
+// 미국 종목 보강(2026-12-07): 야후 부가 정보·요약·주요 수치·관련 뉴스·관련 종목
+import { fetchRegularStats } from "@/lib/regularClose";
+import { buildUsFacts, fetchUsRelatedNews, relatedUsSymbols } from "@/lib/usStockExtras";
+import { UsStockFacts } from "@/components/UsStockFacts";
 
 // lightweight-charts는 window 의존 → SSR 비활성 + 클라이언트만 렌더
 const PriceChart = nextDynamic(() => import("@/components/PriceChart").then((m) => m.PriceChart), {
@@ -126,6 +130,10 @@ export default async function SymbolPage({ params }: Props) {
       ? fetchLongShort(row.binance_symbol)
       : Promise.resolve(null),
   ]);
+  // 미국 종목 보강 자료 — 야후 응답은 fetchAllPrices 가 이미 읽은 것과 같은 주소·옵션(요청 합쳐짐), 뉴스는 뉴스룸과 같은 raw 자료
+  const isUsStock = row.category === "us";
+  const usStats = isUsStock ? await fetchRegularStats(row.slug) : null;
+  const usNews = isUsStock ? await fetchUsRelatedNews(row, usStats?.yahooSymbol ?? null) : [];
 
   const m = row.market;
   const isBn = row.source === "binance"; // 한국주식 3종 = Binance 선물 소스 (그 외 = Hyperliquid)
@@ -226,9 +234,16 @@ export default async function SymbolPage({ params }: Props) {
   // 이미 받은 데이터(가격·KRX 종가·data/consensus)만 사용. 화면 FAQ와 FAQPage JSON-LD는 같은 배열.
   const isKoreaStock = row.category === "korea" && !row.is_fx;
   const consensusRaw = isKoreaStock && hasConsensus(row.slug) ? getConsensus(row.slug) : null;
-  const summaryText = isKoreaStock ? buildKoreaSummary(row, m, refVsClose, consensusRaw, data.fetched_at, isAdr) : null;
+  const usFacts = isUsStock
+    ? buildUsFacts({ row, m, stats: usStats, bars1H: candles.bars1H, bars4H: candles.bars4H, fetchedAt: data.fetched_at })
+    : null;
+  const summaryText = isKoreaStock
+    ? buildKoreaSummary(row, m, refVsClose, consensusRaw, data.fetched_at, isAdr)
+    : usFacts?.summary ?? null;
   // 화면 FAQ 와 FAQPage JSON-LD 는 같은 배열 — 한국 종목 / 그 외(미국·지수·비상장) (2026-11-08)
-  const faqItems = isKoreaStock ? buildKoreaFaq(row, consensusRaw, isAdr) : buildOtherFaq(row, m);
+  const faqItems = isKoreaStock
+    ? buildKoreaFaq(row, consensusRaw, isAdr)
+    : [...buildOtherFaq(row, m), ...(usFacts?.faq ?? [])]; // 미국 종목: 자료 기반 질문 2~3개 추가
 
   // FAQPage Schema — 종목별 retail Q&A (5/14 도입, 11/08 화면 문구와 통일)
   const faqLd = {
@@ -287,7 +302,7 @@ export default async function SymbolPage({ params }: Props) {
           </div>
         </div>
 
-        {/* 서버 HTML 요약 문장 — 기준 시각 + 가격 + KRX 종가 대비 + 목표가 (한국 종목만) */}
+        {/* 서버 HTML 요약 문장 — 한국 종목: 기준 시각 + 가격 + KRX 종가 대비 + 목표가 / 미국 종목(2026-12-07): lib/usStockExtras */}
         {summaryText && <p className="ds-explain mt-3">{summaryText}</p>}
 
         {/* ① 상태 카드 (Phase B) — 지금 가격이 어느 쪽으로 움직이는지 + 실측 수급 해석 */}
@@ -827,6 +842,16 @@ export default async function SymbolPage({ params }: Props) {
               </Link>
             </div>
           </section>
+        )}
+
+        {/* 미국 종목 보강 — 주요 수치 표 · 관련 뉴스 · 다른 미국 종목 (2026-12-07) */}
+        {usFacts && (
+          <UsStockFacts
+            name={row.name_ko ?? row.name_en ?? row.slug}
+            rows={usFacts.rows}
+            news={usNews}
+            related={relatedUsSymbols(data.symbols, row.slug)}
+          />
         )}
 
         {/* 자주 묻는 질문 — FAQPage JSON-LD 와 같은 문구 (전 종목) */}

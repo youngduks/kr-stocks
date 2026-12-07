@@ -252,3 +252,63 @@ export async function fetchAllRegularCloses(): Promise<Record<string, RegularClo
   }
   return out;
 }
+
+// ── 미국 종목 보강용 야후 부가 정보 (2026-12-07) ─────────────────────────────
+// fetchYahoo 와 같은 주소·헤더·revalidate 로 읽어 같은 렌더 안에서는 fetch 가 한 번으로 합쳐지고(요청 메모이제이션),
+// 데이터 캐시도 공유 → 외부 호출이 늘지 않음. 응답 meta 에 이미 있던 값(지금까지 버리던 값)만 꺼냄.
+export type RegularStats = {
+  yahooSymbol: string;
+  longName: string | null;
+  exchange: string | null; // 예: "NasdaqGS", "NYSE", "OTC Markets OTCPK"
+  week52High: number | null;
+  week52Low: number | null;
+  dayHigh: number | null;
+  dayLow: number | null;
+  volume: number | null; // 정규장 거래량(주)
+  tradedAt: number | null; // regularMarketTime (epoch sec)
+  firstTradeDate: number | null; // 상장 후 첫 거래일 (epoch sec)
+  closes: { t: number; c: number }[]; // 최근 5거래일 일봉 종가 (epoch sec)
+};
+
+const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null);
+
+async function fetchYahooStats(symbol: string): Promise<RegularStats | null> {
+  try {
+    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=5d&interval=1d`;
+    const r = await fetch(url, { headers: { "User-Agent": UA }, next: { revalidate: 60 } });
+    if (!r.ok) return null;
+    const d: any = await r.json();
+    const result = d?.chart?.result?.[0];
+    const meta = result?.meta;
+    if (!meta || num(meta.regularMarketPrice) == null) return null;
+    const ts: unknown[] = result?.timestamp ?? [];
+    const cl: unknown[] = result?.indicators?.quote?.[0]?.close ?? [];
+    const closes: { t: number; c: number }[] = [];
+    ts.forEach((t, i) => {
+      const c = num(cl[i]);
+      if (typeof t === "number" && c != null) closes.push({ t, c });
+    });
+    return {
+      yahooSymbol: String(meta.symbol ?? symbol),
+      longName: typeof meta.longName === "string" ? meta.longName : typeof meta.shortName === "string" ? meta.shortName : null,
+      exchange: typeof meta.fullExchangeName === "string" ? meta.fullExchangeName : null,
+      week52High: num(meta.fiftyTwoWeekHigh),
+      week52Low: num(meta.fiftyTwoWeekLow),
+      dayHigh: num(meta.regularMarketDayHigh),
+      dayLow: num(meta.regularMarketDayLow),
+      volume: num(meta.regularMarketVolume),
+      tradedAt: num(meta.regularMarketTime),
+      firstTradeDate: typeof meta.firstTradeDate === "number" ? meta.firstTradeDate : null,
+      closes,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** 야후 매핑 종목의 부가 정보(정식 회사명·거래소·52주·당일 고저·거래량·최근 5거래일 종가). 네이버 종목·매핑 없음은 null */
+export async function fetchRegularStats(slug: string): Promise<RegularStats | null> {
+  const m = MAPPING[slug];
+  if (!m || m.source !== "yahoo") return null;
+  return (await fetchYahooStats(m.symbol)) ?? (m.fallbackSymbol ? fetchYahooStats(m.fallbackSymbol) : null);
+}

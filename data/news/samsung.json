@@ -1,32 +1,52 @@
 {
   "category": "samsung",
-  "updated_at": "2026-12-07T01:33:26.902Z",
-  "count": 3,
+  "updated_at": "2026-12-07T10:40:22.303Z",
+  "count": 5,
   "items": [
     {
-      "title": "오픈AI에 엔비디아까지 심상찮네…삼전닉스 개미들 '초긴장'",
-      "link": "https://www.hankyung.com/article/2026120732626",
+      "title": "삼전닉스 독주에 도전장…\"中 CXMT, 지난달 HBM3E 양산 시작\"",
+      "link": "https://www.hankyung.com/article/2026120750467",
       "source": "한국경제",
-      "ts": 1796603485000,
-      "pub": "Mon, 07 Dec 2026 09:31:25 +0900",
+      "ts": 1796636776000,
+      "pub": "Mon, 07 Dec 2026 18:46:16 +0900",
       "sentiment": "neutral"
     },
     {
-      "title": "삼성전자 현금 20조 '빅딜' 임박했나…일제히 들썩인 종목들",
-      "link": "https://www.hankyung.com/article/2026120731606",
-      "source": "한국경제",
-      "ts": 1796602879000,
-      "pub": "Mon, 07 Dec 2026 09:21:19 +0900",
-      "sentiment": "neutral"
-    },
-    {
-      "title": "[특징주] 삼전·닉스, 2%대 강세 출발 후 상승 폭 조절",
-      "link": "https://www.yna.co.kr/view/AKR20261207032400008",
-      "source": "연합뉴스 경제",
-      "ts": 1796602705000,
-      "pub": "Mon, 7 Dec 2026 09:18:25 +0900",
+      "title": "\"중국 CXMT, 지난달 HBM3E 양산 시작…초기 수율 40%\"",
+      "link": "https://www.yna.co.kr/view/AKR20261207154500089",
+      "source": "연합뉴스 국제",
+      "ts": 1796636024000,
+      "pub": "Mon, 7 Dec 2026 18:33:44 +0900",
       "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 곽윤아 기자 = 지난 4일 6% 넘게 급락했던 삼성전자[005930]와 SK하이닉스[000660]가 7일 장 초반 1% 안팎의...",
+      "desc": "(상하이=연합뉴스) 차병섭 특파원 = 삼성전자·SK하이닉스 주도의 메모리 반도체 시장에 도전 중인 중국 창신메모리(CXMT)가 5세대 고대역폭 ...",
+      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/07/AKR20261207154500089_01_i_P2.jpg"
+    },
+    {
+      "title": "CXMT, 지난달 HBM3E 양산 시작",
+      "link": "https://www.hankyung.com/article/2026120749411",
+      "source": "한국경제",
+      "ts": 1796634854000,
+      "pub": "Mon, 07 Dec 2026 18:14:14 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "HBM 큰손 '엔비디아'서 '빅테크'로…삼전닉스에 새 기회",
+      "link": "https://www.mt.co.kr/industry/2026/12/07/2026120715474125941",
+      "source": "머니투데이",
+      "ts": 1796631000000,
+      "pub": "Mon, 07 Dec 2026 17:10:00 +0900",
+      "sentiment": "neutral",
+      "desc": "빅테크, AI 주문형 반도체 시장 확대로 HBM 고객 다변화...내년 주요 빅테크, ASIC 출하량 84% 증가 전망 구글과 아마존 등 글로벌 빅테크가 자체 AI(인공지능) 반도체 개발과 양산에 속도를 내면서 HBM(고대역폭메모리) 시장이 커지고 있다. 엔비디아에 집중",
+      "image": "https://thumb.mt.co.kr/06/2026/12/2026120715474125941_1.jpg"
+    },
+    {
+      "title": "[특징주] AI 투심 불안에 삼전닉스, 각각 1%대 하락…2거래일 연속↓(종합)",
+      "link": "https://www.yna.co.kr/view/AKR20261207032451008",
+      "source": "연합뉴스 경제",
+      "ts": 1796626886000,
+      "pub": "Mon, 7 Dec 2026 16:01:26 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 곽윤아 기자 = 삼성전자[005930]와 SK하이닉스[000660]가 7일 하락 마감하며 2거래일 연속 약세를 보였다.",
       "image": "https://img.yna.co.kr/photo/cms/2026/10/29/29/PCM20261029000029990_P2.jpg"
     }
   ]

@@ -31,7 +31,11 @@ const SITEMAP_KO: { label: string; links: { href: string; label: string }[] }[] 
               { href: "/poll", label: "인간지표 — 개미 투표 vs 실제 결과" },
             ]
           : c.tabs.map((t) => ({ href: t.href, label: t.label })),
-}));
+})).concat([
+  // 2026-12-07 색인 개선: /pick(숙소 PICK)·하위 숙소 페이지가 홈·공통 영역에서 링크 0 → 구글이 사이트맵으로만 알고 거의 안 읽음.
+  // 모든 한국어 페이지 푸터에 목록 쪽 일반 글자 링크(같은 도메인, nofollow 없음).
+  { label: "숙소", links: [{ href: "/pick", label: "아이랑 숙소 PICK 모음" }] },
+]);
 
 const I18N = {
   ko: {

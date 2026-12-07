@@ -7,8 +7,31 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { fetchAllPrices } from "@/lib/fetchPrices";
 import { rankNews, trendingKeywords, IMPACT_WORDS, type NewsRank } from "@/lib/newsRank";
+import type { Metadata } from "next";
 
 export const revalidate = 3600; // 1시간 ISR — GitHub raw fetch, 빌드 없이 갱신
+
+// 2026-12-07 색인 개선: metadata 가 없어 루트(layout) 값을 물려받아 canonical 이 홈(https://kr-stocks.com)을 가리키고
+// title·description 도 홈과 같았음 → 구글이 /news 를 홈의 중복으로 볼 수 있음. 자기 주소 canonical + 고유 문구.
+const NEWS_URL = "https://kr-stocks.com/news";
+const NEWS_TITLE = "뉴스룸 — 삼성전자·SK하이닉스·현대차·국제정세 뉴스 1시간 자동 수집";
+const NEWS_DESC =
+  "삼성전자·SK하이닉스·현대차 관련 기사와 국제정세(미국 금리·관세, 미중 공급망) 뉴스를 한경·머니투데이·연합뉴스 RSS에서 1시간마다 모아 호재·악재와 중요도로 정리해요.";
+
+export const metadata: Metadata = {
+  title: NEWS_TITLE,
+  description: NEWS_DESC,
+  openGraph: {
+    type: "website",
+    siteName: "KR Stocks",
+    locale: "ko_KR",
+    title: `${NEWS_TITLE} · KR Stocks`,
+    description: NEWS_DESC,
+    url: NEWS_URL,
+  },
+  twitter: { card: "summary_large_image", title: `${NEWS_TITLE} · KR Stocks`, description: NEWS_DESC },
+  alternates: { canonical: NEWS_URL },
+};
 
 type NewsItem = {
   title: string;

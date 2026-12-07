@@ -27,6 +27,10 @@ const nextConfig = {
       { source: "/private/spacex", destination: "/us/spacex", permanent: true },
       // Anthropic 도 2026-11-19 나스닥 상장 → us 카테고리 (트래픽 핵심 주소라 보호)
       { source: "/private/anthropic", destination: "/us/anthropic", permanent: true },
+      // 2026-12-07 색인 개선 ⑦: 테마 ETF 카테고리(themes)는 2026-08-03 커밋 440b023a 에서 6종목 전부 삭제(HL perp 미거래) →
+      //   /themes(서치 콘솔 '찾을 수 없음(404)')·/themes/mag7(색인됐던 옛 주소, 지금 404)은 전 종목 시세 목록으로 영구 이동.
+      { source: "/themes", destination: "/markets", statusCode: 301 },
+      { source: "/themes/mag7", destination: "/markets", statusCode: 301 },
     ];
   },
   async headers() {

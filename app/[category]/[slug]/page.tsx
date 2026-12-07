@@ -53,14 +53,27 @@ const IS_BUILD = process.env.NEXT_PHASE === "phase-production-build";
 
 type Props = { params: { category: string; slug: string } };
 
+// 종목별 메타 문구 덮어쓰기 (2026-12-07 색인 개선 ⑥).
+// SK하이닉스: 서치 콘솔 3개월 '하이닉스 24시간' 노출 101·클릭 5, '24시간 하이닉스'·'주말 하이닉스'·'하이닉스 24시간 가격' 노출 대비 클릭 0~1.
+//   기존 설명은 실제 출처(바이낸스 SKHYNIX 무기한 선물)와 다른 'Hyperliquid HIP-3' 로 적혀 있었음 → 검색어(24시간·야간·주말·가격)와 실제 출처에 맞춤.
+//   화면 첫 요약 문장도 "24시간 시세(바이낸스 선물, 원화 환산) … KRX 종가 대비" 로 같은 내용.
+const META_OVERRIDE: Record<string, { title: string; desc: string }> = {
+  hynix: {
+    title: "SK하이닉스 24시간 시세 — 야간·주말 실시간 가격(바이낸스 선물)",
+    desc: "SK하이닉스(000660) 24시간 실시간 가격. KRX 정규장이 닫힌 야간·주말에도 바이낸스 SKHYNIX 무기한 선물 시세를 원화로 환산해 KRX 종가 대비 등락을 보여줘요. 증권사 평균 목표가·외국인 5일 수급·자사주 매입 현황도 함께.",
+  },
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const meta = bySlug(params.slug);
   if (!meta) return {};
   const name = meta.name_ko || meta.name_en || params.slug;
   const url = `https://kr-stocks.com/${params.category}/${params.slug}`;
-  const desc = `${name} 실시간 24시간 가격. 정규장 휴장에도 끊김 없이 추적.${meta.is_private ? " 비상장 implied valuation 기준." : ""} Hyperliquid HIP-3 + 업비트 KRW/USDT 연동.`;
+  const ov = META_OVERRIDE[params.slug];
+  const desc = ov?.desc ?? `${name} 실시간 24시간 가격. 정규장 휴장에도 끊김 없이 추적.${meta.is_private ? " 비상장 implied valuation 기준." : ""} Hyperliquid HIP-3 + 업비트 KRW/USDT 연동.`;
+  const title = ov?.title ?? `${name} 24시간 시세`;
   return {
-    title: `${name} 24시간 시세`,
+    title,
     description: desc,
     keywords: [
       `${name} 24시간`,
@@ -73,8 +86,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `${name} 야간 premium`,
       meta.is_private ? `${name} 시가총액` : `${name} 주식`,
     ],
-    openGraph: { title: `${name} 24시간 시세`, description: desc, url, type: "website" },
-    twitter: { card: "summary_large_image", title: `${name} 24시간 시세`, description: desc },
+    openGraph: { title, description: desc, url, type: "website" },
+    twitter: { card: "summary_large_image", title, description: desc },
     alternates: { canonical: url },
   };
 }
@@ -155,7 +168,7 @@ export default async function SymbolPage({ params }: Props) {
     name: row.name_ko,
     alternateName: row.name_en,
     url: `https://kr-stocks.com/${row.category}/${row.slug}`,
-    description: `${row.name_ko} 24시간 실시간 시세 — Hyperliquid HIP-3 perp + 업비트 KRW/USDT 연동`,
+    description: META_OVERRIDE[row.slug]?.desc ?? `${row.name_ko} 24시간 실시간 시세 — Hyperliquid HIP-3 perp + 업비트 KRW/USDT 연동`,
     offers: {
       "@type": "Offer",
       price: m.mark_px_usd,
@@ -170,6 +183,22 @@ export default async function SymbolPage({ params }: Props) {
         unitText: "USD",
       },
     }),
+  };
+
+  // WebPage Schema + dateModified (2026-12-07 GEO) — 이 페이지 시세의 실제 기준 시각(data.fetched_at, 화면 "○월 ○일 ○○:○○ 기준"과 같은 값).
+  // 렌더 시각이 아니라 받은 시세 자료의 시각. ISR(30초) 재생성 때만 바뀜.
+  const pageUrl = `https://kr-stocks.com/${row.category}/${row.slug}`;
+  const modifiedIso = Number.isFinite(data.fetched_at) ? new Date(data.fetched_at).toISOString() : null;
+  const webPageLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": pageUrl,
+    url: pageUrl,
+    name: META_OVERRIDE[row.slug]?.title ?? `${row.name_ko ?? row.name_en ?? row.slug} 24시간 시세`,
+    inLanguage: "ko-KR",
+    isPartOf: { "@type": "WebSite", name: "KR Stocks", url: "https://kr-stocks.com" },
+    about: { "@type": "FinancialProduct", name: row.name_ko ?? row.name_en ?? row.slug },
+    ...(modifiedIso ? { dateModified: modifiedIso } : {}),
   };
 
   // BreadcrumbList Schema — Google rich snippet (5/14)
@@ -217,6 +246,10 @@ export default async function SymbolPage({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd) }}
       />
       <script
         type="application/ld+json"

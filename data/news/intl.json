@@ -1,15 +1,117 @@
 {
   "category": "intl",
-  "updated_at": "2026-12-08T11:26:17.303Z",
-  "count": 22,
+  "updated_at": "2026-12-08T22:43:47.732Z",
+  "count": 24,
   "items": [
     {
-      "title": "FOMC 개막…점도표에 따른 채권 투자 전략은",
-      "link": "https://www.hankyung.com/article/202612087574i",
+      "title": "뉴욕증시, 보안·기술주 강세에 나스닥 0.8%↑…FOMC 대기(종합)",
+      "link": "https://www.yna.co.kr/view/AKR20261209010151072",
+      "source": "연합뉴스 국제",
+      "ts": 1796768534000,
+      "pub": "Wed, 9 Dec 2026 07:22:14 +0900",
+      "sentiment": "neutral",
+      "desc": "(뉴욕=연합뉴스) 김연숙 특파원 = 8일(현지시간) 미국 뉴욕증시 3대 주요 지수가 3거래일 만에 반등했다.",
+      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/08/PAF20261208003801009_P2.jpg"
+    },
+    {
+      "title": "[속보] 나스닥 0.84%↑…연준 금리 결정 앞두고 기술주 반등에 상승",
+      "link": "https://www.hankyung.com/article/2026120978647",
       "source": "한국경제",
-      "ts": 1796723774000,
-      "pub": "Tue, 08 Dec 2026 18:56:14 +0900",
+      "ts": 1796763956000,
+      "pub": "Wed, 09 Dec 2026 06:05:56 +0900",
       "sentiment": "neutral"
+    },
+    {
+      "title": "백악관 언론팀 개편…대변인 취임 맞춰 공보국장 사임",
+      "link": "https://www.yna.co.kr/view/AKR20261209007100071",
+      "source": "연합뉴스 국제",
+      "ts": 1796762331000,
+      "pub": "Wed, 9 Dec 2026 05:38:51 +0900",
+      "sentiment": "neutral",
+      "desc": "(워싱턴=연합뉴스) 박성민 특파원 = 미국 백악관 언론팀의 물갈이 규모가 커지는 모습이다.",
+      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/09/AKR20261209007100071_01_i_P2.jpg"
+    },
+    {
+      "title": "젤렌스키, 핀란드서 우크라 방공호 지원 호소…\"1천200개 필요\"(종합)",
+      "link": "https://www.yna.co.kr/view/AKR20261208174351098",
+      "source": "연합뉴스 국제",
+      "ts": 1796760701000,
+      "pub": "Wed, 9 Dec 2026 05:11:41 +0900",
+      "sentiment": "neutral",
+      "desc": "(브뤼셀=연합뉴스) 현윤경 특파원 = 볼로디미르 젤렌스키 우크라이나 대통령이 러시아의 거센 공습에서 버틸 수 있도록 방공호를 지원해 달라고 국제...",
+      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/08/AKR20261208174351098_02_i_P2.jpg"
+    },
+    {
+      "title": "이스라엘 아이젠코트 소속당 의원 1명 사퇴…불확실성 일부 해소",
+      "link": "https://www.yna.co.kr/view/AKR20261209006400079",
+      "source": "연합뉴스 국제",
+      "ts": 1796760418000,
+      "pub": "Wed, 9 Dec 2026 05:06:58 +0900",
+      "sentiment": "neutral",
+      "desc": "(카이로=연합뉴스) 김상훈 특파원 = 이스라엘 차기 총리 후보인 가디 아이젠코트 야샤르당 대표가 소속된 정당에서 아랍계 및 초정통파 정당에 의존...",
+      "image": "https://img.yna.co.kr/photo/etc/af/2026/11/25/PAF20261125246701009_P2.jpg"
+    },
+    {
+      "title": "젤렌스키 \"러, 북한군 5만명 파병 받을 계획\" 다시 언급",
+      "link": "https://www.yna.co.kr/view/AKR20261209005000099",
+      "source": "연합뉴스 국제",
+      "ts": 1796757061000,
+      "pub": "Wed, 9 Dec 2026 04:11:01 +0900",
+      "sentiment": "neutral",
+      "desc": "(요하네스버그=연합뉴스) 나확진 특파원 = 볼로디미르 젤렌스키 우크라이나 대통령이 러시아가 북한군 5만명 파병을 추진하고 있다고 다시 언급했다.",
+      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/08/PAF20261208184101009_P2.jpg"
+    },
+    {
+      "title": "\"엔비디아 위상 훼손 안타까워\"…트럼프, 젠슨황 추궁한 의원들 직격",
+      "link": "https://www.mt.co.kr/world/2026/12/09/2026120901463476637",
+      "source": "머니투데이",
+      "ts": 1796748455000,
+      "pub": "Wed, 09 Dec 2026 01:47:35 +0900",
+      "sentiment": "neutral",
+      "desc": "도널드 트럼프 미국 대통령이 8일(현지시간) 젠슨 황 엔비디아 최고경영자(CEO)를 추궁한 연방의회 상원의원들을 비판하면서 황 CEO와 엔비디아를 거듭 옹호했다. 트럼프 대통령은 이날 소셜미디어 트루스소셜에 올린 글에서 \"테드 트루즈 상원의원이 변화를 이끄는 기업 엔비",
+      "image": "https://thumb.mt.co.kr/06/2026/12/2026120901463476637_1.jpg"
+    },
+    {
+      "title": "월가 \"12월 25bp 인상\" 한목소리…관건은 내년 한 번이냐, 두 번이냐 [Fed 워치]",
+      "link": "https://www.hankyung.com/article/202612097780i",
+      "source": "한국경제",
+      "ts": 1796743802000,
+      "pub": "Wed, 09 Dec 2026 00:30:02 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "\"Fed의 금리 인상은 실수\"…엔비디아 자사주 매입 발목? [박신영의 개장전 요것만]",
+      "link": "https://www.hankyung.com/article/202612097783i",
+      "source": "한국경제",
+      "ts": 1796743766000,
+      "pub": "Wed, 09 Dec 2026 00:29:26 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "트럼프, 젠슨황 추궁한 의원들 비판…\"변화 이끄는 기업에 피해\"",
+      "link": "https://www.yna.co.kr/view/AKR20261208192100071",
+      "source": "연합뉴스 국제",
+      "ts": 1796738703000,
+      "pub": "Tue, 8 Dec 2026 23:05:03 +0900",
+      "sentiment": "neutral",
+      "desc": "(워싱턴=연합뉴스) 홍정규 특파원 = 도널드 트럼프 미국 대통령은 8일(현지시간) 젠슨 황 엔비디아 최고경영자(CEO)를 추궁한 연방의회 상원의...",
+      "image": "https://img.yna.co.kr/photo/reuters/2026/12/08/PRU20261208111801009_P2.jpg"
+    },
+    {
+      "title": "젠슨황과 트럼프의 '대마불사' 게임…미중갈등에 끼인 韓 반도체 [워싱턴나우+]",
+      "link": "https://www.hankyung.com/article/202612085362i",
+      "source": "한국경제",
+      "ts": 1796727436000,
+      "pub": "Tue, 08 Dec 2026 19:57:16 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "美 정부 또 문 닫을 위기…트럼프 \"셧다운시 한국에도 영향\" [이상은의 워싱턴나우]",
+      "link": "https://www.hankyung.com/article/202612086469i",
+      "source": "한국경제",
+      "ts": 1796727397000,
+      "pub": "Tue, 08 Dec 2026 19:56:37 +0900",
+      "sentiment": "negative"
     },
     {
       "title": "가자지구 피란민촌 겨울비 재앙…천막 10만동 침수·인명피해도(종합)",
@@ -30,14 +132,6 @@
       "sentiment": "neutral",
       "desc": "(브뤼셀=연합뉴스) 현윤경 특파원 = 볼로디미르 젤렌스키 우크라이나 대통령이 8일(현지시간) 핀란드를 방문해 우크라이나의 민방위 시설 확충을 위...",
       "image": "https://img.yna.co.kr/photo/etc/af/2026/12/08/PAF20261208126401009_P2.jpg"
-    },
-    {
-      "title": "\"황금삽 가질래\" 농담인 줄…못 말리는 트럼프의 금사랑 [영상]",
-      "link": "https://www.hankyung.com/article/202612087513H",
-      "source": "한국경제",
-      "ts": 1796720375000,
-      "pub": "Tue, 08 Dec 2026 17:59:35 +0900",
-      "sentiment": "neutral"
     },
     {
       "title": "젤렌스키 \"트럼프는 내 친구 아냐…우크라이나에 더 많은 압박\"",
@@ -138,86 +232,6 @@
       "sentiment": "neutral",
       "desc": "(서울=연합뉴스) 설원태 기자 = 중국이 마두로 정권의 붕괴 이후 처음으로 베네수엘라에서 원유를 수입하는 것으로 전해진다.",
       "image": "https://img.yna.co.kr/photo/etc/af/2026/11/19/PAF20261119176101009_P2.jpg"
-    },
-    {
-      "title": "트럼프 \"틱톡 합의금, 워싱턴DC 개선 위해 사용할 권한 있어\"",
-      "link": "https://www.yna.co.kr/view/AKR20261208086500071",
-      "source": "연합뉴스 국제",
-      "ts": 1796696384000,
-      "pub": "Tue, 8 Dec 2026 11:19:44 +0900",
-      "sentiment": "neutral",
-      "desc": "(워싱턴=연합뉴스) 이유미 특파원 = 도널드 트럼프 미국 대통령은 7일(현지시간) 미국 정부가 중국계 동영상 플랫폼 틱톡으로부터 받은 합의금을 ...",
-      "image": "https://img.yna.co.kr/photo/ap/2026/12/08/PAP20261208070401009_P2.jpg"
-    },
-    {
-      "title": "'해외미군 철수' 거론 트럼프 \"셧다운시 한국·일본도 영향\"(종합)",
-      "link": "https://www.yna.co.kr/view/AKR20261208059751071",
-      "source": "연합뉴스 국제",
-      "ts": 1796693614000,
-      "pub": "Tue, 8 Dec 2026 10:33:34 +0900",
-      "sentiment": "neutral",
-      "desc": "(워싱턴=연합뉴스) 이유미 특파원 = 도널드 트럼프 미국 대통령은 7일(현지시간) 미 연방정부의 셧다운(일시적 업무정지) 상황이 발생할 경우 한...",
-      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/08/PAF20261208084101009_P2.jpg"
-    },
-    {
-      "title": "美국방, 셧다운시 '우크라 지원 중단·유럽 미군 철수' 으름장",
-      "link": "https://www.yna.co.kr/view/AKR20261208040800009",
-      "source": "연합뉴스 국제",
-      "ts": 1796692835000,
-      "pub": "Tue, 8 Dec 2026 10:20:35 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 임화섭 기자 = 미국 의회에서 이란전 예산안과 맞물려 '정부 셧다운'(일시적 업무 정지) 우려가 커지는 와중에 피트 헤그세스 ...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/06/PRU20261206145601009_P2.jpg"
-    },
-    {
-      "title": "트럼프 \"연방정부 셧다운시 일본·한국에도 영향 줄 것\"",
-      "link": "https://www.yna.co.kr/view/AKR20261208059700071",
-      "source": "연합뉴스 국제",
-      "ts": 1796691926000,
-      "pub": "Tue, 8 Dec 2026 10:05:26 +0900",
-      "sentiment": "neutral",
-      "desc": "(워싱턴=연합뉴스) 이유미 특파원 = 도널드 트럼프 미국 대통령은 7일(현지시간) 미 연방정부의 셧다운(일시적 업무정지) 상황이 발생할 경우 한...",
-      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/08/PAF20261208084101009_P2.jpg"
-    },
-    {
-      "title": "[속보] 트럼프 \"정부 셧다운시 우크라·일본·한국에 줄돈 없을것\"",
-      "link": "https://www.yna.co.kr/view/AKR20261208052900009",
-      "source": "연합뉴스 국제",
-      "ts": 1796690813000,
-      "pub": "Tue, 8 Dec 2026 09:46:53 +0900",
-      "sentiment": "neutral",
-      "desc": "(",
-      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/08/PAF20261208084101009_P2.jpg"
-    },
-    {
-      "title": "트럼프, 진주만 공습 85주년 추모일에 \"절대 잊지 않겠다\"",
-      "link": "https://www.yna.co.kr/view/AKR20261208022000071",
-      "source": "연합뉴스 국제",
-      "ts": 1796685113000,
-      "pub": "Tue, 8 Dec 2026 08:11:53 +0900",
-      "sentiment": "neutral",
-      "desc": "(워싱턴=연합뉴스) 박성민 특파원 = 도널드 트럼프 미국 대통령이 일본의 '진주만 공습' 85주년이 된 날인 7일(현지시간) \"우리는 절대 잊지...",
-      "image": "https://img.yna.co.kr/photo/etc/epa/2026/03/20/PEP20260320026901009_P2.jpg"
-    },
-    {
-      "title": "모건스탠리 \"12월 FOMC 회의로 증시 불확실성 해소\" 낙관",
-      "link": "https://www.yna.co.kr/view/AKR20261208022500009",
-      "source": "연합뉴스 국제",
-      "ts": 1796684163000,
-      "pub": "Tue, 8 Dec 2026 07:56:03 +0900",
-      "sentiment": "positive",
-      "desc": "(서울=연합뉴스) 주종국 기자 = 미국 대형 투자은행 모건스탠리는 9일(이하 현지시간) 열리는 연방준비제도(Fed·연준)의 연방공개시장위원회(F...",
-      "image": "https://img.yna.co.kr/photo/ap/2026/03/06/PAP20260306026301009_P2.jpg"
-    },
-    {
-      "title": "트럼프 \"野, 셧다운 강행하면 아시아·유럽 미군 이동시켜야\"(종합)",
-      "link": "https://www.yna.co.kr/view/AKR20261208005551071",
-      "source": "연합뉴스 국제",
-      "ts": 1796682714000,
-      "pub": "Tue, 8 Dec 2026 07:31:54 +0900",
-      "sentiment": "neutral",
-      "desc": "(워싱턴=연합뉴스) 박성민 특파원 = 도널드 트럼프 미국 대통령은 7일(현지시간) 미 의회에서 여야 합의 불발로 예산안이 통과되지 않아 연방정부...",
-      "image": "https://img.yna.co.kr/photo/ap/2026/12/05/PAP20261205095801009_P2.jpg"
     }
   ]
 }

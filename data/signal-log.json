@@ -721,6 +721,22 @@
         }
       },
       "gradedAt": "2026-12-08T07:29:18.371Z"
+    },
+    {
+      "krDate": "2026-12-09",
+      "recordedAt": "2026-12-08T21:41:25.211Z",
+      "us": {
+        "session": "2026-12-08",
+        "prevSession": "2026-12-07",
+        "soxlClose": 32.650001525878906,
+        "soxlPrevClose": 33.36000061035156,
+        "soxlPct": -2.128
+      },
+      "impliedSemiPct": -0.709,
+      "direction": "down",
+      "call": "down",
+      "status": "pending",
+      "results": {}
     }
   ]
 }

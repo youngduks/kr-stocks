@@ -245,6 +245,8 @@ const POLLS: Record<string, { closedAt: string }> = {
   "market-updown-2026-12-07": { closedAt: "2026-12-06T15:00:00.000Z" },
   // 인간지표 — 내일(12/9 수) 상승 vs 하락. 마감 = 장 시작 전 12/9 수 09:00 KST = 2026-12-09 00:00 UTC
   "market-updown-2026-12-09": { closedAt: "2026-12-08T15:00:00.000Z" },
+  // 인간지표 — 내일(12/10 목) 상승 vs 하락. 마감 = 장 시작 전 12/10 목 09:00 KST = 2026-12-10 00:00 UTC
+  "market-updown-2026-12-10": { closedAt: "2026-12-09T15:00:00.000Z" },
 
 };
 

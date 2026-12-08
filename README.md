@@ -106,6 +106,23 @@ Vercel 프로젝트 → Settings → Domains → `kr-stocks.com` 추가
   키는 그 브라우저(localStorage)에만 저장되고 `x-goog-api-key` 헤더로만 나간다.
 - PC 크롬, 아이폰·아이패드 Safari, 안드로이드 모두 같은 방식으로 동작한다.
 
+### 배포 — Cloudflare Pages (주 배포처)
+
+주식 사이트(Vercel)와 따로, 보이스노트만 Cloudflare Pages에 올린다. 무료이고, GitHub에 푸시하면 자동으로 다시 배포된다.
+앱은 정적 파일 두 개라 빌드라고 할 것도 없다 — `scripts/build-voicenote-pages.sh`가 `dist-voicenote/`에 앱과 설정 파일을 담는다.
+
+처음 한 번(Cloudflare 대시보드):
+
+1. **Workers & Pages → Create → Pages → Connect to Git** → GitHub 계정 연결 → `kr-stocks` 저장소 선택
+2. **Production branch**: `main` (PR을 합치기 전에 쓰려면 이 기능 브랜치를 골라도 된다)
+3. **Framework preset**: None · **Build command**: `sh scripts/build-voicenote-pages.sh` · **Build output directory**: `dist-voicenote`
+4. **Environment variables**: `SKIP_DEPENDENCY_INSTALL` = `1` — 주식 사이트의 npm 패키지를 설치하지 않게 한다(없어도 배포는 되지만 느리다)
+5. **Save and Deploy** → `https://<프로젝트 이름>.pages.dev/` (첫 화면은 `/voicenote/`로 넘어간다)
+
+`dist-voicenote/`에 들어가는 것: `voicenote/index.html`, `voicenote/rules.js`, `_redirects`(첫 화면 → 앱), `_headers`(검색 노출 차단,
+마이크는 이 사이트에서만). wrangler 4.171의 `pages dev`로 리다이렉트·헤더를 확인하고, 그 위에서 자동 테스트 85개를 통과했다.
+Vercel의 `/voicenote`(next.config.mjs의 rewrite)도 그대로 남아 있다.
+
 ### 쓰는 법
 
 1. https://aistudio.google.com/apikey 에서 구글 로그인 → API 키 만들기 → 복사

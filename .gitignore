@@ -11,3 +11,6 @@ node_modules/
 # TypeScript 빌드 캐시
 tsconfig.tsbuildinfo
 .env*
+
+# Cloudflare Pages용 보이스노트 빌드 결과 (scripts/build-voicenote-pages.sh)
+dist-voicenote/

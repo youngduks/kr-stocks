@@ -1,6 +1,19 @@
 {
   "polls": [
     {
+      "pollId": "market-updown-2026-12-10",
+      "date": "2026-12-10",
+      "dateLabel": "12/10 (목)",
+      "question": "12/10(목) 한국 증시, 오를까요 내릴까요?",
+      "yesLabel": "📈 상승",
+      "noLabel": "📉 하락",
+      "yes": 5,
+      "no": 7,
+      "outcome": "down",
+      "outcomeDetail": "코스피 하락 — 삼성전자 −2.04%, SK하이닉스 −2.30%, 현대차 +1.30%",
+      "resolvedAt": "2026-12-09T21:45:58.810Z"
+    },
+    {
       "pollId": "market-updown-2026-12-09",
       "date": "2026-12-09",
       "dateLabel": "12/9 (수)",

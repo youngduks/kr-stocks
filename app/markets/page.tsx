@@ -2,6 +2,8 @@
 // 짧은 주소 /private · /korea · /us · /global 은 next.config.mjs 리디렉트로 이 페이지의 해당 카드(#id)로 온다.
 import type { Metadata } from "next";
 import { fetchAllPrices } from "@/lib/fetchPrices";
+import { DealsPreviewCard } from "@/components/home/DealsPreviewCard";
+import { fetchDealsPreview } from "@/lib/dealsPreview";
 import { fetchSparkCloses } from "@/lib/fetchCandles";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -48,7 +50,7 @@ const LD = [
 ];
 
 export default async function MarketsPage() {
-  const data = await fetchAllPrices();
+  const [data, deals] = await Promise.all([fetchAllPrices(), fetchDealsPreview(2)]);
   const koreaRows = data.symbols.filter((r) => r.category === "korea" && !r.is_fx);
   const sparks = await Promise.all(koreaRows.map((r) => fetchSparkCloses(r)));
   const groups = groupRest(data.symbols);
@@ -91,6 +93,9 @@ export default async function MarketsPage() {
           <LinkRow href="/korea/kospi-night" title="코스피 야간 (EWY)" desc="코스피 야간선물 대신 보는 한국 ETF 24시간 시세" />
           <LinkRow href="/korea/koru" title="KORU" note="3배 레버리지" desc="한국 지수 3배 ETF 24시간 시세와 구조" />
         </section>
+
+        {/* 중간 쉬어가기 핫딜 2칸 — 한국 구역과 미국·지수 구역 사이(본문 표를 가리지 않는 별도 카드, 12/10 클릭률 시험) */}
+        <DealsPreviewCard deals={deals} title="쉬어가기 · 오늘의 핫딜" headingId="deals-mid-h" className="mb-4" />
 
         <CategoryStockCards groups={groups} />
 

@@ -2,6 +2,8 @@
 // 증권사 목표가·뉴스룸·자사주매입·리서치로 가는 입구를 모은 곳. 새 수집·Redis 없음.
 import type { Metadata } from "next";
 import { fetchAllPrices } from "@/lib/fetchPrices";
+import { DealsPreviewCard } from "@/components/home/DealsPreviewCard";
+import { fetchDealsPreview } from "@/lib/dealsPreview";
 import { getAllConsensus } from "@/lib/consensus";
 import { RESEARCH } from "@/lib/research";
 import { Header } from "@/components/Header";
@@ -48,7 +50,7 @@ const LD = [
 ];
 
 export default async function AnalysisPage() {
-  const data = await fetchAllPrices();
+  const [data, deals] = await Promise.all([fetchAllPrices(), fetchDealsPreview(2)]);
   const consensusCount = getAllConsensus().length;
 
   return (
@@ -80,6 +82,9 @@ export default async function AnalysisPage() {
           <LinkRow href="/news" title="뉴스룸" desc="국제정세·삼성전자·SK하이닉스·현대차 뉴스와 공시, 1시간마다 수집" />
           <LinkRow href="/korea/hynix/buyback" title="SK하이닉스 자사주매입" desc="일별 체결 추이와 취득 진행률" />
         </section>
+
+        {/* 중간 쉬어가기 핫딜 2칸 — 분석 입구와 리서치 사이(본문을 가리지 않는 별도 카드, 12/10 클릭률 시험) */}
+        <DealsPreviewCard deals={deals} title="쉬어가기 · 오늘의 핫딜" headingId="deals-mid-h" className="mb-4" />
 
         {/* ③ 리서치 글 — /research 목록과 같은 데이터(lib/research.ts) */}
         <section className="ds-card" style={{ padding: "8px 20px" }} aria-labelledby="an-research-h">

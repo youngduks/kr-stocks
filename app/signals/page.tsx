@@ -5,6 +5,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { fetchAllPrices } from "@/lib/fetchPrices";
+import { DealsPreviewCard } from "@/components/home/DealsPreviewCard";
+import { fetchDealsPreview } from "@/lib/dealsPreview";
 import { fetchSemiSignal } from "@/lib/semiSignal";
 import { getHumanIndicators } from "@/lib/humanIndicators";
 import { getHistoryStats } from "@/lib/historyStats";
@@ -65,6 +67,7 @@ export default async function SignalsPage() {
     getSignalLog(),
     fetchSuddenMoves().catch(() => null),
   ]);
+  const deals = await fetchDealsPreview(2); // /shopping·홈과 같은 deals.json fetch 캐시 공유
   const poll = getPollHistory(); // data/polls/history.json (정적) — Redis 없음
 
   return (
@@ -90,6 +93,9 @@ export default async function SignalsPage() {
 
         {/* ③ 최근 급변 — 바이낸스 5분봉, 상품별 변동성 기준 (lib/suddenMoves.ts) */}
         <SuddenMovesCard s={sudden} />
+
+        {/* 중간 쉬어가기 핫딜 2칸 — 신호 카드들 다음, 다른 신호 입구 앞(본문을 가리지 않는 별도 카드, 12/10 클릭률 시험) */}
+        <DealsPreviewCard deals={deals} title="쉬어가기 · 오늘의 핫딜" headingId="deals-mid-h" />
 
         {/* ④ 다른 신호 페이지 입구 */}
         <section className="ds-card mt-4" style={{ padding: "8px 20px" }} aria-labelledby="sig-more-h">

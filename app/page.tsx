@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 //   한국주식 종합 분석(HomeHero)                               → /analysis
 //   비상장·미국·ETF·글로벌 종목 목록(가격 포함)                  → /markets (components/markets/MarketLists.tsx)
 // 같은 날 대표님 피드백으로 되돌린 것:
-//   오늘의 핫딜 3줄 미리보기 → 홈에 별도 섹션으로 유지 (components/home/DealsPreviewCard.tsx)
+//   오늘의 핫딜 미리보기 → 홈에 별도 섹션으로 유지 (components/home/DealsPreviewCard.tsx, 12/10 5줄·한국 주식 아래로)
 //   전 종목 상세 링크       → 홈 아래 '전체 종목' 이름 링크 목록 (components/markets/AllStocksIndex.tsx, 검색 유입 보호)
 // 카테고리 정의는 lib/nav.ts.
 
@@ -73,7 +73,7 @@ const HOME_JSON_LD = [
 ];
 
 export default async function Home() {
-  const [data, semiSignal, deals] = await Promise.all([fetchAllPrices(), fetchSemiSignal(), fetchDealsPreview(3)]);
+  const [data, semiSignal, deals] = await Promise.all([fetchAllPrices(), fetchSemiSignal(), fetchDealsPreview(5)]);
 
   // is_fx(원화 환율)는 헤더 환율 위젯과 소스가 달라(HL perp vs 업비트) 숫자가 어긋나 보임 → 리스트 제외
   const koreaRows = data.symbols.filter((r) => r.category === "korea" && !r.is_fx);
@@ -123,6 +123,10 @@ export default async function Home() {
           }
         />
 
+        {/* ③-2 오늘의 핫딜 — 5줄(사진·할인율·실제 최저가 배지), 줄을 누르면 /shopping 구매 버튼과 같은 구매 링크.
+            2026-12-10 핫딜 클릭률 1주 시험으로 3줄→5줄, 투표 아래 → 한국 주식 바로 아래로 올림(지시서 krs_hotdeal_ctr_1210) */}
+        <DealsPreviewCard deals={deals} />
+
         {/* ④ 인간지표 — 내일 상승/하락 투표 (NXT 프리장 오픈 전 마감). 지난 결과 → /poll
             ⚠ pollId / question 은 scripts/update-poll.mjs 가 정규식으로 매일 교체 — 이 파일(app/page.tsx)·속성 형태 유지 */}
         <div className="mt-4">
@@ -135,9 +139,6 @@ export default async function Home() {
             historyHref="/poll"
           />
         </div>
-
-        {/* ⑤ 오늘의 핫딜 — 3줄 미리보기(실데이터, /shopping 과 같은 소스). 다른 카테고리와 묶지 않고 따로 둔다 */}
-        <DealsPreviewCard deals={deals} />
 
         {/* ⑥ 카테고리 입구 — 홈에서 빠진 섹션이 있는 곳으로 안내 (이미 받은 데이터로 한 줄 요약, 새 fetch 없음) */}
         <div className="mt-4">

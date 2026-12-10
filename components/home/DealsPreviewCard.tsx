@@ -1,39 +1,97 @@
 /**
- * 홈 '오늘의 핫딜' — 2026-11-16 재정비 때 입구 카드 한 줄로 줄였다가 대표님 결정으로 예전 그대로 되돌림.
- * 실데이터(/shopping 과 같은 소스 · lib/dealsPreview.ts). 항목은 /shopping 으로만 이동(외부·제휴 링크 X) —
- * 구매 클릭 집계(/shopping/go)는 예전과 같이 /shopping 안에서 일어난다.
- * 서버 컴포넌트. 새 fetch·Redis 없음(호출부가 받은 데이터를 넘김).
+ * '오늘의 핫딜' 카드 — 홈(5칸)·시세/신호/분석 중간(2칸)에서 같은 카드를 씀.
+ * 실데이터(/shopping 과 같은 소스 · lib/dealsPreview.ts). 서버 컴포넌트, 새 fetch·Redis 없음(호출부가 받은 데이터를 넘김).
+ *
+ * 2026-12-10 핫딜 클릭률 1주 시험(대표님 승인, 지시서 artifacts/krs_hotdeal_ctr_1210/SPEC.md 1·2·3번):
+ * - 줄마다 상품 사진(있을 때만, 없으면 카테고리 타일) + 큰 할인율 + 가격. 줄을 누르면 /shopping 의 구매 버튼과
+ *   글자 하나까지 같은 구매 링크(/shopping/go?url=…&source=kr-stocks)로 이동 — 클릭 집계·쿠팡 링크 주소는 그대로.
+ *   (그 전에는 줄을 누르면 /shopping 목록으로 이동했음)
+ * - 최저가 배지는 실제 기록이 있을 때만: 폴센트 '최근 2개월 최저가', 우리 가격 기록 'N일 중 최저가'. 근거 없으면 배지 없음.
+ * - 쿠팡 파트너스 고지 문구를 카드 안 위쪽에 항상 표시. 자동 팝업·자동 새 창 없음(사용자가 누를 때만 새 탭, /shopping 과 같음).
  */
 import Link from "next/link";
 import type { DealPreview } from "@/lib/dealsPreview";
 
-export function DealsPreviewCard({ deals, className = "mt-4" }: { deals: DealPreview[]; className?: string }) {
+/** 쿠팡 CDN 썸네일은 경로에 크기가 들어감 — 56px 표시엔 230이면 충분(app/shopping/DealCard.tsx 와 같은 규칙). */
+function thumbSrc(url: string): string {
+  return url.replace(/(thumbnail\d*\.coupangcdn\.com\/thumbnails\/remote\/)\d+x\d+ex\//, "$1230x230ex/");
+}
+
+// 이미지 없는 줄의 중립 타일 — DealCard 와 같은 카테고리 이모지
+const CAT_EMOJI: Record<string, string> = { 가전: "🔌", 육아: "🧸", 식품: "🍚", 생활: "🧴", 뷰티: "💄", 기타: "📦" };
+
+export function DealsPreviewCard({
+  deals,
+  className = "mt-4",
+  title = "오늘의 핫딜",
+  headingId = "deals-h",
+}: {
+  deals: DealPreview[];
+  className?: string;
+  title?: string;
+  /** 한 페이지에 카드가 여러 개일 때 aria 연결용 고유 id */
+  headingId?: string;
+}) {
   if (deals.length === 0) return null;
   return (
     // krs-zone-deals: 애드센스 '영역 제외'용 고정 선택자(제휴 링크 옆 광고 방지) — 유지할 것(2026-12-04)
-    <section className={`ds-card krs-zone-deals ${className}`} style={{ padding: "8px 20px" }} aria-labelledby="deals-h">
+    <section className={`ds-card krs-zone-deals ${className}`} style={{ padding: "8px 20px" }} aria-labelledby={headingId}>
       <div className="flex items-center justify-between pt-3 pb-1">
-        <h2 id="deals-h" className="text-[17px] font-extrabold">
-          오늘의 핫딜
+        <h2 id={headingId} className="text-[17px] font-extrabold">
+          {title}
         </h2>
         <span className="ds-meta">줍줍쇼핑</span>
       </div>
+      {/* 제휴 고지 — 링크보다 먼저, 카드 안에서 바로 보이게 */}
+      <p className="text-[12px] leading-snug text-text-muted pb-1" role="note">
+        쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+      </p>
       {deals.map((d) => (
-        <Link key={d.id} href="/shopping" prefetch={false} className="ds-row hover:bg-bg-hover/60 -mx-2 px-2 rounded-xl transition">
-          <div className="flex-1 min-w-0">
-            <div className="font-sys text-[15px] font-semibold truncate text-text">{d.product}</div>
-            <div className="text-[12px] truncate mt-[2px] text-text-dim">
-              {d.lowest60 ? <span className="font-bold text-up">최근 2개월 최저가 · </span> : null}
-              {d.store}
-            </div>
-          </div>
-          <div className="text-right flex-none max-w-[45%]">
-            <div className="num text-[15px] font-bold text-text truncate">{d.price}</div>
-            {d.discountPct != null && d.discountPct > 0 && (
-              <div className="num text-[13px] font-bold text-up">−{d.discountPct}%</div>
+        <a
+          key={d.id}
+          href={d.buyHref}
+          target="_blank"
+          rel="noopener sponsored nofollow"
+          className="flex items-center gap-3 py-2.5 border-b border-line last:border-b-0 hover:bg-bg-hover/60 -mx-2 px-2 rounded-xl transition"
+        >
+          {/* 고정 56px 썸네일 — 이미지 없거나 실패해도 같은 자리(CLS 0) */}
+          <div className="w-14 h-14 flex-none rounded-tile overflow-hidden bg-bg-hover grid place-items-center text-[24px]">
+            {d.img ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={thumbSrc(d.img)}
+                alt=""
+                width={56}
+                height={56}
+                loading="lazy"
+                decoding="async"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <span aria-hidden="true">{CAT_EMOJI[d.catGroup] ?? "📦"}</span>
             )}
           </div>
-        </Link>
+          <div className="flex-1 min-w-0">
+            {d.lowest60 ? (
+              <span className="inline-block text-[11px] font-extrabold rounded-md px-1.5 py-0.5 bg-up text-white mb-0.5">
+                최근 2개월 최저가
+              </span>
+            ) : d.ownLowDays ? (
+              <span className="inline-block text-[11px] font-extrabold rounded-md px-1.5 py-0.5 border border-accent-purple text-accent-purple mb-0.5">
+                우리 기록 {d.ownLowDays}일 중 최저가
+              </span>
+            ) : null}
+            <div className="font-sys text-[15px] font-semibold leading-snug line-clamp-2 text-text">{d.product}</div>
+            <div className="text-[12px] truncate mt-[2px] text-text-dim">{d.store}</div>
+          </div>
+          <div className="text-right flex-none max-w-[40%]">
+            {d.discountPct != null && d.discountPct > 0 && (
+              <div className="num text-[20px] leading-none font-extrabold text-up">−{d.discountPct}%</div>
+            )}
+            <div className="num text-[15px] font-bold text-text truncate mt-0.5">{d.price}</div>
+          </div>
+        </a>
       ))}
       <Link
         href="/shopping"

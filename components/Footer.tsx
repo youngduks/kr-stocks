@@ -4,7 +4,7 @@ import { CATEGORIES } from "@/lib/nav";
 
 export type Locale = "ko" | "en";
 
-// 한국어 푸터 사이트 맵 — 카테고리별 페이지 링크. 가이드는 대표 글 + 커뮤니티를 직접 적는다.
+// 한국어 푸터 사이트 맵 — 카테고리별 페이지 링크. 가이드 전체 8편 + 커뮤니티·고수 지갑까지 포함해 내부 링크 고립 해소.
 const SITEMAP_KO: { label: string; links: { href: string; label: string }[] }[] = CATEGORIES.filter((c) => c.key !== "home").map((c) => ({
   label: c.ko,
   links:
@@ -12,6 +12,11 @@ const SITEMAP_KO: { label: string; links: { href: string; label: string }[] }[] 
       ? [
           { href: "/guide", label: "가이드 전체" },
           { href: "/guide/korean-overnight-prices", label: "삼성전자 야간 가격 보는 법" },
+          { href: "/guide/kospi-night-futures-hours", label: "코스피200 야간선물 거래시간" },
+          { href: "/guide/nxt-after-hours", label: "NXT 시간외 거래 가이드" },
+          { href: "/guide/vix-index", label: "VIX지수 뜻과 보는 법" },
+          { href: "/guide/fear-greed-index", label: "CNN 공포탐욕지수" },
+          { href: "/guide/liquidation-map", label: "청산맵 보는 법" },
           { href: "/guide/binance-korea-stocks", label: "바이낸스에서 한국주식 거래하는 법" },
           { href: "/guide/hyperliquid-onramp", label: "한국에서 Hyperliquid 거래하는 법" },
           { href: "/community", label: "커뮤니티" },
@@ -29,6 +34,7 @@ const SITEMAP_KO: { label: string; links: { href: string; label: string }[] }[] 
               { href: "/signals", label: "신호 모음" },
               { href: "/liquidation", label: "청산맵 · 체결강도" },
               { href: "/poll", label: "인간지표 — 개미 투표 vs 실제 결과" },
+              { href: "/smart-money", label: "고수 지갑 vs 손실 지갑" },
             ]
           : c.tabs.map((t) => ({ href: t.href, label: t.label })),
 })).concat([

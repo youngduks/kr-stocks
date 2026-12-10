@@ -41,8 +41,8 @@ const TICKERS: LiqTicker[] = [
   { name: "SK하이닉스", ticker: "SKHX", note: "HBM·D램 공급사", coinglassCoin: "SKHX", internalHref: "/korea/hynix" },
   { name: "NVIDIA", ticker: "NVDA", note: "AI 반도체 대장주", coinglassCoin: "NVDA", internalHref: "/us/nvidia" },
   { name: "DRAM", ticker: "DRAM", note: "메모리 반도체 지수", coinglassCoin: "DRAM" },
-  { name: "S&P500", ticker: "SPX", note: "미국 대표 지수", coinglassCoin: "SPX" },
-  { name: "KORU", ticker: "KORU", note: "코스피 3배 레버리지 ETF", coinglassCoin: "KORU" },
+  { name: "S&P500", ticker: "SPX", note: "미국 대표 지수", coinglassCoin: "SPX", internalHref: "/global/sp500" },
+  { name: "KORU", ticker: "KORU", note: "코스피 3배 레버리지 ETF", coinglassCoin: "KORU", internalHref: "/korea/koru" },
 ];
 
 export const metadata: Metadata = {
@@ -189,8 +189,33 @@ export default async function LiquidationPage() {
   // 마지막 1H 봉 시작 + 1h = 데이터 기준 시각
   const asOfSec = summaries.length > 0 ? Math.max(...summaries.map((x) => x.s.lastTime)) + 3600 : null;
 
+  const ld = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": "https://kr-stocks.com/liquidation",
+      url: "https://kr-stocks.com/liquidation",
+      name: "청산맵 — 삼성전자·SK하이닉스·NVIDIA 청산 지도 · 레버리지 ETF",
+      inLanguage: "ko-KR",
+      isPartOf: { "@id": "https://kr-stocks.com/#website" },
+      ...(asOfSec ? { dateModified: new Date(Math.min(asOfSec * 1000, data.fetched_at)).toISOString() } : {}),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "kr-stocks.com", item: "https://kr-stocks.com" },
+        { "@type": "ListItem", position: 2, name: "시장 신호", item: "https://kr-stocks.com/signals" },
+        { "@type": "ListItem", position: 3, name: "청산맵 · 체결강도", item: "https://kr-stocks.com/liquidation" },
+      ],
+    },
+  ];
+
   return (
     <>
+      {ld.map((d) => (
+        <script key={d["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />
+      ))}
       <Header fxRate={data.fx.krw_per_usdt} fxChange={data.fx.change_24h_pct} />
       <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-2 pb-12">
         <PageTitle eyebrow="주식러분들 꿀팁 · 바이낸스 선물 체결 실측" title="청산맵 · 체결강도" backHref="/">

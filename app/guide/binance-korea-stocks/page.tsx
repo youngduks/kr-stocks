@@ -3,16 +3,20 @@ import { Footer } from "@/components/Footer";
 import { fetchAllPrices } from "@/lib/fetchPrices";
 import Link from "next/link";
 import type { Metadata } from "next";
+import pageModified from "@/data/page_modified.json";
 
 export const revalidate = 3600;
 
 // 운영자 referral link (사용자 가격 부담 없음, 거래 수수료 일부가 사이트 운영비로)
 const BINANCE_REF = "https://www.binance.com/register?ref=KRSTOCKS";
 
+const URL = "https://kr-stocks.com/guide/binance-korea-stocks";
+const DESC =
+  "삼성전자·SK하이닉스·현대차 한국 주식을 바이낸스 USDT-M 선물(SAMSUNGUSDT·SKHYNIXUSDT·HYUNDAIUSDT)로 24시간 거래하는 단계별 안내(한국 계정 지역 제한 안내 포함).";
+
 export const metadata: Metadata = {
   title: "바이낸스에서 삼성·SK하이닉스·현대차 거래하는 법 — 24h 선물 가이드",
-  description:
-    "삼성전자·SK하이닉스·현대차 한국 주식을 바이낸스 USDT-M 선물(SAMSUNGUSDT·SKHYNIXUSDT·HYUNDAIUSDT)로 24시간 거래하는 단계별 안내. 가입 → USDT 확보 → 선물 이체 → 거래.",
+  description: DESC,
   keywords: [
     "바이낸스 삼성전자 선물",
     "바이낸스 한국주식",
@@ -30,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "바이낸스에서 삼성·SK하이닉스·현대차 거래하는 법",
     description: "한국 주식 3종을 바이낸스 USDT-M 선물로 24시간 거래하는 단계별 가이드",
-    url: "https://kr-stocks.com/guide/binance-korea-stocks",
+    url: URL,
     type: "article",
   },
   twitter: {
@@ -39,23 +43,53 @@ export const metadata: Metadata = {
     description: "한국 주식 3종 바이낸스 24h 선물 거래 가이드",
   },
   alternates: {
-    canonical: "https://kr-stocks.com/guide/binance-korea-stocks",
+    canonical: URL,
     languages: {
-      "ko-KR": "https://kr-stocks.com/guide/binance-korea-stocks",
+      "ko-KR": URL,
       "en-US": "https://kr-stocks.com/en/guide/binance-korea-stocks",
-      "x-default": "https://kr-stocks.com/guide/binance-korea-stocks",
+      "x-default": URL,
     },
   },
 };
+
+const LD = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "바이낸스에서 삼성·SK하이닉스·현대차 거래하는 법",
+    description: DESC,
+    inLanguage: "ko-KR",
+    datePublished: "2026-06-02",
+    // 본문 소스 마지막 수정일(사이트맵 lastmod 와 같은 근거) — 날짜를 손으로 고정하지 않음
+    dateModified: (pageModified.routes as Record<string, string>)["/guide/binance-korea-stocks"] ?? "2026-06-02",
+    mainEntityOfPage: URL,
+    url: URL,
+    isPartOf: { "@id": "https://kr-stocks.com/#website" },
+    publisher: { "@id": "https://kr-stocks.com/#organization" },
+    author: { "@id": "https://kr-stocks.com/#organization" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "kr-stocks.com", item: "https://kr-stocks.com" },
+      { "@type": "ListItem", position: 2, name: "가이드", item: "https://kr-stocks.com/guide" },
+      { "@type": "ListItem", position: 3, name: "바이낸스에서 삼성·SK하이닉스·현대차 거래하는 법", item: URL },
+    ],
+  },
+];
 
 export default async function BinanceKoreaStocksGuide() {
   const data = await fetchAllPrices();
 
   return (
     <>
+      {LD.map((d) => (
+        <script key={d["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />
+      ))}
       <Header fxRate={data.fx.krw_per_usdt} fxChange={data.fx.change_24h_pct} />
       <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-4 pb-12">
-        <Link href="/" prefetch={false} aria-label="홈으로" className="ds-iconbtn hover:bg-bg-hover transition">
+        <Link href="/guide" prefetch={false} aria-label="가이드 목록으로" className="ds-iconbtn hover:bg-bg-hover transition">
           <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </Link>
 
@@ -193,8 +227,8 @@ export default async function BinanceKoreaStocksGuide() {
                   </tr>
                   <tr className="border-b border-line/50">
                     <td className="py-2 text-text-dim">비상장 빅테크</td>
-                    <td className="py-2 text-text-dim">없음</td>
-                    <td className="py-2 text-accent-green">OpenAI·SpaceX·Anthropic</td>
+                    <td className="py-2 text-accent-green">OpenAI (OPENAIUSDT)</td>
+                    <td className="py-2 text-text-muted">상장된 SpaceX·Anthropic은 미국 주식 선물</td>
                   </tr>
                   <tr>
                     <td className="py-2 text-text-dim">유동성</td>
@@ -243,6 +277,12 @@ export default async function BinanceKoreaStocksGuide() {
               </Link>
               <Link href="/korea/hyundai" className="text-accent-blue hover:underline font-semibold text-sm">
                 → 현대차 24h 가격
+              </Link>
+              <Link href="/research/binance-samsung-overnight-open" className="text-accent-blue hover:underline font-semibold text-sm">
+                → 리서치: 바이낸스 삼성전자 야간선물 107거래일 시가 검증
+              </Link>
+              <Link href="/guide/korean-overnight-prices" className="text-accent-blue hover:underline font-semibold text-sm">
+                → 삼성전자 야간 가격 확인하는 법 가이드
               </Link>
             </div>
             <p className="text-sm text-text-muted leading-relaxed mt-4">

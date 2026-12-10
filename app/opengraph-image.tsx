@@ -91,7 +91,7 @@ export default async function OGImage() {
         >
           <span>kr-stocks.com</span>
           <span style={{ color: "#374151" }}>·</span>
-          <span>Hyperliquid HIP-3 + Upbit 연동</span>
+          <span>Binance · Hyperliquid + Upbit 연동</span>
         </div>
       </div>
     ),

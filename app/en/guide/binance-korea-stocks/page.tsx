@@ -1,17 +1,21 @@
 import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 import { fetchAllPrices } from "@/lib/fetchPrices";
 import Link from "next/link";
 import type { Metadata } from "next";
+import pageModified from "@/data/page_modified.json";
 
 export const revalidate = 3600;
 
 // Operator referral link (no extra cost to user, trade-fee rebate funds site operations)
 const BINANCE_REF = "https://www.binance.com/register?ref=KRSTOCKS";
+const URL = "https://kr-stocks.com/en/guide/binance-korea-stocks";
+const DESC =
+  "Step-by-step guide to trade Samsung, SK Hynix and Hyundai Korean stocks as Binance USDT-M perps (SAMSUNGUSDT · SKHYNIXUSDT · HYUNDAIUSDT), 24/7 (with Korean-account restriction notice).";
 
 export const metadata: Metadata = {
   title: "How to Trade Samsung · SK Hynix · Hyundai on Binance — 24h Futures Guide",
-  description:
-    "Step-by-step guide to trade Samsung, SK Hynix and Hyundai Korean stocks as Binance USDT-M perps (SAMSUNGUSDT · SKHYNIXUSDT · HYUNDAIUSDT), 24/7. Sign up → get USDT → transfer to futures → trade.",
+  description: DESC,
   keywords: [
     "Binance Samsung futures",
     "Binance Korean stocks",
@@ -27,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "How to Trade Samsung · SK Hynix · Hyundai on Binance",
     description: "Trade 3 Korean stocks as Binance USDT-M perps 24/7 — step-by-step.",
-    url: "https://kr-stocks.com/en/guide/binance-korea-stocks",
+    url: URL,
     type: "article",
   },
   twitter: {
@@ -36,20 +40,49 @@ export const metadata: Metadata = {
     description: "3 Korean stocks as Binance 24h perps — onramp guide.",
   },
   alternates: {
-    canonical: "https://kr-stocks.com/en/guide/binance-korea-stocks",
+    canonical: URL,
     languages: {
       "ko-KR": "https://kr-stocks.com/guide/binance-korea-stocks",
-      "en-US": "https://kr-stocks.com/en/guide/binance-korea-stocks",
+      "en-US": URL,
       "x-default": "https://kr-stocks.com/guide/binance-korea-stocks",
     },
   },
 };
+
+const LD = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "How to Trade Samsung · SK Hynix · Hyundai on Binance",
+    description: DESC,
+    inLanguage: "en-US",
+    datePublished: "2026-06-02",
+    // 본문 소스 마지막 수정일(사이트맵 lastmod 와 같은 근거) — 날짜를 손으로 고정하지 않음
+    dateModified: (pageModified.routes as Record<string, string>)["/en/guide/binance-korea-stocks"] ?? "2026-06-02",
+    mainEntityOfPage: URL,
+    url: URL,
+    isPartOf: { "@id": "https://kr-stocks.com/#website" },
+    publisher: { "@id": "https://kr-stocks.com/#organization" },
+    author: { "@id": "https://kr-stocks.com/#organization" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "kr-stocks.com", item: "https://kr-stocks.com/en" },
+      { "@type": "ListItem", position: 2, name: "How to Trade Samsung · SK Hynix · Hyundai on Binance", item: URL },
+    ],
+  },
+];
 
 export default async function BinanceKoreaStocksGuideEN() {
   const data = await fetchAllPrices();
 
   return (
     <>
+      {LD.map((d) => (
+        <script key={d["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />
+      ))}
       <Header fxRate={data.fx.krw_per_usdt} fxChange={data.fx.change_24h_pct} />
       <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-4 pb-12">
         <Link href={"/en" as any} prefetch={false} aria-label="Home" className="ds-iconbtn hover:bg-bg-hover transition">
@@ -192,8 +225,8 @@ export default async function BinanceKoreaStocksGuideEN() {
                   </tr>
                   <tr className="border-b border-line/50">
                     <td className="py-2 text-text-dim">Private big tech</td>
-                    <td className="py-2 text-text-dim">None</td>
-                    <td className="py-2 text-accent-green">OpenAI · SpaceX · Anthropic</td>
+                    <td className="py-2 text-accent-green">OpenAI (OPENAIUSDT)</td>
+                    <td className="py-2 text-text-muted">SpaceX · Anthropic (now US-listed)</td>
                   </tr>
                   <tr>
                     <td className="py-2 text-text-dim">Liquidity</td>
@@ -254,22 +287,14 @@ export default async function BinanceKoreaStocksGuideEN() {
             </p>
           </section>
         </article>
+        <p className="mt-6 ds-meta">
+          <Link href={"/guide/binance-korea-stocks" as any} hrefLang="ko" className="text-accent-blue hover:underline">
+            한국어 버전 보기
+          </Link>
+        </p>
       </main>
 
-      <footer className="border-t border-line mt-12">
-        <div className="max-w-3xl mx-auto px-4 sm:px-5 py-8 text-xs text-text-dim leading-6">
-          <p>© 2026 KR Stocks. Not investment advice.</p>
-          <p className="mt-1">
-            <Link href={"/guide/binance-korea-stocks" as any} className="text-accent-blue hover:underline">
-              한국어 버전
-            </Link>
-            {" · "}
-            <a href="mailto:contact@kr-stocks.com" className="text-accent-blue hover:underline">
-              contact@kr-stocks.com
-            </a>
-          </p>
-        </div>
-      </footer>
+      <Footer locale="en" />
     </>
   );
 }

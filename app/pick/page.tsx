@@ -6,7 +6,7 @@ import { getStayPriceViews, type StayPriceView } from "@/lib/stayPrices";
 import { StayMiniCard, StayRow, intro } from "./StayCard";
 import { StaySearch } from "./StaySearch";
 import { stayCountry } from "@/lib/stayCategory";
-import { CHANNELS, DISCLOSURE, ORG_ID, PICK_URL, SITE_NAME, dateKo, isDate, jsonLdHtml, pickOrgNode, regionName } from "@/lib/pick";
+import { CHANNELS, DISCLOSURE, ORG_ID, PICK_URL, SITE_NAME, canonicalNo, dateKo, isDate, jsonLdHtml, pickOrgNode, regionName, stayUrl } from "@/lib/pick";
 import { PICK_TOPICS, topicPath } from "@/lib/pickTopics";
 import { DisclosureNote } from "./PickParts";
 
@@ -104,7 +104,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * 구조화 데이터 — 한 블록 @graph: 줍줍파파 Organization(sameAs 인스타·유튜브·블로그) ← author·publisher ← CollectionPage → ItemList.
  * 숙소 항목은 화면의 "📚 숙소 리스트"(번호 오름차순 전체)와 같은 순서·같은 문구만:
- * name = 카드 숙소 이름, description = 카드 소개(intro), address = 카드 지역 줄의 region(+나라 코드), image = 썸네일, url = 카드 앵커(#stay-N).
+ * name = 카드 숙소 이름, description = 카드 소개(intro), address = 카드 지역 줄의 region(+나라 코드), image = 썸네일, url = 개별 숙소 canonical 페이지(/pick/stay/N).
  * 가격(Offer·priceRange)·별점·Review는 넣지 않음 — 조회일 가격이 현재가로 읽히고, 별점 근거가 없음. 제휴 링크도 넣지 않음.
  * 주식 브랜드(홈의 #website·#organization) 참조는 두지 않음 — /pick 발행 주체는 줍줍파파.
  */
@@ -149,7 +149,7 @@ function pickJsonLd(stays: Stay[], st: PickStats, title: string, description: st
               }
             : {}),
           ...(s.thumb ? { image: s.thumb } : {}),
-          url: `${PICK_URL}#stay-${s.no}`,
+          url: stayUrl(canonicalNo(s, stays)),
         },
       };
     }),

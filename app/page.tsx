@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { fetchAllPrices } from "@/lib/fetchPrices";
 import { Header } from "@/components/Header";
@@ -17,6 +18,17 @@ import { TomorrowStatusCard, SIGNAL_METHOD_A } from "@/components/signals/Signal
 import { KoreaStocksCard, groupRest } from "@/components/markets/MarketLists";
 
 export const revalidate = 120; // ISR 캐시 30s → 120s (Free tier 최적화, 5/25)
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://kr-stocks.com",
+    languages: {
+      "ko-KR": "https://kr-stocks.com",
+      "en-US": "https://kr-stocks.com/en",
+      "x-default": "https://kr-stocks.com",
+    },
+  },
+};
 
 // ── 2026-11-16 정보 구조 재정비 ──
 // 홈 = "지금 상태 요약 + 카테고리 입구". 예전에 홈에 쌓여 있던 섹션은 지우지 않고 카테고리 허브로 옮김:

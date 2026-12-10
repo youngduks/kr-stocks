@@ -154,8 +154,34 @@ export default async function NewsPage() {
     );
   };
 
+  const ld = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": `${NEWS_URL}#page`,
+      url: NEWS_URL,
+      name: NEWS_TITLE,
+      description: NEWS_DESC,
+      inLanguage: "ko-KR",
+      isPartOf: { "@id": "https://kr-stocks.com/#website" },
+      ...(latestUpdate ? { dateModified: latestUpdate } : {}),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "kr-stocks.com", item: "https://kr-stocks.com" },
+        { "@type": "ListItem", position: 2, name: "분석", item: "https://kr-stocks.com/analysis" },
+        { "@type": "ListItem", position: 3, name: "뉴스룸", item: NEWS_URL },
+      ],
+    },
+  ];
+
   return (
     <>
+      {ld.map((d) => (
+        <script key={d["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />
+      ))}
       <Header fxRate={prices.fx.krw_per_usdt} fxChange={prices.fx.change_24h_pct} />
       <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-4 pb-12">
         <PageTitle eyebrow="국제정세 · 삼성전자 · SK하이닉스 · 현대차" title="뉴스룸" backHref="/">

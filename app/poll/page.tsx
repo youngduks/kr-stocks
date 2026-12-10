@@ -14,7 +14,7 @@ import { MoreDetails } from "@/components/ui/MoreDetails";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "인간지표 — 개미 투표 vs 실제 결과 | kr-stocks.com",
+  title: "인간지표 — 개미 투표 vs 실제 결과",
   description:
     "개미들의 내일 상승/하락 집단예측과 실제 시장 결과를 비교. 군중은 시장을 맞힐까? 지난 투표 적중률과 결과를 확인하세요.",
   alternates: { canonical: "https://kr-stocks.com/poll" },
@@ -25,6 +25,27 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
+
+const POLL_LD = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://kr-stocks.com/poll",
+    url: "https://kr-stocks.com/poll",
+    name: "인간지표 — 개미 투표 vs 실제 결과",
+    inLanguage: "ko-KR",
+    isPartOf: { "@id": "https://kr-stocks.com/#website" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "kr-stocks.com", item: "https://kr-stocks.com" },
+      { "@type": "ListItem", position: 2, name: "시장 신호", item: "https://kr-stocks.com/signals" },
+      { "@type": "ListItem", position: 3, name: "인간지표", item: "https://kr-stocks.com/poll" },
+    ],
+  },
+];
 
 function outcomeLabel(o: EnrichedPollHistory["outcome"]): string {
   return o === "up" ? "상승" : o === "down" ? "하락" : "보합";
@@ -96,6 +117,9 @@ export default async function PollPage() {
 
   return (
     <>
+      {POLL_LD.map((d) => (
+        <script key={d["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />
+      ))}
       <Header fxRate={prices.fx.krw_per_usdt} fxChange={prices.fx.change_24h_pct} />
 
       <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-2 pb-12">

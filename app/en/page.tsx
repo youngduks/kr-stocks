@@ -10,13 +10,13 @@ import { fetchSemiSignal } from "@/lib/semiSignal";
 import Link from "next/link";
 import type { Metadata } from "next";
 
-export const revalidate = 30;
-export const dynamic = "force-dynamic";
+// ISR(120초) — 한국어 홈과 동일. force-dynamic 을 쓰면 루트 loading.tsx 폴백이 먼저 스트리밍될 수 있어 제거(2026-12-07).
+export const revalidate = 120;
 
 export const metadata: Metadata = {
   title: "24h Global Asset Prices — Korean stocks, Private Big Tech, US",
   description:
-    "Live 24-hour prices for Korean stocks, US stocks, newly listed SpaceX · Anthropic, and unlisted private big tech (OpenAI). Hyperliquid HIP-3 perp + Upbit KRW/USDT FX feed.",
+    "Live 24-hour prices for Korean stocks, US stocks, newly listed SpaceX · Anthropic, and unlisted private big tech (OpenAI). Binance & Hyperliquid perps + Upbit KRW/USDT FX feed.",
   keywords: [
     "Hyperliquid Korea",
     "OpenAI stock price",
@@ -43,11 +43,21 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://kr-stocks.com/en",
     languages: {
-      "ko-KR": "https://kr-stocks.com/",
+      "ko-KR": "https://kr-stocks.com",
       "en-US": "https://kr-stocks.com/en",
-      "x-default": "https://kr-stocks.com/",
+      "x-default": "https://kr-stocks.com",
     },
   },
+};
+
+const EN_HOME_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://kr-stocks.com/en",
+  url: "https://kr-stocks.com/en",
+  name: "24h Global Asset Prices — Korean stocks, Private Big Tech, US",
+  inLanguage: "en-US",
+  isPartOf: { "@id": "https://kr-stocks.com/#website" },
 };
 
 export default async function HomeEN() {
@@ -67,6 +77,7 @@ export default async function HomeEN() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(EN_HOME_LD) }} />
       <Header fxRate={data.fx.krw_per_usdt} fxChange={data.fx.change_24h_pct} />
 
       <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-2 pb-12">

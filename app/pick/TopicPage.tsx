@@ -9,7 +9,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getStays, type Stay } from "@/lib/stays";
-import { topicBySlug, topicUrl, type PickTopic } from "@/lib/pickTopics";
+import { PICK_TOPICS, topicBySlug, topicPath, topicUrl, type PickTopic } from "@/lib/pickTopics";
 import { ORG_ID, PICK_URL, SITE_NAME, OG_IMAGE, dateKo, jsonLdHtml, pickOrgNode, regionName, stayPath, stayUrl } from "@/lib/pick";
 import { CuratorLine, DisclosureNote, PickFooter } from "./PickParts";
 
@@ -192,7 +192,22 @@ export async function TopicPage({ slug }: { slug: string }) {
         </dl>
       </section>
 
-      <p className="mt-8">
+      <section className="mt-8" aria-labelledby="topic-others">
+        <h2 id="topic-others" className="ds-h2">
+          다른 질문으로 찾기
+        </h2>
+        <ul className="mt-2 space-y-1.5 text-[14px]">
+          {PICK_TOPICS.filter((other) => other.slug !== t.slug).map((other) => (
+            <li key={other.slug}>
+              <Link href={topicPath(other.slug)} prefetch={false} className="underline font-semibold">
+                {other.h1}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <p className="mt-6">
         <Link href="/pick" prefetch={false} className="underline font-semibold">
           ← 아이랑 숙소 PICK 전체 목록
         </Link>

@@ -35,6 +35,27 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESC },
 };
 
+const LD = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${URL}#page`,
+    url: URL,
+    name: TITLE,
+    description: DESC,
+    inLanguage: "ko-KR",
+    isPartOf: { "@id": "https://kr-stocks.com/#website" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "kr-stocks.com", item: "https://kr-stocks.com" },
+      { "@type": "ListItem", position: 2, name: "시장 신호", item: URL },
+    ],
+  },
+];
+
 export default async function SignalsPage() {
   const [data, semiSignal, people, history, signalLog, sudden] = await Promise.all([
     fetchAllPrices(),
@@ -48,6 +69,9 @@ export default async function SignalsPage() {
 
   return (
     <>
+      {LD.map((d) => (
+        <script key={d["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />
+      ))}
       <Header fxRate={data.fx.krw_per_usdt} fxChange={data.fx.change_24h_pct} asOf={data.fetched_at} />
 
       <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-2 pb-12">
@@ -84,6 +108,11 @@ export default async function SignalsPage() {
             title="인간지표"
             note={poll.hitRate !== null ? `군중 적중 ${poll.correctCount}/${poll.resolvedCount}` : undefined}
             desc="내일 오를까 내릴까 — 개미 투표와 실제 결과 비교"
+          />
+          <LinkRow
+            href="/smart-money"
+            title="고수 지갑 vs 손실 지갑"
+            desc="하이퍼리퀴드 누적 수익·손실 지갑의 코인별 롱·숏 비율 비교"
           />
           <LinkRow href="/korea/kospi-night" title="코스피 야간 (EWY)" desc="코스피 야간선물 대신 보는 한국 ETF 24시간 시세" />
           <LinkRow href="/global/vix" title="VIX 공포지수" desc="미국 증시 변동성 지수 24시간 시세" />

@@ -5,6 +5,7 @@ import type { Stay } from "@/lib/stays";
 import { getStaysWithLocal } from "@/lib/staysServer";
 import { getStayPriceViews } from "@/lib/stayPrices";
 import { regionCategory } from "@/lib/stayCategory";
+import { PICK_TOPICS, topicPath } from "@/lib/pickTopics";
 import {
   ORG_ID,
   PICK_URL,
@@ -205,6 +206,7 @@ export default async function StayPage({ params }: Props) {
   const price = prices[stay.no];
   const twins = sameStayOthers(stay, stays);
   const near = nearby(stay, stays);
+  const matchedTopics = PICK_TOPICS.filter((t) => t.rows.some((r) => r.no === stay.no));
   const title = titleOf(stay);
   const description = descOf(stay);
   const line = regionLine(stay);
@@ -308,6 +310,20 @@ export default async function StayPage({ params }: Props) {
         {price ? <PriceLine price={price} /> : !stay.priceCheck && <p className="ds-meta mt-2">아직 조회일 가격 기록이 없어요.</p>}
         <StayBookingLinks stay={stay} />
       </Section>
+
+      {matchedTopics.length > 0 && (
+        <Section title="이 숙소가 포함된 비교 가이드">
+          <ul className="mt-2 space-y-1.5 text-[14px]">
+            {matchedTopics.map((t) => (
+              <li key={t.slug}>
+                <Link href={topicPath(t.slug)} prefetch={false} className="underline font-semibold">
+                  {t.h1}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       {near.length > 0 && (
         <Section title="같은 지역 다른 숙소">

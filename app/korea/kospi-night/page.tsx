@@ -152,12 +152,24 @@ export default async function KospiNightPage() {
         ? "24시간 전 가격 대비"
         : null;
 
+  const webPageLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": URL,
+    url: URL,
+    name: TITLE,
+    description: DESC,
+    inLanguage: "ko-KR",
+    isPartOf: { "@id": "https://kr-stocks.com/#website" },
+    ...(Number.isFinite(ewy.fetchedAt) ? { dateModified: new Date(ewy.fetchedAt).toISOString() } : {}),
+  };
   const breadcrumbLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "kr-stocks.com", item: "https://kr-stocks.com" },
-      { "@type": "ListItem", position: 2, name: "코스피 야간선물", item: URL },
+      { "@type": "ListItem", position: 2, name: "시세", item: "https://kr-stocks.com/markets" },
+      { "@type": "ListItem", position: 3, name: "코스피 야간선물", item: URL },
     ],
   };
   const faqLd = {
@@ -172,6 +184,7 @@ export default async function KospiNightPage() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <Header fxRate={fx.krw_per_usdt} fxChange={fx.change_24h_pct} />
@@ -331,6 +344,9 @@ export default async function KospiNightPage() {
             </Link>
             <Link href="/korea/hynix" prefetch={false} className="block font-semibold text-accent-blue hover:underline">
               → SK하이닉스 24시간 시세 (야간·주말)
+            </Link>
+            <Link href="/korea/hyundai" prefetch={false} className="block font-semibold text-accent-blue hover:underline">
+              → 현대차 24시간 시세 (야간·주말)
             </Link>
             <Link href="/korea/koru" prefetch={false} className="block font-semibold text-accent-blue hover:underline">
               → KORU(코루) 한국 3배 레버리지 ETF 24시간 시세

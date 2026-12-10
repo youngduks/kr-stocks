@@ -59,7 +59,7 @@ export function DealCard({ d }: { d: DealView }) {
   const buyHref = d.affiliate_url
     ? `/shopping/go?url=${encodeURIComponent(d.affiliate_url)}&source=kr-stocks`
     : d.link;
-  const rel = d.affiliate_url ? "noopener sponsored" : "noopener";
+  const rel = d.affiliate_url ? "noopener sponsored nofollow" : "noopener";
   const pct = d.lowest60 ? d.avgDropPct : d.discount_pct;
   // 원문(커뮤니티 게시글) — 폴센트 행은 원문이 없음(link=제휴링크)
   const showOrig = !!d.affiliate_url && !d.lowest60 && !!d.link && d.link !== d.affiliate_url;

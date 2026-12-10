@@ -249,8 +249,34 @@ export default async function SmartMoneyPage() {
     return st === "split-smart-short" || st === "split-smart-long";
   });
 
+  const ld = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": URL,
+      url: URL,
+      name: TITLE,
+      description: DESC,
+      inLanguage: "ko-KR",
+      isPartOf: { "@id": "https://kr-stocks.com/#website" },
+      ...(data?.updatedAt ? { dateModified: data.updatedAt } : {}),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "kr-stocks.com", item: "https://kr-stocks.com" },
+        { "@type": "ListItem", position: 2, name: "시장 신호", item: "https://kr-stocks.com/signals" },
+        { "@type": "ListItem", position: 3, name: "고수 지갑 vs 손실 지갑", item: URL },
+      ],
+    },
+  ];
+
   return (
     <>
+      {ld.map((d) => (
+        <script key={d["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />
+      ))}
       <Header fxRate={prices.fx.krw_per_usdt} fxChange={prices.fx.change_24h_pct} />
       <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-2 pb-12">
         <PageTitle eyebrow="하이퍼리퀴드 공개 데이터 · 자체 집계" title="고수 지갑 vs 손실 지갑" backHref="/signals" backLabel="신호로">

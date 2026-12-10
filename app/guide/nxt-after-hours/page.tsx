@@ -6,14 +6,19 @@ import { Footer } from "@/components/Footer";
 import { fetchAllPrices } from "@/lib/fetchPrices";
 import Link from "next/link";
 import type { Metadata } from "next";
+import pageModified from "@/data/page_modified.json";
 
 export const revalidate = 3600;
 
+const URL = "https://kr-stocks.com/guide/nxt-after-hours";
+const TITLE = "NXT 시간외 거래 완전 가이드 — 프리장·애프터장 시간 + 활용법";
+const DESC =
+  "NXT(Next Trade) 한국 대체거래소 시간외 거래 — 프리장 (08:00~08:50) + 애프터장 (15:30~20:00). " +
+  "KRX 정규장과 차이 + 투자자가 활용하는 법.";
+
 export const metadata: Metadata = {
-  title: "NXT 시간외 거래 완전 가이드 — 프리장·애프터장 시간 + 활용법",
-  description:
-    "NXT(Next Trade) 한국 대체거래소 시간외 거래 — 프리장 (08:00~08:50) + 애프터장 (15:30~20:00). " +
-    "KRX 정규장과 차이 + retail 투자자가 활용하는 법.",
+  title: TITLE,
+  description: DESC,
   keywords: [
     "NXT 시간외",
     "NXT 거래소",
@@ -29,23 +34,53 @@ export const metadata: Metadata = {
     title: "NXT 시간외 거래 완전 가이드 — kr-stocks.com",
     description:
       "프리장 08:00~08:50 + 애프터장 15:30~20:00 NXT 거래소 시간외 거래 가이드.",
-    url: "https://kr-stocks.com/guide/nxt-after-hours",
+    url: URL,
     type: "article",
   },
   alternates: {
-    canonical: "https://kr-stocks.com/guide/nxt-after-hours",
+    canonical: URL,
   },
 };
+
+const LD = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "NXT 시간외 거래 완전 가이드",
+    description: DESC,
+    inLanguage: "ko-KR",
+    datePublished: "2026-05-14",
+    // 본문 소스 마지막 수정일(사이트맵 lastmod 와 같은 근거) — 날짜를 손으로 고정하지 않음
+    dateModified: (pageModified.routes as Record<string, string>)["/guide/nxt-after-hours"] ?? "2026-05-14",
+    mainEntityOfPage: URL,
+    url: URL,
+    isPartOf: { "@id": "https://kr-stocks.com/#website" },
+    publisher: { "@id": "https://kr-stocks.com/#organization" },
+    author: { "@id": "https://kr-stocks.com/#organization" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "kr-stocks.com", item: "https://kr-stocks.com" },
+      { "@type": "ListItem", position: 2, name: "가이드", item: "https://kr-stocks.com/guide" },
+      { "@type": "ListItem", position: 3, name: "NXT 시간외 거래 완전 가이드", item: URL },
+    ],
+  },
+];
 
 export default async function GuideNxtAfterHours() {
   const data = await fetchAllPrices();
 
   return (
     <>
+      {LD.map((d) => (
+        <script key={d["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />
+      ))}
       <Header fxRate={data.fx.krw_per_usdt} fxChange={data.fx.change_24h_pct} />
 
       <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-4 pb-12">
-        <Link href="/" prefetch={false} aria-label="홈으로" className="ds-iconbtn hover:bg-bg-hover transition">
+        <Link href="/guide" prefetch={false} aria-label="가이드 목록으로" className="ds-iconbtn hover:bg-bg-hover transition">
           <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </Link>
 
@@ -189,7 +224,7 @@ export default async function GuideNxtAfterHours() {
           <section className="ds-card">
             <h2 className="text-lg font-bold mb-3">🔍 kr-stocks.com 에서 NXT 가격 보기</h2>
             <p className="text-sm text-text-muted leading-relaxed mb-3">
-              본 사이트는 KRX 정규장 + <strong className="text-text">NXT 시간외</strong> + Hyperliquid 야간 가격을 자동
+              본 사이트는 KRX 정규장 + <strong className="text-text">NXT 시간외</strong> + 바이낸스 24시간 선물(야간·주말) 가격을 자동
               전환해서 보여줍니다. NXT 운영 시간 (08:00~08:50, 15:30~20:00) 에 한국주식 페이지 들어가면 자동으로
               NXT phase 가격이 메인으로 노출.
             </p>
@@ -226,7 +261,29 @@ export default async function GuideNxtAfterHours() {
                   → 삼성전자 야간 가격 확인하는 법
                 </div>
                 <div className="text-xs text-text-dim mt-0.5">
-                  정규장 + NXT + Hyperliquid 24시간 추적 완전 가이드
+                  정규장 + NXT + 바이낸스 선물 24시간 추적 완전 가이드
+                </div>
+              </Link>
+              <Link
+                href="/guide/kospi-night-futures-hours"
+                className="block p-3 rounded-xl bg-accent-purple/5 hover:bg-accent-purple/10 border border-accent-purple/20 transition"
+              >
+                <div className="text-sm font-semibold text-accent-purple">
+                  → 코스피200 야간선물 거래시간
+                </div>
+                <div className="text-xs text-text-dim mt-0.5">
+                  정규·야간 파생상품시장 거래시간 정리
+                </div>
+              </Link>
+              <Link
+                href="/korea/kospi-night"
+                className="block p-3 rounded-xl bg-accent-purple/5 hover:bg-accent-purple/10 border border-accent-purple/20 transition"
+              >
+                <div className="text-sm font-semibold text-accent-purple">
+                  → 코스피 야간선물 대신 보는 한국 ETF(EWY) 24시간 시세
+                </div>
+                <div className="text-xs text-text-dim mt-0.5">
+                  밤사이 한국 시장 분위기를 가늠하는 24시간 대용 지표
                 </div>
               </Link>
               <Link

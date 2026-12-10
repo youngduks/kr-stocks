@@ -129,10 +129,22 @@ export default async function KoruPage() {
   const ld = [
     {
       "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": URL,
+      url: URL,
+      name: TITLE,
+      description: DESC,
+      inLanguage: "ko-KR",
+      isPartOf: { "@id": "https://kr-stocks.com/#website" },
+      ...(Number.isFinite(koru.fetchedAt) ? { dateModified: new Date(koru.fetchedAt).toISOString() } : {}),
+    },
+    {
+      "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "kr-stocks.com", item: "https://kr-stocks.com" },
-        { "@type": "ListItem", position: 2, name: "KORU(코루)", item: URL },
+        { "@type": "ListItem", position: 2, name: "시세", item: "https://kr-stocks.com/markets" },
+        { "@type": "ListItem", position: 3, name: "KORU(코루)", item: URL },
       ],
     },
     {

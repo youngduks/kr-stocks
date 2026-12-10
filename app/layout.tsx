@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     siteName: "KR Stocks",
     title: "KR Stocks · 24시간 글로벌 자산 시세",
     description:
-      "한국·미국(SpaceX/Anthropic)·비상장(OpenAI) 39종목 24시간 실시간. 야간·주말 끊김 없이 추적.",
+      "한국·미국(SpaceX·Anthropic)·비상장(OpenAI)·글로벌 지수 63종목 24시간 실시간. 야간·주말 끊김 없이 추적.",
     url: "https://kr-stocks.com",
     locale: "ko_KR",
   },
@@ -46,16 +46,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "KR Stocks · 24시간 글로벌 자산 시세",
     description:
-      "한국·미국·비상장 39종목 24시간 실시간. 야간·주말도 끊김 없이.",
+      "한국·미국·비상장·글로벌 지수 63종목 24시간 실시간. 야간·주말도 끊김 없이.",
   },
-  alternates: {
-    canonical: "https://kr-stocks.com",
-    languages: {
-      "ko-KR": "https://kr-stocks.com",
-      "en-US": "https://kr-stocks.com/en",
-      "x-default": "https://kr-stocks.com",
-    },
-  },
+  // ⚠ alternates(canonical·hreflang)는 루트 layout 이 아닌 홈 app/page.tsx 에만 둠 —
+  //   하위 페이지가 alternates 를 빠뜨렸을 때 홈 canonical·hreflang 을 잘못 상속받는 문제 방지(2026-12-07).
   robots: {
     index: true,
     follow: true,

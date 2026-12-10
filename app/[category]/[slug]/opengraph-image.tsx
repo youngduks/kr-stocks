@@ -73,7 +73,7 @@ export default async function OGImage({ params }: Props) {
           minimumFractionDigits: 2,
           maximumFractionDigits: 2,
         });
-      } else if (meta.category === "korea") {
+      } else if (meta.category === "korea" && !meta.is_adr) {
         const krw = m.main_display_krw ?? m.per_share_krw ?? m.krw_price;
         priceText = `₩${Math.round(krw).toLocaleString("ko-KR")}`;
         // closed phase 시 달러 sub (5/13 형님 정책)
@@ -311,7 +311,15 @@ export default async function OGImage({ params }: Props) {
         >
           <span style={{ color: "#3182F6", fontWeight: 700 }}>kr-stocks.com</span>
           <span style={{ color: "#374151" }}>·</span>
-          <span>정규장 + NXT + Hyperliquid 24h 통합</span>
+          <span>
+            {meta.source === "adr"
+              ? "나스닥 ADR · 국내 KRX 프리미엄"
+              : meta.category === "korea"
+                ? "정규장 + NXT + 바이낸스 24h 통합"
+                : meta.source === "binance"
+                  ? "정규장 + 바이낸스 24h 통합"
+                  : "정규장 + Hyperliquid 24h 통합"}
+          </span>
         </div>
       </div>
     ),

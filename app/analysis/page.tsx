@@ -26,12 +26,36 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESC },
 };
 
+const LD = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${URL}#page`,
+    url: URL,
+    name: TITLE,
+    description: DESC,
+    inLanguage: "ko-KR",
+    isPartOf: { "@id": "https://kr-stocks.com/#website" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "kr-stocks.com", item: "https://kr-stocks.com" },
+      { "@type": "ListItem", position: 2, name: "분석", item: URL },
+    ],
+  },
+];
+
 export default async function AnalysisPage() {
   const data = await fetchAllPrices();
   const consensusCount = getAllConsensus().length;
 
   return (
     <>
+      {LD.map((d) => (
+        <script key={d["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />
+      ))}
       <Header fxRate={data.fx.krw_per_usdt} fxChange={data.fx.change_24h_pct} asOf={data.fetched_at} />
 
       <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-2 pb-12">

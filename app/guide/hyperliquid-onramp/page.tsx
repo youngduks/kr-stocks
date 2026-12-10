@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { fetchAllPrices } from "@/lib/fetchPrices";
 import Link from "next/link";
 import type { Metadata } from "next";
+import pageModified from "@/data/page_modified.json";
 
 export const revalidate = 3600;
 
@@ -10,10 +11,13 @@ export const revalidate = 3600;
 const BINANCE_REF = "https://www.binance.com/register?ref=KRSTOCKS";
 const BYBIT_REF = "https://www.bybit.com/invite?ref=OKWEGE";
 
+const URL = "https://kr-stocks.com/guide/hyperliquid-onramp";
+const DESC =
+  "OpenAI 비상장 빅테크, SpaceX · Anthropic 상장 주식과 한국 주식 야간시세를 한국에서 직접 거래하는 단계별 안내. Binance USDT 충전 → Hyperliquid Bridge → HIP-3 perp 거래.";
+
 export const metadata: Metadata = {
   title: "한국에서 Hyperliquid 거래하는 법 — 비상장 빅테크 24h 가이드",
-  description:
-    "OpenAI 비상장 빅테크, SpaceX · Anthropic 상장 주식과 한국 주식 야간시세를 한국에서 직접 거래하는 단계별 안내. Binance USDT 충전 → Hyperliquid Bridge → HIP-3 perp 거래.",
+  description: DESC,
   keywords: [
     "Hyperliquid 한국",
     "Hyperliquid 가입",
@@ -32,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "한국에서 Hyperliquid 거래하는 법",
     description: "OpenAI 비상장 · SpaceX · Anthropic 상장 주식 24h 거래 단계별 가이드",
-    url: "https://kr-stocks.com/guide/hyperliquid-onramp",
+    url: URL,
     type: "article",
   },
   twitter: {
@@ -41,23 +45,53 @@ export const metadata: Metadata = {
     description: "비상장 빅테크 24h 거래 가이드",
   },
   alternates: {
-    canonical: "https://kr-stocks.com/guide/hyperliquid-onramp",
+    canonical: URL,
     languages: {
-      "ko-KR": "https://kr-stocks.com/guide/hyperliquid-onramp",
+      "ko-KR": URL,
       "en-US": "https://kr-stocks.com/en/guide/hyperliquid-onramp",
-      "x-default": "https://kr-stocks.com/guide/hyperliquid-onramp",
+      "x-default": URL,
     },
   },
 };
+
+const LD = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "한국에서 Hyperliquid 거래하는 법",
+    description: DESC,
+    inLanguage: "ko-KR",
+    datePublished: "2026-05-14",
+    // 본문 소스 마지막 수정일(사이트맵 lastmod 와 같은 근거) — 날짜를 손으로 고정하지 않음
+    dateModified: (pageModified.routes as Record<string, string>)["/guide/hyperliquid-onramp"] ?? "2026-05-14",
+    mainEntityOfPage: URL,
+    url: URL,
+    isPartOf: { "@id": "https://kr-stocks.com/#website" },
+    publisher: { "@id": "https://kr-stocks.com/#organization" },
+    author: { "@id": "https://kr-stocks.com/#organization" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "kr-stocks.com", item: "https://kr-stocks.com" },
+      { "@type": "ListItem", position: 2, name: "가이드", item: "https://kr-stocks.com/guide" },
+      { "@type": "ListItem", position: 3, name: "한국에서 Hyperliquid 거래하는 법", item: URL },
+    ],
+  },
+];
 
 export default async function HyperliquidOnrampGuide() {
   const data = await fetchAllPrices();
 
   return (
     <>
+      {LD.map((d) => (
+        <script key={d["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />
+      ))}
       <Header fxRate={data.fx.krw_per_usdt} fxChange={data.fx.change_24h_pct} />
       <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-4 pb-12">
-        <Link href="/" prefetch={false} aria-label="홈으로" className="ds-iconbtn hover:bg-bg-hover transition">
+        <Link href="/guide" prefetch={false} aria-label="가이드 목록으로" className="ds-iconbtn hover:bg-bg-hover transition">
           <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </Link>
 
@@ -167,12 +201,12 @@ export default async function HyperliquidOnrampGuide() {
                   long / short 포지션 entry, leverage 설정 (1x ~ 10x 권장).
                 </p>
                 <p className="text-xs text-text-dim leading-relaxed mt-3">
-                  💡 삼성·SK하이닉스·현대차만 거래한다면, 외부 지갑·브릿지 없이
-                  계정 하나로 끝나는{" "}
+                  ※ 바이낸스에도 삼성·SK하이닉스·현대차 선물이 상장돼 있지만, 한국 IP·한국 신분증 KYC 계정은 주문이 차단됩니다.
+                  자세한 비교와 제한 사항은{" "}
                   <Link href="/guide/binance-korea-stocks" className="text-accent-amber hover:underline font-semibold">
-                    바이낸스 한국주식 선물 거래 가이드
+                    바이낸스 한국주식 선물 안내
                   </Link>
-                  가 더 간단합니다.
+                  를 확인하세요.
                 </p>
               </div>
             </div>
@@ -206,10 +240,13 @@ export default async function HyperliquidOnrampGuide() {
                 → OpenAI 24h 가격
               </Link>
               <Link href="/korea/samsung" className="text-accent-blue hover:underline font-semibold text-sm">
-                → 삼성전자 야간 가격 (HL premium 포함)
+                → 삼성전자 야간 가격 (정규장 대비 프리미엄 포함)
               </Link>
               <Link href="/korea/hynix" className="text-accent-blue hover:underline font-semibold text-sm">
                 → SK하이닉스 야간 가격
+              </Link>
+              <Link href="/korea/hyundai" className="text-accent-blue hover:underline font-semibold text-sm">
+                → 현대차 야간 가격
               </Link>
             </div>
           </section>

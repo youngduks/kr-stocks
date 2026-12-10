@@ -10,18 +10,57 @@ import { RESEARCH } from "@/lib/research";
 export const revalidate = 3600;
 
 const URL = "https://kr-stocks.com/research";
+const TITLE = "리서치 — 숫자로 검증한 한국 주식 야간 지표";
+const DESC =
+  "바이낸스 삼성전자 야간 등락, 미국 반도체 신호 등 한국 주식 야간 지표가 실제로 맞았는지 표본 수·기간·기준선과 함께 검증한 글 모음.";
 
 export const metadata: Metadata = {
-  title: "리서치 — 숫자로 검증한 한국 주식 야간 지표",
-  description: "바이낸스 삼성전자 야간 등락, 미국 반도체 신호 등 한국 주식 야간 지표가 실제로 맞았는지 표본 수·기간·기준선과 함께 검증한 글 모음.",
+  title: TITLE,
+  description: DESC,
   alternates: { canonical: URL },
-  openGraph: { title: "리서치 — kr-stocks.com", url: URL, type: "website" },
+  openGraph: { title: TITLE, description: DESC, url: URL, type: "website" },
 };
+
+const LD = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${URL}#page`,
+    url: URL,
+    name: TITLE,
+    description: DESC,
+    inLanguage: "ko-KR",
+    isPartOf: { "@id": "https://kr-stocks.com/#website" },
+    publisher: { "@id": "https://kr-stocks.com/#organization" },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: RESEARCH.length,
+      itemListElement: RESEARCH.map((r, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: r.title,
+        url: `https://kr-stocks.com/research/${r.slug}`,
+      })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "kr-stocks.com", item: "https://kr-stocks.com" },
+      { "@type": "ListItem", position: 2, name: "분석", item: "https://kr-stocks.com/analysis" },
+      { "@type": "ListItem", position: 3, name: "리서치", item: URL },
+    ],
+  },
+];
 
 export default async function ResearchIndex() {
   const fx = await getGuideFx();
   return (
     <>
+      {LD.map((d) => (
+        <script key={d["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />
+      ))}
       <Header fxRate={fx.krw_per_usdt} fxChange={fx.change_24h_pct} />
       <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-4 pb-12">
         <PageTitle backHref="/" eyebrow="🔬 리서치" title="숫자로 검증한 한국 주식 야간 지표" />

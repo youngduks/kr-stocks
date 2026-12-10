@@ -83,8 +83,33 @@ export default async function HynixBuybackPage() {
   const aheadColor =
     progress.ahead_pct > 0.5 ? "text-accent-green" : progress.ahead_pct < -0.5 ? "text-accent-red" : "text-text-dim";
 
+  const ld = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": "https://kr-stocks.com/korea/hynix/buyback",
+      url: "https://kr-stocks.com/korea/hynix/buyback",
+      name: "SK하이닉스 자사주 매입(바이백) 현황 — 일별 체결 추이",
+      inLanguage: "ko-KR",
+      isPartOf: { "@id": "https://kr-stocks.com/#website" },
+      ...(buyback.updated_at ? { dateModified: buyback.updated_at } : {}),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "kr-stocks.com", item: "https://kr-stocks.com" },
+        { "@type": "ListItem", position: 2, name: "SK하이닉스", item: "https://kr-stocks.com/korea/hynix" },
+        { "@type": "ListItem", position: 3, name: "자사주 매입 현황", item: "https://kr-stocks.com/korea/hynix/buyback" },
+      ],
+    },
+  ];
+
   return (
     <>
+      {ld.map((d) => (
+        <script key={d["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />
+      ))}
       <Header fxRate={data.fx.krw_per_usdt} fxChange={data.fx.change_24h_pct} />
       <main className="max-w-3xl mx-auto px-5 pt-6 pb-12">
         <Link href="/korea/hynix" className="text-xs text-text-dim hover:text-text-muted">
@@ -201,6 +226,23 @@ export default async function HynixBuybackPage() {
                 원본 데이터 보기
               </a>
             </p>
+          </section>
+
+          <section className="ds-card mt-6" aria-labelledby="buyback-links-h">
+            <h2 id="buyback-links-h" className="text-[17px] font-extrabold mb-2">
+              같이 보기
+            </h2>
+            <div className="space-y-1.5 text-sm">
+              <Link href="/korea/hynix" prefetch={false} className="block font-semibold text-accent-blue hover:underline">
+                → SK하이닉스 24시간 시세 (야간·주말 · 외국인 수급)
+              </Link>
+              <Link href="/korea/hynix_adr" prefetch={false} className="block font-semibold text-accent-blue hover:underline">
+                → SK하이닉스 ADR 나스닥 시세 · 국내 종가 프리미엄
+              </Link>
+              <Link href="/consensus" prefetch={false} className="block font-semibold text-accent-blue hover:underline">
+                → 삼성전자·SK하이닉스·현대차 증권사 목표주가 비교
+              </Link>
+            </div>
           </section>
         </article>
       </main>

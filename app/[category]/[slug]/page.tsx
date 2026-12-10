@@ -26,6 +26,20 @@ import type { Metadata } from "next";
 import { fetchRegularStats } from "@/lib/regularClose";
 import { buildUsFacts, fetchUsRelatedNews, relatedUsSymbols } from "@/lib/usStockExtras";
 import { UsStockFacts } from "@/components/UsStockFacts";
+// 한국(4종)·글로벌 지수(5종)·비상장(1종) 종목 보강(2026-12-07): 주요 수치·관련 뉴스·상호 링크·요약/FAQ
+import {
+  buildKoreaFacts,
+  buildGlobalFacts,
+  buildPrivateFacts,
+  fetchKoreaRelatedNews,
+  relatedKoreaSymbols,
+  relatedKoreaGuides,
+  relatedGlobalSymbols,
+  relatedGlobalGuides,
+  relatedPrivateSymbols,
+  relatedPrivateGuides,
+} from "@/lib/symbolExtras";
+import { SymbolFacts } from "@/components/SymbolFacts";
 
 // lightweight-charts는 window 의존 → SSR 비활성 + 클라이언트만 렌더
 const PriceChart = nextDynamic(() => import("@/components/PriceChart").then((m) => m.PriceChart), {
@@ -57,16 +71,49 @@ const IS_BUILD = process.env.NEXT_PHASE === "phase-production-build";
 
 type Props = { params: { category: string; slug: string } };
 
-// 종목별 메타 문구 덮어쓰기 (2026-12-07 색인 개선 ⑥).
-// SK하이닉스: 서치 콘솔 3개월 '하이닉스 24시간' 노출 101·클릭 5, '24시간 하이닉스'·'주말 하이닉스'·'하이닉스 24시간 가격' 노출 대비 클릭 0~1.
-//   기존 설명은 실제 출처(바이낸스 SKHYNIX 무기한 선물)와 다른 'Hyperliquid HIP-3' 로 적혀 있었음 → 검색어(24시간·야간·주말·가격)와 실제 출처에 맞춤.
-//   화면 첫 요약 문장도 "24시간 시세(바이낸스 선물, 원화 환산) … KRX 종가 대비" 로 같은 내용.
-const META_OVERRIDE: Record<string, { title: string; desc: string }> = {
+// 종목별 메타 문구 덮어쓰기 (2026-12-07 색인 개선).
+// ⚠ 삼성전자 title 은 기존 "삼성전자 24시간 시세" 절대 유지(검색 노출 보호) — desc 만 실제 출처(바이낸스 SAMSUNGUSDT)로 정정.
+// SK하이닉스·현대차: 검색어(24시간·야간·주말·가격)와 실제 출처(바이낸스 선물)에 맞춤.
+//   (현대차 서치 콘솔 Soft 404 는 이 메타 변경만으로 풀린다는 근거 없음 — 배포 뒤 URL 검사로 따로 확인)
+const META_OVERRIDE: Record<string, { title?: string; desc: string }> = {
+  samsung: {
+    desc: "삼성전자(005930) 24시간 실시간 가격. KRX 정규장이 닫힌 야간·주말에도 바이낸스 SAMSUNGUSDT 무기한 선물 시세를 원화로 환산해 KRX 종가 대비 등락을 보여줘요. 증권사 평균 목표가·외국인 5일 수급도 함께.",
+  },
   hynix: {
     title: "SK하이닉스 24시간 시세 — 야간·주말 실시간 가격(바이낸스 선물)",
     desc: "SK하이닉스(000660) 24시간 실시간 가격. KRX 정규장이 닫힌 야간·주말에도 바이낸스 SKHYNIX 무기한 선물 시세를 원화로 환산해 KRX 종가 대비 등락을 보여줘요. 증권사 평균 목표가·외국인 5일 수급·자사주 매입 현황도 함께.",
   },
+  hyundai: {
+    title: "현대차 24시간 시세 — 야간·주말 실시간 가격(바이낸스 선물)",
+    desc: "현대차(005380) 24시간 실시간 가격. KRX 정규장이 닫힌 야간·주말에도 바이낸스 HYUNDAIUSDT 무기한 선물 시세를 원화로 환산해 KRX 종가 대비 등락을 보여줘요. 증권사 평균 목표가·외국인 5일 수급·관련 뉴스도 함께.",
+  },
+  hynix_adr: {
+    desc: "SK하이닉스 ADR(나스닥 SKHY) 실시간 가격과 국내 KRX 보통주 종가 대비 프리미엄. ADR 10주 = 보통주 1주 환산(SEC 공식 비율), 야후 파이낸스·업비트 KRW/USDT 연동.",
+  },
 };
+
+/** 종목 메타 설명(meta description · FinancialProduct JSON-LD 공용) — universe_map 실제 출처 기준 */
+function buildSymbolDesc(meta: SymbolMeta): string {
+  const ov = META_OVERRIDE[meta.slug];
+  if (ov?.desc) return ov.desc;
+  const name = meta.name_ko || meta.name_en || meta.slug;
+  // name_en 끝 괄호 꼬리("OpenAI (Private)", "Nifty 50 (India)")는 떼고 붙임 — "오픈AI(OpenAI (Private))" 괄호 중복 방지
+  const enClean = meta.name_en ? meta.name_en.replace(/\s*\([^)]*\)\s*$/, "").trim() : "";
+  const enPart = enClean && enClean !== name ? `(${enClean})` : "";
+  if (meta.is_private) {
+    const srcLabel = meta.source === "binance" ? `바이낸스 ${meta.binance_symbol ?? meta.ticker}` : `하이퍼리퀴드 ${meta.ticker}`;
+    return `${name}${enPart} 24시간 실시간 가격. 비상장 기업가치(implied valuation)를 추적하는 ${srcLabel} 무기한 선물 + 업비트 KRW/USDT 연동.`;
+  }
+  if (meta.is_index) {
+    // 지수 5종 중 하이퍼리퀴드 선물 거래가 끊긴 종목(perpDead)이 있어 "선물 시세를 함께 제공"이라 단정하지 않음 — 화면 출처 표기와 같은 뜻
+    return `${name}${enPart} 지수 시세. 야후 파이낸스 정규장 지수 값을 기준으로, 하이퍼리퀴드 ${meta.ticker} 무기한 선물이 거래될 때는 24시간 선물 지수도 함께 보여줘요(지수 포인트 기준).`;
+  }
+  const mkt = meta.regular_market ? `${meta.regular_market} ` : "";
+  if (meta.source === "binance") {
+    return `${name}${enPart} 24시간 실시간 가격. ${mkt}정규장 휴장·야간·주말에도 바이낸스 ${meta.binance_symbol ?? meta.ticker} 무기한 선물 시세와 야후 파이낸스 정규장 종가 대비 등락을 추적해요.`;
+  }
+  return `${name}${enPart} 24시간 실시간 가격. ${mkt}정규장 휴장·야간·주말에도 하이퍼리퀴드 ${meta.ticker} 무기한 선물 시세와 야후 파이낸스 정규장 종가 대비 등락을 추적해요.`;
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const meta = bySlug(params.slug);
@@ -74,7 +121,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const name = meta.name_ko || meta.name_en || params.slug;
   const url = `https://kr-stocks.com/${params.category}/${params.slug}`;
   const ov = META_OVERRIDE[params.slug];
-  const desc = ov?.desc ?? `${name} 실시간 24시간 가격. 정규장 휴장에도 끊김 없이 추적.${meta.is_private ? " 비상장 implied valuation 기준." : ""} Hyperliquid HIP-3 + 업비트 KRW/USDT 연동.`;
+  const desc = buildSymbolDesc(meta);
   const title = ov?.title ?? `${name} 24시간 시세`;
   return {
     title,
@@ -130,10 +177,20 @@ export default async function SymbolPage({ params }: Props) {
       ? fetchLongShort(row.binance_symbol)
       : Promise.resolve(null),
   ]);
-  // 미국 종목 보강 자료 — 야후 응답은 fetchAllPrices 가 이미 읽은 것과 같은 주소·옵션(요청 합쳐짐), 뉴스는 뉴스룸과 같은 raw 자료
+  // 종목별 보강 자료 — 야후 응답은 fetchAllPrices 가 이미 읽은 것과 같은 주소·옵션(요청 합쳐짐), 뉴스는 뉴스룸과 같은 raw 자료
   const isUsStock = row.category === "us";
-  const usStats = isUsStock ? await fetchRegularStats(row.slug) : null;
-  const usNews = isUsStock ? await fetchUsRelatedNews(row, usStats?.yahooSymbol ?? null) : [];
+  const isGlobalIndex = row.category === "global";
+  const isPrivateStock = row.category === "private";
+  const isKoreaStock = row.category === "korea" && !row.is_fx;
+  const needYahooStats = isUsStock || isGlobalIndex || (isKoreaStock && row.source === "adr");
+  const yahooStats = needYahooStats ? await fetchRegularStats(row.slug) : null;
+  const relatedNews = isUsStock
+    ? await fetchUsRelatedNews(row, yahooStats?.yahooSymbol ?? null)
+    : isKoreaStock
+      ? await fetchKoreaRelatedNews(row.slug)
+      : isPrivateStock
+        ? await fetchUsRelatedNews(row, null)
+        : [];
 
   const m = row.market;
   const isBn = row.source === "binance"; // 한국주식 3종 = Binance 선물 소스 (그 외 = Hyperliquid)
@@ -170,27 +227,45 @@ export default async function SymbolPage({ params }: Props) {
   const flow: TradingFlowData | null = hasTradingFlow(row.slug) ? getTradingFlow(row.slug) : null;
   const quad = flow ? buildQuad(flow, candles.bars4H, row.source === "binance" ? "바이낸스 선물" : "하이퍼리퀴드") : null;
 
+  const symbolDesc = buildSymbolDesc(row);
+  const indexValue = perpDead ? (m.regular_close_usd ?? m.mark_px_usd) : (m.main_display_usd ?? m.mark_px_usd);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FinancialProduct",
     name: row.name_ko,
     alternateName: row.name_en,
     url: `https://kr-stocks.com/${row.category}/${row.slug}`,
-    description: META_OVERRIDE[row.slug]?.desc ?? `${row.name_ko} 24시간 실시간 시세 — Hyperliquid HIP-3 perp + 업비트 KRW/USDT 연동`,
-    offers: {
-      "@type": "Offer",
-      price: m.mark_px_usd,
-      priceCurrency: "USD",
-      availability: "https://schema.org/InStock",
-    },
-    ...(row.implied_valuation_usd && {
-      additionalProperty: {
-        "@type": "PropertyValue",
-        name: "Implied Valuation",
-        value: row.implied_valuation_usd,
-        unitText: "USD",
-      },
-    }),
+    description: symbolDesc,
+    ...(row.is_index
+      ? {
+          additionalProperty: {
+            "@type": "PropertyValue",
+            name: "Index Value",
+            value: indexValue,
+            unitText: "points",
+          },
+        }
+      : {
+          offers: {
+            "@type": "Offer",
+            price:
+              row.category === "korea" && !isAdr
+                ? Math.round(m.main_display_krw ?? m.per_share_krw ?? m.krw_price)
+                : (m.main_display_usd ?? m.mark_px_usd),
+            priceCurrency: row.category === "korea" && !isAdr ? "KRW" : "USD",
+            availability: "https://schema.org/InStock",
+          },
+        }),
+    ...(row.implied_valuation_usd && !row.is_index
+      ? {
+          additionalProperty: {
+            "@type": "PropertyValue",
+            name: "Implied Valuation",
+            value: row.implied_valuation_usd,
+            unitText: "USD",
+          },
+        }
+      : {}),
   };
 
   // WebPage Schema + dateModified (2026-12-07 GEO) — 이 페이지 시세의 실제 기준 시각(data.fetched_at, 화면 "○월 ○일 ○○:○○ 기준"과 같은 값).
@@ -203,8 +278,9 @@ export default async function SymbolPage({ params }: Props) {
     "@id": pageUrl,
     url: pageUrl,
     name: META_OVERRIDE[row.slug]?.title ?? `${row.name_ko ?? row.name_en ?? row.slug} 24시간 시세`,
+    description: symbolDesc,
     inLanguage: "ko-KR",
-    isPartOf: { "@type": "WebSite", name: "KR Stocks", url: "https://kr-stocks.com" },
+    isPartOf: { "@id": "https://kr-stocks.com/#website" },
     about: { "@type": "FinancialProduct", name: row.name_ko ?? row.name_en ?? row.slug },
     ...(modifiedIso ? { dateModified: modifiedIso } : {}),
   };
@@ -230,20 +306,52 @@ export default async function SymbolPage({ params }: Props) {
     ],
   };
 
-  // 한국 종목(삼성/하이닉스/현대차 + 하이닉스 ADR) — 서버 HTML 요약 문장 + 화면에 보이는 FAQ (2026-11-08)
-  // 이미 받은 데이터(가격·KRX 종가·data/consensus)만 사용. 화면 FAQ와 FAQPage JSON-LD는 같은 배열.
-  const isKoreaStock = row.category === "korea" && !row.is_fx;
+  // 종목별 서버 HTML 요약 문장 + 주요 수치 표 + 화면 FAQ (FAQPage JSON-LD 와 같은 배열)
   const consensusRaw = isKoreaStock && hasConsensus(row.slug) ? getConsensus(row.slug) : null;
   const usFacts = isUsStock
-    ? buildUsFacts({ row, m, stats: usStats, bars1H: candles.bars1H, bars4H: candles.bars4H, fetchedAt: data.fetched_at })
+    ? buildUsFacts({ row, m, stats: yahooStats, bars1H: candles.bars1H, bars4H: candles.bars4H, fetchedAt: data.fetched_at })
     : null;
+  const koreaFacts = isKoreaStock
+    ? buildKoreaFacts({
+        row,
+        m,
+        consensus: consensusRaw,
+        flow,
+        adrStats: yahooStats,
+        bars1H: candles.bars1H,
+        bars4H: candles.bars4H,
+        fetchedAt: data.fetched_at,
+        isAdr,
+      })
+    : null;
+  const globalFacts = isGlobalIndex
+    ? buildGlobalFacts({
+        row,
+        m,
+        stats: yahooStats,
+        bars1H: candles.bars1H,
+        bars4H: candles.bars4H,
+        fetchedAt: data.fetched_at,
+        perpDead,
+      })
+    : null;
+  const privateFacts = isPrivateStock
+    ? buildPrivateFacts({
+        row,
+        m,
+        bars1H: candles.bars1H,
+        bars4H: candles.bars4H,
+        fetchedAt: data.fetched_at,
+      })
+    : null;
+
   const summaryText = isKoreaStock
     ? buildKoreaSummary(row, m, refVsClose, consensusRaw, data.fetched_at, isAdr)
-    : usFacts?.summary ?? null;
-  // 화면 FAQ 와 FAQPage JSON-LD 는 같은 배열 — 한국 종목 / 그 외(미국·지수·비상장) (2026-11-08)
+    : usFacts?.summary ?? globalFacts?.summary ?? privateFacts?.summary ?? null;
+  // 화면 FAQ 와 FAQPage JSON-LD 는 같은 배열 — 한국 종목 / 미국·글로벌·비상장
   const faqItems = isKoreaStock
-    ? buildKoreaFaq(row, consensusRaw, isAdr)
-    : [...buildOtherFaq(row, m), ...(usFacts?.faq ?? [])]; // 미국 종목: 자료 기반 질문 2~3개 추가
+    ? [...buildKoreaFaq(row, consensusRaw, isAdr), ...(koreaFacts?.faq ?? [])]
+    : [...buildOtherFaq(row, m), ...(usFacts?.faq ?? globalFacts?.faq ?? privateFacts?.faq ?? [])];
 
   // FAQPage Schema — 종목별 retail Q&A (5/14 도입, 11/08 화면 문구와 통일)
   const faqLd = {
@@ -296,7 +404,13 @@ export default async function SymbolPage({ params }: Props) {
             <ShareButton
               url={`https://kr-stocks.com/${row.category}/${row.slug}`}
               title={`${row.name_ko} 24시간 시세 — kr-stocks.com`}
-              text={`${row.name_ko} 24시간 가격 추적 — 정규장 + NXT + Hyperliquid 통합`}
+              text={
+                isAdr
+                  ? `${row.name_ko} 나스닥 ADR 실시간 가격 · 국내 KRX 프리미엄`
+                  : row.category === "korea"
+                    ? `${row.name_ko} 24시간 가격 추적 — 정규장 + NXT + 바이낸스 선물`
+                    : `${row.name_ko} 24시간 시세 — ${isBn ? "바이낸스" : "Hyperliquid"} 선물 + 정규장 통합`
+              }
               locale="ko"
             />
           </div>
@@ -849,8 +963,58 @@ export default async function SymbolPage({ params }: Props) {
           <UsStockFacts
             name={row.name_ko ?? row.name_en ?? row.slug}
             rows={usFacts.rows}
-            news={usNews}
+            news={relatedNews}
             related={relatedUsSymbols(data.symbols, row.slug)}
+          />
+        )}
+
+        {/* 한국(4종)·글로벌 지수(5종)·비상장(1종) 보강 — 주요 수치 표 · 관련 뉴스 · 상호 링크 (2026-12-07) */}
+        {koreaFacts && (
+          <SymbolFacts
+            name={row.name_ko ?? row.name_en ?? row.slug}
+            rows={koreaFacts.rows}
+            footnote={
+              isAdr
+                ? "ADR 가격은 야후 파이낸스, 환산 원화는 업비트 USDT 환율 기준이에요. 국내 보통주와 환율·시차 차이로 괴리가 생길 수 있어요."
+                : "정규장·NXT·52주·목표가·수급은 네이버 금융, 야간·주말 24시간 시세는 바이낸스 무기한 선물 기준이에요. 참고용이며 매매 권유가 아니에요."
+            }
+            news={relatedNews}
+            newsEmptyText={`지금 뉴스룸 자료(한경·머니투데이·연합뉴스 RSS)에 ${row.name_ko ?? row.slug} 기사가 없어요.`}
+            relatedSymbols={relatedKoreaSymbols(data.symbols, row.slug)}
+            relatedSymbolsTitle="다른 한국 주식 24시간 시세"
+            relatedLinks={relatedKoreaGuides(row.slug)}
+            allHref="/markets#korea"
+            allLabel="한국 주식 · 전체 시세 보기"
+          />
+        )}
+        {globalFacts && (
+          <SymbolFacts
+            name={row.name_ko ?? row.name_en ?? row.slug}
+            rows={globalFacts.rows}
+            footnote={
+              perpDead
+                ? `정규장 지수 값은 야후 파이낸스 기준이에요. 하이퍼리퀴드 ${row.ticker} 무기한 선물은 지금 거래가 없어 선물 지수는 표시하지 않아요. 참고용이며 매매 권유가 아니에요.`
+                : "정규장 지수 값은 야후 파이낸스, 24시간 지수는 하이퍼리퀴드 무기한 선물(지수 포인트) 기준이에요. 참고용이며 매매 권유가 아니에요."
+            }
+            relatedSymbols={relatedGlobalSymbols(data.symbols, row.slug)}
+            relatedSymbolsTitle="다른 글로벌 지수 24시간 시세"
+            relatedLinks={relatedGlobalGuides(row.slug)}
+            allHref="/markets#global"
+            allLabel="글로벌 지수 전체 보기"
+          />
+        )}
+        {privateFacts && (
+          <SymbolFacts
+            name={row.name_ko ?? row.name_en ?? row.slug}
+            rows={privateFacts.rows}
+            footnote="비상장 회사라 상장 주식이 없으며, 무기한 선물 계약 가격과 업비트 USDT 환율로 환산한 참고값이에요. 매매 권유가 아니에요."
+            news={relatedNews}
+            newsEmptyText={`지금 뉴스룸 자료(한경·머니투데이·연합뉴스 RSS)에 ${row.name_ko ?? row.slug} 관련 기사가 없어요.`}
+            relatedSymbols={relatedPrivateSymbols(data.symbols)}
+            relatedSymbolsTitle="관련 AI · 미국 빅테크 24시간 시세"
+            relatedLinks={relatedPrivateGuides()}
+            allHref="/markets#private"
+            allLabel="비상장 · 전체 시세 보기"
           />
         )}
 
@@ -900,7 +1064,13 @@ export default async function SymbolPage({ params }: Props) {
 
         <section className="ds-card text-sm text-text-muted">
           <div className="font-semibold text-text mb-1">📊 데이터 출처</div>
-          가격: {row.source === "binance" ? "Binance USDT-M 선물" : "Hyperliquid"} 24시간 시세 ({row.ticker}) · 환율: Upbit KRW/USDT · 업데이트 30초
+          {row.source === "adr"
+            ? `가격: Yahoo Finance 나스닥 ADR (${row.ticker}) · 환율: Upbit KRW/USDT · 업데이트 30초`
+            : row.is_index
+              ? perpDead
+                ? `가격: Yahoo Finance 정규장 지수 (Hyperliquid ${row.ticker} 선물은 현재 거래 없음) · 업데이트 30초`
+                : `가격: Yahoo Finance 정규장 지수 · Hyperliquid 24시간 선물 (${row.ticker}) · 업데이트 30초`
+              : `가격: ${row.source === "binance" ? "Binance USDT-M 선물" : "Hyperliquid"} 24시간 시세 (${row.ticker}) · 환율: Upbit KRW/USDT · 업데이트 30초`}
         </section>
       </main>
 

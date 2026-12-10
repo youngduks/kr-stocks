@@ -5,8 +5,9 @@ import Link from "next/link";
 import { Footer } from "@/components/Footer";
 
 export const metadata = {
-  title: "페이지를 찾을 수 없음 — kr-stocks.com",
+  title: "페이지를 찾을 수 없음",
   description: "요청하신 종목 또는 페이지를 찾을 수 없습니다.",
+  robots: { index: false, follow: true },
 };
 
 export default function NotFound() {

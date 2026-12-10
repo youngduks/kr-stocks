@@ -72,10 +72,22 @@ export function GuideShell({
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "kr-stocks.com", item: "https://kr-stocks.com" },
-        { "@type": "ListItem", position: 2, name: title, item: url },
-      ],
+      itemListElement:
+        backHref === "/guide" || backHref === "/research"
+          ? [
+              { "@type": "ListItem", position: 1, name: "kr-stocks.com", item: "https://kr-stocks.com" },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: backHref === "/research" ? "리서치" : "가이드",
+                item: `https://kr-stocks.com${backHref}`,
+              },
+              { "@type": "ListItem", position: 3, name: title, item: url },
+            ]
+          : [
+              { "@type": "ListItem", position: 1, name: "kr-stocks.com", item: "https://kr-stocks.com" },
+              { "@type": "ListItem", position: 2, name: title, item: url },
+            ],
     },
     {
       "@context": "https://schema.org",

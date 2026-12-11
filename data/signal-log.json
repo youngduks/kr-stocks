@@ -803,8 +803,26 @@
       "impliedSemiPct": -5.076,
       "direction": "strong_down",
       "call": "down",
-      "status": "pending",
-      "results": {}
+      "status": "graded",
+      "results": {
+        "samsung": {
+          "prevDate": "2026-12-10",
+          "prevClose": 186700,
+          "close": 176700,
+          "pct": -5.356,
+          "outcome": "down",
+          "hit": true
+        },
+        "hynix": {
+          "prevDate": "2026-12-10",
+          "prevClose": 1253000,
+          "close": 1170000,
+          "pct": -6.624,
+          "outcome": "down",
+          "hit": true
+        }
+      },
+      "gradedAt": "2026-12-11T07:37:35.581Z"
     }
   ]
 }

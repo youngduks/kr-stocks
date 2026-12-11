@@ -43,12 +43,14 @@ export function TargetRangeCard({
   headingLevel = "h2",
   showName = true,
   className = "",
+  footer,
 }: {
   data: ConsensusData;
   locale?: Locale;
   headingLevel?: "h1" | "h2" | "h3";
   showName?: boolean;
   className?: string;
+  footer?: React.ReactNode;
 }) {
   const c = data.consensus;
   const snap = data.naver_snapshot;
@@ -174,6 +176,7 @@ export function TargetRangeCard({
             : "평균 목표가는 네이버 금융 종합 컨센서스(매 평일 자동 갱신)예요. 개별 증권사 리포트는 자동 검증이 안 돼 보여주지 않아요."}
         </p>
       </MoreDetails>
+      {footer && <div className="mt-2 pt-2 border-t border-line">{footer}</div>}
     </section>
   );
 }

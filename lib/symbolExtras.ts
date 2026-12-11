@@ -588,6 +588,12 @@ export function relatedKoreaGuides(slug: string): RelatedPageLink[] {
   if (slug === "hynix" || slug === "hynix_adr") {
     links.unshift({ href: "/korea/hynix/buyback", label: "SK하이닉스 자사주 매입(바이백) 일별 체결 현황" });
   }
+  if (slug === "samsung" || slug === "hynix") {
+    links.push({
+      href: "/research/binance-samsung-overnight-open",
+      label: "검증: 밤사이 바이낸스 등락이 다음 날 시가 방향을 맞혔나",
+    });
+  }
   if (slug === "samsung" || slug === "hynix" || slug === "hyundai") {
     links.push({ href: "/liquidation", label: "삼성전자·SK하이닉스·현대차 체결강도(CVD) · 청산맵" });
   }

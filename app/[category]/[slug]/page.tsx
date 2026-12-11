@@ -25,7 +25,7 @@ import type { Metadata } from "next";
 // 미국 종목 보강(2026-12-07): 야후 부가 정보·요약·주요 수치·관련 뉴스·관련 종목
 import { fetchRegularStats } from "@/lib/regularClose";
 import { buildUsFacts, fetchUsRelatedNews, relatedUsSymbols } from "@/lib/usStockExtras";
-import { UsStockFacts } from "@/components/UsStockFacts";
+import { UsStockFactsTable, UsStockLinksZone } from "@/components/UsStockFacts";
 // 한국(4종)·글로벌 지수(5종)·비상장(1종) 종목 보강(2026-12-07): 주요 수치·관련 뉴스·상호 링크·요약/FAQ
 import {
   buildKoreaFacts,
@@ -39,7 +39,8 @@ import {
   relatedPrivateSymbols,
   relatedPrivateGuides,
 } from "@/lib/symbolExtras";
-import { SymbolFacts } from "@/components/SymbolFacts";
+import { SymbolFactsTable, SymbolLinksZone } from "@/components/SymbolFacts";
+import { AdSlot } from "@/components/AdSlot";
 
 // lightweight-charts는 window 의존 → SSR 비활성 + 클라이언트만 렌더
 const PriceChart = nextDynamic(() => import("@/components/PriceChart").then((m) => m.PriceChart), {
@@ -363,6 +364,13 @@ export default async function SymbolPage({ params }: Props) {
       acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
   };
+
+  // 종목 페이지 고정 높이 수동 광고 슬롯(2026-12-11 오클릭 방지 설계).
+  // 환경변수 미설정 시 DOM 에 아무것도 렌더링하지 않음(빈 박스·스크립트 로드 0).
+  // 설정 시 링크 0인 순수 데이터/읽기 구간(① Stat↔주요수치 표 사이, ② FAQ↔데이터 출처 사이)에만 고정 배치.
+  const symbolSlotMid = process.env.NEXT_PUBLIC_ADSENSE_SLOT_SYMBOL_MID;
+  const symbolSlotBottom = process.env.NEXT_PUBLIC_ADSENSE_SLOT_SYMBOL_BOTTOM;
+  const displayName = row.name_ko ?? row.name_en ?? row.slug;
 
   return (
     <>
@@ -835,7 +843,7 @@ export default async function SymbolPage({ params }: Props) {
           );
         })()}
 
-        {/* 증권사 분석 — 한국주식 3종에만 (삼성/하이닉스/현대차) */}
+        {/* 증권사 분석 — 한국주식 3종에만 (삼성/하이닉스/현대차). 링크는 카드 안쪽 footer 로 수용해 경계 오클릭 방지 */}
         {hasConsensus(row.slug) && (() => {
           const raw = getConsensus(row.slug);
           if (!raw) return null;
@@ -844,10 +852,20 @@ export default async function SymbolPage({ params }: Props) {
           const cdata = enrichWithCurrentPrice(raw, currentKrw);
           return (
             <div className="mb-4">
-              <TargetRangeCard data={cdata} locale="ko" showName={false} />
-              <Link href="/consensus" prefetch={false} className="inline-block ds-meta mt-2 ml-1 hover:text-text-muted underline">
-                증권사 목표가 전체 보기 →
-              </Link>
+              <TargetRangeCard
+                data={cdata}
+                locale="ko"
+                showName={false}
+                footer={
+                  <Link
+                    href="/consensus"
+                    prefetch={false}
+                    className="inline-flex items-center min-h-[44px] text-[13px] font-semibold text-text-muted hover:text-text underline"
+                  >
+                    증권사 목표가 전체 보기 →
+                  </Link>
+                }
+              />
             </div>
           );
         })()}
@@ -855,20 +873,24 @@ export default async function SymbolPage({ params }: Props) {
         {/* 외국인·기관 매매 동향 — 한국주식 3종만 (samsung/hynix/hyundai) */}
         {flow && <TradingFlowCard data={flow} locale="ko" />}
 
-        {/* 자사주 매입(바이백) 진행 현황 — 현재 하이닉스만 진행 중 */}
+        {/* 자사주 매입(바이백) 진행 현황 — 현재 하이닉스만 진행 중.
+            2026-12-11: 카드 전체를 <a> 배너로 두지 않고 비클릭 카드 + 구분된 44px 버튼 링크로 변경(인접 광고 오클릭 방지) */}
         {buyback && (
-          <Link
-            href={`/korea/${row.slug}/buyback`}
-            className="ds-card mb-4 flex items-center justify-between gap-3 hover:bg-bg-hover transition"
-          >
+          <section className="ds-card mb-4 flex items-center justify-between gap-3" aria-label="자사주 매입 진행 현황">
             <div>
               <div className="text-xs text-text-dim mb-0.5">자사주 매입 진행률</div>
               <div className="text-lg font-bold tabular text-text">
                 {buyback.progress.progress_pct.toFixed(1)}%
               </div>
             </div>
-            <span className="text-xs font-semibold text-text-muted shrink-0">바이백 현황 자세히 →</span>
-          </Link>
+            <Link
+              href={`/korea/${row.slug}/buyback`}
+              prefetch={false}
+              className="inline-flex items-center min-h-[44px] px-3 rounded-lg bg-bg-hover text-xs font-semibold text-text-muted hover:text-text transition shrink-0"
+            >
+              바이백 현황 자세히 →
+            </Link>
+          </section>
         )}
 
         {/* 24시간 시장 sentiment — HL 거래자 포지션 기반 (코인 metric 숨김, 상승/하락 베팅 비율만 표시) */}
@@ -934,91 +956,44 @@ export default async function SymbolPage({ params }: Props) {
           </section>
         )}
 
-        {/* 거래 방법 CTA — 한국주식 3종 (휴장에도 24h 거래 가능: 바이낸스 + HL) */}
-        {row.category === "korea" && (
-          <section className="ds-card mb-4">
-            <div className="font-semibold text-text mb-1 text-sm">💱 {row.name_ko} 24시간 거래하는 법</div>
-            <p className="text-xs text-text-muted leading-relaxed mb-3">
-              KRX 휴장 시간에도 {row.name_ko}를 long/short 거래할 수 있습니다. 가입부터 진입까지 단계별 안내:
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Link
-                href="/guide/binance-korea-stocks"
-                className="inline-block px-4 py-2 rounded-lg bg-accent-amber/10 text-accent-amber hover:bg-accent-amber/20 text-sm font-semibold transition"
-              >
-                바이낸스로 거래하는 법 →
-              </Link>
-              <Link
-                href="/guide/hyperliquid-onramp"
-                className="inline-block px-4 py-2 rounded-lg bg-accent-blue/10 text-accent-blue hover:bg-accent-blue/20 text-sm font-semibold transition"
-              >
-                하이퍼리퀴드로 거래하는 법 →
-              </Link>
-            </div>
-          </section>
-        )}
+        {/* ① 안전 수동 광고 자리(중단) — 위: Stat 그리드(링크 0, ~288px) / 아래: 주요 수치 표(링크 0, ~925px).
+            NEXT_PUBLIC_ADSENSE_SLOT_SYMBOL_MID 미설정 시 렌더링 안 함(AdSlot 가드 + 조건부 렌더). */}
+        {symbolSlotMid && <AdSlot adsenseSlot={symbolSlotMid} className="my-10" />}
 
-        {/* 미국 종목 보강 — 주요 수치 표 · 관련 뉴스 · 다른 미국 종목 (2026-12-07) */}
-        {usFacts && (
-          <UsStockFacts
-            name={row.name_ko ?? row.name_en ?? row.slug}
-            rows={usFacts.rows}
-            news={relatedNews}
-            related={relatedUsSymbols(data.symbols, row.slug)}
-          />
-        )}
-
-        {/* 한국(4종)·글로벌 지수(5종)·비상장(1종) 보강 — 주요 수치 표 · 관련 뉴스 · 상호 링크 (2026-12-07) */}
+        {/* 주요 수치 표 (순수 데이터 표, 링크 0 — 2026-12-11 링크 밀집 구역과 분리) */}
+        {usFacts && <UsStockFactsTable name={displayName} rows={usFacts.rows} />}
         {koreaFacts && (
-          <SymbolFacts
-            name={row.name_ko ?? row.name_en ?? row.slug}
+          <SymbolFactsTable
+            name={displayName}
             rows={koreaFacts.rows}
             footnote={
               isAdr
                 ? "ADR 가격은 야후 파이낸스, 환산 원화는 업비트 USDT 환율 기준이에요. 국내 보통주와 환율·시차 차이로 괴리가 생길 수 있어요."
                 : "정규장·NXT·52주·목표가·수급은 네이버 금융, 야간·주말 24시간 시세는 바이낸스 무기한 선물 기준이에요. 참고용이며 매매 권유가 아니에요."
             }
-            news={relatedNews}
-            newsEmptyText={`지금 뉴스룸 자료(한경·머니투데이·연합뉴스 RSS)에 ${row.name_ko ?? row.slug} 기사가 없어요.`}
-            relatedSymbols={relatedKoreaSymbols(data.symbols, row.slug)}
-            relatedSymbolsTitle="다른 한국 주식 24시간 시세"
-            relatedLinks={relatedKoreaGuides(row.slug)}
-            allHref="/markets#korea"
-            allLabel="한국 주식 · 전체 시세 보기"
           />
         )}
         {globalFacts && (
-          <SymbolFacts
-            name={row.name_ko ?? row.name_en ?? row.slug}
+          <SymbolFactsTable
+            name={displayName}
             rows={globalFacts.rows}
             footnote={
               perpDead
                 ? `정규장 지수 값은 야후 파이낸스 기준이에요. 하이퍼리퀴드 ${row.ticker} 무기한 선물은 지금 거래가 없어 선물 지수는 표시하지 않아요. 참고용이며 매매 권유가 아니에요.`
                 : "정규장 지수 값은 야후 파이낸스, 24시간 지수는 하이퍼리퀴드 무기한 선물(지수 포인트) 기준이에요. 참고용이며 매매 권유가 아니에요."
             }
-            relatedSymbols={relatedGlobalSymbols(data.symbols, row.slug)}
-            relatedSymbolsTitle="다른 글로벌 지수 24시간 시세"
-            relatedLinks={relatedGlobalGuides(row.slug)}
-            allHref="/markets#global"
-            allLabel="글로벌 지수 전체 보기"
           />
         )}
         {privateFacts && (
-          <SymbolFacts
-            name={row.name_ko ?? row.name_en ?? row.slug}
+          <SymbolFactsTable
+            name={displayName}
             rows={privateFacts.rows}
             footnote="비상장 회사라 상장 주식이 없으며, 무기한 선물 계약 가격과 업비트 USDT 환율로 환산한 참고값이에요. 매매 권유가 아니에요."
-            news={relatedNews}
-            newsEmptyText={`지금 뉴스룸 자료(한경·머니투데이·연합뉴스 RSS)에 ${row.name_ko ?? row.slug} 관련 기사가 없어요.`}
-            relatedSymbols={relatedPrivateSymbols(data.symbols)}
-            relatedSymbolsTitle="관련 AI · 미국 빅테크 24시간 시세"
-            relatedLinks={relatedPrivateGuides()}
-            allHref="/markets#private"
-            allLabel="비상장 · 전체 시세 보기"
           />
         )}
 
-        {/* 자주 묻는 질문 — FAQPage JSON-LD 와 같은 문구 (전 종목) */}
+        {/* 자주 묻는 질문 — FAQPage JSON-LD 와 같은 문구 (전 종목, 순수 읽기 문단 · 링크 0)
+            기존 FAQ 하단 링크(VIX/검증 리서치/코스피 야간)는 최하단 통합 링크 구역으로 이전해 오클릭 방지 */}
         {faqItems.length > 0 && (
           <section className="ds-card mb-4" aria-labelledby="stock-faq">
             <h2 id="stock-faq" className="text-[17px] font-extrabold mb-3">
@@ -1032,36 +1007,13 @@ export default async function SymbolPage({ params }: Props) {
                 </div>
               ))}
             </div>
-            {row.slug === "vix" && (
-              <Link
-                href="/guide/vix-index"
-                prefetch={false}
-                className="inline-block mt-4 text-sm font-semibold text-accent-blue hover:underline"
-              >
-                VIX지수(빅스지수) 뜻과 보는 법 →
-              </Link>
-            )}
-            {(row.slug === "samsung" || row.slug === "hynix") && (
-              <Link
-                href="/research/binance-samsung-overnight-open"
-                prefetch={false}
-                className="block mt-4 text-sm font-semibold text-accent-blue hover:underline"
-              >
-                검증: 밤사이 바이낸스 등락이 다음 날 시가 방향을 맞혔나 →
-              </Link>
-            )}
-            {isKoreaStock && (
-              <Link
-                href="/korea/kospi-night"
-                prefetch={false}
-                className="inline-block mt-4 text-sm font-semibold text-accent-blue hover:underline"
-              >
-                코스피 야간선물 대신 보는 한국 ETF(EWY) 24시간 시세 →
-              </Link>
-            )}
           </section>
         )}
 
+        {/* ② 안전 수동 광고 자리(하단) — 위: FAQ(링크 0, ~1,250px) / 아래: 데이터 출처(링크 0, ~124px) + mt-10 여백 = 200px+ 완충 */}
+        {symbolSlotBottom && <AdSlot adsenseSlot={symbolSlotBottom} className="my-10" />}
+
+        {/* 데이터 출처 — 링크 0. 본문/광고 구역과 최하단 링크 밀집 구역 사이의 자연 완충 지대 역할 */}
         <section className="ds-card text-sm text-text-muted">
           <div className="font-semibold text-text mb-1">📊 데이터 출처</div>
           {row.source === "adr"
@@ -1072,6 +1024,51 @@ export default async function SymbolPage({ params }: Props) {
                 : `가격: Yahoo Finance 정규장 지수 · Hyperliquid 24시간 선물 (${row.ticker}) · 업데이트 30초`
               : `가격: ${row.source === "binance" ? "Binance USDT-M 선물" : "Hyperliquid"} 24시간 시세 (${row.ticker}) · 환율: Upbit KRW/USDT · 업데이트 30초`}
         </section>
+
+        {/* 통합 링크 구역 — 페이지 최하단(Footer 직전) 1덩어리로 집중.
+            거래 방법 CTA + 관련 뉴스(접기) + 다른 종목 칩 + 내부 가이드(접기). 상단 mt-10 + 데이터 출처 카드로 160px+ 이격. */}
+        {usFacts && (
+          <UsStockLinksZone
+            name={displayName}
+            news={relatedNews}
+            related={relatedUsSymbols(data.symbols, row.slug)}
+          />
+        )}
+        {koreaFacts && (
+          <SymbolLinksZone
+            name={displayName}
+            news={relatedNews}
+            newsEmptyText={`지금 뉴스룸 자료(한경·머니투데이·연합뉴스 RSS)에 ${row.name_ko ?? row.slug} 기사가 없어요.`}
+            relatedSymbols={relatedKoreaSymbols(data.symbols, row.slug)}
+            relatedSymbolsTitle="다른 한국 주식 24시간 시세"
+            relatedLinks={relatedKoreaGuides(row.slug)}
+            tradeGuide={{ name: row.name_ko ?? row.slug }}
+            allHref="/markets#korea"
+            allLabel="한국 주식 · 전체 시세 보기"
+          />
+        )}
+        {globalFacts && (
+          <SymbolLinksZone
+            name={displayName}
+            relatedSymbols={relatedGlobalSymbols(data.symbols, row.slug)}
+            relatedSymbolsTitle="다른 글로벌 지수 24시간 시세"
+            relatedLinks={relatedGlobalGuides(row.slug)}
+            allHref="/markets#global"
+            allLabel="글로벌 지수 전체 보기"
+          />
+        )}
+        {privateFacts && (
+          <SymbolLinksZone
+            name={displayName}
+            news={relatedNews}
+            newsEmptyText={`지금 뉴스룸 자료(한경·머니투데이·연합뉴스 RSS)에 ${row.name_ko ?? row.slug} 관련 기사가 없어요.`}
+            relatedSymbols={relatedPrivateSymbols(data.symbols)}
+            relatedSymbolsTitle="관련 AI · 미국 빅테크 24시간 시세"
+            relatedLinks={relatedPrivateGuides()}
+            allHref="/markets#private"
+            allLabel="비상장 · 전체 시세 보기"
+          />
+        )}
       </main>
 
       <Footer />

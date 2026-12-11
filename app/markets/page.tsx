@@ -94,8 +94,9 @@ export default async function MarketsPage() {
           <LinkRow href="/korea/koru" title="KORU" note="3배 레버리지" desc="한국 지수 3배 ETF 24시간 시세와 구조" />
         </section>
 
-        {/* 중간 쉬어가기 핫딜 2칸 — 한국 구역과 미국·지수 구역 사이(본문 표를 가리지 않는 별도 카드, 12/10 클릭률 시험) */}
-        <DealsPreviewCard deals={deals} title="쉬어가기 · 오늘의 핫딜" headingId="deals-mid-h" className="mb-4" />
+        {/* 중간 쉬어가기 핫딜 2칸 — 한국 구역과 미국·지수 구역 사이(본문 표를 가리지 않는 별도 카드, 12/10 클릭률 시험).
+            2026-12-11: 인접 링크 카드와 위아래 32px 여백(my-8)으로 분리 강화. 애드센스 콘솔 '영역 제외' 필수 대상 */}
+        <DealsPreviewCard deals={deals} title="쉬어가기 · 오늘의 핫딜" headingId="deals-mid-h" className="my-8" />
 
         <CategoryStockCards groups={groups} />
 

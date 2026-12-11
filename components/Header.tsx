@@ -65,7 +65,7 @@ function CategoryNav() {
   const { pathname, isEn } = useIsEn();
   const current = categoryOf(pathname);
   return (
-    <nav aria-label={isEn ? "Main" : "주요 메뉴"} className={`ds-catnav py-2 ${isEn ? "ds-catnav-en" : ""}`}>
+    <nav aria-label={isEn ? "Main" : "주요 메뉴"} className={`ds-catnav py-2.5 ${isEn ? "ds-catnav-en" : ""}`}>
       {CATEGORIES.map((c) => (
         <Link
           key={c.key}
@@ -88,7 +88,7 @@ function SubTabs() {
   const cat = key ? CATEGORIES.find((c) => c.key === key) : null;
   if (isEn || !cat || cat.tabs.length < 2) return null;
   return (
-    <nav aria-label={`${cat.ko} 메뉴`} className="ds-subtabs ds-chipnav max-w-3xl mx-auto px-4 sm:px-5">
+    <nav aria-label={`${cat.ko} 메뉴`} className="ds-subtabs ds-chipnav max-w-3xl mx-auto px-4 sm:px-5 mb-2">
       {cat.tabs.map((t) => (
         <Link
           key={t.href}
@@ -137,7 +137,7 @@ export function Header({ fxRate, fxChange, asOf }: { fxRate: number; fxChange: n
           <StatsBar compact />
         </div>
       </header>
-      <div className="sticky top-0 z-30 bg-bg/90 backdrop-blur-md">
+      <div className="sticky top-0 z-30 bg-bg/90 backdrop-blur-md border-b border-line/60">
         <div className="max-w-3xl mx-auto px-4 sm:px-5">
           <CategoryNav />
         </div>

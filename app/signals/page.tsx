@@ -94,8 +94,9 @@ export default async function SignalsPage() {
         {/* ③ 최근 급변 — 바이낸스 5분봉, 상품별 변동성 기준 (lib/suddenMoves.ts) */}
         <SuddenMovesCard s={sudden} />
 
-        {/* 중간 쉬어가기 핫딜 2칸 — 신호 카드들 다음, 다른 신호 입구 앞(본문을 가리지 않는 별도 카드, 12/10 클릭률 시험) */}
-        <DealsPreviewCard deals={deals} title="쉬어가기 · 오늘의 핫딜" headingId="deals-mid-h" />
+        {/* 중간 쉬어가기 핫딜 2칸 — 신호 카드들 다음, 다른 신호 입구 앞(본문을 가리지 않는 별도 카드, 12/10 클릭률 시험).
+            2026-12-11: 위아래 32px 여백(my-8)으로 인접 링크 입구와 분리 강화. 애드센스 콘솔 '영역 제외' 필수 대상 */}
+        <DealsPreviewCard deals={deals} title="쉬어가기 · 오늘의 핫딜" headingId="deals-mid-h" className="my-8" />
 
         {/* ④ 다른 신호 페이지 입구 */}
         <section className="ds-card mt-4" style={{ padding: "8px 20px" }} aria-labelledby="sig-more-h">

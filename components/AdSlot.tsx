@@ -162,6 +162,9 @@ export function AdSlot({ adsenseSlot, adfitMobile, adfitDesktop, className }: Ad
     box.appendChild(s);
   }, [active, isDesktop, adsenseSlot, adfitMobile, adfitDesktop]);
 
+  // 슬롯(AdSense 또는 AdFit)이 하나도 지정되지 않으면 빈 '광고' 박스를 그리지 않음(2026-12-11)
+  if (!adsenseSlot && !adfitMobile && !adfitDesktop) return null;
+
   return (
     <aside ref={wrapRef} className={`ds-ad ${className ?? ""}`} aria-label="광고">
       <div className="ds-ad-label">광고</div>

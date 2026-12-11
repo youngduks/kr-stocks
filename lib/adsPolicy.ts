@@ -10,6 +10,10 @@
  *    (support.google.com/adsense/answer/9274634). 즉 수동 슬롯(AdSlot)이 adsbygoogle.js 를 불러온 페이지에도
  *    애드센스 화면에서 자동광고가 켜져 있으면 자동광고가 나올 수 있음.
  *    → 제외 경로에서는 AdSlot 도 AdSense 스크립트를 넣지 않음(AdFit 대체만), 플래그와 무관하게 항상.
+ *    → 또한 NEXT_PUBLIC_AUTOADS !== "1" 일 때 홈 등 수동 슬롯 페이지에서 다른 경로로 이동하면
+ *      components/AutoAds 가 클라이언트 이동 대신 전체 페이지 이동으로 전환해 스크립트 잔존을 원천 차단.
+ *  - 광고 게재위치·오클릭 방지 정책: support.google.com/adsense/answer/1346295
+ *    (링크·버튼·내비게이션 인접 배치 금지, '광고' 라벨, 확장 요소가 광고를 덮지 않도록 배치).
  *  - 이 파일은 서버·클라이언트 공용이라 "use client" 를 붙이지 않는다(브라우저 API 사용 금지).
  */
 
@@ -27,10 +31,11 @@ export const AUTOADS_ENABLED = process.env.NEXT_PUBLIC_AUTOADS === "1";
  *  /shopping  쿠팡 등 제휴 핫딜 목록(링크 밀집, 제휴 페이지)
  *  /community 게시판(글 목록 링크·글쓰기·댓글 버튼 밀집)
  *  /poll      투표 기록(투표 위젯과 같은 계열, 2026-09 오클릭 의심 구역)
+ *  /news      뉴스룸(외부 기사 링크 밀집 — 애드센스 화면 '페이지 제외' 설정과 일치시킴, 2026-12-11)
  * ⚠ 애드센스 화면 '페이지 제외(Page exclusions)'에도 같은 주소를 'All pages under this section'으로 넣을 것
  *   (이중 방어 — 다른 경로에서 스크립트가 이미 로드된 채 클라이언트 이동해 오는 경우까지 막기 위함).
  */
-export const AUTOADS_EXCLUDED_PREFIXES = ["/pick", "/shopping", "/community", "/poll"] as const;
+export const AUTOADS_EXCLUDED_PREFIXES = ["/pick", "/shopping", "/community", "/poll", "/news"] as const;
 
 /** 경로가 제외 대상인가? ("/pick", "/pick/stay/1" → true, "/picker" → false) */
 export function isAutoAdsExcludedPath(pathname: string | null | undefined): boolean {

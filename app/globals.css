@@ -184,8 +184,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offs
     .ds-catnav { gap: 8px; }
     .ds-catnav .ds-chip { flex: none; padding: 0 18px; font-size: 15px; letter-spacing: 0; }
   }
-  /* 하위 탭 — 밑줄 탭. 넘치면 가로 스크롤(보조 메뉴) */
-  .ds-subtabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid rgb(var(--line)); }
+  /* 하위 탭 — 밑줄 탭. 넘치면 가로 스크롤(보조 메뉴). 오클릭·오탭 방지를 위해 탭 간격 8px 확보(2026-12-11) */
+  .ds-subtabs { display: flex; gap: 8px; overflow-x: auto; border-bottom: 1px solid rgb(var(--line)); }
   .ds-subtab { flex: none; display: inline-flex; align-items: center; height: 44px; padding: 0 12px; font-size: 14px; font-weight: 700;
     color: rgb(var(--text-muted)); white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; }
   .ds-subtab[aria-current="page"] { color: rgb(var(--text)); border-bottom-color: rgb(var(--ink)); }

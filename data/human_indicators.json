@@ -7,10 +7,19 @@
       "channel": "전인구경제연구소",
       "channel_url": "https://www.youtube.com/@moneydo",
       "channel_id": "UCznImSIaxZR7fdLCICLdgaQ",
-      "last_checked_video_id": "LMTd6_V2sko",
+      "last_checked_video_id": "v-5rQ197dJE",
       "tagline": "\"고점 판독기\" — 나무위키에도 등재된 별명. 2023년 이후 증시 전망이 반대로 맞는 걸로 유명",
       "note": "본인 문서(나무위키)에 \"시장 전망 영상 대부분이 틀리는 걸 넘어 반대로 맞히는 예지력\"이라는 비판이 있고, 댓글창에서 \"고점 판독기\"·\"어둠의 고수\"로 불림. 역발상 참고용으로 소개합니다 — 조롱이 목적이 아니라, 실제로 존재하는 밈이라 재미로 트래킹합니다.",
       "opinions": [
+        {
+          "date": "2026-12-11",
+          "title": "어쩌다 코스피는 검은금요일이 된 걸까? (ft.유동성)",
+          "summary": "외국인 매도 지속, 연준의 금리 인상 예고에 따른 유동성 축소와 AI 투자 우려로 코스피와 미국 증시가 하락 중이라며, 반등 고점이 낮아지고 받아줄 매수 주체가 없다고 진단했다. 유가 하락 등으로 반등 가능성도 염두에 두지만 부채 한도·셧다운 등 위험이 많아 한동안 안정적인 투자와 포트폴리오 접근이 낫다고 밝혔다.",
+          "summary_short": "유동성 우려, 신중 접근",
+          "stance": "cautious",
+          "video_url": "https://www.youtube.com/watch?v=v-5rQ197dJE",
+          "published_at": "2026-12-11T02:47:23.000Z"
+        },
         {
           "date": "2026-12-10",
           "title": "너도나도 금리 인상, 증시가 버텨낼 수 있을까?(ft.신환종 고문 1부)",
@@ -91,15 +100,6 @@
           "stance": "bullish",
           "video_url": "https://www.youtube.com/watch?v=TjX-NU2soQ4",
           "published_at": "2026-11-27T00:19:01.000Z"
-        },
-        {
-          "date": "2026-11-26",
-          "title": "그래도 반도체주를 사야 합니다(ft.김장열 센터장 1부)",
-          "summary": "코스피가 PBR 0.84배로 2008년 금융위기 수준까지 하락해 단기 반등은 나올 것으로 보지만, 엔비디아 젠슨 황 거취와 데이터센터 내고(건설 규제) 불확실성이 해소되지 않으면 반등은 제한적이고 W자 재하락 가능성도 있다고 말한다. 내년 이익 증가가 예상돼 버블로 판단할 근거는 없으나, 28~29년 전망 불확실성 때문에 반등 시 비중 축소 여부를 고민할 시기라고 본다.",
-          "summary_short": "반등 있으나 지속성 불확실",
-          "stance": "cautious",
-          "video_url": "https://www.youtube.com/watch?v=44WCzqM6tHM",
-          "published_at": "2026-11-26T10:07:14.000Z"
         }
       ],
       "pending": []

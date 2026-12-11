@@ -98,6 +98,9 @@ canvas{display:block;width:100%;height:100%}
 .mode button[aria-pressed="true"]{background:var(--screen-2);color:var(--s-accent)}
 .mode button:focus-visible{outline:2px solid var(--s-accent);outline-offset:-2px}
 .subtitle[hidden]{display:none}
+.nojs{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:var(--screen);color:var(--s-ink);font:600 16px/1.6 var(--f-body);z-index:5}
+.nojs small{display:block;font-weight:400;font-size:13px;color:var(--s-dim);margin-top:6px}
+.nojs[hidden]{display:none}
 .stepbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 14px;border-top:1px solid var(--s-rule);background:var(--screen)}
 .stepbar .done{flex:1 1 200px;min-width:0;font-size:13px;color:var(--s-dim)}
 .stepbar .done[data-end="true"]{color:var(--s-accent);font-weight:600}
@@ -168,6 +171,7 @@ canvas{display:block;width:100%;height:100%}
     <div class="stagebox">
       <div class="screen">
         <canvas id="stage" aria-label="공정 애니메이션" role="img"></canvas>
+        <div class="nojs" id="nojs"><div>이 화면에서는 영상이 재생되지 않습니다.<small>파일을 저장한 뒤 Chrome·Edge·Safari 같은 웹 브라우저로 열어 주세요.</small></div></div>
         <div class="hud"><span class="kind" id="hudKind" data-kind="up"></span><span id="hudStep"></span></div>
       </div>
       <p class="subtitle" id="subtitle" aria-live="polite"></p>
@@ -236,11 +240,11 @@ function mixc(a,b,t,al=1){t=clamp(t);const A=hx(a),B=hx(b);return`rgba(${Math.ro
 function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
 function poly(p){ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();}
 function circle(x,y,r){ctx.beginPath();ctx.arc(x,y,Math.max(.1,r),0,TAU);}
-function txt(s,x,y,o={}){ctx.save();ctx.globalAlpha*=o.a??1;ctx.font=`${o.w||500} ${o.s||22}px ${o.font||(o.mono?FM:FB)}`;ctx.fillStyle=o.c||C.ink;ctx.textAlign=o.al||'left';ctx.textBaseline='alphabetic';ctx.fillText(s,x,y);ctx.restore();}
-function tag(s,x,y,o={}){ctx.save();ctx.globalAlpha*=o.a??1;const sz=o.s||19;ctx.font=`${o.w||600} ${sz}px ${o.mono?FM:FB}`;const w=ctx.measureText(s).width+sz*1.2,h=sz*1.65;const x0=o.al==='right'?x-w:o.al==='center'?x-w/2:x;rr(x0,y-h/2,w,h,h/2);ctx.fillStyle='rgba(18,22,32,0.88)';ctx.fill();ctx.strokeStyle=o.c||C.faint;ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle=o.tc||C.ink;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,x0+w/2,y+1);ctx.restore();}
+function txt(s,x,y,o={}){ctx.save();ctx.globalAlpha*=(o.a==null?1:o.a);ctx.font=`${o.w||500} ${o.s||22}px ${o.font||(o.mono?FM:FB)}`;ctx.fillStyle=o.c||C.ink;ctx.textAlign=o.al||'left';ctx.textBaseline='alphabetic';ctx.fillText(s,x,y);ctx.restore();}
+function tag(s,x,y,o={}){ctx.save();ctx.globalAlpha*=(o.a==null?1:o.a);const sz=o.s||19;ctx.font=`${o.w||600} ${sz}px ${o.mono?FM:FB}`;const w=ctx.measureText(s).width+sz*1.2,h=sz*1.65;const x0=o.al==='right'?x-w:o.al==='center'?x-w/2:x;rr(x0,y-h/2,w,h,h/2);ctx.fillStyle='rgba(18,22,32,0.88)';ctx.fill();ctx.strokeStyle=o.c||C.faint;ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle=o.tc||C.ink;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,x0+w/2,y+1);ctx.restore();}
 function callout(px,py,lx,ly,title,sub,a=1,col){if(a<=0)return;ctx.save();ctx.globalAlpha*=a;const c=col||C.ink;ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(lx,ly);const right=lx>=px;ctx.lineTo(lx+(right?16:-16),ly);ctx.stroke();circle(px,py,4.5);ctx.fill();const tx=lx+(right?24:-24),al=right?'left':'right';ctx.restore();
   txt(title,tx,ly+8,{w:700,s:23,al,a});if(sub)txt(sub,tx,ly+36,{s:17,c:C.dim,al,a,mono:/[0-9%]/.test(sub)&&!/[가-힣]/.test(sub)});}
-function arrow(x1,y1,x2,y2,o={}){ctx.save();ctx.globalAlpha*=o.a??1;ctx.strokeStyle=ctx.fillStyle=o.c||C.dim;ctx.lineWidth=o.w||2;if(o.dash)ctx.setLineDash(o.dash);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);const a=Math.atan2(y2-y1,x2-x1),s=o.head||10;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-s*Math.cos(a-.45),y2-s*Math.sin(a-.45));ctx.lineTo(x2-s*Math.cos(a+.45),y2-s*Math.sin(a+.45));ctx.closePath();ctx.fill();ctx.restore();}
+function arrow(x1,y1,x2,y2,o={}){ctx.save();ctx.globalAlpha*=(o.a==null?1:o.a);ctx.strokeStyle=ctx.fillStyle=o.c||C.dim;ctx.lineWidth=o.w||2;if(o.dash)ctx.setLineDash(o.dash);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);const a=Math.atan2(y2-y1,x2-x1),s=o.head||10;ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-s*Math.cos(a-.45),y2-s*Math.sin(a-.45));ctx.lineTo(x2-s*Math.cos(a+.45),y2-s*Math.sin(a+.45));ctx.closePath();ctx.fill();ctx.restore();}
 function rockShape(R,n=9){const a=[];for(let i=0;i<n;i++)a.push([i/n*TAU+(R()-.5)*.45,.72+R()*.32]);return a;}
 function drawRock(x,y,r,rot,shape,col,spk){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.beginPath();shape.forEach(([a,f],i)=>{const px=Math.cos(a)*r*f,py=Math.sin(a)*r*f;i?ctx.lineTo(px,py):ctx.moveTo(px,py);});ctx.closePath();ctx.fillStyle=col;ctx.fill();ctx.strokeStyle='rgba(0,0,0,.4)';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle='rgba(255,255,255,.08)';ctx.beginPath();ctx.arc(-r*.2,-r*.25,r*.35,0,TAU);ctx.fill();if(spk){ctx.fillStyle=spk;ctx.fillRect(-r*.35,-r*.15,3,3);ctx.fillRect(r*.2,r*.12,3,3);ctx.fillRect(-r*.05,r*.32,2.5,2.5);}ctx.restore();}
 function mound(cx,by,hw,h,fill,dot,seed){if(h<=0)return;ctx.save();ctx.beginPath();ctx.moveTo(cx-hw,by);ctx.bezierCurveTo(cx-hw*.55,by-h*.15,cx-hw*.4,by-h,cx,by-h);ctx.bezierCurveTo(cx+hw*.4,by-h,cx+hw*.55,by-h*.15,cx+hw,by);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(dot){ctx.clip();const R=rng(seed);ctx.fillStyle=dot;const n=Math.min(400,hw*h/40);for(let i=0;i<n;i++)ctx.fillRect(cx-hw+R()*hw*2,by-h+R()*h,2,2);}ctx.restore();}
@@ -359,5 +363,6 @@ setPlayIcon();
 /* test hook used by scripts/check.js */
 window.__pv={count:S.length,durs:S.map(s=>s.d),show:(i,f)=>{playing=false;atEnd=false;cur=starts[i]+S[i].d*f;idx=-1;setPlayIcon();},state:()=>({cur,playing,atEnd,step:S[sceneAt(cur)].no})};
 requestAnimationFrame(frame);
+try{document.getElementById('nojs').hidden=true;}catch(e){}
 })();
 </script>

@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Assemble a process-video page from a project folder.
 
-Usage: python3 build.py <project_dir> <out.html>
+Usage: python3 build.py <project_dir> <out.html> [--lite]
+
+--lite builds the video-only version for distribution: no sections.html, and
+meta.json "lede_lite" (if present) replaces "lede".
 
 <project_dir> holds:
   meta.json      title, eyebrow, lede, kinds{up,down}, summary_label, note
@@ -15,14 +18,16 @@ UNIT_RE = re.compile(r'(\d|~|≥|≤) (μm|nm|mm|cm|m|℃|°C|kOe|kA/m|g/cm³|W/
 
 
 def main():
-    if len(sys.argv) != 3:
+    args = [a for a in sys.argv[1:] if a != '--lite']
+    lite = '--lite' in sys.argv[1:]
+    if len(args) != 2:
         sys.exit(__doc__)
-    proj, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+    proj, out = pathlib.Path(args[0]), pathlib.Path(args[1])
     tpl = (SKILL / 'assets' / 'player-template.html').read_text(encoding='utf-8')
     meta = json.loads((proj / 'meta.json').read_text(encoding='utf-8'))
     scenes = (proj / 'scenes.js').read_text(encoding='utf-8')
     sec_path = proj / 'sections.html'
-    sections = sec_path.read_text(encoding='utf-8') if sec_path.exists() else ''
+    sections = sec_path.read_text(encoding='utf-8') if sec_path.exists() and not lite else ''
     # keep numbers glued to units so Korean lines never split "75 / μm"
     sections = UNIT_RE.sub(lambda m: m.group(1) + '&nbsp;' + m.group(2), sections)
 
@@ -38,7 +43,7 @@ def main():
     rep = {
         '{{TITLE}}': html.escape(meta['title']),
         '{{EYEBROW}}': html.escape(meta.get('eyebrow', '')),
-        '{{LEDE}}': UNIT_RE.sub(lambda m: m.group(1) + '&nbsp;' + m.group(2), html.escape(meta.get('lede', ''))),
+        '{{LEDE}}': UNIT_RE.sub(lambda m: m.group(1) + '&nbsp;' + m.group(2), html.escape(meta.get('lede_lite' if lite and meta.get('lede_lite') else 'lede', ''))),
         '{{LEGEND}}': legend,
         '{{NOTE}}': html.escape(meta.get('note', '수치는 일반적인 산업 범위를 단순화한 값이며 공정과 제조사에 따라 다릅니다.')),
         '{{SECTIONS}}': sections.rstrip('\n'),
@@ -53,7 +58,7 @@ def main():
     if left:
         sys.exit(f'unfilled placeholders: {left}')
     out.write_text(tpl, encoding='utf-8')
-    print(f'built {out} ({len(tpl)//1024} KB)')
+    print(f'built {out} ({len(tpl)//1024} KB){" [lite]" if lite else ""}')
 
 
 if __name__ == '__main__':

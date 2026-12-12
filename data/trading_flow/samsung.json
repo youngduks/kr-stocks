@@ -3,15 +3,10 @@
   "ticker": "005930",
   "name_ko": "삼성전자",
   "name_en": "Samsung Electronics",
-  "updated_at": "2026-12-11T10:01:14.840+09:00",
+  "updated_at": "2026-12-12T10:06:05.310+09:00",
   "source": "naver_mstock_trend",
   "note": "추정 매매대금 = 종가 × 순매매량 (±5% 정확도)",
   "daily": [
-    {
-      "date": "2026-12-04",
-      "foreign_won": -275856799700,
-      "institutional_won": 357330247100
-    },
     {
       "date": "2026-12-07",
       "foreign_won": -132101410100,
@@ -31,11 +26,16 @@
       "date": "2026-12-10",
       "foreign_won": 47959682700,
       "institutional_won": 5901026900
+    },
+    {
+      "date": "2026-12-11",
+      "foreign_won": -909499754500,
+      "institutional_won": -205007668000
     }
   ],
   "cumulative_5d": {
-    "foreign_won": -690690908900,
-    "institutional_won": -4117204100,
-    "retail_won": 694808113000
+    "foreign_won": -1324333863700,
+    "institutional_won": -566455119200,
+    "retail_won": 1890788982900
   }
 }

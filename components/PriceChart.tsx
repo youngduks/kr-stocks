@@ -309,7 +309,7 @@ export function PriceChart({ bars1H, bars4H, regularCloseUsd, regularCloseKrw, a
   const hasData = bars1H.length > 0 || bars4H.length > 0;
   if (!hasData) {
     return (
-      <div className="rounded-3xl bg-bg-card border border-line/40 p-6 text-center">
+      <div className="rounded-3xl bg-bg-card border border-line/40 p-6 min-h-[417px] md:min-h-[505px] flex items-center justify-center text-center">
         <div className="text-sm text-text-dim">차트 데이터를 불러올 수 없습니다.</div>
       </div>
     );
@@ -319,7 +319,7 @@ export function PriceChart({ bars1H, bars4H, regularCloseUsd, regularCloseKrw, a
   const trendArrow = periodMeta.isUp ? "▲" : "▼";
 
   return (
-    <div className="rounded-3xl bg-gradient-to-b from-bg-card to-bg-card/60 border border-line/40 p-5 md:p-6">
+    <div className="rounded-3xl bg-gradient-to-b from-bg-card to-bg-card/60 border border-line/40 p-5 md:p-6 min-h-[417px] md:min-h-[505px]">
       {/* 헤더: 기간 추세 + pill 토글 */}
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-baseline gap-2 min-w-0">

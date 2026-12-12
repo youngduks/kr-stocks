@@ -43,10 +43,15 @@ import { SymbolFactsTable, SymbolLinksZone } from "@/components/SymbolFacts";
 import { AdSlot } from "@/components/AdSlot";
 
 // lightweight-charts는 window 의존 → SSR 비활성 + 클라이언트만 렌더
+// 모바일 390px 기준 최종 차트 높이(417px, 데스크톱 505px)를 로딩 자리표시와 래퍼에 예약해
+// 차트 마운트 전후 아래 본문 밀림(기존 60→417px, +357px)을 제거
 const PriceChart = nextDynamic(() => import("@/components/PriceChart").then((m) => m.PriceChart), {
   ssr: false,
   loading: () => (
-    <div className="ds-card text-center text-sm text-text-dim">
+    <div
+      className="rounded-3xl bg-gradient-to-b from-bg-card to-bg-card/60 border border-line/40 p-5 md:p-6 min-h-[417px] md:min-h-[505px] flex items-center justify-center text-center text-sm text-text-dim"
+      aria-busy="true"
+    >
       차트 로딩 중…
     </div>
   ),
@@ -901,7 +906,7 @@ export default async function SymbolPage({ params }: Props) {
         {longShort && <LongShortCard data={longShort} symbol={row.binance_symbol ?? row.ticker} />}
 
         {!row.is_fx && (candles.bars1H.length > 0 || candles.bars4H.length > 0) && (
-          <section className="mb-4">
+          <section className="mt-6 mb-4 min-h-[417px] md:min-h-[505px]">
             <PriceChart
               bars1H={candles.bars1H}
               bars4H={candles.bars4H}

@@ -1,6 +1,27 @@
 {
   "category": "hyundai",
-  "updated_at": "2026-12-13T16:47:47.620Z",
-  "count": 0,
-  "items": []
+  "updated_at": "2026-12-14T06:50:46.323Z",
+  "count": 2,
+  "items": [
+    {
+      "title": "현대차 새만금투자 본궤도…군산시, 인허가·정주 여건 총력",
+      "link": "https://www.yna.co.kr/view/AKR20261214097600055",
+      "source": "연합뉴스 경제",
+      "ts": 1797224726000,
+      "pub": "Mon, 14 Dec 2026 14:05:26 +0900",
+      "sentiment": "neutral",
+      "desc": "(군산=연합뉴스) 김진방 기자 = 전북 군산시는 내년 3월 현대자동차그룹 인공지능(AI) 데이터센터 착공에 맞춰 인허가부터 정주 여건 개선까지 ...",
+      "image": "https://img.yna.co.kr/photo/yna/YH/2026/03/05/PYH2026030516920001301_P2.jpg"
+    },
+    {
+      "title": "[게시판] 현대차증권, 소비자중심경영(CCM) 사업자 재지정",
+      "link": "https://www.yna.co.kr/view/AKR20261214079100008",
+      "source": "연합뉴스 경제",
+      "ts": 1797215139000,
+      "pub": "Mon, 14 Dec 2026 11:25:39 +0900",
+      "sentiment": "neutral",
+      "desc": "▲ 현대차증권[001500]은 지난 11일 서울 송파구 롯데호텔월드에서 열린 '2026년 소비자중심경영 사업자 지정확인서 및 우수기업 포상 수여...",
+      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/14/AKR20261214079100008_01_i_P2.jpg"
+    }
+  ]
 }

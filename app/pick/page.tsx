@@ -8,6 +8,7 @@ import { StaySearch } from "./StaySearch";
 import { stayCountry } from "@/lib/stayCategory";
 import { CHANNELS, DISCLOSURE, ORG_ID, PICK_URL, SITE_NAME, canonicalNo, dateKo, isDate, jsonLdHtml, pickOrgNode, regionName, stayUrl } from "@/lib/pick";
 import { PICK_TOPICS, topicPath } from "@/lib/pickTopics";
+import { hubPath, liveHubs } from "@/lib/pickHubs";
 import { DisclosureNote } from "./PickParts";
 
 // 줍줍파파 인스타 프로필 링크 전용 랜딩 — 헤더 메뉴엔 넣지 않음, 광고(AdSlot) 없음.
@@ -97,6 +98,8 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     alternates: {
       canonical: PICK_URL,
+      // 2026-12-16: 새 숙소 RSS(네이버 서치어드바이저·빙 피드 제출용 주소)
+      types: { "application/rss+xml": `${PICK_URL}/feed.xml` },
     },
   };
 }
@@ -209,6 +212,7 @@ function SectionTitle({ children, note }: { children: React.ReactNode; note?: st
 
 export default async function PickPage() {
   const stays = await getStays();
+  const hubs = liveHubs(stays);
   const [ranks, prices] = stays.length
     ? await Promise.all([getPickRanks(), getStayPriceViews()])
     : [{ today: [] as PickRank[], week: [] as PickRank[] }, {} as Record<number, StayPriceView>];
@@ -265,6 +269,24 @@ export default async function PickPage() {
           ))}
         </ul>
       </nav>
+
+      {/* 지역·테마로 찾기 — 허브 페이지(lib/pickHubs.ts, 숙소 3곳 이상 묶음만) 2026-12-16 */}
+      {hubs.length > 0 && (
+        <nav aria-labelledby="pick-hubs" className="mt-3">
+          <h2 id="pick-hubs" className="text-[14px] font-extrabold text-text">
+            지역·테마로 찾기
+          </h2>
+          <ul className="mt-1.5 flex flex-wrap gap-2">
+            {hubs.map(({ hub, stays: list }) => (
+              <li key={`${hub.kind}-${hub.slug}`}>
+                <Link href={hubPath(hub)} prefetch={false} className="ds-chip !h-9 !px-3 !text-[13.5px] underline-offset-2 hover:underline">
+                  {`${hub.label} ${list.length}곳`}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       <AboutCurator />
 

@@ -6,6 +6,7 @@ import { getStaysWithLocal } from "@/lib/staysServer";
 import { getStayPriceViews } from "@/lib/stayPrices";
 import { regionCategory } from "@/lib/stayCategory";
 import { PICK_TOPICS, topicPath } from "@/lib/pickTopics";
+import { hubLinkLabel, hubPath, hubUrl, hubsOfStay, primaryAreaHub, type PickHub } from "@/lib/pickHubs";
 import {
   ORG_ID,
   PICK_URL,
@@ -147,7 +148,7 @@ function nearby(stay: Stay, stays: Stay[]): Stay[] {
  * 가격(Offer·priceRange)·별점·Review 는 넣지 않음. sameAs 는 링크에 hotelId 가 숫자로 있을 때 제휴 파라미터를 뺀 트립닷컴 호텔 주소만.
  * 같은 숙소 두 번(2·38 등)은 LodgingBusiness @id 를 canonical 번호 주소로 묶음.
  */
-function stayJsonLd(stay: Stay, stays: Stay[], title: string, description: string) {
+function stayJsonLd(stay: Stay, stays: Stay[], title: string, description: string, area?: PickHub) {
   const url = stayUrl(stay.no);
   const canon = stayUrl(canonicalNo(stay, stays));
   const text = intro(stay);
@@ -183,7 +184,9 @@ function stayJsonLd(stay: Stay, stays: Stay[], title: string, description: strin
     "@id": `${url}#breadcrumb`,
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "아이랑 숙소 PICK", item: PICK_URL },
-      { "@type": "ListItem", position: 2, name: stay.name, item: url },
+      // 2026-12-16: 가운데 단계 = 지역 허브(/pick/area/<slug>) — 화면 위치 표시와 같음
+      ...(area ? [{ "@type": "ListItem", position: 2, name: hubLinkLabel(area), item: hubUrl(area) }] : []),
+      { "@type": "ListItem", position: area ? 3 : 2, name: stay.name, item: url },
     ],
   };
   return { "@context": "https://schema.org", "@graph": [pickOrgNode(), page, lodging, breadcrumb] };
@@ -207,6 +210,8 @@ export default async function StayPage({ params }: Props) {
   const twins = sameStayOthers(stay, stays);
   const near = nearby(stay, stays);
   const matchedTopics = PICK_TOPICS.filter((t) => t.rows.some((r) => r.no === stay.no));
+  const area = primaryAreaHub(stay, stays);
+  const myHubs = hubsOfStay(stay, stays);
   const title = titleOf(stay);
   const description = descOf(stay);
   const line = regionLine(stay);
@@ -218,13 +223,22 @@ export default async function StayPage({ params }: Props) {
 
   return (
     <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-5 pb-12">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(stayJsonLd(stay, stays, title, description)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(stayJsonLd(stay, stays, title, description, area)) }} />
 
       <nav aria-label="위치" className="ds-meta">
         <Link href="/pick" prefetch={false} className="underline">
           아이랑 숙소 PICK
         </Link>{" "}
-        › {stay.no}번 숙소
+        ›{" "}
+        {area && (
+          <>
+            <Link href={hubPath(area)} prefetch={false} className="underline">
+              {area.label}
+            </Link>{" "}
+            ›{" "}
+          </>
+        )}
+        {stay.no}번 숙소
       </nav>
 
       <DisclosureNote />
@@ -334,6 +348,20 @@ export default async function StayPage({ params }: Props) {
                   <span className="num">{s.no}.</span> {s.name}
                 </Link>
                 {s.region && <span className="ds-meta"> · {s.region}</span>}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      {myHubs.length > 0 && (
+        <Section title="지역·테마별로 모아 보기">
+          <ul className="mt-2 flex flex-wrap gap-2">
+            {myHubs.map((h) => (
+              <li key={`${h.kind}-${h.slug}`}>
+                <Link href={hubPath(h)} prefetch={false} className="ds-chip !h-9 !px-3 !text-[13.5px] underline-offset-2 hover:underline">
+                  {hubLinkLabel(h)}
+                </Link>
               </li>
             ))}
           </ul>

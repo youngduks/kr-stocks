@@ -4,6 +4,7 @@ import { RESEARCH } from "@/lib/research";
 import { getStaysWithLocal } from "@/lib/staysServer";
 import { canonicalNo, stayModified } from "@/lib/pick";
 import { PICK_TOPICS } from "@/lib/pickTopics";
+import { hubModified, hubPath, liveHubs } from "@/lib/pickHubs";
 import { getAllConsensus, getConsensus, hasConsensus } from "@/lib/consensus";
 import { getTradingFlow, hasTradingFlow } from "@/lib/tradingFlow";
 import { getBuyback } from "@/lib/buyback";
@@ -238,6 +239,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(`${t.modified}T00:00:00+09:00`),
       changeFrequency: "weekly" as const,
       priority: 0.6, // 질문형 주제 페이지(서울 키즈풀·오사카·도쿄 실내 수영장)
+    })),
+    // 2026-12-16: 지역·테마 허브(/pick/area/*, /pick/theme/*) — 숙소 3곳 이상 묶음만, lastmod = 묶음 숙소 중 최신 날짜
+    ...liveHubs(stays).map(({ hub, stays: list }) => ({
+      url: `${base}${hubPath(hub)}`,
+      ...lm(hubModified(list)),
+      changeFrequency: "weekly" as const,
+      priority: 0.6,
     })),
     ...canonicalStays.map((s) => {
       const d = stayModified(s);

@@ -22,6 +22,9 @@
 - [오사카 아이랑 실내 수영장 호텔](https://kr-stocks.com/pick/osaka-indoor-pool): 아이 나이 조건·운영 시간 비교표와 자주 묻는 질문
 - [도쿄 아이랑 실내 수영장 호텔(디즈니 리조트 오피셜 호텔 포함)](https://kr-stocks.com/pick/tokyo-indoor-pool): 물 온도·아이 나이 조건·휴장일 비교표와 자주 묻는 질문
 - 표의 시설 정보에는 확인일이 붙어 있고, 근거가 없는 칸은 "-"로 비워 둠
+- 지역·테마 묶음: `https://kr-stocks.com/pick/area/<지역>`(seoul·gangwon·chungcheong-jeolla-gyeongsang·busan·jeju·japan·fukuoka·okinawa·osaka·tokyo·matsuyama·overseas), `https://kr-stocks.com/pick/theme/<테마>`(pool·onsen·christmas). 예: [제주 아이랑 호텔·리조트](https://kr-stocks.com/pick/area/jeju), [아이랑 온천 숙소](https://kr-stocks.com/pick/theme/onsen)
+- [숙소 PICK 전체 본문(llms-full.txt)](https://kr-stocks.com/llms-full.txt): 숙소 전체의 이름·지역·유형·아이 조건 소개와 비교 페이지 요약 답을 한 파일로
+- [새 숙소 RSS](https://kr-stocks.com/pick/feed.xml)
 
 ## 데이터 정책
 

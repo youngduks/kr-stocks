@@ -3,15 +3,10 @@
   "ticker": "000660",
   "name_ko": "SK하이닉스",
   "name_en": "SK Hynix",
-  "updated_at": "2026-12-17T03:37:28.410+09:00",
+  "updated_at": "2026-12-17T23:50:13.775+09:00",
   "source": "naver_mstock_trend",
   "note": "추정 매매대금 = 종가 × 순매매량 (±5% 정확도)",
   "daily": [
-    {
-      "date": "2026-12-10",
-      "foreign_won": -514417897000,
-      "institutional_won": 105396095000
-    },
     {
       "date": "2026-12-11",
       "foreign_won": -959416014000,
@@ -31,11 +26,16 @@
       "date": "2026-12-16",
       "foreign_won": -350353998000,
       "institutional_won": -162132543000
+    },
+    {
+      "date": "2026-12-17",
+      "foreign_won": 51280305000,
+      "institutional_won": 257992635000
     }
   ],
   "cumulative_5d": {
-    "foreign_won": -2567218814000,
-    "institutional_won": -844095714000,
-    "retail_won": 3411314528000
+    "foreign_won": -2001520612000,
+    "institutional_won": -691499174000,
+    "retail_won": 2693019786000
   }
 }

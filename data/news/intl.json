@@ -1,8 +1,202 @@
 {
   "category": "intl",
-  "updated_at": "2026-12-17T01:11:18.494Z",
-  "count": 30,
+  "updated_at": "2026-12-17T07:52:46.367Z",
+  "count": 32,
   "items": [
+    {
+      "title": "中 \"미중 무역휴전 연장할 것…양국 기업에 양호한 환경 제공\"",
+      "link": "https://www.yna.co.kr/view/AKR20261217160200083",
+      "source": "연합뉴스 국제",
+      "ts": 1797493555000,
+      "pub": "Thu, 17 Dec 2026 16:45:55 +0900",
+      "sentiment": "neutral",
+      "desc": "(베이징=연합뉴스) 정성조 특파원 = 중국 정부는 미중 양국이 내년 1월 만료되는 '무역 전쟁 휴전' 합의를 추가 연장할 것이라고 17일 밝혔다...",
+      "image": "https://img.yna.co.kr/photo/yna/YH/2026/11/19/PYH2026111910410001300_P2.jpg"
+    },
+    {
+      "title": "롤렉스·금괴 건넨 기업인들…스위스, 트럼프 뇌물증여 논란 재점화",
+      "link": "https://www.hankyung.com/article/2026121768717",
+      "source": "한국경제",
+      "ts": 1797493067000,
+      "pub": "Thu, 17 Dec 2026 16:37:47 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "[경제스냅] 관세청장, K뷰티 수출 현장 방문…\"현지 통관 애로 해소\"",
+      "link": "https://www.yna.co.kr/view/AKR20261217153900002",
+      "source": "연합뉴스 경제",
+      "ts": 1797492198000,
+      "pub": "Thu, 17 Dec 2026 16:23:18 +0900",
+      "sentiment": "neutral",
+      "desc": "▲ 이종욱 관세청장은 17일 경북 경산에 위치한 K-뷰티 수출 기업인 ㈜허니스트를 방문했다. 해당 기업은 2016년에 설립된 화장품 연구개발 및...",
+      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/17/AKR20261217153900002_01_i_P2.jpg"
+    },
+    {
+      "title": "[속보] 中상무부 \"미중, 무역 휴전 합의 연장할 것\"",
+      "link": "https://www.hankyung.com/article/2026121769057",
+      "source": "한국경제",
+      "ts": 1797492116000,
+      "pub": "Thu, 17 Dec 2026 16:21:56 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "[속보] 中상무부 \"미중, 무역 휴전 합의 연장할 것\"",
+      "link": "https://www.yna.co.kr/view/AKR20261217153600083",
+      "source": "연합뉴스 국제",
+      "ts": 1797492034000,
+      "pub": "Thu, 17 Dec 2026 16:20:34 +0900",
+      "sentiment": "neutral",
+      "desc": "(",
+      "image": "https://img.yna.co.kr/photo/reuters/2026/12/16/PRU20261216121201009_P2.jpg"
+    },
+    {
+      "title": "李대통령 \"멕시코, 韓화장품 관세면제 검토 빠른 공식화 감사\"",
+      "link": "https://www.yna.co.kr/view/AKR20261217152300001",
+      "source": "연합뉴스 경제",
+      "ts": 1797491933000,
+      "pub": "Thu, 17 Dec 2026 16:18:53 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 고동욱 기자 = 주요 20개국(G20) 정상회의 참석을 계기로 미국과 페루를 순방 중인 이재명 대통령은 17일 클라우디아 셰인...",
+      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/15/PAF20261215035901009_P2.jpg"
+    },
+    {
+      "title": "롤렉스에 금괴까지…스위스 '트럼프 뇌물증여 논란' 재점화",
+      "link": "https://www.yna.co.kr/view/AKR20261217142000009",
+      "source": "연합뉴스 국제",
+      "ts": 1797491453000,
+      "pub": "Thu, 17 Dec 2026 16:10:53 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 설원태 기자 = 스위스에서 기업인들이 도널드 트럼프 미국 대통령에게 금품을 줬다는 논란이 다시 불붙고 있다.",
+      "image": "https://img.yna.co.kr/photo/etc/epa/2025/04/03/PEP20250403091501009_P2.jpg"
+    },
+    {
+      "title": "트럼프, '엡스틴 파일' 추가공개 법안에 거부권 행사",
+      "link": "https://www.yna.co.kr/view/AKR20261217140300009",
+      "source": "연합뉴스 국제",
+      "ts": 1797489629000,
+      "pub": "Thu, 17 Dec 2026 15:40:29 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 오수진 기자 = 도널드 트럼프 미국 대통령이 성범죄자 제프리 엡스틴 관련 자료 추가 공개를 강제하는 법안에 16일(현지시간) ...",
+      "image": "https://img.yna.co.kr/photo/etc/gt/2026/12/17/PGT20261217039901009_P2.jpg"
+    },
+    {
+      "title": "美하원, 트럼프 취임식 최대 기부업체 관세특혜 조사 추진",
+      "link": "https://www.yna.co.kr/view/AKR20261217136600009",
+      "source": "연합뉴스 국제",
+      "ts": 1797488530000,
+      "pub": "Thu, 17 Dec 2026 15:22:10 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 강훈상 기자 = 미국 하원 법사위원회가 도널드 트럼프 미 대통령 취임식의 최대 기부 업체인 필그림스 프라이드와 모회사 JBS를...",
+      "image": "https://img.yna.co.kr/photo/etc/epa/2025/01/21/PEP20250121249201009_P2.jpg"
+    },
+    {
+      "title": "美 재무장관 \"Fed, 백미러만 본다\"…과잉 긴축 경계 목소리",
+      "link": "https://www.hankyung.com/article/2026121765277",
+      "source": "한국경제",
+      "ts": 1797487683000,
+      "pub": "Thu, 17 Dec 2026 15:08:03 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "美재무 \"백미러 너무 본다\"…연준에 과잉긴축 경계 촉구",
+      "link": "https://www.yna.co.kr/view/AKR20261217124800009",
+      "source": "연합뉴스 경제",
+      "ts": 1797486509000,
+      "pub": "Thu, 17 Dec 2026 14:48:29 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 박상돈 기자 = 스콧 베선트 미국 재무부 장관은 미국 중앙은행인 연방준비제도(Fed·연준)가 기준금리를 결정하며 미래지향적인 ...",
+      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/17/PAF20261217076201009_P2.jpg"
+    },
+    {
+      "title": "트럼프 지지층조차 '엔비디아 사태' 러트닉 조사에 찬성",
+      "link": "https://www.yna.co.kr/view/AKR20261217121400009",
+      "source": "연합뉴스 국제",
+      "ts": 1797486152000,
+      "pub": "Thu, 17 Dec 2026 14:42:32 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 황정우 기자 = 엔비디아 칩의 중국 밀반출 의혹과 관련해 공화당 지지층과 도널드 트럼프 대통령 지지층에서도 하워드 러트닉 미 ...",
+      "image": "https://img.yna.co.kr/photo/ap/2026/12/05/PAP20261205067301009_P2.jpg"
+    },
+    {
+      "title": "무역위, 중국산 초산에틸에 최대 16.22% 반덤핑 관세 건의",
+      "link": "https://www.yna.co.kr/view/AKR20261217123900003",
+      "source": "연합뉴스 경제",
+      "ts": 1797485962000,
+      "pub": "Thu, 17 Dec 2026 14:39:22 +0900",
+      "sentiment": "neutral",
+      "desc": "(세종=연합뉴스) 김동호 기자 = 산업통상부 무역위원회는 17일 중국산 초산에틸에 대한 덤핑조사 예비판정 건을 심의해 4.12∼16.22%의 잠...",
+      "image": "https://img.yna.co.kr/photo/cms/2026/01/06/14/PCM20260106000114990_P2.jpg"
+    },
+    {
+      "title": "코트라, 미국 상호관세 환급 지원체계 구축 토론회",
+      "link": "https://www.yna.co.kr/view/AKR20261217112000003",
+      "source": "연합뉴스 경제",
+      "ts": 1797483425000,
+      "pub": "Thu, 17 Dec 2026 13:57:05 +0900",
+      "sentiment": "neutral",
+      "desc": "(세종=연합뉴스) 김동호 기자 = 대한무역투자진흥공사는 더불어민주당 김승원 의원과 함께 산업통상부 후원으로 '수출 중소기업 관세 환급 지원체계 ...",
+      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/17/AKR20261217112000003_01_i_P2.jpg"
+    },
+    {
+      "title": "대만, '트럼프, 대만 지도자 지지 안해' 中발표에 \"사실 왜곡\"",
+      "link": "https://www.yna.co.kr/view/AKR20261217097200083",
+      "source": "연합뉴스 국제",
+      "ts": 1797477837000,
+      "pub": "Thu, 17 Dec 2026 12:23:57 +0900",
+      "sentiment": "neutral",
+      "desc": "(베이징=연합뉴스) 한종구 특파원 = 도널드 트럼프 미국 대통령이 시진핑 중국 국가주석과의 마이애미 정상회담에서 '대만 지도자의 생각과 행동을 ...",
+      "image": "https://img.yna.co.kr/photo/cms/2024/05/28/29/PCM20240528000029990_P2.jpg"
+    },
+    {
+      "title": "美상무부, 트럼프 정부서 엔비디아 수출만 신속처리…특혜 논란",
+      "link": "https://www.yna.co.kr/view/AKR20261217094900009",
+      "source": "연합뉴스 국제",
+      "ts": 1797476210000,
+      "pub": "Thu, 17 Dec 2026 11:56:50 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 이신영 기자 = 도널드 트럼프 행정부에서 미국 상무부가 엔비디아의 대중국 수출 허가는 신속 처리하면서 다른 기업들의 수출 심사...",
+      "image": "https://img.yna.co.kr/photo/etc/epa/2026/11/12/PEP20261112160401009_P2.jpg"
+    },
+    {
+      "title": "트럼프 얼굴 새긴 금화 47개, 경매서 102억원에 팔려",
+      "link": "https://www.yna.co.kr/view/AKR20261217082800009",
+      "source": "연합뉴스 경제",
+      "ts": 1797474485000,
+      "pub": "Thu, 17 Dec 2026 11:28:05 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 임화섭 기자 = 도널드 트럼프 미국 대통령의 초상을 새긴 건국 250주년 기념 금화 47개가 경매에서 총 756만5천달러(약 ...",
+      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/17/AKR20261217082800009_11_i_P2.jpg"
+    },
+    {
+      "title": "이스라엘 새 안보장관, 팔레스타인 수감자 처우개선 약속",
+      "link": "https://www.yna.co.kr/view/AKR20261217069900009",
+      "source": "연합뉴스 국제",
+      "ts": 1797472643000,
+      "pub": "Thu, 17 Dec 2026 10:57:23 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 강훈상 기자 = 야이르 골란 이스라엘 신임 안보장관이 팔레스타인 수감자 학대 논란이 끊이지 않는 구금 정책을 재검토하고 교도소...",
+      "image": "https://img.yna.co.kr/photo/etc/epa/2025/02/01/PEP20250201185901009_P2.jpg"
+    },
+    {
+      "title": "미중 AI 패권다툼에 중국기업 \"총알받이 되란 말이냐\" 우려",
+      "link": "https://www.yna.co.kr/view/AKR20261217070600009",
+      "source": "연합뉴스 국제",
+      "ts": 1797471556000,
+      "pub": "Thu, 17 Dec 2026 10:39:16 +0900",
+      "sentiment": "negative",
+      "desc": "(서울=연합뉴스) 박상돈 기자 = 미국과 중국의 인공지능(AI)을 둘러싼 패권 다툼에 중국 기업들이 총알받이가 될까 우려하고 있다고 뉴욕타임스(...",
+      "image": "https://img.yna.co.kr/photo/reuters/2026/12/16/PRU20261216151201009_P2.jpg"
+    },
+    {
+      "title": "트럼프가 해고 압박한 키멀, ABC와 계약연장…2028년까지 토크쇼",
+      "link": "https://www.yna.co.kr/view/AKR20261217057500075",
+      "source": "연합뉴스 국제",
+      "ts": 1797469663000,
+      "pub": "Thu, 17 Dec 2026 10:07:43 +0900",
+      "sentiment": "neutral",
+      "desc": "(로스앤젤레스=연합뉴스) 김경윤 특파원 = 도널드 트럼프 미국 대통령을 겨냥한 신랄한 풍자로 화제를 모았던 방송인 지미 키멀이 내후년까지 심야 ...",
+      "image": "https://img.yna.co.kr/photo/etc/epa/2026/12/15/PEP20261215091401009_P2.jpg"
+    },
     {
       "title": "中전문가 \"내년 미중 고위급 교류 안정…개별 현안 마찰 늘 듯\"",
       "link": "https://www.yna.co.kr/view/AKR20261217057200083",
@@ -11,25 +205,7 @@
       "pub": "Thu, 17 Dec 2026 10:05:17 +0900",
       "sentiment": "neutral",
       "desc": "(베이징=연합뉴스) 한종구 특파원 = 도널드 트럼프 미국 대통령과 시진핑 중국 국가주석이 올해 네 차례 정상회담을 통해 양국 관계의 안정 기반을...",
-      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/17/AKR20261217057200083_01_i_P2.jpg"
-    },
-    {
-      "title": "산업장관, 美상무장관에 \"관세, 기존 합의 수준 존중돼야\"",
-      "link": "https://www.yna.co.kr/view/AKR20261217058000003",
-      "source": "연합뉴스 경제",
-      "ts": 1797469214000,
-      "pub": "Thu, 17 Dec 2026 10:00:14 +0900",
-      "sentiment": "neutral",
-      "desc": "(세종=연합뉴스) 김동호 기자 = 미국을 방문 중인 산업통상부 김정관 장관은 16일(현지시간) 하워드 러트닉 미국 상무장관과 양국간 주요 통상 ...",
-      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/17/AKR20261217058000003_01_i_P2.jpg"
-    },
-    {
-      "title": "[밤사이 해외뉴스 영상] '트럼프 쇼'로 전락한 G20 정상회의…美 우회하는 세계 정상들",
-      "link": "https://www.hankyung.com/article/202612175351i",
-      "source": "한국경제",
-      "ts": 1797466800000,
-      "pub": "Thu, 17 Dec 2026 09:20:00 +0900",
-      "sentiment": "neutral"
+      "image": "https://img.yna.co.kr/photo/reuters/2026/12/16/PRU20261216121201009_P2.jpg"
     },
     {
       "title": "美전문가들 \"한미회담, 전작권 동력…트럼프 투자압박 가능성\"",
@@ -40,14 +216,6 @@
       "sentiment": "neutral",
       "desc": "(워싱턴=연합뉴스) 장동우 이유미 특파원 = 미국의 한반도 전문가들은 오는 18일(미국 현지시간) 예정된 한미 정상회담이 전시작전통제권(전작권)...",
       "image": "https://img.yna.co.kr/photo/cms/2026/12/16/34/PCM20261216000034990_P2.jpg"
-    },
-    {
-      "title": "미 Fed 부의장 \"불투명한 AI 자금조달, 증시 급락·신용경색 촉발 위험\"",
-      "link": "https://www.hankyung.com/article/202612175310i",
-      "source": "한국경제",
-      "ts": 1797464794000,
-      "pub": "Thu, 17 Dec 2026 08:46:34 +0900",
-      "sentiment": "negative"
     },
     {
       "title": "트럼프 \"첨단칩 아니면 中과 협력 의향…시진핑과 북한 논의\"(종합)",
@@ -148,156 +316,6 @@
       "sentiment": "neutral",
       "desc": "(워싱턴=연합뉴스) 홍정규 특파원 = 도널드 트럼프 미국 대통령은 재집권 2년 차인 올해에도 전 세계를 뒤흔들었다. 그가 행정부에 내리는 지시와...",
       "image": "https://img.yna.co.kr/photo/ap/2026/12/11/PAP20261211276401009_P2.jpg"
-    },
-    {
-      "title": "美공화 잠룡 대결 루비오 27%·밴스 22%…'트럼프당 탈피' 42%",
-      "link": "https://www.yna.co.kr/view/AKR20261217003500071",
-      "source": "연합뉴스 국제",
-      "ts": 1797443009000,
-      "pub": "Thu, 17 Dec 2026 02:43:29 +0900",
-      "sentiment": "neutral",
-      "desc": "(워싱턴=연합뉴스) 홍정규 특파원 = 미국 공화당의 차기 대권주자 경쟁에서 마코 루비오 국무부 장관이 JD 밴스 부통령을 근소하게 앞서는 양강 ...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/11/21/PRU20261121095201009_P2.jpg"
-    },
-    {
-      "title": "마크롱 \"우크라·유럽 개발 미사일방어체계 내년 초 첫 시험\"",
-      "link": "https://www.yna.co.kr/view/AKR20261217002400081",
-      "source": "연합뉴스 국제",
-      "ts": 1797440347000,
-      "pub": "Thu, 17 Dec 2026 01:59:07 +0900",
-      "sentiment": "neutral",
-      "desc": "(파리=연합뉴스) 김정은 특파원 = 에마뉘엘 마크롱 프랑스 대통령은 16일(현지시간) 우크라이나와 유럽이 공동 개발하는 탄도미사일 방어체계 '프...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/16/PRU20261216273901009_P2.jpg"
-    },
-    {
-      "title": "미국 특사들, 러·우크라 포로 교환 참관…러 공습은 계속(종합)",
-      "link": "https://www.yna.co.kr/view/AKR20261216188651108",
-      "source": "연합뉴스 국제",
-      "ts": 1797439882000,
-      "pub": "Thu, 17 Dec 2026 01:51:22 +0900",
-      "sentiment": "neutral",
-      "desc": "(이스탄불=연합뉴스) 류미나 특파원 = 러시아·우크라이나 종전 협상을 중재하는 미국 특사 스티브 윗코프와 재러드 쿠슈너가 16일(현지시간) 벨라...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/16/PRU20261216277101009_P2.jpg"
-    },
-    {
-      "title": "교황, 이스라엘 대통령과 통화…\"서안지구 폭력 우려\"",
-      "link": "https://www.yna.co.kr/view/AKR20261217002000109",
-      "source": "연합뉴스 국제",
-      "ts": 1797439433000,
-      "pub": "Thu, 17 Dec 2026 01:43:53 +0900",
-      "sentiment": "negative",
-      "desc": "(바티칸=연합뉴스) 민경락 특파원 = 레오 14세 교황이 16일(현지시간) 이츠하크 헤르조그 이스라엘 대통령과 전화 통화를 하고 팔레스타인 주민...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/16/PRU20261216255701009_P2.jpg"
-    },
-    {
-      "title": "\"러트닉 청문회 앞둔 의회에 투서 빗발…트럼프 행정부 내 암투\"",
-      "link": "https://www.yna.co.kr/view/AKR20261217001300071",
-      "source": "연합뉴스 국제",
-      "ts": 1797438148000,
-      "pub": "Thu, 17 Dec 2026 01:22:28 +0900",
-      "sentiment": "neutral",
-      "desc": "(워싱턴=연합뉴스) 홍정규 특파원 = '엔비디아 사태' 진상 조사를 위해 17일(현지시간) 열릴 미국 연방상원 은행위원회 청문회를 앞두고 하워드...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/16/PRU20261216118401009_P2.jpg"
-    },
-    {
-      "title": "모로코, 첫 주이스라엘 대사 임명…친팔 진영, 대규모 시위 예고",
-      "link": "https://www.yna.co.kr/view/AKR20261216188800079",
-      "source": "연합뉴스 국제",
-      "ts": 1797430823000,
-      "pub": "Wed, 16 Dec 2026 23:20:23 +0900",
-      "sentiment": "neutral",
-      "desc": "(카이로=연합뉴스) 김상훈 특파원 = 모로코가 사상 처음으로 주이스라엘 대사를 임명하며 양국 관계를 대사급으로 격상하자, 모로코 내 친팔레스타인...",
-      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/16/AKR20261216188800079_01_i_P2.jpg"
-    },
-    {
-      "title": "쿠슈너·윗코프, 벨라루스 첫 방문…러·우크라 포로 교환 참관",
-      "link": "https://www.yna.co.kr/view/AKR20261216188600108",
-      "source": "연합뉴스 국제",
-      "ts": 1797429356000,
-      "pub": "Wed, 16 Dec 2026 22:55:56 +0900",
-      "sentiment": "neutral",
-      "desc": "(이스탄불=연합뉴스) 류미나 특파원 = 러시아·우크라이나 종전 협상을 중재하는 미국 특사 스티브 윗코프와 재러드 쿠슈너가 16일(현지시간) 벨라...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/16/PRU20261216277101009_P2.jpg"
-    },
-    {
-      "title": "튀르키예 F-35 도입 가시화…트럼프 \"모든 준비 끝났다\"",
-      "link": "https://www.yna.co.kr/view/AKR20261216180900108",
-      "source": "연합뉴스 국제",
-      "ts": 1797417567000,
-      "pub": "Wed, 16 Dec 2026 19:39:27 +0900",
-      "sentiment": "neutral",
-      "desc": "(이스탄불=연합뉴스) 류미나 특파원 = 튀르키예의 미국산 F-35 전투기 도입이 가시권에 들어선 양상이다.",
-      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/15/PAF20261215078001009_P2.jpg"
-    },
-    {
-      "title": "푸틴, 돌연 '우크라 헌재 정당성' 트집…젤렌스키 정통성 흔들기?",
-      "link": "https://www.yna.co.kr/view/AKR20261216172600109",
-      "source": "연합뉴스 국제",
-      "ts": 1797414580000,
-      "pub": "Wed, 16 Dec 2026 18:49:40 +0900",
-      "sentiment": "neutral",
-      "desc": "(로마=연합뉴스) 민경락 특파원 = 블라디미르 푸틴 러시아 대통령이 주요 20개국(G20) 화상 연설에서 종전협상의 새 조건으로 우크라이나의 헌...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/16/PRU20261216006101009_P2.jpg"
-    },
-    {
-      "title": "이스라엘 우파 반정부 시위 격화…아랍계 시민 표적 공격도",
-      "link": "https://www.yna.co.kr/view/AKR20261216173700079",
-      "source": "연합뉴스 국제",
-      "ts": 1797413617000,
-      "pub": "Wed, 16 Dec 2026 18:33:37 +0900",
-      "sentiment": "neutral",
-      "desc": "(카이로=연합뉴스) 김상훈 특파원 = 아랍계 정당의 협력을 통해 출범한 이스라엘의 가디 아이젠코트 신임 정부를 성토하는 우파의 반정부 시위가 폭...",
-      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/14/PAF20261214106801009_P2.jpg"
-    },
-    {
-      "title": "[영상] 네타냐후 퇴장 아직 멀었다?…이스라엘 권력투쟁 2라운드",
-      "link": "https://www.yna.co.kr/view/AKR20261216150200797",
-      "source": "연합뉴스 국제",
-      "ts": 1797409643000,
-      "pub": "Wed, 16 Dec 2026 17:27:23 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 이정진 기자 = 지난주 이스라엘에 가디 아이젠코트 새 총리가 이끄는 연립정부가 들어섰습니다.",
-      "image": "https://www.youtube.com/embed/watch?v=eJeYfqLuZjc"
-    },
-    {
-      "title": "中 \"미중 정상, 반도체 협력 합의…한반도 문제 등 논의\"(종합2보)",
-      "link": "https://www.yna.co.kr/view/AKR20261216104552083",
-      "source": "연합뉴스 국제",
-      "ts": 1797407753000,
-      "pub": "Wed, 16 Dec 2026 16:55:53 +0900",
-      "sentiment": "neutral",
-      "desc": "(베이징=연합뉴스) 정성조 특파원 = 도널드 트럼프 미국 대통령과 시진핑 중국 국가주석이 15일(현지시간) 미국에서 만나 한반도 문제와 반도체 ...",
-      "image": "https://img.yna.co.kr/photo/etc/gt/2026/12/16/PGT20261216009701009_P2.jpg"
-    },
-    {
-      "title": "관세청, 가족·지인 명의로 숨긴 체납자 가상자산도 추적",
-      "link": "https://www.yna.co.kr/view/AKR20261216150900002",
-      "source": "연합뉴스 경제",
-      "ts": 1797406757000,
-      "pub": "Wed, 16 Dec 2026 16:39:17 +0900",
-      "sentiment": "neutral",
-      "desc": "(세종=연합뉴스) 안채원 기자 = 관세청이 가족이나 지인 등 타인 명의로 가상자산을 숨기는 체납자의 재산을 환수하기 위해 관리 대상을 확대한다.",
-      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/16/AKR20261216150900002_01_i_P2.jpg"
-    },
-    {
-      "title": "트럼프·시진핑 올해 네 번 만났지만…\"볼거리만 남고 성과없어\"",
-      "link": "https://www.yna.co.kr/view/AKR20261216144600009",
-      "source": "연합뉴스 국제",
-      "ts": 1797404844000,
-      "pub": "Wed, 16 Dec 2026 16:07:24 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 곽민서 기자 = 도널드 트럼프 미국 대통령과 시진핑 중국 국가주석이 1년 새 네 차례나 만났지만, 화려한 볼거리 외에 실질적인...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/16/PRU20261216196201009_P2.jpg"
-    },
-    {
-      "title": "\"시진핑, 트럼프에 '日 신형 군국주의 우려' 뜻 전달한 듯\"",
-      "link": "https://www.yna.co.kr/view/AKR20261216141400073",
-      "source": "연합뉴스 국제",
-      "ts": 1797404828000,
-      "pub": "Wed, 16 Dec 2026 16:07:08 +0900",
-      "sentiment": "negative",
-      "desc": "(도쿄=연합뉴스) 조성미 특파원 = 시진핑 중국 국가주석이 15일(현지시간) 미국 플로리다주 마이애미에서 도널드 트럼프 미국 대통령과 가진 정상...",
-      "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/16/PYH2026121600260001300_P2.jpg"
     }
   ]
 }

@@ -1,17 +1,193 @@
 {
   "category": "hynix",
-  "updated_at": "2026-12-17T01:11:18.496Z",
-  "count": 29,
+  "updated_at": "2026-12-17T07:52:46.368Z",
+  "count": 32,
   "items": [
     {
-      "title": "엔비디아 칩 유출 책임론…청문회 앞둔 러트닉에 불리한 투서 빗발",
-      "link": "https://www.mt.co.kr/world/2026/12/17/2026121708043883680",
+      "title": "반도체 흔들릴 때 40% 점프…'AI 보안쇼크'에 웃는 IT서비스",
+      "link": "https://www.mt.co.kr/stock/2026/12/17/2026121716230846253",
       "source": "머니투데이",
-      "ts": 1797468567000,
-      "pub": "Thu, 17 Dec 2026 09:49:27 +0900",
+      "ts": 1797493362000,
+      "pub": "Thu, 17 Dec 2026 16:42:42 +0900",
+      "sentiment": "negative",
+      "desc": "이달 삼성SDS 41%·LG CNS 32% 급등 AI 암호위협에 PQC·보안 투자 앞당겨져 중소 보안주 과열부담 속 대형주 수혜도 연말 국내증시가 AI(인공지능) 투자 불확실성과 외국인 매도세로 흔들리는 가운데 대형 IT서비스사가 강세로 돌아섰다. AIDC(AI 데이터",
+      "image": "https://thumb.mt.co.kr/06/2026/12/2026121716230846253_1.jpg"
+    },
+    {
+      "title": "SK하이닉스, 20조원 규모 2차 자사주 매입 완료",
+      "link": "https://www.yna.co.kr/view/AKR20261217158400003",
+      "source": "연합뉴스 경제",
+      "ts": 1797493341000,
+      "pub": "Thu, 17 Dec 2026 16:42:21 +0900",
       "sentiment": "neutral",
-      "desc": "러트닉·베선트 행정부 내부 책임 공방 미국 상무부가 엔비디아의 첨단 인공지능(AI) 반도체가 중국으로 유입되는 것을 막지 못했다는 논란이 확산하는 가운데 하워드 러트닉 상무장관이 의회 청문회를 앞두고 도널드 트럼프 행정부 내부의 거센 견제에 직면했다. 러트닉 장관은 스",
-      "image": "https://thumb.mt.co.kr/06/2026/12/2026121708043883680_1.jpg"
+      "desc": "(서울=연합뉴스) 박초롱 기자 = SK하이닉스가 20조원 규모의 2차 자사주 매입을 마쳤다.",
+      "image": "https://img.yna.co.kr/photo/yna/YH/2026/10/28/PYH2026102808770006100_P2.jpg"
+    },
+    {
+      "title": "파운드리 넘어 첨단 패키징까지…삼성전자, 美 반도체 승부수",
+      "link": "https://www.mt.co.kr/industry/2026/12/17/2026121714182115563",
+      "source": "머니투데이",
+      "ts": 1797493237000,
+      "pub": "Thu, 17 Dec 2026 16:40:37 +0900",
+      "sentiment": "neutral",
+      "desc": "한미 정상회담 계기 투자 발표…양국 반도체 생태계 동반 성장 모색 삼성전자가 미국 내 반도체 생산 인프라를 기존 파운드리(반도체 위탁생산)에서 첨단 패키징까지 확대한다. 메모리·파운드리·로직·패키징을 아우르는 '종합반도체기업'(IDM·Integrated Device M",
+      "image": "https://thumb.mt.co.kr/06/2026/12/2026121714182115563_2.jpg"
+    },
+    {
+      "title": "[단독] 곽노정 SK하이닉스 사장 \"D램·낸드 계약가격 낮아진 건 아냐\"",
+      "link": "https://www.hankyung.com/article/202612176870i",
+      "source": "한국경제",
+      "ts": 1797492595000,
+      "pub": "Thu, 17 Dec 2026 16:29:55 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "삼성·TSMC 미국에 투자 또 투자..왜?",
+      "link": "https://www.mt.co.kr/industry/2026/12/17/2026121712383175668",
+      "source": "머니투데이",
+      "ts": 1797492000000,
+      "pub": "Thu, 17 Dec 2026 16:20:00 +0900",
+      "sentiment": "neutral",
+      "desc": "AI 반도체 핵심 고객사 美 집중…현지 생산능력 확대 기술·수율 넘어 공급 안정성까지…수주 경쟁 구도 변화 글로벌 반도체 기업들이 AI(인공지능) 산업의 본거지인 미국에서 생산 경쟁을 본격화하고 있다. 삼성전자와 대만 TSMC, SK하이닉스까지 핵심 고객사인 미국 빅테",
+      "image": "https://thumb.mt.co.kr/06/2026/12/2026121712383175668_1.jpg"
+    },
+    {
+      "title": "자사주 매입 진심인 SK하이닉스…내년 추가 매수 시나리오",
+      "link": "https://www.hankyung.com/article/202612176667i",
+      "source": "한국경제",
+      "ts": 1797491177000,
+      "pub": "Thu, 17 Dec 2026 16:06:17 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "태양광에 반도체까지…폴리실리콘 부활에 웃는 OCI홀딩스",
+      "link": "https://www.hankyung.com/article/202612176659i",
+      "source": "한국경제",
+      "ts": 1797490742000,
+      "pub": "Thu, 17 Dec 2026 15:59:02 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "순천향대·명지대, AI·반도체 융합인재 키우기 '의기투합'",
+      "link": "https://www.mt.co.kr/policy/2026/12/17/2026121715510360617",
+      "source": "머니투데이",
+      "ts": 1797490669000,
+      "pub": "Thu, 17 Dec 2026 15:57:49 +0900",
+      "sentiment": "neutral",
+      "desc": "송병국·임연수 총장 협약식 참석…교과목 선택 폭 넓히고 실무협의회 통해 과제 구체화 각 대학 교육 강점 결합한 특화 프로그램 개발…공동연구·기술정보 교류 순천향대는 17일 교내 대학본관 중회의실에서 명지대와 AI·반도체 분야 인재 양성을 위한 업무협약을 체결했다. 협약",
+      "image": "https://thumb.mt.co.kr/06/2026/12/2026121715510360617_1.jpg"
+    },
+    {
+      "title": "헥스AI랩스, 캐나다 업체와 반도체 이상 감지…앨리스프로, 헬스케어 모듈 CES 혁신상 수상",
+      "link": "https://www.hankyung.com/article/2026121755011",
+      "source": "한국경제",
+      "ts": 1797490666000,
+      "pub": "Thu, 17 Dec 2026 15:57:46 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "[특징주] 삼전·닉스, 美반도체 강세에 2∼4%대 급등 마감(종합)",
+      "link": "https://www.yna.co.kr/view/AKR20261217040251008",
+      "source": "연합뉴스 경제",
+      "ts": 1797490360000,
+      "pub": "Thu, 17 Dec 2026 15:52:40 +0900",
+      "sentiment": "positive",
+      "desc": "(서울=연합뉴스) 황철환 기자 = 삼성전자[005930]와 SK하이닉스[000660]가 17일 2∼4%대의 상승률을 기록한 채 정규장 거래를 마...",
+      "image": "https://img.yna.co.kr/photo/cms/2026/06/24/43/PCM20260624000043990_P2.jpg"
+    },
+    {
+      "title": "화순 삼천지구 개발 속도…'호남 반도체 산단 배후 도시' 겨냥",
+      "link": "https://www.yna.co.kr/view/AKR20261217143500054",
+      "source": "연합뉴스 경제",
+      "ts": 1797489947000,
+      "pub": "Thu, 17 Dec 2026 15:45:47 +0900",
+      "sentiment": "neutral",
+      "desc": "(화순=연합뉴스) 손상원 기자 = 호남권 반도체 산업단지 배후 주거 도시를 지향하는 전남광주 화순 삼천지구 도시개발 사업이 차츰 속도를 내고 있...",
+      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/17/AKR20261217143500054_01_i_P2.jpg"
+    },
+    {
+      "title": "[마감시황] \"오늘은 코스피 올랐네\"…반도체·보험·보안주가 이끌어",
+      "link": "https://www.hankyung.com/article/202612176743i",
+      "source": "한국경제",
+      "ts": 1797489774000,
+      "pub": "Thu, 17 Dec 2026 15:42:54 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "기관 매수·반도체 강세에 코스피 2.26%↑…5150선 마감",
+      "link": "https://www.hankyung.com/article/2026121767316",
+      "source": "한국경제",
+      "ts": 1797489669000,
+      "pub": "Thu, 17 Dec 2026 15:41:09 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "'빅쇼트' 버리도 상승 베팅했지만…불안한 엔비디아",
+      "link": "https://www.hankyung.com/article/202612176381i",
+      "source": "한국경제",
+      "ts": 1797489167000,
+      "pub": "Thu, 17 Dec 2026 15:32:47 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "트럼프 지지층조차 '엔비디아 사태' 러트닉 조사에 찬성",
+      "link": "https://www.yna.co.kr/view/AKR20261217121400009",
+      "source": "연합뉴스 국제",
+      "ts": 1797486152000,
+      "pub": "Thu, 17 Dec 2026 14:42:32 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 황정우 기자 = 엔비디아 칩의 중국 밀반출 의혹과 관련해 공화당 지지층과 도널드 트럼프 대통령 지지층에서도 하워드 러트닉 미 ...",
+      "image": "https://img.yna.co.kr/photo/ap/2026/12/05/PAP20261205067301009_P2.jpg"
+    },
+    {
+      "title": "노동부, 삼성전자·SK하이닉스 등 반도체업계 안전투자 확대 요청",
+      "link": "https://www.yna.co.kr/view/AKR20261217107100530",
+      "source": "연합뉴스 경제",
+      "ts": 1797483601000,
+      "pub": "Thu, 17 Dec 2026 14:00:01 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 옥성구 기자 = 고용노동부가 17일 삼성전자와 SK하이닉스 등 주요 반도체 기업에 화재·폭발·누출사고 예방을 위한 안전 투자 ...",
+      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/17/AKR20261217107100530_01_i_P2.jpg"
+    },
+    {
+      "title": "'반도체 호황'에…작년 기업 세전 순이익 26% 급증",
+      "link": "https://www.yna.co.kr/view/AKR20261217094500002",
+      "source": "연합뉴스 경제",
+      "ts": 1797476401000,
+      "pub": "Thu, 17 Dec 2026 12:00:01 +0900",
+      "sentiment": "neutral",
+      "desc": "(세종=연합뉴스) 이미령 기자 = 지난해 반도체 업황 호조에 힘입어 국내 기업의 세전 순이익이 1년 전보다 26% 증가한 229조원을 기록했다.",
+      "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/15/PYH2026121515520005100_P2.jpg"
+    },
+    {
+      "title": "美상무부, 트럼프 정부서 엔비디아 수출만 신속처리…특혜 논란",
+      "link": "https://www.yna.co.kr/view/AKR20261217094900009",
+      "source": "연합뉴스 국제",
+      "ts": 1797476210000,
+      "pub": "Thu, 17 Dec 2026 11:56:50 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 이신영 기자 = 도널드 트럼프 행정부에서 미국 상무부가 엔비디아의 대중국 수출 허가는 신속 처리하면서 다른 기업들의 수출 심사...",
+      "image": "https://img.yna.co.kr/photo/etc/epa/2026/11/12/PEP20261112160401009_P2.jpg"
+    },
+    {
+      "title": "\"중국군, 비밀 기지에 엔비디아칩 배치 시도\"…군사 목적 가능성",
+      "link": "https://www.yna.co.kr/view/AKR20261217092900009",
+      "source": "연합뉴스 국제",
+      "ts": 1797475596000,
+      "pub": "Thu, 17 Dec 2026 11:46:36 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 곽민서 기자 = 중국군이 자국 내 비밀 공군기지에 엔비디아의 첨단 반도체 칩을 배치하려 한 정황이 파악됐다고 16일(현지시간)...",
+      "image": "https://img.yna.co.kr/photo/ap/2026/12/04/PAP20261204145201009_P2.jpg"
+    },
+    {
+      "title": "美민주, \"아직 빙산의 일각\" 엔비디아 조사확대 시사",
+      "link": "https://www.yna.co.kr/view/AKR20261217088700009",
+      "source": "연합뉴스 국제",
+      "ts": 1797474744000,
+      "pub": "Thu, 17 Dec 2026 11:32:24 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 황정우 기자 = 미국 상원의 차기 정보위원회 위원장인 마크 워너(민주·버지니아) 상원의원은 16일(현지시간) 싱가포르 메가스피...",
+      "image": "https://img.yna.co.kr/photo/reuters/2026/12/10/PRU20261210054201009_P2.jpg"
     },
     {
       "title": "UBS 수석전략가 \"몇주 안에 반도체 재진입 기회 온다\"",
@@ -24,66 +200,6 @@
       "image": "https://img.yna.co.kr/photo/reuters/2026/12/12/PRU20261212179901009_P2.jpg"
     },
     {
-      "title": "[개장시황] 美 반도체 급등에 코스피 5100선...SK하이닉스 4%대 상승",
-      "link": "https://www.hankyung.com/article/202612175379i",
-      "source": "한국경제",
-      "ts": 1797467047000,
-      "pub": "Thu, 17 Dec 2026 09:24:07 +0900",
-      "sentiment": "positive"
-    },
-    {
-      "title": "삼성·하이닉스만 있는 게 아니다…7% 급등한 '이 종목'",
-      "link": "https://www.hankyung.com/article/2026121754416",
-      "source": "한국경제",
-      "ts": 1797466954000,
-      "pub": "Thu, 17 Dec 2026 09:22:34 +0900",
-      "sentiment": "positive"
-    },
-    {
-      "title": "[특징주] 삼전·닉스, 美반도체 급반등에 장 초반 2∼3%대 강세",
-      "link": "https://www.yna.co.kr/view/AKR20261217040200008",
-      "source": "연합뉴스 경제",
-      "ts": 1797466585000,
-      "pub": "Thu, 17 Dec 2026 09:16:25 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 황철환 기자 = 삼성전자[005930]와 SK하이닉스[000660]가 17일 장 초반 2∼3%대의 강세를 보이고 있다.",
-      "image": "https://img.yna.co.kr/photo/cms/2026/06/24/43/PCM20260624000043990_P2.jpg"
-    },
-    {
-      "title": "코스피, 2%대 상승해 5100선…SK하이닉스 4%↑",
-      "link": "https://www.hankyung.com/article/2026121754046",
-      "source": "한국경제",
-      "ts": 1797466269000,
-      "pub": "Thu, 17 Dec 2026 09:11:09 +0900",
-      "sentiment": "neutral"
-    },
-    {
-      "title": "삼전닉스, 장 초반 3~4%대 상승…美 중국 반도체 수출 확대 기대감",
-      "link": "https://www.mt.co.kr/stock/2026/12/17/2026121709090556229",
-      "source": "머니투데이",
-      "ts": 1797466172000,
-      "pub": "Thu, 17 Dec 2026 09:09:32 +0900",
-      "sentiment": "positive",
-      "desc": "특징주 간밤 미국에서 AI(인공지능)주가 동반 강세를 연출하면서 국내 대형 반도체주도 장 초반 상승세를 보이고 있다. 17일 오전 9시4분 현재 코스피 시장에서 삼성전자는 전 거래일 대비 5300원(3.05%) 오른 17민9300원, SK하이닉스는 5만7000원(4.8",
-      "image": "https://thumb.mt.co.kr/06/2026/12/2026121709090556229_1.jpg"
-    },
-    {
-      "title": "초고수들 순매수 1위는 SK하이닉스, 삼성전자 3위…2위는?",
-      "link": "https://www.hankyung.com/article/202612175291i",
-      "source": "한국경제",
-      "ts": 1797465319000,
-      "pub": "Thu, 17 Dec 2026 08:55:19 +0900",
-      "sentiment": "neutral"
-    },
-    {
-      "title": "엔비디아 주가 10월 고점 대비 반토막…시총 2조9000억달러 증발",
-      "link": "https://www.hankyung.com/article/202612175327i",
-      "source": "한국경제",
-      "ts": 1797465077000,
-      "pub": "Thu, 17 Dec 2026 08:51:17 +0900",
-      "sentiment": "neutral"
-    },
-    {
       "title": "IPO로도 부족했나…앤트로픽, 엔비디아칩 사려고 23조원 조달",
       "link": "https://www.yna.co.kr/view/AKR20261217027600091",
       "source": "연합뉴스 국제",
@@ -94,14 +210,6 @@
       "image": "https://img.yna.co.kr/photo/reuters/2026/12/12/PRU20261212134201009_P2.jpg"
     },
     {
-      "title": "[마켓라이브] 美 반도체 급등에 코스피 5100선...SK하이닉스 4%대 상승",
-      "link": "https://www.hankyung.com/article/202612175212i",
-      "source": "한국경제",
-      "ts": 1797463502000,
-      "pub": "Thu, 17 Dec 2026 08:25:02 +0900",
-      "sentiment": "positive"
-    },
-    {
       "title": "베선트 \"美기업, 中에 저사양 반도체 팔아 재투자하면 좋은 일\"(종합)",
       "link": "https://www.yna.co.kr/view/AKR20261217015251071",
       "source": "연합뉴스 국제",
@@ -110,24 +218,6 @@
       "sentiment": "neutral",
       "desc": "(워싱턴=연합뉴스) 홍정규 특파원 = 스콧 베선트 미국 재무부 장관이 미국 기업들의 중국에 대한 저사양 인공지능(AI) 반도체 판매에 긍정적인 ...",
       "image": "https://img.yna.co.kr/photo/etc/af/2026/12/17/PAF20261217076201009_P2.jpg"
-    },
-    {
-      "title": "해킹 뚫릴수록 삼전닉스에 기회…\"AI 보안에 반도체 더 필요\"",
-      "link": "https://www.hankyung.com/article/2026121752136",
-      "source": "한국경제",
-      "ts": 1797462448000,
-      "pub": "Thu, 17 Dec 2026 08:07:28 +0900",
-      "sentiment": "neutral"
-    },
-    {
-      "title": "[마켓뷰] 美반도체·AI 관련주 급반등…코스피 반등 이어가나",
-      "link": "https://www.yna.co.kr/view/AKR20261217022400008",
-      "source": "연합뉴스 경제",
-      "ts": 1797461451000,
-      "pub": "Thu, 17 Dec 2026 07:50:51 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 황철환 기자 = 17일 한국 주식시장은 간밤 미국 반도체주 강세에 힘입어 반등 흐름을 이어갈 가능성이 커 보인다.",
-      "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/16/PYH2026121617310001300_P2.jpg"
     },
     {
       "title": "[속보] 트럼프 \"중국과 첨단 아닌 반도체 협력 확대 의향\"",
@@ -148,16 +238,6 @@
       "sentiment": "neutral",
       "desc": "(로스앤젤레스=연합뉴스) 김경윤 특파원 = 일론 머스크가 이끄는 우주항공 기업 스페이스X가 자체 인공지능(AI) 칩을 개발하고 있다는 보도가 나...",
       "image": "https://img.yna.co.kr/photo/reuters/2026/12/17/PRU20261217105501009_P2.jpg"
-    },
-    {
-      "title": "[2026결산] 반도체 질주에 수출 1조달러…국민소득 4만달러 시대 열었다",
-      "link": "https://www.yna.co.kr/view/AKR20261215139300002",
-      "source": "연합뉴스 경제",
-      "ts": 1797459085000,
-      "pub": "Thu, 17 Dec 2026 07:11:25 +0900",
-      "sentiment": "neutral",
-      "desc": "(세종=연합뉴스) 이세원 김동호 기자 = 2026년 한국 경제는 인공지능(AI) 열풍에 따른 반도체 호황에 힘입어 세계에서 네 번째로 수출 1조...",
-      "image": "https://img.yna.co.kr/photo/yna/YH/2026/11/26/PYH2026112613950006100_P2.jpg"
     },
     {
       "title": "베선트 \"美기업, 中에 저사양 반도체 팔아 재투자하면 좋은 일\"",
@@ -217,7 +297,7 @@
       "pub": "Thu, 17 Dec 2026 06:02:32 +0900",
       "sentiment": "neutral",
       "desc": "(로스앤젤레스=연합뉴스) 김경윤 특파원 = 미국에서 약 2천700억원짜리 엔비디아 칩이 트럭째 도난당했다가 경찰이 고속도로 한복판에서 이를 되찾...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/15/PRU20261215254101009_P2.jpg"
+      "image": "https://img.yna.co.kr/photo/reuters/2026/12/03/PRU20261203098701009_P2.jpg"
     },
     {
       "title": "애플, 마이크론과 11.5조원 美반도체 동맹…5G 모뎀 메모리 공급",
@@ -228,56 +308,6 @@
       "sentiment": "neutral",
       "desc": "(샌프란시스코=연합뉴스) 권영전 특파원 = 애플이 미국 메모리 기업 마이크론과 '미국산 반도체' 동맹을 체결했다.",
       "image": "https://img.yna.co.kr/photo/reuters/2026/12/17/PRU20261217030101009_P2.jpg"
-    },
-    {
-      "title": "中, '반간첩법 위반 혐의' 韓반도체기술자에 징역 8년 선고",
-      "link": "https://www.yna.co.kr/view/AKR20261216190700083",
-      "source": "연합뉴스 국제",
-      "ts": 1797435391000,
-      "pub": "Thu, 17 Dec 2026 00:36:31 +0900",
-      "sentiment": "neutral",
-      "desc": "(베이징·서울=연합뉴스) 한종구 특파원 김지헌 기자 = 중국에서 반간첩법 위반 혐의로 기소된 한국인 기술자가 구금된 지 약 3년 만에 징역 8년...",
-      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/16/AKR20261216190700083_01_i_P2.jpg"
-    },
-    {
-      "title": "뉴욕주 검찰도 엔비디아 조사…젠슨황 불륜 인지 여부 등 추궁",
-      "link": "https://www.yna.co.kr/view/AKR20261216183800009",
-      "source": "연합뉴스 국제",
-      "ts": 1797421596000,
-      "pub": "Wed, 16 Dec 2026 20:46:36 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 곽민서 기자 = 미국 뉴욕주 당국이 젠슨 황 엔비디아 최고경영자(CEO)의 혼외관계 의혹과 관련해 엔비디아 이사회 및 경영진을...",
-      "image": "https://img.yna.co.kr/photo/ap/2026/12/04/PAP20261204144701009_P2.jpg"
-    },
-    {
-      "title": "이소영 중기장관 \"中企도 호남 반도체 산단 추진 준비 시작해야\"",
-      "link": "https://www.yna.co.kr/view/AKR20261216144200030",
-      "source": "연합뉴스 경제",
-      "ts": 1797410453000,
-      "pub": "Wed, 16 Dec 2026 17:40:53 +0900",
-      "sentiment": "neutral",
-      "desc": "(전남광주=연합뉴스) 이상서 기자 = 이소영 중소벤처기업부 장관은 16일 정부의 호남권 반도체 첨단 국가산업단지 추진과 관련해 \"대기업의 구체적...",
-      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/16/AKR20261216144200030_01_i_P2.jpg"
-    },
-    {
-      "title": "대만 TSMC, 美애리조나 이어 텍사스에 공장 건설…30.5조원 투자",
-      "link": "https://www.yna.co.kr/view/AKR20261216160400089",
-      "source": "연합뉴스 국제",
-      "ts": 1797409128000,
-      "pub": "Wed, 16 Dec 2026 17:18:48 +0900",
-      "sentiment": "neutral",
-      "desc": "(상하이=연합뉴스) 차병섭 특파원 = 세계 최대 파운드리(반도체 위탁생산) 업체인 대만 TSMC가 226억 달러(약 30조5천억원)를 투자해 미...",
-      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/16/AKR20261216160400089_01_i_P2.jpg"
-    },
-    {
-      "title": "中 \"미중 정상, 반도체 협력 합의…한반도 문제 등 논의\"(종합2보)",
-      "link": "https://www.yna.co.kr/view/AKR20261216104552083",
-      "source": "연합뉴스 국제",
-      "ts": 1797407753000,
-      "pub": "Wed, 16 Dec 2026 16:55:53 +0900",
-      "sentiment": "neutral",
-      "desc": "(베이징=연합뉴스) 정성조 특파원 = 도널드 트럼프 미국 대통령과 시진핑 중국 국가주석이 15일(현지시간) 미국에서 만나 한반도 문제와 반도체 ...",
-      "image": "https://img.yna.co.kr/photo/etc/gt/2026/12/16/PGT20261216009701009_P2.jpg"
     }
   ]
 }

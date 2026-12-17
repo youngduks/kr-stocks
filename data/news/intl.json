@@ -1,37 +1,153 @@
 {
   "category": "intl",
-  "updated_at": "2026-12-16T19:48:42.064Z",
-  "count": 40,
+  "updated_at": "2026-12-17T01:11:18.494Z",
+  "count": 30,
   "items": [
     {
-      "title": "트럼프 입맛대로 외친 '도럴선언'… 우크라·기후대응 빠졌다",
-      "link": "https://www.mt.co.kr/world/2026/12/17/2026121619113275426",
-      "source": "머니투데이",
-      "ts": 1797447300000,
-      "pub": "Thu, 17 Dec 2026 03:55:00 +0900",
+      "title": "中전문가 \"내년 미중 고위급 교류 안정…개별 현안 마찰 늘 듯\"",
+      "link": "https://www.yna.co.kr/view/AKR20261217057200083",
+      "source": "연합뉴스 국제",
+      "ts": 1797469517000,
+      "pub": "Thu, 17 Dec 2026 10:05:17 +0900",
       "sentiment": "neutral",
-      "desc": "G20 정상회의 폐막… 세계 경제성장·기술 강조, AI규제는 각국에 맡겨 美행정부 기조 대거 반영속, 美·中 별도 회담 눈길 G20(주요 20개국) 정상회의가 세계 경제성장 강화와 에너지안보, 기술혁신에 대한 의지를 확인하는 '도럴선언'을 채택하면서 막을 내렸다. 선언",
-      "image": "https://thumb.mt.co.kr/06/2026/12/2026121619113275426_1.jpg"
+      "desc": "(베이징=연합뉴스) 한종구 특파원 = 도널드 트럼프 미국 대통령과 시진핑 중국 국가주석이 올해 네 차례 정상회담을 통해 양국 관계의 안정 기반을...",
+      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/17/AKR20261217057200083_01_i_P2.jpg"
     },
     {
-      "title": "李대통령-트럼프, 다시 만난다… 19일 정상회담",
-      "link": "https://www.mt.co.kr/politics/2026/12/17/2026121619031738992",
-      "source": "머니투데이",
-      "ts": 1797444600000,
-      "pub": "Thu, 17 Dec 2026 03:10:00 +0900",
+      "title": "산업장관, 美상무장관에 \"관세, 기존 합의 수준 존중돼야\"",
+      "link": "https://www.yna.co.kr/view/AKR20261217058000003",
+      "source": "연합뉴스 경제",
+      "ts": 1797469214000,
+      "pub": "Thu, 17 Dec 2026 10:00:14 +0900",
       "sentiment": "neutral",
-      "desc": "페루 순방 후 美마러라고 방문 이재명 대통령이 18일(현지시간·한국시간 19일 오전) 미국 플로리다주 팜비치에 있는 도널드 트럼프 대통령의 사저 마러라고에서 트럼프 대통령과 정상회담을 한다. 위성락 청와대 국가안보실장은 16일 마이애미에서 브리핑을 통해 \"이 대통령이 ",
-      "image": "https://thumb.mt.co.kr/06/2026/12/2026121619031738992_1.jpg"
+      "desc": "(세종=연합뉴스) 김동호 기자 = 미국을 방문 중인 산업통상부 김정관 장관은 16일(현지시간) 하워드 러트닉 미국 상무장관과 양국간 주요 통상 ...",
+      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/17/AKR20261217058000003_01_i_P2.jpg"
     },
     {
-      "title": "亞 최초 '트럼프 별장 회담'… 한반도·안보현안 테이블 오를 듯",
-      "link": "https://www.mt.co.kr/politics/2026/12/17/2026121620070890599",
-      "source": "머니투데이",
-      "ts": 1797444540000,
-      "pub": "Thu, 17 Dec 2026 03:09:00 +0900",
-      "sentiment": "positive",
-      "desc": "19일 한미 정상회담 트럼프 초청 따른 실무방문 성사… 소인수회담 형식 진행 핵잠·핵연료 재처리 등 주요 의제, 대미투자·관세도 핵심 북미대화도 논의 가능성… 靑 \"국민 체감할 실질성과 집중\" 이재명 대통령이 도널드 트럼프 미국 대통령과 다시 마주 앉는다. G20(주요",
-      "image": "https://thumb.mt.co.kr/06/2026/12/2026121620070890599_1.jpg"
+      "title": "[밤사이 해외뉴스 영상] '트럼프 쇼'로 전락한 G20 정상회의…美 우회하는 세계 정상들",
+      "link": "https://www.hankyung.com/article/202612175351i",
+      "source": "한국경제",
+      "ts": 1797466800000,
+      "pub": "Thu, 17 Dec 2026 09:20:00 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "美전문가들 \"한미회담, 전작권 동력…트럼프 투자압박 가능성\"",
+      "link": "https://www.yna.co.kr/view/AKR20261217026200071",
+      "source": "연합뉴스 국제",
+      "ts": 1797465004000,
+      "pub": "Thu, 17 Dec 2026 08:50:04 +0900",
+      "sentiment": "neutral",
+      "desc": "(워싱턴=연합뉴스) 장동우 이유미 특파원 = 미국의 한반도 전문가들은 오는 18일(미국 현지시간) 예정된 한미 정상회담이 전시작전통제권(전작권)...",
+      "image": "https://img.yna.co.kr/photo/cms/2026/12/16/34/PCM20261216000034990_P2.jpg"
+    },
+    {
+      "title": "미 Fed 부의장 \"불투명한 AI 자금조달, 증시 급락·신용경색 촉발 위험\"",
+      "link": "https://www.hankyung.com/article/202612175310i",
+      "source": "한국경제",
+      "ts": 1797464794000,
+      "pub": "Thu, 17 Dec 2026 08:46:34 +0900",
+      "sentiment": "negative"
+    },
+    {
+      "title": "트럼프 \"첨단칩 아니면 中과 협력 의향…시진핑과 북한 논의\"(종합)",
+      "link": "https://www.yna.co.kr/view/AKR20261217023551071",
+      "source": "연합뉴스 국제",
+      "ts": 1797464610000,
+      "pub": "Thu, 17 Dec 2026 08:43:30 +0900",
+      "sentiment": "neutral",
+      "desc": "(워싱턴=연합뉴스) 백나리 특파원 = 도널드 트럼프 미국 대통령은 시진핑 중국 국가주석과의 만찬 하루 뒤인 16일(현지시간) 첨단 반도체가 아니...",
+      "image": "https://img.yna.co.kr/photo/etc/gt/2026/12/16/PGT20261216053701009_P2.jpg"
+    },
+    {
+      "title": "美민주당, 'AI패권 중시' 트럼프 맞서 10개항 규제 지침 발표",
+      "link": "https://www.yna.co.kr/view/AKR20261217021200071",
+      "source": "연합뉴스 국제",
+      "ts": 1797462664000,
+      "pub": "Thu, 17 Dec 2026 08:11:04 +0900",
+      "sentiment": "neutral",
+      "desc": "(워싱턴=연합뉴스) 백나리 특파원 = 미국 민주당이 향후 법안 추진의 토대가 될 인공지능(AI) 규제 지침을 마련해 16일(현지시간) 발표했다.",
+      "image": "https://img.yna.co.kr/photo/etc/epa/2026/12/16/PEP20261216114401009_P2.jpg"
+    },
+    {
+      "title": "뉴욕검찰, 트럼프 겨냥 젠슨황·백악관 접촉 기록 요구",
+      "link": "https://www.yna.co.kr/view/AKR20261217020800072",
+      "source": "연합뉴스 국제",
+      "ts": 1797461945000,
+      "pub": "Thu, 17 Dec 2026 07:59:05 +0900",
+      "sentiment": "neutral",
+      "desc": "(뉴욕=연합뉴스) 임수정 특파원 = 미국 뉴욕주 검찰이 젠슨 황 엔비디아 최고경영자(CEO)를 둘러싼 불륜 및 첨단 반도체 중국 밀반출 의혹과 ...",
+      "image": "https://img.yna.co.kr/photo/reuters/2026/11/24/PRU20261124189801009_P2.jpg"
+    },
+    {
+      "title": "트럼프 \"시진핑과 만찬서 북한 간략 논의…큰 주제는 아니었다\"",
+      "link": "https://www.yna.co.kr/view/AKR20261217023500071",
+      "source": "연합뉴스 국제",
+      "ts": 1797461439000,
+      "pub": "Thu, 17 Dec 2026 07:50:39 +0900",
+      "sentiment": "neutral",
+      "desc": "(워싱턴=연합뉴스) 백나리 특파원 = 도널드 트럼프 미국 대통령은 16일(현지시간) 시진핑 중국 국가주석과 북한 문제를 논의했다고 밝혔다.",
+      "image": "https://img.yna.co.kr/photo/etc/gt/2026/12/16/PGT20261216053701009_P2.jpg"
+    },
+    {
+      "title": "[속보] 트럼프 \"시진핑과 만찬서 대만 논의는 별로 안했다\"",
+      "link": "https://www.yna.co.kr/view/AKR20261217022800071",
+      "source": "연합뉴스 국제",
+      "ts": 1797461026000,
+      "pub": "Thu, 17 Dec 2026 07:43:46 +0900",
+      "sentiment": "neutral",
+      "desc": "(",
+      "image": "https://img.yna.co.kr/photo/ap/2026/12/16/PAP20261216114001009_P2.jpg"
+    },
+    {
+      "title": "[속보] 트럼프 \"중국과 첨단 아닌 반도체 협력 확대 의향\"",
+      "link": "https://www.yna.co.kr/view/AKR20261217022700071",
+      "source": "연합뉴스 국제",
+      "ts": 1797460926000,
+      "pub": "Thu, 17 Dec 2026 07:42:06 +0900",
+      "sentiment": "neutral",
+      "desc": "(",
+      "image": "https://img.yna.co.kr/photo/etc/up/2026/12/16/PUP20261216012701009_P2.jpg"
+    },
+    {
+      "title": "[속보] 트럼프 \"시진핑과 북한 논의했다\"",
+      "link": "https://www.yna.co.kr/view/AKR20261217022000071",
+      "source": "연합뉴스 국제",
+      "ts": 1797460772000,
+      "pub": "Thu, 17 Dec 2026 07:39:32 +0900",
+      "sentiment": "neutral",
+      "desc": "(",
+      "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/16/PYH2026121600260001300_P2.jpg"
+    },
+    {
+      "title": "연준 보먼 부의장 \"물가 면밀히 주시\"…AI 금융안정 위협도 지적",
+      "link": "https://www.yna.co.kr/view/AKR20261217019600009",
+      "source": "연합뉴스 국제",
+      "ts": 1797460679000,
+      "pub": "Thu, 17 Dec 2026 07:37:59 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 황정우 기자 = 미셸 보먼 미국 연방준비제도(Fed·연준) 금융감독 담당 부의장은 16일(현지시간) \"통화정책이 미리 정해진 ...",
+      "image": "https://img.yna.co.kr/photo/reuters/2026/12/16/PRU20261216289401009_P2.jpg"
+    },
+    {
+      "title": "트럼프에 G20 퇴짜맞은 젤렌스키, 유럽에선 연대 확인",
+      "link": "https://www.yna.co.kr/view/AKR20261217017100098",
+      "source": "연합뉴스 국제",
+      "ts": 1797459420000,
+      "pub": "Thu, 17 Dec 2026 07:17:00 +0900",
+      "sentiment": "neutral",
+      "desc": "(브뤼셀=연합뉴스) 현윤경 특파원 = 미국 마이애미에서 열린 주요 20개국(G20) 정상회의에 초청받지 못한 볼로디미르 젤렌스키 우크라이나 대통...",
+      "image": "https://img.yna.co.kr/photo/etc/xi/2026/12/17/PXI20261217003001009_P2.jpg"
+    },
+    {
+      "title": "[2026결산] 이란전쟁부터 중간선거 패배까지…올해도 세계 뒤흔든 트럼프",
+      "link": "https://www.yna.co.kr/view/AKR20261212011600071",
+      "source": "연합뉴스 국제",
+      "ts": 1797459101000,
+      "pub": "Thu, 17 Dec 2026 07:11:41 +0900",
+      "sentiment": "neutral",
+      "desc": "(워싱턴=연합뉴스) 홍정규 특파원 = 도널드 트럼프 미국 대통령은 재집권 2년 차인 올해에도 전 세계를 뒤흔들었다. 그가 행정부에 내리는 지시와...",
+      "image": "https://img.yna.co.kr/photo/ap/2026/12/11/PAP20261211276401009_P2.jpg"
     },
     {
       "title": "美공화 잠룡 대결 루비오 27%·밴스 22%…'트럼프당 탈피' 42%",
@@ -104,14 +220,6 @@
       "image": "https://img.yna.co.kr/photo/reuters/2026/12/16/PRU20261216277101009_P2.jpg"
     },
     {
-      "title": "美 의회는 빗장 더 잠그자는데…트럼프 \"中에 반도체수출 늘릴 용의\"",
-      "link": "https://www.hankyung.com/article/202612164862i",
-      "source": "한국경제",
-      "ts": 1797423383000,
-      "pub": "Wed, 16 Dec 2026 21:16:23 +0900",
-      "sentiment": "neutral"
-    },
-    {
       "title": "튀르키예 F-35 도입 가시화…트럼프 \"모든 준비 끝났다\"",
       "link": "https://www.yna.co.kr/view/AKR20261216180900108",
       "source": "연합뉴스 국제",
@@ -120,14 +228,6 @@
       "sentiment": "neutral",
       "desc": "(이스탄불=연합뉴스) 류미나 특파원 = 튀르키예의 미국산 F-35 전투기 도입이 가시권에 들어선 양상이다.",
       "image": "https://img.yna.co.kr/photo/etc/af/2026/12/15/PAF20261215078001009_P2.jpg"
-    },
-    {
-      "title": "\"삼성 지분 15% 달라\"…트럼프도 질책한 러트닉 무리수",
-      "link": "https://www.hankyung.com/article/2026121647627",
-      "source": "한국경제",
-      "ts": 1797414955000,
-      "pub": "Wed, 16 Dec 2026 18:55:55 +0900",
-      "sentiment": "neutral"
     },
     {
       "title": "푸틴, 돌연 '우크라 헌재 정당성' 트집…젤렌스키 정통성 흔들기?",
@@ -198,206 +298,6 @@
       "sentiment": "negative",
       "desc": "(도쿄=연합뉴스) 조성미 특파원 = 시진핑 중국 국가주석이 15일(현지시간) 미국 플로리다주 마이애미에서 도널드 트럼프 미국 대통령과 가진 정상...",
       "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/16/PYH2026121600260001300_P2.jpg"
-    },
-    {
-      "title": "트럼프 특급환대에도 할 말 다한 시진핑…G20무대 존재감 극대화",
-      "link": "https://www.yna.co.kr/view/AKR20261216100800083",
-      "source": "연합뉴스 국제",
-      "ts": 1797403306000,
-      "pub": "Wed, 16 Dec 2026 15:41:46 +0900",
-      "sentiment": "neutral",
-      "desc": "(베이징=연합뉴스) 김현정 특파원 = 시진핑 중국 국가주석이 미국 플로리다주 마이애미에서 열린 주요 20개국(G20) 정상회의를 무대로 미국과 ...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/16/PRU20261216121101009_P2.jpg"
-    },
-    {
-      "title": "'무역휴전' 발표 없는 미중회담…中 \"반도체 협력\" 美 희토류 압박",
-      "link": "https://www.yna.co.kr/view/AKR20261216123900071",
-      "source": "연합뉴스 국제",
-      "ts": 1797401071000,
-      "pub": "Wed, 16 Dec 2026 15:04:31 +0900",
-      "sentiment": "neutral",
-      "desc": "(마이애미=연합뉴스) 박성민 특파원 = 도널드 트럼프 미국 대통령과 시진핑 중국 국가주석의 15일(현지시간) 미중 정상회담이 전 세계의 관심을 ...",
-      "image": "https://img.yna.co.kr/photo/ap/2026/12/16/PAP20261216106201009_P2.jpg"
-    },
-    {
-      "title": "中 \"트럼프·시진핑, 반도체 협력 합의…한반도 문제 등 논의\"(종합)",
-      "link": "https://www.yna.co.kr/view/AKR20261216104551083",
-      "source": "연합뉴스 국제",
-      "ts": 1797401016000,
-      "pub": "Wed, 16 Dec 2026 15:03:36 +0900",
-      "sentiment": "neutral",
-      "desc": "(베이징=연합뉴스) 정성조 특파원 = 도널드 트럼프 미국 대통령과 시진핑 중국 국가주석이 15일(현지시간) 미국에서 만나 한반도 문제와 반도체 ...",
-      "image": "https://img.yna.co.kr/photo/etc/gt/2026/12/16/PGT20261216009701009_P2.jpg"
-    },
-    {
-      "title": "美법무부 \"'트럼프 개선문' 불허시 수도 공격·인명 위험\" 주장",
-      "link": "https://www.yna.co.kr/view/AKR20261216122800009",
-      "source": "연합뉴스 국제",
-      "ts": 1797400193000,
-      "pub": "Wed, 16 Dec 2026 14:49:53 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 임화섭 기자 = 도널드 트럼프 미국 대통령이 건립을 추진하다 법원 결정으로 제동이 걸린 이른바 '트럼프 개선문'이 들어서지 않...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/08/PRU20261208021701009_P2.jpg"
-    },
-    {
-      "title": "트럼프-시진핑, 2시간36분 만찬회담…中관영매체 통해 결과발표(종합)",
-      "link": "https://www.yna.co.kr/view/AKR20261216093052071",
-      "source": "연합뉴스 국제",
-      "ts": 1797397509000,
-      "pub": "Wed, 16 Dec 2026 14:05:09 +0900",
-      "sentiment": "neutral",
-      "desc": "(마이애미·워싱턴=연합뉴스) 박성민 홍정규 특파원 = 도널드 트럼프 미국 대통령과 시진핑 중국 국가주석이 15일(현지시간) 다시 대좌했다.",
-      "image": "https://img.yna.co.kr/photo/ap/2026/12/16/PAP20261216106201009_P2.jpg"
-    },
-    {
-      "title": "미중 정상 만찬 테이블에 오른 '한반도'…북미대화 재개 주목",
-      "link": "https://www.yna.co.kr/view/AKR20261216100700071",
-      "source": "연합뉴스 국제",
-      "ts": 1797396935000,
-      "pub": "Wed, 16 Dec 2026 13:55:35 +0900",
-      "sentiment": "neutral",
-      "desc": "(워싱턴=연합뉴스) 백나리 특파원 = 15일(현지시간) 이뤄진 미중 정상의 만찬에서 북미대화 재개를 위한 논의가 이뤄졌을지 주목된다.",
-      "image": "https://img.yna.co.kr/photo/etc/gt/2026/12/16/PGT20261216053701009_P2.jpg"
-    },
-    {
-      "title": "미중 정상, G20 회담서 한반도 문제·반도체 수출 등 논의",
-      "link": "https://www.yna.co.kr/view/AKR20261216104500083",
-      "source": "연합뉴스 국제",
-      "ts": 1797396047000,
-      "pub": "Wed, 16 Dec 2026 13:40:47 +0900",
-      "sentiment": "neutral",
-      "desc": "(베이징=연합뉴스) 정성조 특파원 = 도널드 트럼프 미국 대통령과 시진핑 중국 국가주석이 15일(현지시간) 미국 플로리다주 마이애미에서 만나 한...",
-      "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/16/PYH2026121600260001300_P2.jpg"
-    },
-    {
-      "title": "[속보] 트럼프 \"대만정책 불변…대만 지도자 생각·행동 지지 안해\"",
-      "link": "https://www.yna.co.kr/view/AKR20261216102100083",
-      "source": "연합뉴스 국제",
-      "ts": 1797394586000,
-      "pub": "Wed, 16 Dec 2026 13:16:26 +0900",
-      "sentiment": "neutral",
-      "desc": "(",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/16/PRU20261216120001009_P2.jpg"
-    },
-    {
-      "title": "[속보] \"미중, 반도체 분야 협력과 호혜·윈윈 실현에 동의\"",
-      "link": "https://www.yna.co.kr/view/AKR20261216101900083",
-      "source": "연합뉴스 국제",
-      "ts": 1797394424000,
-      "pub": "Wed, 16 Dec 2026 13:13:44 +0900",
-      "sentiment": "neutral",
-      "desc": "(",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/16/PRU20261216121101009_P2.jpg"
-    },
-    {
-      "title": "[속보] 트럼프 \"美, 중국에 더 많은 반도체 수출 용의\"",
-      "link": "https://www.yna.co.kr/view/AKR20261216101500083",
-      "source": "연합뉴스 국제",
-      "ts": 1797394297000,
-      "pub": "Wed, 16 Dec 2026 13:11:37 +0900",
-      "sentiment": "neutral",
-      "desc": "(",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/16/PRU20261216118601009_P2.jpg"
-    },
-    {
-      "title": "[속보] \"미중 정상, 일본·한반도 문제 등 의견 교환\"",
-      "link": "https://www.yna.co.kr/view/AKR20261216101300083",
-      "source": "연합뉴스 국제",
-      "ts": 1797394243000,
-      "pub": "Wed, 16 Dec 2026 13:10:43 +0900",
-      "sentiment": "neutral",
-      "desc": "(",
-      "image": "https://img.yna.co.kr/photo/ap/2026/12/16/PAP20261216109601009_P2.jpg"
-    },
-    {
-      "title": "이스라엘 \"北·이란 전략적 이해관계 긴밀\"…군사협력 경계",
-      "link": "https://www.yna.co.kr/view/AKR20261215176100017",
-      "source": "연합뉴스 국제",
-      "ts": 1797393602000,
-      "pub": "Wed, 16 Dec 2026 13:00:02 +0900",
-      "sentiment": "neutral",
-      "desc": "(예루살렘=연합뉴스) 강건택 기자 = 이스라엘 정부와 현지 안보 전문가들은 이란이 북한과 군사 및 제재 회피 분야에서 협력을 강화하고 있다며 우...",
-      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/15/AKR20261215176100017_04_i_P2.jpg"
-    },
-    {
-      "title": "[르포] 시멘트벽 뒤에 숨은 이스라엘 아이언돔…\"표적 대부분 요격\"",
-      "link": "https://www.yna.co.kr/view/AKR20261215176000017",
-      "source": "연합뉴스 국제",
-      "ts": 1797393601000,
-      "pub": "Wed, 16 Dec 2026 13:00:01 +0900",
-      "sentiment": "neutral",
-      "desc": "(가자지구 접경[이스라엘 남부]=연합뉴스) 강건택 기자 = \"작전마다 조금씩 다르지만, 우리를 향해 날아오는 표적 대부분을 요격합니다.\"",
-      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/15/AKR20261215176000017_01_i_P2.jpg"
-    },
-    {
-      "title": "'포스트 네타냐후' 맞은 이스라엘…\"對이란정책 큰 변화 없을것\"",
-      "link": "https://www.yna.co.kr/view/AKR20261215175900017",
-      "source": "연합뉴스 국제",
-      "ts": 1797393600000,
-      "pub": "Wed, 16 Dec 2026 13:00:00 +0900",
-      "sentiment": "neutral",
-      "desc": "(예루살렘·텔아비브·스데로트=연합뉴스) 강건택 기자 = \"네타냐후, 사랑하는 우리 가족의 피가 당신의 손에 묻어있다.\"",
-      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/15/AKR20261215175900017_01_i_P2.jpg"
-    },
-    {
-      "title": "트럼프-시진핑, 만찬 겸 회담 종료…2시간 36분 진행",
-      "link": "https://www.yna.co.kr/view/AKR20261216093000071",
-      "source": "연합뉴스 국제",
-      "ts": 1797388596000,
-      "pub": "Wed, 16 Dec 2026 11:36:36 +0900",
-      "sentiment": "neutral",
-      "desc": "(마이애미=연합뉴스) 박성민 특파원 = 도널드 트럼프 미국 대통령과 시진핑 중국 국가주석의 15일(현지시간) 만찬을 겸한 미중 정상회담이 종료됐...",
-      "image": "https://img.yna.co.kr/photo/ap/2026/12/16/PAP20261216106201009_P2.jpg"
-    },
-    {
-      "title": "[영상] 한 병 4천원…G20 취재진 분노케 한 '트럼프 생수'",
-      "link": "https://www.yna.co.kr/view/AKR20261216089200704",
-      "source": "연합뉴스 국제",
-      "ts": 1797388191000,
-      "pub": "Wed, 16 Dec 2026 11:29:51 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 도널드 트럼프 미국 행정부가 주요 20개국(G20) 정상회의 취재진에게 물조차 비싸게 팔아 불만을 사고 있습니다.",
-      "image": "https://www.youtube.com/embed/E8TTxPkd_gQ"
-    },
-    {
-      "title": "[속보] 트럼프-시진핑, 만찬 겸 회담 종료",
-      "link": "https://www.yna.co.kr/view/AKR20261216090000071",
-      "source": "연합뉴스 국제",
-      "ts": 1797387487000,
-      "pub": "Wed, 16 Dec 2026 11:18:07 +0900",
-      "sentiment": "neutral",
-      "desc": "(",
-      "image": "https://img.yna.co.kr/photo/etc/gt/2026/12/16/PGT20261216053701009_P2.jpg"
-    },
-    {
-      "title": "트럼프 \"젤렌스키, 종전 합의 원하지 않아…푸틴은 원해\"(종합)",
-      "link": "https://www.yna.co.kr/view/AKR20261216035451071",
-      "source": "연합뉴스 국제",
-      "ts": 1797386819000,
-      "pub": "Wed, 16 Dec 2026 11:06:59 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울·마이애미=연합뉴스) 노효동 기자 박성민 특파원 = 도널드 트럼프 미국 대통령이 15일(현지시간) 우크라이나 전쟁과 관련, 서방 동맹국들의...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/16/PRU20261216120001009_P2.jpg"
-    },
-    {
-      "title": "\"트럼프는 '레임덕' 아닌 '앵그리 버드'\"…英대사 메모유출 파문",
-      "link": "https://www.yna.co.kr/view/AKR20261216069500009",
-      "source": "연합뉴스 국제",
-      "ts": 1797385708000,
-      "pub": "Wed, 16 Dec 2026 10:48:28 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 현영복 기자 = \"도널드 트럼프 미국 대통령은 '레임덕'(lame duck·힘이 빠진 지도자)이라기 보다는 '앵그리 버드'(a...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/11/PRU20261211047101009_P2.jpg"
-    },
-    {
-      "title": "트럼프, G20 행사장 사익추구 논란에 \"1박에 받는 건 푼돈\"",
-      "link": "https://www.yna.co.kr/view/AKR20261216066600071",
-      "source": "연합뉴스 국제",
-      "ts": 1797384195000,
-      "pub": "Wed, 16 Dec 2026 10:23:15 +0900",
-      "sentiment": "neutral",
-      "desc": "(워싱턴=연합뉴스) 박성민 특파원 = 도널드 트럼프 미국 대통령이 주요 20개국(G20) 정상회의 개최 장소로 자신이 소유한 골프 리조트를 선정...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/16/PRU20261216119201009_P2.jpg"
     }
   ]
 }

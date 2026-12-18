@@ -1,8 +1,26 @@
 {
   "category": "hynix",
-  "updated_at": "2026-12-18T15:58:40.076Z",
+  "updated_at": "2026-12-18T20:18:05.186Z",
   "count": 14,
   "items": [
+    {
+      "title": "엔비디아, AI 클라우드 하위 고객까지 심사 요구…수출통제 강화",
+      "link": "https://www.yna.co.kr/view/AKR20261219001500072",
+      "source": "연합뉴스 국제",
+      "ts": 1797613384000,
+      "pub": "Sat, 19 Dec 2026 02:03:04 +0900",
+      "sentiment": "neutral",
+      "desc": "(뉴욕=연합뉴스) 김연숙 특파원 = 미국 반도체 기업 엔비디아가 인공지능(AI) 컴퓨팅 자원을 임대하는 네오클라우드 업체들에 수출통제 의무를 강...",
+      "image": "https://img.yna.co.kr/photo/reuters/2026/12/18/PRU20261218230201009_P2.jpg"
+    },
+    {
+      "title": "산타랠리 복병 마이크론…'네 마녀의 날' 운명은?[박신영의 개장전 요것만]",
+      "link": "https://www.hankyung.com/article/202612199821i",
+      "source": "한국경제",
+      "ts": 1797611601000,
+      "pub": "Sat, 19 Dec 2026 01:33:21 +0900",
+      "sentiment": "positive"
+    },
     {
       "title": "뉴욕증시, 마이크론 가이던스 실망감에도 상승 출발",
       "link": "https://www.yna.co.kr/view/AKR20261219000200009",
@@ -118,26 +136,6 @@
       "sentiment": "neutral",
       "desc": "(서울=연합뉴스) 정주호 기자 = 미국의 인공지능(AI) 칩 공급 차단 여파로 중국 빅테크가 삼성전자·SK하이닉스와 맺은 메모리 장기계약의 구매...",
       "image": "https://img.yna.co.kr/photo/cms/2026/10/29/29/PCM20261029000029990_P2.jpg"
-    },
-    {
-      "title": "로비비 8배 늘리고 관료 퇴출 압박…엔비디아의 수출통제 허물기",
-      "link": "https://www.yna.co.kr/view/AKR20261218026100072",
-      "source": "연합뉴스 국제",
-      "ts": 1797551596000,
-      "pub": "Fri, 18 Dec 2026 08:53:16 +0900",
-      "sentiment": "neutral",
-      "desc": "(뉴욕=연합뉴스) 임수정 특파원 = 미국 인공지능(AI) 반도체 기업 엔비디아가 대중 반도체 수출통제를 완화하기 위해 자사에 비판적인 정부 관료...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/03/PRU20261203079701009_P2.jpg"
-    },
-    {
-      "title": "마이크론, 2028년까지 공급 부족 전망…HBM 내년 완판(종합)",
-      "link": "https://www.yna.co.kr/view/AKR20261218016751009",
-      "source": "연합뉴스 국제",
-      "ts": 1797550188000,
-      "pub": "Fri, 18 Dec 2026 08:29:48 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 정주호 기자 = 미국 최대 메모리 반도체 업체 마이크론이 17일(현지시간) 인공지능(AI) 데이터센터용 메모리 수요 급증에 힘...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/17/PRU20261217030101009_P2.jpg"
     }
   ]
 }

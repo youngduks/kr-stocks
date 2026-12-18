@@ -1,8 +1,18 @@
 {
   "category": "hynix",
-  "updated_at": "2026-12-18T09:13:32.019Z",
-  "count": 21,
+  "updated_at": "2026-12-18T15:58:40.076Z",
+  "count": 14,
   "items": [
+    {
+      "title": "뉴욕증시, 마이크론 가이던스 실망감에도 상승 출발",
+      "link": "https://www.yna.co.kr/view/AKR20261219000200009",
+      "source": "연합뉴스 국제",
+      "ts": 1797606099000,
+      "pub": "Sat, 19 Dec 2026 00:01:39 +0900",
+      "sentiment": "neutral",
+      "desc": "·",
+      "image": "https://img.yna.co.kr/photo/reuters/2026/12/17/PRU20261217023701009_P2.jpg"
+    },
     {
       "title": "삼성전기, 엔비디아 '루빈' 기판 공급 시동…내년 하반기 양산",
       "link": "https://www.mt.co.kr/industry/2026/12/18/2026121816153896271",
@@ -14,14 +24,20 @@
       "image": "https://thumb.mt.co.kr/06/2026/12/2026121816153896271_1.jpg"
     },
     {
-      "title": "엔비디아에 웃고 마이크론에 주춤…日닛케이 6만선 회복[Asia마감]",
-      "link": "https://www.mt.co.kr/world/2026/12/18/2026121814212379110",
-      "source": "머니투데이",
-      "ts": 1797580216000,
-      "pub": "Fri, 18 Dec 2026 16:50:16 +0900",
-      "sentiment": "neutral",
-      "desc": "18일 아시아 주요 증시가 미국 기술주 급등에 힘입어 대체로 상승했다. 니혼게이자이(닛케이)신문에 따르면 이날 도쿄증시에서 닛케이225지수는 전날 대비 1.2% 오른 6만482.35에 거래를 마쳤다. 종가 기준 6만선을 회복하며 지난 3일 이후 2주여 만에 최고치를 기",
-      "image": "https://thumb.mt.co.kr/06/2026/12/2026121814212379110_1.jpg"
+      "title": "\"엔비디아 칩 너무 비싸\"…빅테크, 자체 가성비칩 쏟아낸다",
+      "link": "https://www.hankyung.com/article/2026121895561",
+      "source": "한국경제",
+      "ts": 1797584027000,
+      "pub": "Fri, 18 Dec 2026 17:53:47 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "엔비디아 '빈틈' 파고드는 韓NPU",
+      "link": "https://www.hankyung.com/article/2026121895551",
+      "source": "한국경제",
+      "ts": 1797583967000,
+      "pub": "Fri, 18 Dec 2026 17:52:47 +0900",
+      "sentiment": "neutral"
     },
     {
       "title": "삼전, 마이크론 '셀온' 영향속 소폭 하락…SK하이닉스는 강보합(종합)",
@@ -74,16 +90,6 @@
       "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/18/AKR20261218083400002_01_i_P2.jpg"
     },
     {
-      "title": "[게시판] 한미반도체, 연말연시 맞아 1억3천만원 기부",
-      "link": "https://www.yna.co.kr/view/AKR20261218060100003",
-      "source": "연합뉴스 경제",
-      "ts": 1797558317000,
-      "pub": "Fri, 18 Dec 2026 10:45:17 +0900",
-      "sentiment": "neutral",
-      "desc": "▲ 한미반도체가 연말연시를 맞아 국내외 12개 사회공헌 단체에 약 1억3천만원의 장학금과 기부금을 전달했다. 한미반도체는 2019년부터 광복회,...",
-      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/18/AKR20261218060100003_01_i_P2.jpg"
-    },
-    {
       "title": "대만 美대표부, '엔비디아 칩 대규모 중국 유입' 본국에 경고",
       "link": "https://www.yna.co.kr/view/AKR20261218051700009",
       "source": "연합뉴스 국제",
@@ -132,86 +138,6 @@
       "sentiment": "neutral",
       "desc": "(서울=연합뉴스) 정주호 기자 = 미국 최대 메모리 반도체 업체 마이크론이 17일(현지시간) 인공지능(AI) 데이터센터용 메모리 수요 급증에 힘...",
       "image": "https://img.yna.co.kr/photo/reuters/2026/12/17/PRU20261217030101009_P2.jpg"
-    },
-    {
-      "title": "엔비디아, 해외 클라우드 '수익공유' 조건 제시…시간당 5달러",
-      "link": "https://www.yna.co.kr/view/AKR20261218017900091",
-      "source": "연합뉴스 국제",
-      "ts": 1797546476000,
-      "pub": "Fri, 18 Dec 2026 07:27:56 +0900",
-      "sentiment": "neutral",
-      "desc": "(샌프란시스코=연합뉴스) 권영전 특파원 = 해외 데이터센터 기업에 최첨단 칩을 판매하는 대신 임대하기로 한 엔비디아가 구체적인 조건을 고객사에 ...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/18/PRU20261218017901009_P2.jpg"
-    },
-    {
-      "title": "마이크론 매출 366%↑ 역대 최대…\"내년 HBM 완판\"",
-      "link": "https://www.yna.co.kr/view/AKR20261218016700009",
-      "source": "연합뉴스 국제",
-      "ts": 1797545182000,
-      "pub": "Fri, 18 Dec 2026 07:06:22 +0900",
-      "sentiment": "positive",
-      "desc": "(서울=연합뉴스) 정주호 기자 = 미국 최대 메모리 반도체 업체 마이크론이 17일(현지시간) 인공지능(AI) 데이터센터용 메모리 수요 급증에 힘...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/18/PRU20261218083301009_P2.jpg"
-    },
-    {
-      "title": "뉴욕증시, AI 반도체주 급등에 이틀째 랠리…나스닥 4.1%↑(종합)",
-      "link": "https://www.yna.co.kr/view/AKR20261218011951072",
-      "source": "연합뉴스 국제",
-      "ts": 1797544572000,
-      "pub": "Fri, 18 Dec 2026 06:56:12 +0900",
-      "sentiment": "positive",
-      "desc": "(뉴욕=연합뉴스) 임수정 특파원 = 인공지능(AI) 관련 반도체주가 이틀째 급등세를 이어가면서 뉴욕증시 3대 지수가 17일(현지시간) 일제히 큰...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/17/PRU20261217023501009_P2.jpg"
-    },
-    {
-      "title": "러트닉, 엔비디아 청문회서 \"베선트 책임\"…시종일관 '남탓'(종합2보)",
-      "link": "https://www.yna.co.kr/view/AKR20261218003952071",
-      "source": "연합뉴스 국제",
-      "ts": 1797543888000,
-      "pub": "Fri, 18 Dec 2026 06:44:48 +0900",
-      "sentiment": "neutral",
-      "desc": "(워싱턴=연합뉴스) 백나리 이유미 특파원 = 하워드 러트닉 미국 상무장관은 17일(현지시간) 엔비디아 사태에 따른 미국 상원의 청문회에 출석, ...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/18/PRU20261218029901009_P2.jpg"
-    },
-    {
-      "title": "엔비디아 11.9% 급등…시총 MS 제치고 3위 탈환",
-      "link": "https://www.yna.co.kr/view/AKR20261218013500009",
-      "source": "연합뉴스 국제",
-      "ts": 1797542860000,
-      "pub": "Fri, 18 Dec 2026 06:27:40 +0900",
-      "sentiment": "positive",
-      "desc": "(서울=연합뉴스) 정주호 기자 = 엔비디아 주가가 17일(현지시간) 하워드 러트닉 미국 상무장관의 청문회에서 새로운 악재가 나오지 않았다는 안도...",
-      "image": "https://img.yna.co.kr/photo/etc/up/2026/12/18/PUP20261218006201009_P2.jpg"
-    },
-    {
-      "title": "뉴욕증시, AI 반도체주 급등에 이틀째 랠리…나스닥 4.1%↑",
-      "link": "https://www.yna.co.kr/view/AKR20261218011900072",
-      "source": "연합뉴스 국제",
-      "ts": 1797541835000,
-      "pub": "Fri, 18 Dec 2026 06:10:35 +0900",
-      "sentiment": "positive",
-      "desc": "(뉴욕=연합뉴스) 임수정 특파원 = 인공지능(AI) 관련 반도체주가 이틀째 급등세를 이어가면서 뉴욕증시 3대 지수가 17일(현지시간) 일제히 큰...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/17/PRU20261217023501009_P2.jpg"
-    },
-    {
-      "title": "\"中기업, 엔비디아칩 동남아밀반입 막자 '한국 경유' 경로 개척\"",
-      "link": "https://www.yna.co.kr/view/AKR20261218007500091",
-      "source": "연합뉴스 국제",
-      "ts": 1797536765000,
-      "pub": "Fri, 18 Dec 2026 04:46:05 +0900",
-      "sentiment": "neutral",
-      "desc": "(샌프란시스코=연합뉴스) 권영전 특파원 = 중국 기업들이 동남아시아를 통한 엔비디아 등 인공지능(AI) 칩의 밀반입이 막히자 한국을 경유하는 새...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/17/PRU20261217258101009_P2.jpg"
-    },
-    {
-      "title": "러트닉, 엔비디아 청문회서 \"베선트 책임\"…시종일관 '남탓'(종합)",
-      "link": "https://www.yna.co.kr/view/AKR20261218003951071",
-      "source": "연합뉴스 국제",
-      "ts": 1797536350000,
-      "pub": "Fri, 18 Dec 2026 04:39:10 +0900",
-      "sentiment": "neutral",
-      "desc": "(워싱턴=연합뉴스) 백나리 특파원 = 하워드 러트닉 미국 상무장관은 17일(현지시간) 엔비디아 사태에 따른 미국 상원의 청문회에 출석, 대중 수...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/18/PRU20261218029901009_P2.jpg"
     }
   ]
 }

@@ -373,8 +373,15 @@ export default async function SymbolPage({ params }: Props) {
   // 종목 페이지 고정 높이 수동 광고 슬롯(2026-12-11 오클릭 방지 설계).
   // 환경변수 미설정 시 DOM 에 아무것도 렌더링하지 않음(빈 박스·스크립트 로드 0).
   // 설정 시 링크 0인 순수 데이터/읽기 구간(① Stat↔주요수치 표 사이, ② FAQ↔데이터 출처 사이)에만 고정 배치.
-  const symbolSlotMid = process.env.NEXT_PUBLIC_ADSENSE_SLOT_SYMBOL_MID;
-  const symbolSlotBottom = process.env.NEXT_PUBLIC_ADSENSE_SLOT_SYMBOL_BOTTOM;
+  // 2026-12-19 C1: 인페이지 자동광고를 끄는 대신 고정 크기 수동 칸(모바일 320×100 / 데스크톱 728×90 — AdSlot 의 inline-block ins,
+  //   data-ad-format·full-width-responsive 없음)으로 대체 → 300×250·336×280 소재가 물리적으로 들어올 수 없음.
+  //   슬롯 ID: 칸별 전용 값 → 종목 공용(NEXT_PUBLIC_ADSENSE_SLOT_STOCK) → 홈 슬롯(NEXT_PUBLIC_ADSENSE_SLOT_HOME) 순.
+  const symbolSlotDefault = process.env.NEXT_PUBLIC_ADSENSE_SLOT_STOCK || process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME;
+  const symbolSlotMid = process.env.NEXT_PUBLIC_ADSENSE_SLOT_SYMBOL_MID || symbolSlotDefault;
+  const symbolSlotBottom = process.env.NEXT_PUBLIC_ADSENSE_SLOT_SYMBOL_BOTTOM || symbolSlotDefault;
+  // 가격 차트가 있을 때만 ① 중단 칸을 그림 — 차트 없는 종목(VIX·DXY 등)은 Stat 그리드 끝이 y≈780px(모바일)라
+  //   ① 자리가 첫 화면(844px) 안에 들어감(12/19 실측). 이 경우 ② 하단 칸만.
+  const showPriceChart = !row.is_fx && (candles.bars1H.length > 0 || candles.bars4H.length > 0);
   const displayName = row.name_ko ?? row.name_en ?? row.slug;
 
   return (
@@ -905,7 +912,7 @@ export default async function SymbolPage({ params }: Props) {
         )}
         {longShort && <LongShortCard data={longShort} symbol={row.binance_symbol ?? row.ticker} />}
 
-        {!row.is_fx && (candles.bars1H.length > 0 || candles.bars4H.length > 0) && (
+        {showPriceChart && (
           <section className="mt-6 mb-4 min-h-[417px] md:min-h-[505px]">
             <PriceChart
               bars1H={candles.bars1H}
@@ -962,8 +969,8 @@ export default async function SymbolPage({ params }: Props) {
         )}
 
         {/* ① 안전 수동 광고 자리(중단) — 위: Stat 그리드(링크 0, ~288px) / 아래: 주요 수치 표(링크 0, ~925px).
-            NEXT_PUBLIC_ADSENSE_SLOT_SYMBOL_MID 미설정 시 렌더링 안 함(AdSlot 가드 + 조건부 렌더). */}
-        {symbolSlotMid && <AdSlot adsenseSlot={symbolSlotMid} className="my-10" />}
+            슬롯 ID 미설정 시 렌더링 안 함(AdSlot 가드 + 조건부 렌더). 차트 없는 종목은 첫 화면 방지로 생략(showPriceChart). */}
+        {symbolSlotMid && showPriceChart && <AdSlot adsenseSlot={symbolSlotMid} className="my-10" />}
 
         {/* 주요 수치 표 (순수 데이터 표, 링크 0 — 2026-12-11 링크 밀집 구역과 분리) */}
         {usFacts && <UsStockFactsTable name={displayName} rows={usFacts.rows} />}

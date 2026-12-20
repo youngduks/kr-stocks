@@ -1,7 +1,7 @@
 {
   "category": "samsung",
-  "updated_at": "2026-12-20T07:17:56.045Z",
-  "count": 6,
+  "updated_at": "2026-12-20T13:54:35.846Z",
+  "count": 4,
   "items": [
     {
       "title": "삼성E&A, 삼성전자서 24조원 추가 수주 전망…코스맥스 목표가 올리고 오리온 내려",
@@ -12,30 +12,6 @@
       "sentiment": "positive",
       "desc": "[주간베스트리포트] 머니투데이 증권부가 선정한 12월 셋째 주(12월14~18일) 베스트리포트는 총 3건입니다. △김승준 하나증권 연구원의 '계열사 수주 분석 후 목표주가 상향(삼성E&A)' △정지윤 NH투자증권 연구원의 'MAXimum Growth(코스맥스)' △하희",
       "image": "https://thumb.mt.co.kr/06/2026/12/2026122010015021413_1.jpg"
-    },
-    {
-      "title": "AI 투자 심리 불안 속에서도…고액자산가 원픽은 '삼성전자'",
-      "link": "https://www.hankyung.com/article/202612200998i",
-      "source": "한국경제",
-      "ts": 1797740377000,
-      "pub": "Sun, 20 Dec 2026 13:19:37 +0900",
-      "sentiment": "neutral"
-    },
-    {
-      "title": "삼전닉스 ETF 우르르 쏟아지더니…하반기 판도 확 바뀌었다",
-      "link": "https://www.hankyung.com/article/2026122009727",
-      "source": "한국경제",
-      "ts": 1797737460000,
-      "pub": "Sun, 20 Dec 2026 12:31:00 +0900",
-      "sentiment": "neutral"
-    },
-    {
-      "title": "내년만 기다려야 하나…삼전닉스 '역대급 돈벼락' 터진다 [분석+]",
-      "link": "https://www.hankyung.com/article/2026122008027",
-      "source": "한국경제",
-      "ts": 1797729170000,
-      "pub": "Sun, 20 Dec 2026 10:12:50 +0900",
-      "sentiment": "neutral"
     },
     {
       "title": "삼성전자, CES서 세탁건조기 '비스포크 AI 콤보' 신모델 공개",
@@ -56,6 +32,16 @@
       "sentiment": "neutral",
       "desc": "(서울=연합뉴스) 박초롱 기자 = 미국 메모리 반도체 기업 마이크론이 자국 내 첫 고대역폭 메모리(HBM) 첨단 패키징 공장 건설에 나서면서 국...",
       "image": "https://img.yna.co.kr/photo/reuters/2026/12/18/PRU20261218083301009_P2.jpg"
+    },
+    {
+      "title": "\"中화웨이 AI칩 내년 200만개 노린다…HBM이 발목\"",
+      "link": "https://www.yna.co.kr/view/AKR20261219031200009",
+      "source": "연합뉴스 국제",
+      "ts": 1797644416000,
+      "pub": "Sat, 19 Dec 2026 10:40:16 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 정주호 기자 = 중국 화웨이가 내년 인공지능(AI) 칩 출하 목표를 올해의 두 배인 200만개 이상으로 잡았지만, 고대역폭메모...",
+      "image": "https://img.yna.co.kr/photo/ap/2025/06/08/PAP20250608197701009_P2.jpg"
     }
   ]
 }

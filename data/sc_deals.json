@@ -2,7 +2,7 @@
  "_note": "홈 '오늘의 핫딜' 아래 '네이버쇼핑 특가' 줄(최대 3, lib/scDeals.ts 가 카테고리가 겹치지 않게 앞에서부터 고름). scripts/update-sc-deals.mjs 가 쇼핑커넥트 발급 링크(sc_links.json)와 그날 브랜드커넥트 가격 기록(sc_pool)으로 만든다. url 은 발급된 naver.me 주소 그대로 — 다른 주소 경유·꼬리표 추가 금지(약관 '링크 변조'). price·discount_pct 는 checked_at 날짜 기록 값이며, checked_at 이 max_age_days 넘게 지나면 화면에서 자동으로 빠진다(잘못된 가격 표시 방지).",
  "generated_from": {
   "source": "sc_pool(브랜드커넥트 가격 기록)",
-  "fetched_at": "2026-12-21T07:41:54+09:00"
+  "fetched_at": "2026-12-22T07:42:14+09:00"
  },
  "max_age_days": 3,
  "items": [
@@ -16,11 +16,11 @@
    "price": 29900,
    "list_price": 70000,
    "discount_pct": 57,
-   "review_count": 52579,
+   "review_count": 52596,
    "rating": 4.76,
    "img": "https://shop-phinf.pstatic.net/20260714_17/1784010776884RWeje_JPEG/38183880678453210_598879047.jpg",
    "url": "https://naver.me/56XMwKkK",
-   "checked_at": "2026-12-21"
+   "checked_at": "2026-12-22"
   },
   {
    "id": "805896410526977",
@@ -32,31 +32,47 @@
    "price": 10000,
    "list_price": 20000,
    "discount_pct": 50,
-   "review_count": 77823,
+   "review_count": 77854,
    "rating": 4.87,
    "img": "https://shop-phinf.pstatic.net/20230130_20/1675048856586sjMAs_JPEG/76184752315991388_1308974584.jpg",
    "url": "https://naver.me/x0OSXBaE",
-   "checked_at": "2026-12-21"
+   "checked_at": "2026-12-22"
+  },
+  {
+   "id": "805533693956649",
+   "slot": "krs-home-sc-3",
+   "enabled": true,
+   "category": "겨울",
+   "name": "에어메이드 가열 살균 가습기 열풍 건조 세척 아쿠아마린 9002",
+   "store": "에어메이드",
+   "price": 169000,
+   "list_price": 279000,
+   "discount_pct": 39,
+   "review_count": 25731,
+   "rating": 4.86,
+   "img": "https://shop-phinf.pstatic.net/20260430_148/1777549284756UuRys_JPEG/111682223877567140_1971033348.jpg",
+   "url": "https://naver.me/Fto3WiYq",
+   "checked_at": "2026-12-22"
   },
   {
    "id": "805923757856617",
-   "slot": "krs-home-sc-3",
+   "slot": "krs-home-sc-4",
    "enabled": true,
    "category": "육아",
    "name": "키즈세이프 유아칫솔 1단계 20개 / 어린이 칫솔",
    "store": "라이온코리아 브랜드스토어",
-   "price": 15900,
+   "price": 16900,
    "list_price": 26900,
-   "discount_pct": 40,
-   "review_count": 19993,
+   "discount_pct": 37,
+   "review_count": 19995,
    "rating": 4.73,
    "img": "https://shop-phinf.pstatic.net/20260120_4/17688728381674E7zL_JPEG/103005611311178735_1852106563.jpg",
    "url": "https://naver.me/FHOkDsLq",
-   "checked_at": "2026-12-21"
+   "checked_at": "2026-12-22"
   },
   {
    "id": "807668590423548",
-   "slot": "krs-home-sc-4",
+   "slot": "krs-home-sc-5",
    "enabled": true,
    "category": "식품",
    "name": "[농할할인] 국내산 난각번호1번 유정란 20구 계란",
@@ -64,63 +80,15 @@
    "price": 10900,
    "list_price": 12900,
    "discount_pct": 15,
-   "review_count": 102476,
+   "review_count": 102508,
    "rating": 4.86,
    "img": "https://shop-phinf.pstatic.net/20260609_288/1780966412758QpEdm_JPEG/2326863848273912_441557594.jpg",
    "url": "https://naver.me/xtNJqp25",
-   "checked_at": "2026-12-21"
-  },
-  {
-   "id": "808324528103363",
-   "slot": "krs-home-sc-5",
-   "enabled": true,
-   "category": "살림",
-   "name": "미엘 물티슈 클래식 플레인 캡형 정직한평량 유아용 저자극 대용량 100매 20팩",
-   "store": "미엘물티슈",
-   "price": 24900,
-   "list_price": 28900,
-   "discount_pct": 13,
-   "review_count": 230360,
-   "rating": 4.87,
-   "img": "https://shop-phinf.pstatic.net/20260128_187/1769579950308mxHzS_JPEG/5617717136997347_1495496296.jpg",
-   "url": "https://naver.me/xLN99CwJ",
-   "checked_at": "2026-12-21"
-  },
-  {
-   "id": "810112827698280",
-   "slot": "krs-home-sc-6",
-   "enabled": true,
-   "category": "육아",
-   "name": "아비노베이비 데일리 올인원 아기 샴푸 보습 키즈 바디워시 532ml, 2개",
-   "store": "켄뷰 공식몰",
-   "price": 31300,
-   "list_price": 56000,
-   "discount_pct": 44,
-   "review_count": 5994,
-   "rating": 4.92,
-   "img": "https://shop-phinf.pstatic.net/20251216_78/1765847657481uoepb_JPEG/45399241949505751_116531457.jpg",
-   "url": "https://naver.me/xfb0xAfs",
-   "checked_at": "2026-12-21"
-  },
-  {
-   "id": "808649696425519",
-   "slot": "krs-home-sc-7",
-   "enabled": true,
-   "category": "식품",
-   "name": "지도표 성경김 재래 전장김 조미 재래 구운 맛있는 김 30g, 10개",
-   "store": "주식회사 성경식품",
-   "price": 18900,
-   "list_price": 30000,
-   "discount_pct": 37,
-   "review_count": 12330,
-   "rating": 4.88,
-   "img": "https://shop-phinf.pstatic.net/20241121_31/1732165404199ObcTR_JPEG/68262592167377075_1632750922.jpg",
-   "url": "https://naver.me/xVRDDmo8",
-   "checked_at": "2026-12-21"
+   "checked_at": "2026-12-22"
   },
   {
    "id": "805885450994991",
-   "slot": "krs-home-sc-8",
+   "slot": "krs-home-sc-6",
    "enabled": true,
    "category": "살림",
    "name": "살림백서 향기좋은 퍼퓸 고농축 섬유유연제 리필 2LX3개입 일랑일랑 대용량 향좋은",
@@ -128,11 +96,43 @@
    "price": 18900,
    "list_price": 30000,
    "discount_pct": 37,
-   "review_count": 45961,
+   "review_count": 45974,
    "rating": 4.79,
    "img": "https://shop-phinf.pstatic.net/20261103_292/1793695723958Dedew_JPEG/127828571984311784_988447313.jpg",
    "url": "https://naver.me/FribXdvS",
-   "checked_at": "2026-12-21"
+   "checked_at": "2026-12-22"
+  },
+  {
+   "id": "907799933243329",
+   "slot": "krs-home-sc-7",
+   "enabled": true,
+   "category": "겨울",
+   "name": "듀플렉스 무드등 초음파 통세척 대용량 무소음 원룸 사무실 가습기 3.5L DP-G50UH",
+   "store": "듀플렉스몰",
+   "price": 23800,
+   "list_price": 36900,
+   "discount_pct": 35,
+   "review_count": 23264,
+   "rating": 4.81,
+   "img": "https://shop-phinf.pstatic.net/20241024_156/1729728775596Dc9IO_JPEG/63861706691149030_1727533048.jpg",
+   "url": "https://naver.me/FAAq5TEE",
+   "checked_at": "2026-12-22"
+  },
+  {
+   "id": "810112827698280",
+   "slot": "krs-home-sc-8",
+   "enabled": true,
+   "category": "육아",
+   "name": "아비노베이비 데일리 올인원 아기 샴푸 보습 키즈 바디워시 532ml, 2개",
+   "store": "켄뷰 공식몰",
+   "price": 31300,
+   "list_price": 56000,
+   "discount_pct": 44,
+   "review_count": 6011,
+   "rating": 4.92,
+   "img": "https://shop-phinf.pstatic.net/20251216_78/1765847657481uoepb_JPEG/45399241949505751_116531457.jpg",
+   "url": "https://naver.me/xfb0xAfs",
+   "checked_at": "2026-12-22"
   }
  ]
 }

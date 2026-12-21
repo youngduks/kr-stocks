@@ -9,10 +9,11 @@ import { MoreDetails } from "@/components/ui/MoreDetails";
 import { AsOf } from "@/components/ui/AsOf";
 
 // 백엔드(jubjub_shop_fetcher.py, launchd 2분 주기)가 아르카라이브에서 쿠팡 스토어
-// 딜만 골라 deals.json으로 발행 → jubjub-shop.vercel.app에 정적 배포(30분 주기, 변경 시만).
+// 딜만 골라 deals.json으로 발행 → 정적 배포(변경 시만). 2026-12-21부터 Cloudflare 워커 사본을 기본 출처로
+// (jubjub-shop.vercel.app 이 402 DEPLOYMENT_DISABLED — lib/dealsPreview.ts 와 같은 주소).
 // 이 페이지는 그 JSON을 그대로 읽어 kr-stocks.com 자체 스타일로 렌더링.
 // JUBJUB_DEALS_URL: 로컬 검증용 오버라이드(미설정 시 운영 URL).
-const DEALS_SOURCE = process.env.JUBJUB_DEALS_URL || "https://jubjub-shop.vercel.app/deals.json";
+const DEALS_SOURCE = process.env.JUBJUB_DEALS_URL || "https://jubjub-shop.krstocks.workers.dev/deals.json";
 export const revalidate = 300;
 
 type Deal = {

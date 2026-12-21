@@ -7,10 +7,19 @@
       "channel": "전인구경제연구소",
       "channel_url": "https://www.youtube.com/@moneydo",
       "channel_id": "UCznImSIaxZR7fdLCICLdgaQ",
-      "last_checked_video_id": "Kg44J4JJYvo",
+      "last_checked_video_id": "Q9oeO6mPsfs",
       "tagline": "\"고점 판독기\" — 나무위키에도 등재된 별명. 2023년 이후 증시 전망이 반대로 맞는 걸로 유명",
       "note": "본인 문서(나무위키)에 \"시장 전망 영상 대부분이 틀리는 걸 넘어 반대로 맞히는 예지력\"이라는 비판이 있고, 댓글창에서 \"고점 판독기\"·\"어둠의 고수\"로 불림. 역발상 참고용으로 소개합니다 — 조롱이 목적이 아니라, 실제로 존재하는 밈이라 재미로 트래킹합니다.",
       "opinions": [
+        {
+          "date": "2026-12-21",
+          "title": "미국 대표 지수 ETF 이렇게만 모아가세요(ft.김세종 대표 1부)",
+          "summary": "S&P 500은 미국 경제 성장에 투자하는 지수로 단기 조정을 받고 있지만 내년이나 내후년에 다시 반등할 것으로 기대하며, 장기적으로 가장 안전한 투자라고 본다. 나스닥 100은 AI·기술주 모멘텀 시 더 높은 수익이 가능하나 흔들릴 때 변동성이 크다고 보고, 최근에는 국내 메모리 반도체와 전력 인프라 관련 ETF를 눈여겨보고 있다.",
+          "summary_short": "조정 후 반등 기대",
+          "stance": "bullish",
+          "video_url": "https://www.youtube.com/watch?v=Q9oeO6mPsfs",
+          "published_at": "2026-12-21T03:46:32.000Z"
+        },
         {
           "date": "2026-12-18",
           "title": "삼전, 닉스 자사주 매수 올해 많이 못 한 이유(ft.최윤정 회계사 1부)",
@@ -91,15 +100,6 @@
           "stance": "bearish",
           "video_url": "https://www.youtube.com/watch?v=1TgVkM_Ch54",
           "published_at": "2026-12-08T10:42:37.000Z"
-        },
-        {
-          "date": "2026-12-06",
-          "title": "비트코인, 젠슨황, 메모리까지 이젠 코스피가 감당하기 어렵습니다.",
-          "summary": "화자는 비트코인 급락, 젠슨 황 스캔들과 트럼프 탄핵 가능성, 디램·낸드 가격 하락과 중국 메모리 추격, 오픈AI·앤트로픽 매출 둔화를 악재로 보며 월요일 증시가 좋지 않을 것으로 예상한다. 다만 우려만으로 과하게 하락했다면 현실 확인 후 재판단이 필요하다며, 손실 시 소액 회복 위주로 대응하고 삼성전자·하이닉스 비중은 축소(20% 이내)해야 한다고 말한다.",
-          "summary_short": "악재 겹쳐 증시 약세 전망",
-          "stance": "bearish",
-          "video_url": "https://www.youtube.com/watch?v=sC9a-4EVxVU",
-          "published_at": "2026-12-06T08:45:27.000Z"
         }
       ],
       "pending": []

@@ -1,8 +1,36 @@
 {
   "category": "hyundai",
-  "updated_at": "2026-12-21T16:25:06.009Z",
-  "count": 2,
+  "updated_at": "2026-12-21T23:20:30.941Z",
+  "count": 5,
   "items": [
+    {
+      "title": "이재용이 찜한 제네시스…2억4000만원짜리 車 타보니 [신차털기]",
+      "link": "https://www.hankyung.com/article/202612213262g",
+      "source": "한국경제",
+      "ts": 1797890401000,
+      "pub": "Tue, 22 Dec 2026 07:00:01 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "튀르키예, '메이드 인 유럽' 제외 반발…현대차 공장도 영향권(종합)",
+      "link": "https://www.yna.co.kr/view/AKR20261222002351108",
+      "source": "연합뉴스 국제",
+      "ts": 1797877212000,
+      "pub": "Tue, 22 Dec 2026 03:20:12 +0900",
+      "sentiment": "neutral",
+      "desc": "(이스탄불·베를린=연합뉴스) 류미나 김계연 특파원 = 튀르키예가 유럽연합(EU)의 역내 생산 우대 정책인 '메이드 인 유럽' 규정에서 빠지지 않...",
+      "image": "https://img.yna.co.kr/photo/yna/YH/2026/08/15/PYH2026081500100010800_P2.jpg"
+    },
+    {
+      "title": "튀르키예, '메이드 인 유럽' 제외 반발…현대차 공장도 영향권",
+      "link": "https://www.yna.co.kr/view/AKR20261222002300108",
+      "source": "연합뉴스 국제",
+      "ts": 1797872696000,
+      "pub": "Tue, 22 Dec 2026 02:04:56 +0900",
+      "sentiment": "neutral",
+      "desc": "(이스탄불=연합뉴스) 류미나 특파원 = 튀르키예가 유럽연합(EU)의 역내 생산 우대 정책인 '메이드 인 유럽' 규정에서 빠지지 않기 위해 총력 ...",
+      "image": "https://img.yna.co.kr/photo/yna/YH/2026/08/15/PYH2026081500100010800_P2.jpg"
+    },
     {
       "title": "\"현대차가 돌아왔다\"…이재용 GV90·아틀라스 쌍끌이 주가 폭발 [분석+]",
       "link": "https://www.hankyung.com/article/2026122133256",

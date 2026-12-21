@@ -1,8 +1,32 @@
 {
   "category": "samsung",
-  "updated_at": "2026-12-21T16:25:06.008Z",
-  "count": 4,
+  "updated_at": "2026-12-21T23:20:30.939Z",
+  "count": 6,
   "items": [
+    {
+      "title": "\"삼성전자, 내년 HBM 점유율 40%…SK하이닉스 추월 전망\"",
+      "link": "https://www.hankyung.com/article/2026122241826",
+      "source": "한국경제",
+      "ts": 1797892797000,
+      "pub": "Tue, 22 Dec 2026 07:39:57 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "이재용이 찜한 제네시스…2억4000만원짜리 車 타보니 [신차털기]",
+      "link": "https://www.hankyung.com/article/202612213262g",
+      "source": "한국경제",
+      "ts": 1797890401000,
+      "pub": "Tue, 22 Dec 2026 07:00:01 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "삼성전자 이익 70% 줄어야 이 주가라니…증권가 내놓은 계산 [분석+]",
+      "link": "https://www.hankyung.com/article/2026122133956",
+      "source": "한국경제",
+      "ts": 1797888605000,
+      "pub": "Tue, 22 Dec 2026 06:30:05 +0900",
+      "sentiment": "neutral"
+    },
     {
       "title": "\"현대차가 돌아왔다\"…이재용 GV90·아틀라스 쌍끌이 주가 폭발 [분석+]",
       "link": "https://www.hankyung.com/article/2026122133256",
@@ -30,16 +54,6 @@
       "sentiment": "neutral",
       "desc": "(서울=연합뉴스) 강류나 기자 = 이찬진 금융감독원장은 21일 삼성전자[005930]와 SK하이닉스[000660], 이른바 '삼전닉스'의 실적 ...",
       "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/21/PYH2026122108010001300_P2.jpg"
-    },
-    {
-      "title": "미래운용, '글로벌 메모리 완제품 제조사 10곳 투자' 첫 ETF 상장",
-      "link": "https://www.yna.co.kr/view/AKR20261221061200008",
-      "source": "연합뉴스 경제",
-      "ts": 1797818121000,
-      "pub": "Mon, 21 Dec 2026 10:55:21 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 김태종 기자 = 미래에셋자산운용은 한국과 미국, 일본, 중국, 대만 등 5개국의 메모리 반도체 제조사 10곳에 투자하는 'TI...",
-      "image": "https://img.yna.co.kr/photo/yna/YH/2026/11/19/PYH2026111913920001300_P2.jpg"
     }
   ]
 }

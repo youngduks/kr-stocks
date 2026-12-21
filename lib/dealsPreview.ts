@@ -1,6 +1,4 @@
 // 홈 '핫딜' 미리보기 — /shopping 과 같은 소스(deals.json)·같은 revalidate 로 fetch → Next 데이터 캐시 공유.
-// 2026-12-21: jubjub-shop.vercel.app 이 402 DEPLOYMENT_DISABLED → 운영 홈 핫딜 카드가 사라짐.
-//   같은 스냅샷을 12/4부터 Cloudflare 워커(jubjub-shop.krstocks.workers.dev)에도 이중 배포 중이라 그쪽을 기본으로.
 const DEALS_SOURCE = process.env.JUBJUB_DEALS_URL || "https://jubjub-shop.krstocks.workers.dev/deals.json";
 
 export type DealPreview = {

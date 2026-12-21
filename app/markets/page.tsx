@@ -59,6 +59,20 @@ export default async function MarketsPage() {
     ...groups.map((g) => ({ id: g.cat as string, label: g.label.ko.replace(/ (주식|회사|지수)$/, ""), n: g.rows.length })),
   ];
 
+  // 중단 고정 크기 수동 광고 칸(2026-12-21 — 자동광고 끈 몫을 고정 칸으로 대체, 대표님 "시장페이지에 더 넣어").
+  //   AdSlot 의 inline-block ins(모바일 320×100 / 데스크톱 728×90, data-ad-format 없음) → 300×250·336×280 소재 불가.
+  //   슬롯 ID: 시세 전용(NEXT_PUBLIC_ADSENSE_SLOT_MARKETS) → 종목 공용(…_STOCK) → 홈 슬롯(…_HOME) 순. 전부 없으면 렌더링 안 함.
+  //   위치: '비상장' 카드 ↔ '미국 주식' 카드 경계(12/21 운영 실측 모바일 390×844 기준 y≈1,055px, 데스크톱 1280×900 기준 y≈1,033px
+  //   → 첫 화면 밖). 미국 카드 앞에 다른 카드가 없으면(비상장 전멸) 핫딜 카드에 바로 붙으므로 칸을 생략한다.
+  //   모바일 페이지당 광고 2개(이 칸 + 맨 아래 AdFit 칸, 둘 사이 약 3,900px) — 더 늘리지 말 것.
+  const marketsSlotMid =
+    process.env.NEXT_PUBLIC_ADSENSE_SLOT_MARKETS ||
+    process.env.NEXT_PUBLIC_ADSENSE_SLOT_STOCK ||
+    process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME;
+  const usIdx = groups.findIndex((g) => g.cat === "us");
+  const groupsBeforeAd = usIdx > 0 ? groups.slice(0, usIdx) : groups;
+  const groupsAfterAd = usIdx > 0 ? groups.slice(usIdx) : [];
+
   return (
     <>
       {LD.map((d) => (
@@ -98,9 +112,14 @@ export default async function MarketsPage() {
             2026-12-11: 인접 링크 카드와 위아래 32px 여백(my-8)으로 분리 강화. 애드센스 콘솔 '영역 제외' 필수 대상 */}
         <DealsPreviewCard deals={deals} title="쉬어가기 · 오늘의 핫딜" headingId="deals-mid-h" className="my-8" />
 
-        <CategoryStockCards groups={groups} />
+        <CategoryStockCards groups={groupsBeforeAd} />
 
-        {/* 광고 — 페이지 끝 섹션 경계, 첫 화면 밖, 페이지당 1개(11/18 대표님 결정판 d10). AdSense 는 홈 1자리만 → AdFit 만 */}
+        {/* 중단 고정 광고 칸 — 위: 비상장 카드(mb-4) / 아래: 미국 주식 카드 제목(링크 아님). my-10(40px)+라벨+구분선으로 종목 행 링크와 분리 */}
+        {marketsSlotMid && groupsAfterAd.length > 0 && <AdSlot adsenseSlot={marketsSlotMid} className="my-10" />}
+
+        <CategoryStockCards groups={groupsAfterAd} />
+
+        {/* 광고 — 페이지 끝 섹션 경계, 첫 화면 밖(11/18 대표님 결정판 d10). AdFit 만. 12/21부터 위 중단 AdSense 칸과 합쳐 페이지당 2개 */}
         <AdSlot
           adfitMobile={{ unit: "DAN-sRrDqAryVxJFyyGr", width: 320, height: 50 }}
           adfitDesktop={{ unit: "DAN-1gxi6c73rjhTXT18", width: 728, height: 90 }}

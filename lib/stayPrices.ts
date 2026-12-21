@@ -136,3 +136,68 @@ export async function getStayPriceViews(): Promise<Record<number, StayPriceView>
   }
   return toViews(snapshot) ?? {};
 }
+
+// ── 가격 내린 숙소(2026-12-21 '줍줍 홈' ④) ─────────────────────────────────────────────
+// 근거 = build_stay_prices.py 의 change_vs_prev: 이번 조회와 지난 조회에 둘 다 있는 같은 체크인 날짜끼리 비교한 값.
+// 기준(모두 만족): 이번 조회가 STALE_DAYS(8일) 안 · 비교 날짜 7일 이상 · 내린 날 > 오른 날 · 평균 변화 -1% 이하.
+// 기록이 없는 숙소(가격 미수집)는 넣지 않음. 숫자는 원자료 그대로(반올림만), 지어낸 값 없음.
+const DROP_MIN_COMPARED = 7;
+const DROP_MAX_AVG_PCT = -1;
+
+export type StayPriceDrop = {
+  no: number;
+  /** "쿠팡 같은 체크인 날짜 34일 비교 · 28일 내림 · 평균 -6.2% (11/27 → 12/20 조회)" */
+  line: string;
+  avgPct: number;
+};
+
+export type StayPriceDrops = {
+  drops: StayPriceDrop[];
+  /** 최근 8일 안 조회 기록이 있는 숙소 수(빈 칸 안내 문구용) */
+  freshCount: number;
+};
+
+function toDrops(data: any): StayPriceDrops | null {
+  const stays = data?.stays;
+  if (!stays || typeof stays !== "object") return null;
+  const today = kstToday();
+  const drops: StayPriceDrop[] = [];
+  let freshCount = 0;
+  for (const [k, v] of Object.entries<any>(stays)) {
+    const no = Number(k);
+    if (!Number.isInteger(no) || no <= 0 || !isDate(v?.collected_on)) continue;
+    if (v.stale || daysBetween(v.collected_on, today) > STALE_DAYS) continue;
+    freshCount++;
+    const c = v.change_vs_prev;
+    if (!c || !isDate(c.prev_collected_on)) continue;
+    const compared = Number(c.compared_days);
+    const down = Number(c.down_days);
+    const up = Number(c.up_days);
+    const avg = Number(c.avg_change_pct);
+    if (![compared, down, up, avg].every(Number.isFinite)) continue;
+    if (compared < DROP_MIN_COMPARED || down <= up || avg > DROP_MAX_AVG_PCT) continue;
+    const pct = Math.round(avg * 10) / 10;
+    drops.push({
+      no,
+      avgPct: pct,
+      line: `쿠팡 같은 체크인 날짜 ${compared}일 비교 · ${down}일 내림 · 평균 ${pct}% (${md(c.prev_collected_on, false)} → ${md(v.collected_on, false)} 조회)`,
+    });
+  }
+  drops.sort((a, b) => a.avgPct - b.avgPct || b.no - a.no);
+  return { drops, freshCount };
+}
+
+/** 지난 조회보다 가격이 내린 숙소(내린 폭 큰 순). getStayPriceViews 와 같은 주소·같은 revalidate 라 fetch 캐시를 같이 씀 */
+export async function getStayPriceDrops(): Promise<StayPriceDrops> {
+  for (const url of rawUrls()) {
+    try {
+      const res = await fetch(url, { next: { revalidate: STAY_PRICES_REVALIDATE } });
+      if (!res.ok) continue;
+      const d = toDrops(await res.json());
+      if (d) return d;
+    } catch {
+      /* 다음 후보 */
+    }
+  }
+  return toDrops(snapshot) ?? { drops: [], freshCount: 0 };
+}

@@ -27,6 +27,7 @@ import {
 } from "@/lib/pick";
 import { PriceLine, StayBookingLinks, intro, regionLine } from "../../StayCard";
 import { CuratorLine, DisclosureNote, PickFooter } from "../../PickParts";
+import { kstToday, mdw, newThisWeek, similarStays } from "@/lib/pickHome";
 
 // 숙소별 페이지 /pick/stay/<영상 번호> (2026-11-30 GEO 2단계) — 숙소 이름 질문에 바로 인용될 주소.
 // 렌더: ISR(revalidate = stays.json fetch 캐시와 같은 5분). /pick 은 Upstash 클릭 순위(no-store) 때문에 요청 시 렌더지만,
@@ -209,6 +210,9 @@ export default async function StayPage({ params }: Props) {
   const price = prices[stay.no];
   const twins = sameStayOthers(stay, stays);
   const near = nearby(stay, stays);
+  // 2026-12-21 성장안 1단계: 하단 '비슷한 숙소'(테마 태그 겹침, 같은 지역 목록과 안 겹치게)·'이번 주 새 소식'(최근 7일 새 숙소)
+  const similar = similarStays(stay, stays, near.map((s) => s.no), 4);
+  const weekNew = newThisWeek(stays, kstToday()).filter((s) => s.no !== stay.no);
   const matchedTopics = PICK_TOPICS.filter((t) => t.rows.some((r) => r.no === stay.no));
   const area = primaryAreaHub(stay, stays);
   const myHubs = hubsOfStay(stay, stays);
@@ -353,6 +357,43 @@ export default async function StayPage({ params }: Props) {
           </ul>
         </Section>
       )}
+
+      {similar.length > 0 && (
+        <Section title="비슷한 숙소">
+          <ul className="mt-2 space-y-1.5 text-[14px]">
+            {similar.map((s) => (
+              <li key={s.no}>
+                <Link href={stayPath(s.no)} prefetch={false} className="underline font-semibold">
+                  <span className="num">{s.no}.</span> {s.name}
+                </Link>
+                {(s.region || s.type) && <span className="ds-meta"> · {[s.region, s.type].filter(Boolean).join(" · ")}</span>}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      <Section title="이번 주 새 소식">
+        {weekNew.length > 0 ? (
+          <ul className="mt-2 space-y-1.5 text-[14px]">
+            {weekNew.slice(0, 5).map((s) => (
+              <li key={s.no}>
+                <span className="ds-meta num mr-1.5">{mdw(s.added)} 새 숙소</span>
+                <Link href={stayPath(s.no)} prefetch={false} className="underline font-semibold">
+                  <span className="num">{s.no}.</span> {s.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="ds-meta mt-2">최근 7일 새로 올라온 숙소는 없어요.</p>
+        )}
+        <p className="mt-2 text-[14px]">
+          <Link href="/pick#today" prefetch={false} className="underline font-semibold">
+            오늘의 줍줍 — 새 숙소·육아 핫딜·이번 주 아이랑 갈 곳 보기 →
+          </Link>
+        </p>
+      </Section>
 
       {myHubs.length > 0 && (
         <Section title="지역·테마별로 모아 보기">

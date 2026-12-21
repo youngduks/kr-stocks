@@ -198,7 +198,11 @@ export async function getStays(): Promise<Stay[]> {
   return [];
 }
 
-/** 아웃바운드 링크 — /shopping/go 경유(화이트리스트 + 채널·pick별 클릭 집계). */
+/**
+ * 아웃바운드 링크 — /shopping/go 경유(화이트리스트 + 채널·pick별 클릭 집계).
+ * 2026-12-21: source 기본값 instagram 고정 → direct. 실제 채널(?from=ig/yt/blog/threads·앞 페이지·홈 화면 app)은
+ *   components/ZoneBeacon.tsx 가 기기에 저장해 두었다가 누를 때 이 링크의 source 값만 바꿈(제휴 주소 url= 은 그대로).
+ */
 export function stayGoHref(no: number, url: string): string {
-  return `/shopping/go?url=${encodeURIComponent(url)}&source=instagram&pick=${no}`;
+  return `/shopping/go?url=${encodeURIComponent(url)}&source=direct&pick=${no}`;
 }

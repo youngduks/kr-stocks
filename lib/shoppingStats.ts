@@ -6,7 +6,10 @@ import { redis } from "./visitorStats";
 
 // youtube 추가(2026-08-23) — 슬기로운의학생활 채널 고정댓글 상품링크 신설.
 // instagram 추가(2026-09-30) — 인스타 스토리 링크 스티커(source=instagram) 클릭 집계.
-const SOURCES = ["kr-stocks", "threads", "youtube", "instagram", "unknown"] as const;
+// blog·app 추가(2026-12-21 성장안 0단계) — /pick·/shopping 에 ?from=blog 로 들어오거나 홈 화면 아이콘(app)으로 연 탭에서
+//   누른 /shopping/go 링크(components/ZoneBeacon.tsx 가 source 값만 바꿈).
+//   direct: 숙소 링크(stayGoHref) 기본값 — 채널을 알 수 없는 방문(꼬리표·앞 페이지 정보 없음). 예전엔 instagram 고정이었음.
+const SOURCES = ["kr-stocks", "threads", "youtube", "instagram", "blog", "app", "direct", "unknown"] as const;
 type Source = (typeof SOURCES)[number];
 
 function isKnownSource(s: string): s is Source {

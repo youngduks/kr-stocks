@@ -33,6 +33,10 @@ export const metadata: Metadata = {
   authors: [{ name: "KR Stocks" }],
   category: "finance",
   applicationName: "KR Stocks",
+  // 홈 화면 추가 시 이름·아이콘(2026-11-08, 설치 안내 배너는 넣지 않음 — 광고 오클릭 위험·첫 화면 공간 때문).
+  // 2026-12-21: app/manifest.ts(파일 규칙) → public/manifest.webmanifest + 이 설정으로 옮김(내용 같음).
+  //   파일 규칙 manifest 는 하위 layout 의 metadata.manifest 보다 우선이라 /pick 이 자기 manifest(줍줍파파, app/pick/layout.tsx)를 못 썼음.
+  manifest: "/manifest.webmanifest",
   openGraph: {
     type: "website",
     siteName: "KR Stocks",

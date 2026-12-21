@@ -1,0 +1,17 @@
+{
+  "id": "/pick",
+  "name": "줍줍파파",
+  "short_name": "줍줍파파",
+  "description": "아이랑 숙소 PICK · 오늘의 육아 핫딜 · 이번 주 아이랑 갈 곳",
+  "start_url": "/pick",
+  "scope": "/pick",
+  "display": "standalone",
+  "background_color": "#3DBDE8",
+  "theme_color": "#3DBDE8",
+  "lang": "ko-KR",
+  "icons": [
+    { "src": "/icons/pick-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/pick-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/pick-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

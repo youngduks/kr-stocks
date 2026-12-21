@@ -2,7 +2,9 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getStays, type Stay } from "@/lib/stays";
 import { getPickRanks, type PickRank } from "@/lib/shoppingStats";
-import { getStayPriceViews, type StayPriceView } from "@/lib/stayPrices";
+import { getStayPriceDrops, getStayPriceViews, type StayPriceDrops, type StayPriceView } from "@/lib/stayPrices";
+import { fetchBlogOutings, fetchFamilyDeals, kstToday, newThisWeek } from "@/lib/pickHome";
+import { TodayHub } from "./TodayHub";
 import { StayMiniCard, StayRow, intro } from "./StayCard";
 import { StaySearch } from "./StaySearch";
 import { stayCountry } from "@/lib/stayCategory";
@@ -20,6 +22,7 @@ import { DisclosureNote } from "./PickParts";
 // 2026-11-30 GEO 1단계: 발행 주체를 줍줍파파로(JSON-LD @graph Organization·sameAs, og:site_name, author),
 // 상단 운영자·고르는 기준 블록, 제목·설명·머리말에 숙소 수·갱신일(stays.json에서 계산), 카드 지역·유형 표시.
 // 2026-11-30 GEO 2·3단계: 카드·TOP 목록 숙소 이름 → 숙소 페이지(/pick/stay/N), 머리말 아래 "질문으로 찾기"(주제 페이지 3개).
+// 2026-12-21 성장안 1단계: 제휴 고지 바로 아래 '오늘의 줍줍'(app/pick/TodayHub.tsx, 데이터 lib/pickHome.ts) — 즐겨찾기해 두고 다시 오는 첫 화면.
 //   발행 주체·채널·제휴 고지 상수는 lib/pick.ts 로 옮겨 숙소·주제 페이지와 같이 씀.
 export const dynamic = "force-dynamic";
 
@@ -213,9 +216,16 @@ function SectionTitle({ children, note }: { children: React.ReactNode; note?: st
 export default async function PickPage() {
   const stays = await getStays();
   const hubs = liveHubs(stays);
-  const [ranks, prices] = stays.length
-    ? await Promise.all([getPickRanks(), getStayPriceViews()])
-    : [{ today: [] as PickRank[], week: [] as PickRank[] }, {} as Record<number, StayPriceView>];
+  // '오늘의 줍줍'(2026-12-21) 데이터는 순위·가격과 같이 병렬로 — 하나가 실패해도 그 칸만 빠짐
+  const [ranks, prices, drops, deals, outings] = await Promise.all([
+    stays.length ? getPickRanks() : Promise.resolve({ today: [] as PickRank[], week: [] as PickRank[] }),
+    stays.length ? getStayPriceViews() : Promise.resolve({} as Record<number, StayPriceView>),
+    stays.length ? getStayPriceDrops() : Promise.resolve({ drops: [], freshCount: 0 } as StayPriceDrops),
+    fetchFamilyDeals(4),
+    fetchBlogOutings(5),
+  ]);
+  const today = kstToday();
+  const fresh = newThisWeek(stays, today);
   const top7 = rankWithFallback(ranks.today, stays, 7);
   const top20 = rankWithFallback(ranks.week, stays, 20);
   const st = pickStats(stays);
@@ -253,6 +263,9 @@ export default async function PickPage() {
 
       {/* 제휴 고지 — 공정위 추천·보증 심사지침: 게시물 첫 부분에 눈에 띄게 */}
       <DisclosureNote />
+
+      {/* 오늘의 줍줍 — 매일 바뀌는 첫 화면 허브(2026-12-21 성장안 1단계): 새 숙소·핫딜·아이랑 갈 곳·가격 내린 숙소 + 홈 화면 추가 안내 */}
+      <TodayHub today={today} newStays={fresh} prices={prices} drops={drops} stays={stays} deals={deals} outings={outings} />
 
       {/* 질문으로 찾기 — 질문형 주제 페이지(data/pick_topics.json) */}
       <nav aria-labelledby="pick-topics" className="mt-3">

@@ -1,23 +1,25 @@
 {
   "category": "samsung",
-  "updated_at": "2026-12-21T06:35:59.836Z",
-  "count": 6,
+  "updated_at": "2026-12-21T16:25:06.008Z",
+  "count": 4,
   "items": [
     {
-      "title": "[단독] 삼성, 내년 HBM4E용 D램 '월 16만장' 확충한다",
-      "link": "https://www.hankyung.com/article/202612212703i",
+      "title": "\"현대차가 돌아왔다\"…이재용 GV90·아틀라스 쌍끌이 주가 폭발 [분석+]",
+      "link": "https://www.hankyung.com/article/2026122133256",
       "source": "한국경제",
-      "ts": 1797834181000,
-      "pub": "Mon, 21 Dec 2026 15:23:01 +0900",
-      "sentiment": "neutral"
+      "ts": 1797858002000,
+      "pub": "Mon, 21 Dec 2026 22:00:02 +0900",
+      "sentiment": "negative"
     },
     {
-      "title": "[오후시황] 현대차 14% 급등에 삼전닉스도 반등…코스피 장중 5300선 탈환",
-      "link": "https://www.hankyung.com/article/202612213089i",
-      "source": "한국경제",
-      "ts": 1797833375000,
-      "pub": "Mon, 21 Dec 2026 15:09:35 +0900",
-      "sentiment": "positive"
+      "title": "삼성전자, 수출 호조에 4.2% 급등…SK하이닉스도 1.8%↑(종합)",
+      "link": "https://www.yna.co.kr/view/AKR20261221031951008",
+      "source": "연합뉴스 경제",
+      "ts": 1797835960000,
+      "pub": "Mon, 21 Dec 2026 15:52:40 +0900",
+      "sentiment": "positive",
+      "desc": "(서울=연합뉴스) 황철환 기자 = 삼성전자[005930]와 SK하이닉스[000660]가 21일 각각 4%와 1%대의 상승률을 기록한 채 정규장 ...",
+      "image": "https://img.yna.co.kr/photo/cms/2026/10/29/28/PCM20261029000028990_P2.jpg"
     },
     {
       "title": "[일문일답] 이찬진 \"삼전닉스 착시효과 분명…가계대출 총량관리 유효\"",
@@ -30,14 +32,6 @@
       "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/21/PYH2026122108010001300_P2.jpg"
     },
     {
-      "title": "'삼성전자, 딱 7일 남았다'…개미들이 달력 확인하는 이유 [분석+]",
-      "link": "https://www.hankyung.com/article/2026122127806",
-      "source": "한국경제",
-      "ts": 1797831052000,
-      "pub": "Mon, 21 Dec 2026 14:30:52 +0900",
-      "sentiment": "neutral"
-    },
-    {
       "title": "미래운용, '글로벌 메모리 완제품 제조사 10곳 투자' 첫 ETF 상장",
       "link": "https://www.yna.co.kr/view/AKR20261221061200008",
       "source": "연합뉴스 경제",
@@ -46,16 +40,6 @@
       "sentiment": "neutral",
       "desc": "(서울=연합뉴스) 김태종 기자 = 미래에셋자산운용은 한국과 미국, 일본, 중국, 대만 등 5개국의 메모리 반도체 제조사 10곳에 투자하는 'TI...",
       "image": "https://img.yna.co.kr/photo/yna/YH/2026/11/19/PYH2026111913920001300_P2.jpg"
-    },
-    {
-      "title": "[특징주] 삼성전자, 장 초반 0.6% 상승…SK하이닉스는 보합",
-      "link": "https://www.yna.co.kr/view/AKR20261221031900008",
-      "source": "연합뉴스 경제",
-      "ts": 1797812995000,
-      "pub": "Mon, 21 Dec 2026 09:29:55 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 황철환 기자 = 삼성전자[005930]와 SK하이닉스[000660]가 21일 장 초반 소폭 상승하거나 보합권에서 방향성을 탐색...",
-      "image": "https://img.yna.co.kr/photo/cms/2026/10/29/28/PCM20261029000028990_P2.jpg"
     }
   ]
 }

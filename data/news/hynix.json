@@ -1,15 +1,47 @@
 {
   "category": "hynix",
-  "updated_at": "2026-12-21T06:35:59.837Z",
-  "count": 8,
+  "updated_at": "2026-12-21T16:25:06.008Z",
+  "count": 7,
   "items": [
     {
-      "title": "[단독] 삼성, 내년 HBM4E용 D램 '월 16만장' 확충한다",
-      "link": "https://www.hankyung.com/article/202612212703i",
-      "source": "한국경제",
-      "ts": 1797834181000,
-      "pub": "Mon, 21 Dec 2026 15:23:01 +0900",
-      "sentiment": "neutral"
+      "title": "中, 美상원 반도체 수출통제법 통과에 반발…\"단호히 조치할 것\"",
+      "link": "https://www.yna.co.kr/view/AKR20261221145300083",
+      "source": "연합뉴스 국제",
+      "ts": 1797840979000,
+      "pub": "Mon, 21 Dec 2026 17:16:19 +0900",
+      "sentiment": "neutral",
+      "desc": "(베이징=연합뉴스) 정성조 특파원 = 중국 정부가 자국의 첨단 인공지능(AI) 장비·기술 접근을 막는 미국 의회의 수출통제법 입법을 '불법 제재...",
+      "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/15/PYH2026121500440001300_P2.jpg"
+    },
+    {
+      "title": "원/달러 환율, 반도체 수출 훈풍에 3거래일째 하락…1,332.4원",
+      "link": "https://www.yna.co.kr/view/AKR20261221130000002",
+      "source": "연합뉴스 경제",
+      "ts": 1797836691000,
+      "pub": "Mon, 21 Dec 2026 16:04:51 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 이도흔 기자 = 원/달러 환율이 21일 반도체 수출 호조와 국내 증시 반등에 힘입어 3거래일 연속 하락했다.",
+      "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/07/PYH2026120713090001300_P2.jpg"
+    },
+    {
+      "title": "삼성전자, 수출 호조에 4.2% 급등…SK하이닉스도 1.8%↑(종합)",
+      "link": "https://www.yna.co.kr/view/AKR20261221031951008",
+      "source": "연합뉴스 경제",
+      "ts": 1797835960000,
+      "pub": "Mon, 21 Dec 2026 15:52:40 +0900",
+      "sentiment": "positive",
+      "desc": "(서울=연합뉴스) 황철환 기자 = 삼성전자[005930]와 SK하이닉스[000660]가 21일 각각 4%와 1%대의 상승률을 기록한 채 정규장 ...",
+      "image": "https://img.yna.co.kr/photo/cms/2026/10/29/28/PCM20261029000028990_P2.jpg"
+    },
+    {
+      "title": "호남권반도체산단 토허제 94% 축소…부동산거래 숨통 트이나",
+      "link": "https://www.yna.co.kr/view/AKR20261221119700054",
+      "source": "연합뉴스 경제",
+      "ts": 1797834927000,
+      "pub": "Mon, 21 Dec 2026 15:35:27 +0900",
+      "sentiment": "neutral",
+      "desc": "(전남광주=연합뉴스) 박철홍 기자 = 호남권 반도체 국가산업단지 일대 토지거래허가구역이 대폭 축소되면서 침체한 지역 부동산 시장에 활기를 불어넣...",
+      "image": "https://img.yna.co.kr/photo/yna/YH/2026/07/13/PYH2026071316500005400_P2.jpg"
     },
     {
       "title": "반도체 호황 이후는…정부, 한국 경제 새 성장 동력 모색",
@@ -32,14 +64,6 @@
       "image": "https://img.yna.co.kr/photo/etc/af/2026/11/24/PAF20261124096901009_P2.jpg"
     },
     {
-      "title": "서학 초고수들, 반도체 상승 베팅하며 엔비디아 집어…6% 내린 마이크론도 담아",
-      "link": "https://www.hankyung.com/article/202612212521i",
-      "source": "한국경제",
-      "ts": 1797827823000,
-      "pub": "Mon, 21 Dec 2026 13:37:03 +0900",
-      "sentiment": "neutral"
-    },
-    {
       "title": "미래운용, '글로벌 메모리 완제품 제조사 10곳 투자' 첫 ETF 상장",
       "link": "https://www.yna.co.kr/view/AKR20261221061200008",
       "source": "연합뉴스 경제",
@@ -48,36 +72,6 @@
       "sentiment": "neutral",
       "desc": "(서울=연합뉴스) 김태종 기자 = 미래에셋자산운용은 한국과 미국, 일본, 중국, 대만 등 5개국의 메모리 반도체 제조사 10곳에 투자하는 'TI...",
       "image": "https://img.yna.co.kr/photo/yna/YH/2026/11/19/PYH2026111913920001300_P2.jpg"
-    },
-    {
-      "title": "[특징주] 삼성전자, 장 초반 0.6% 상승…SK하이닉스는 보합",
-      "link": "https://www.yna.co.kr/view/AKR20261221031900008",
-      "source": "연합뉴스 경제",
-      "ts": 1797812995000,
-      "pub": "Mon, 21 Dec 2026 09:29:55 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 황철환 기자 = 삼성전자[005930]와 SK하이닉스[000660]가 21일 장 초반 소폭 상승하거나 보합권에서 방향성을 탐색...",
-      "image": "https://img.yna.co.kr/photo/cms/2026/10/29/28/PCM20261029000028990_P2.jpg"
-    },
-    {
-      "title": "12월 중순 수출 789억달러 역대 최대…절반이 반도체(종합)",
-      "link": "https://www.yna.co.kr/view/AKR20261221025951002",
-      "source": "연합뉴스 경제",
-      "ts": 1797812387000,
-      "pub": "Mon, 21 Dec 2026 09:19:47 +0900",
-      "sentiment": "positive",
-      "desc": "(세종=연합뉴스) 안채원 기자 = 반도체 수출 호조가 연말까지 이어지면서 12월 중순까지 수출액이 789억달러로 역대 최대치를 기록했다.",
-      "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/21/PYH2026122103630001300_P2.jpg"
-    },
-    {
-      "title": "대만, 트럼프 '반도체 생산지 대만·중국 혼용' 발언에 반발",
-      "link": "https://www.yna.co.kr/view/AKR20261220037700083",
-      "source": "연합뉴스 국제",
-      "ts": 1797750368000,
-      "pub": "Sun, 20 Dec 2026 16:06:08 +0900",
-      "sentiment": "neutral",
-      "desc": "(베이징=연합뉴스) 한종구 특파원 = 도널드 트럼프 미국 대통령이 대만에서 생산되는 반도체를 중국산이라고 언급하자 대만 정부가 공개적으로 반발했...",
-      "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/19/PYH2026121901570001300_P2.jpg"
     }
   ]
 }

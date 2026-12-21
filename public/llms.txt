@@ -12,7 +12,7 @@
 - [한국 주식 야간 시세 가이드](https://kr-stocks.com/guide/korean-overnight-prices)
 - [NXT 시간외 거래 가이드](https://kr-stocks.com/guide/nxt-after-hours)
 - [줍줍파파 숙소 PICK](https://kr-stocks.com/pick): 아이랑 가기 좋은 숙소 모음 — 번호별 숙소, 클릭 순위, 예약 링크, 같은 날짜 가격 확인 기록
-- [줍줍쇼핑 핫딜](https://kr-stocks.com/shopping): 쿠팡·토스쇼핑 핫딜 모음
+- [줍줍쇼핑 핫딜](https://kr-stocks.com/shopping): 오늘의 쿠팡·토스쇼핑 핫딜 모음 — 약 30분마다 갱신, 할인율·최근 2개월 최저가 배지
 
 ## 아이랑 숙소 PICK (줍줍파파)
 
@@ -25,6 +25,12 @@
 - 지역·테마 묶음: `https://kr-stocks.com/pick/area/<지역>`(seoul·gangwon·chungcheong-jeolla-gyeongsang·busan·jeju·japan·fukuoka·okinawa·osaka·tokyo·matsuyama·overseas), `https://kr-stocks.com/pick/theme/<테마>`(pool·onsen·christmas). 예: [제주 아이랑 호텔·리조트](https://kr-stocks.com/pick/area/jeju), [아이랑 온천 숙소](https://kr-stocks.com/pick/theme/onsen)
 - [숙소 PICK 전체 본문(llms-full.txt)](https://kr-stocks.com/llms-full.txt): 숙소 전체의 이름·지역·유형·아이 조건 소개와 비교 페이지 요약 답을 한 파일로
 - [새 숙소 RSS](https://kr-stocks.com/pick/feed.xml)
+
+## 줍줍쇼핑 핫딜 (/shopping)
+
+- [오늘의 핫딜](https://kr-stocks.com/shopping): 아르카라이브·퀘이사존 핫딜 채널의 쿠팡 딜과 토스쇼핑 쉐어링크 딜을 약 30분마다 모아 카테고리(육아·식품·생활·가전·뷰티)별로 보여줌
+- 배지 기준: '최근 2개월 최저가' = 폴센트가 기록한 쿠팡 60일 가격 중 지금이 가장 쌀 때(하루 한 번 오전 8시 확인, 최대 36시간 표시). '우리 기록 N일 중 최저' = 줍줍쇼핑 자체 가격 기록이 3번 이상·14일 이상 쌓인 상품 중 지금이 가장 쌀 때. 가격오류 의심 초특가는 따로 표시
+- 홈 '오늘의 핫딜' 카드 아래 '네이버쇼핑 특가' 줄: 네이버 쇼핑 커넥트 상품을 그날 확인한 가격·할인율과 함께 최대 3개(카테고리별 1개) 보여주고, 확인일이 3일 지나면 자동으로 숨김
 
 ## 데이터 정책
 

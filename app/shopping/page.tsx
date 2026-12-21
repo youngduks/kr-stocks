@@ -63,21 +63,90 @@ async function fetchDeals(): Promise<{ deals: Deal[]; updated: number | null }> 
   }
 }
 
+// 2026-12-21 SEO/GEO 재검토: 제목·설명 앞쪽에 검색 낱말('오늘의 핫딜'·'쿠팡 핫딜'·'최저가'), 설명에 갱신 주기·배지 기준(인용용 사실).
+const SHOP_TITLE = "오늘의 핫딜 — 쿠팡·토스쇼핑 특가·최저가 모음 | 줍줍쇼핑";
+const SHOP_DESC =
+  "오늘의 쿠팡·토스쇼핑 핫딜을 약 30분마다 모아 할인율과 '최근 2개월 최저가' 여부를 함께 보여줘요. 육아·식품·생활·가전·뷰티로 나눠 보고, 가격오류 의심 초특가는 따로 표시해요.";
 export const metadata: Metadata = {
-  title: "쿠팡·토스쇼핑 핫딜 — 줍줍쇼핑",
-  description:
-    "쿠팡·토스쇼핑 핫딜만 골라서 시세 대비 할인율까지 자동 계산. 가격오류 의심 초특가는 별도 배지로 표시.",
-  keywords: ["쿠팡 핫딜", "토스쇼핑 핫딜", "쿠팡 특가", "가격오류", "줍줍쇼핑", "쿠팡 최저가"],
+  // 사이트 접미사 "· KR Stocks"(주식 브랜드)는 붙이지 않음 — /pick 과 같은 방식(absolute)
+  title: { absolute: SHOP_TITLE },
+  description: SHOP_DESC,
+  keywords: ["오늘의 핫딜", "쿠팡 핫딜", "토스쇼핑 핫딜", "쿠팡 특가", "쿠팡 최저가", "가격오류", "육아 핫딜", "줍줍쇼핑"],
   openGraph: {
-    title: "쿠팡·토스쇼핑 핫딜 — 줍줍쇼핑",
-    description: "쿠팡·토스쇼핑 핫딜만 골라서 시세 대비 할인율까지 자동 계산.",
+    title: SHOP_TITLE,
+    description: SHOP_DESC,
     url: "https://kr-stocks.com/shopping",
     type: "website",
+    locale: "ko_KR",
+    siteName: "KR Stocks",
   },
+  // 트위터 카드는 루트(주식 문구)를 상속하므로 같은 제목·설명으로 덮음. 전용 OG 이미지는 아직 없음(현재 og:image 비어 있음).
+  twitter: { card: "summary", title: SHOP_TITLE, description: SHOP_DESC },
   alternates: {
     canonical: "https://kr-stocks.com/shopping",
   },
 };
+
+// 구조화 데이터 — 화면에 보이는 내용만(아래 '배지는 어떻게 붙나요?'·출처 각주와 같은 문장). 상품별 Product 표시는 하지 않음
+// (구글: 목록·카테고리 페이지에는 Product 마크업 쓰지 말 것, 가격도 30분마다 바뀜).
+function shoppingLd(asOfSec: number | null) {
+  const url = "https://kr-stocks.com/shopping";
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": `${url}#page`,
+      url,
+      name: SHOP_TITLE,
+      description: SHOP_DESC,
+      inLanguage: "ko-KR",
+      isPartOf: { "@id": "https://kr-stocks.com/#website" },
+      publisher: { "@id": "https://kr-stocks.com/#organization" },
+      ...(asOfSec ? { dateModified: new Date(asOfSec * 1000).toISOString() } : {}),
+      breadcrumb: { "@id": `${url}#breadcrumb` },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "@id": `${url}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "KR Stocks", item: "https://kr-stocks.com" },
+        { "@type": "ListItem", position: 2, name: "줍줍쇼핑 핫딜", item: url },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "'최근 2개월 최저가' 배지는 어떻게 붙나요?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "폴센트가 기록한 쿠팡 60일 가격 중 지금이 가장 쌀 때 붙여요. 하루 한 번(오전 8시) 확인하고, 카드에 확인 시각을 적어 최대 36시간 보여 줘요.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "'우리 기록 N일 중 최저' 배지는 무엇인가요?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "줍줍쇼핑이 직접 모은 가격 기록이 3번 이상, 14일 이상 쌓인 상품 중 지금 가격이 그 기록에서 가장 쌀 때 붙여요. 폴센트 기록과는 별개예요.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "핫딜은 어디서 모으나요?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "아르카라이브·퀘이사존 핫딜 채널(쿠팡)과 토스쇼핑 쉐어링크에서 모아요. 가격·재고는 수시로 바뀌니 구매 전 꼭 확인하세요. 구매 버튼은 쿠팡 파트너스 또는 토스쇼핑 쉐어링크 제휴 링크예요.",
+          },
+        },
+      ],
+    },
+  ];
+}
 
 function timeAgo(ts: number): string {
   const diffMin = Math.max(0, Math.floor((Date.now() / 1000 - ts) / 60));
@@ -195,6 +264,9 @@ export default async function ShoppingPage() {
 
   return (
     <>
+      {shoppingLd(asOfSec).map((d) => (
+        <script key={d["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />
+      ))}
       <Header fxRate={data.fx.krw_per_usdt} fxChange={data.fx.change_24h_pct} />
       <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-4 pb-12">
         {/* 카피는 이 사이트 오디언스(주식·코인 트레이더) 맥락 — "오늘 물렸으면, 여기서 쌀먹" 서사 유지 */}

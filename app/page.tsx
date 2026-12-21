@@ -12,6 +12,7 @@ import { fetchDealsPreview } from "@/lib/dealsPreview";
 import { TodayBrief } from "@/components/home/TodayBrief";
 import { HomeEntries } from "@/components/home/HomeEntries";
 import { DealsPreviewCard } from "@/components/home/DealsPreviewCard";
+import { getScDeals, SC_DISCLOSURE } from "@/lib/scDeals";
 import { AllStocksIndex } from "@/components/markets/AllStocksIndex";
 import { getUpcomingEvents } from "@/lib/events";
 import { TomorrowStatusCard, SIGNAL_METHOD_A } from "@/components/signals/SignalCards";
@@ -125,7 +126,8 @@ export default async function Home() {
 
         {/* ③-2 오늘의 핫딜 — 5줄(사진·할인율·실제 최저가 배지), 줄을 누르면 /shopping 구매 버튼과 같은 구매 링크.
             2026-12-10 핫딜 클릭률 1주 시험으로 3줄→5줄, 투표 아래 → 한국 주식 바로 아래로 올림(지시서 krs_hotdeal_ctr_1210) */}
-        <DealsPreviewCard deals={deals} />
+        {/* 12/11 네이버 쇼핑커넥트 시험 줄(최대 3, 쿠팡 5줄 아래 덧붙임 · 가격 확인 3일 지나면 자동 제외) — lib/scDeals.ts */}
+        <DealsPreviewCard deals={deals} scDeals={getScDeals(3)} scDisclosure={SC_DISCLOSURE} />
 
         {/* ④ 인간지표 — 내일 상승/하락 투표 (NXT 프리장 오픈 전 마감). 지난 결과 → /poll
             ⚠ pollId / question 은 scripts/update-poll.mjs 가 정규식으로 매일 교체 — 이 파일(app/page.tsx)·속성 형태 유지 */}

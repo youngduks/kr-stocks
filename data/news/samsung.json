@@ -1,8 +1,52 @@
 {
   "category": "samsung",
-  "updated_at": "2026-12-21T00:55:34.060Z",
+  "updated_at": "2026-12-21T06:35:59.836Z",
   "count": 6,
   "items": [
+    {
+      "title": "[단독] 삼성, 내년 HBM4E용 D램 '월 16만장' 확충한다",
+      "link": "https://www.hankyung.com/article/202612212703i",
+      "source": "한국경제",
+      "ts": 1797834181000,
+      "pub": "Mon, 21 Dec 2026 15:23:01 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "[오후시황] 현대차 14% 급등에 삼전닉스도 반등…코스피 장중 5300선 탈환",
+      "link": "https://www.hankyung.com/article/202612213089i",
+      "source": "한국경제",
+      "ts": 1797833375000,
+      "pub": "Mon, 21 Dec 2026 15:09:35 +0900",
+      "sentiment": "positive"
+    },
+    {
+      "title": "[일문일답] 이찬진 \"삼전닉스 착시효과 분명…가계대출 총량관리 유효\"",
+      "link": "https://www.yna.co.kr/view/AKR20261221106300002",
+      "source": "연합뉴스 경제",
+      "ts": 1797832828000,
+      "pub": "Mon, 21 Dec 2026 15:00:28 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 강류나 기자 = 이찬진 금융감독원장은 21일 삼성전자[005930]와 SK하이닉스[000660], 이른바 '삼전닉스'의 실적 ...",
+      "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/21/PYH2026122108010001300_P2.jpg"
+    },
+    {
+      "title": "'삼성전자, 딱 7일 남았다'…개미들이 달력 확인하는 이유 [분석+]",
+      "link": "https://www.hankyung.com/article/2026122127806",
+      "source": "한국경제",
+      "ts": 1797831052000,
+      "pub": "Mon, 21 Dec 2026 14:30:52 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "미래운용, '글로벌 메모리 완제품 제조사 10곳 투자' 첫 ETF 상장",
+      "link": "https://www.yna.co.kr/view/AKR20261221061200008",
+      "source": "연합뉴스 경제",
+      "ts": 1797818121000,
+      "pub": "Mon, 21 Dec 2026 10:55:21 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 김태종 기자 = 미래에셋자산운용은 한국과 미국, 일본, 중국, 대만 등 5개국의 메모리 반도체 제조사 10곳에 투자하는 'TI...",
+      "image": "https://img.yna.co.kr/photo/yna/YH/2026/11/19/PYH2026111913920001300_P2.jpg"
+    },
     {
       "title": "[특징주] 삼성전자, 장 초반 0.6% 상승…SK하이닉스는 보합",
       "link": "https://www.yna.co.kr/view/AKR20261221031900008",
@@ -12,56 +56,6 @@
       "sentiment": "neutral",
       "desc": "(서울=연합뉴스) 황철환 기자 = 삼성전자[005930]와 SK하이닉스[000660]가 21일 장 초반 소폭 상승하거나 보합권에서 방향성을 탐색...",
       "image": "https://img.yna.co.kr/photo/cms/2026/10/29/28/PCM20261029000028990_P2.jpg"
-    },
-    {
-      "title": "KB증권 \"반도체, 2028년까지 공급 부족…삼전·닉스 최선호주\"",
-      "link": "https://www.yna.co.kr/view/AKR20261221021800008",
-      "source": "연합뉴스 경제",
-      "ts": 1797810355000,
-      "pub": "Mon, 21 Dec 2026 08:45:55 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 고은지 기자 = KB증권은 21일 \"2028년 반도체 전체 공급 물량의 절반이 계약 완료된 점을 고려할 때 시장 일각의 202...",
-      "image": "https://img.yna.co.kr/photo/cms/2026/10/29/28/PCM20261029000028990_P2.jpg"
-    },
-    {
-      "title": "시대별 TV 혁신사례…삼성전자, '더 퍼스트 룩 2027' 예고영상",
-      "link": "https://www.yna.co.kr/view/AKR20261221020000003",
-      "source": "연합뉴스 경제",
-      "ts": 1797810056000,
-      "pub": "Mon, 21 Dec 2026 08:40:56 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 송정은 기자 = 삼성전자는 다음 달 4일(현지 시각) 미국 라스베이거스에서 개최하는 '더 퍼스트 룩(The First Look...",
-      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/21/AKR20261221020000003_02_i_P2.jpg"
-    },
-    {
-      "title": "올해 삼전닉스 반도체 설비투자 120조대 전망…중장기 속도전",
-      "link": "https://www.yna.co.kr/view/AKR20261220035300003",
-      "source": "연합뉴스 경제",
-      "ts": 1797800460000,
-      "pub": "Mon, 21 Dec 2026 06:01:00 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 송정은 기자 = 삼성전자와 SK하이닉스가 인공지능(AI) 반도체 수요 확대에 대응해 올해 120조원대 설비투자를 집행할 것으로...",
-      "image": "https://img.yna.co.kr/photo/cms/2026/10/29/28/PCM20261029000028990_P2.jpg"
-    },
-    {
-      "title": "삼성전자, CES서 세탁건조기 '비스포크 AI 콤보' 신모델 공개",
-      "link": "https://www.yna.co.kr/view/AKR20261220011300003",
-      "source": "연합뉴스 경제",
-      "ts": 1797728406000,
-      "pub": "Sun, 20 Dec 2026 10:00:06 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 조성흠 기자 = 삼성전자는 고급·기능성 의류도 집에서 손쉽게 관리할 수 있는 세탁건조기 신제품을 다음달 미국 라스베이거스에서 ...",
-      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/20/AKR20261220011300003_01_i_P2.jpg"
-    },
-    {
-      "title": "마이크론, 미국내 첫 HBM 패키징공장…한국 장비업계에 새 기회",
-      "link": "https://www.yna.co.kr/view/AKR20261219026300003",
-      "source": "연합뉴스 경제",
-      "ts": 1797714661000,
-      "pub": "Sun, 20 Dec 2026 06:11:01 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 박초롱 기자 = 미국 메모리 반도체 기업 마이크론이 자국 내 첫 고대역폭 메모리(HBM) 첨단 패키징 공장 건설에 나서면서 국...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/18/PRU20261218083301009_P2.jpg"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T00:55:34.061Z",
+  "updated_at": "2026-12-21T06:35:59.838Z",
   "sources": [
     {
       "id": "hankyung",
@@ -19,9 +19,9 @@
     }
   ],
   "categories": {
-    "intl": 16,
+    "intl": 18,
     "samsung": 6,
-    "hynix": 10,
-    "hyundai": 6
+    "hynix": 8,
+    "hyundai": 4
   }
 }

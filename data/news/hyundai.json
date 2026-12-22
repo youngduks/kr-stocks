@@ -1,22 +1,38 @@
 {
   "category": "hyundai",
-  "updated_at": "2026-12-22T04:42:22.113Z",
-  "count": 4,
+  "updated_at": "2026-12-22T12:16:30.495Z",
+  "count": 5,
   "items": [
     {
-      "title": "초고수들의 역발상…반등한 현대차·기아 팔고, 하락한 삼전닉스 사고",
-      "link": "https://www.hankyung.com/article/202612224600i",
+      "title": "박민우 현대차그룹 사장 \"플레오스 커넥트 시작에 불과…혁신 속도 높일 것\"",
+      "link": "https://www.hankyung.com/article/202612226347g",
       "source": "한국경제",
-      "ts": 1797905555000,
-      "pub": "Tue, 22 Dec 2026 11:12:35 +0900",
+      "ts": 1797935248000,
+      "pub": "Tue, 22 Dec 2026 19:27:28 +0900",
       "sentiment": "neutral"
     },
     {
-      "title": "[특징주] 현대차, 장중 2%대 강세…이틀 연속 급등 흐름 지속",
-      "link": "https://www.yna.co.kr/view/AKR20261222059200008",
+      "title": "자동차기자협회, 올해의 혁신상에 박민우 현대차그룹 AVP본부 사장 선정",
+      "link": "https://www.hankyung.com/article/202612225484g",
+      "source": "한국경제",
+      "ts": 1797934584000,
+      "pub": "Tue, 22 Dec 2026 19:16:24 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "유럽·중남미 잠식한 중국차…현대차그룹, 美·인도서만 '관세장벽' 덕에 선방",
+      "link": "https://www.hankyung.com/article/2026122261451",
+      "source": "한국경제",
+      "ts": 1797931093000,
+      "pub": "Tue, 22 Dec 2026 18:18:13 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "현대차그룹주 연일 강세…현대차 0.6% 오르고 기아 3.7% 급등(종합)",
+      "link": "https://www.yna.co.kr/view/AKR20261222059251008",
       "source": "연합뉴스 경제",
-      "ts": 1797901160000,
-      "pub": "Tue, 22 Dec 2026 09:59:20 +0900",
+      "ts": 1797922900000,
+      "pub": "Tue, 22 Dec 2026 16:01:40 +0900",
       "sentiment": "positive",
       "desc": "(서울=연합뉴스) 황철환 기자 = 세계 최대 가전·정보기술(IT) 전시회 'CES 2027' 개막을 앞두고 피지컬 인공지능(AI)에 대한 기대감...",
       "image": "https://img.yna.co.kr/photo/yna/YH/2026/11/25/PYH2026112510510001300_P2.jpg"
@@ -29,16 +45,6 @@
       "pub": "Tue, 22 Dec 2026 03:20:12 +0900",
       "sentiment": "neutral",
       "desc": "(이스탄불·베를린=연합뉴스) 류미나 김계연 특파원 = 튀르키예가 유럽연합(EU)의 역내 생산 우대 정책인 '메이드 인 유럽' 규정에서 빠지지 않...",
-      "image": "https://img.yna.co.kr/photo/yna/YH/2026/08/15/PYH2026081500100010800_P2.jpg"
-    },
-    {
-      "title": "튀르키예, '메이드 인 유럽' 제외 반발…현대차 공장도 영향권",
-      "link": "https://www.yna.co.kr/view/AKR20261222002300108",
-      "source": "연합뉴스 국제",
-      "ts": 1797872696000,
-      "pub": "Tue, 22 Dec 2026 02:04:56 +0900",
-      "sentiment": "neutral",
-      "desc": "(이스탄불=연합뉴스) 류미나 특파원 = 튀르키예가 유럽연합(EU)의 역내 생산 우대 정책인 '메이드 인 유럽' 규정에서 빠지지 않기 위해 총력 ...",
       "image": "https://img.yna.co.kr/photo/yna/YH/2026/08/15/PYH2026081500100010800_P2.jpg"
     }
   ]

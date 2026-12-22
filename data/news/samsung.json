@@ -1,59 +1,25 @@
 {
   "category": "samsung",
-  "updated_at": "2026-12-21T23:20:30.939Z",
-  "count": 6,
+  "updated_at": "2026-12-22T04:42:22.112Z",
+  "count": 2,
   "items": [
     {
-      "title": "\"삼성전자, 내년 HBM 점유율 40%…SK하이닉스 추월 전망\"",
-      "link": "https://www.hankyung.com/article/2026122241826",
+      "title": "초고수들의 역발상…반등한 현대차·기아 팔고, 하락한 삼전닉스 사고",
+      "link": "https://www.hankyung.com/article/202612224600i",
       "source": "한국경제",
-      "ts": 1797892797000,
-      "pub": "Tue, 22 Dec 2026 07:39:57 +0900",
+      "ts": 1797905555000,
+      "pub": "Tue, 22 Dec 2026 11:12:35 +0900",
       "sentiment": "neutral"
     },
     {
-      "title": "이재용이 찜한 제네시스…2억4000만원짜리 車 타보니 [신차털기]",
-      "link": "https://www.hankyung.com/article/202612213262g",
-      "source": "한국경제",
-      "ts": 1797890401000,
-      "pub": "Tue, 22 Dec 2026 07:00:01 +0900",
-      "sentiment": "neutral"
-    },
-    {
-      "title": "삼성전자 이익 70% 줄어야 이 주가라니…증권가 내놓은 계산 [분석+]",
-      "link": "https://www.hankyung.com/article/2026122133956",
-      "source": "한국경제",
-      "ts": 1797888605000,
-      "pub": "Tue, 22 Dec 2026 06:30:05 +0900",
-      "sentiment": "neutral"
-    },
-    {
-      "title": "\"현대차가 돌아왔다\"…이재용 GV90·아틀라스 쌍끌이 주가 폭발 [분석+]",
-      "link": "https://www.hankyung.com/article/2026122133256",
-      "source": "한국경제",
-      "ts": 1797858002000,
-      "pub": "Mon, 21 Dec 2026 22:00:02 +0900",
-      "sentiment": "negative"
-    },
-    {
-      "title": "삼성전자, 수출 호조에 4.2% 급등…SK하이닉스도 1.8%↑(종합)",
-      "link": "https://www.yna.co.kr/view/AKR20261221031951008",
+      "title": "젠슨황 후폭풍에 삼전닉스 불똥…미국 對중국 규제에 긴장",
+      "link": "https://www.yna.co.kr/view/AKR20261222045600003",
       "source": "연합뉴스 경제",
-      "ts": 1797835960000,
-      "pub": "Mon, 21 Dec 2026 15:52:40 +0900",
-      "sentiment": "positive",
-      "desc": "(서울=연합뉴스) 황철환 기자 = 삼성전자[005930]와 SK하이닉스[000660]가 21일 각각 4%와 1%대의 상승률을 기록한 채 정규장 ...",
-      "image": "https://img.yna.co.kr/photo/cms/2026/10/29/28/PCM20261029000028990_P2.jpg"
-    },
-    {
-      "title": "[일문일답] 이찬진 \"삼전닉스 착시효과 분명…가계대출 총량관리 유효\"",
-      "link": "https://www.yna.co.kr/view/AKR20261221106300002",
-      "source": "연합뉴스 경제",
-      "ts": 1797832828000,
-      "pub": "Mon, 21 Dec 2026 15:00:28 +0900",
+      "ts": 1797901631000,
+      "pub": "Tue, 22 Dec 2026 10:07:11 +0900",
       "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 강류나 기자 = 이찬진 금융감독원장은 21일 삼성전자[005930]와 SK하이닉스[000660], 이른바 '삼전닉스'의 실적 ...",
-      "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/21/PYH2026122108010001300_P2.jpg"
+      "desc": "(서울=연합뉴스) 조성흠 기자 = 젠슨 황 엔비디아 최고경영자(CEO)의 불륜 스캔들이 중국에 대한 반도체 기술 유출로 비화한 결과 삼성전자와 ...",
+      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/22/AKR20261222045600003_02_i_P2.jpg"
     }
   ]
 }

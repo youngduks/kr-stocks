@@ -1,15 +1,25 @@
 {
   "category": "hyundai",
-  "updated_at": "2026-12-21T23:20:30.941Z",
-  "count": 5,
+  "updated_at": "2026-12-22T04:42:22.113Z",
+  "count": 4,
   "items": [
     {
-      "title": "이재용이 찜한 제네시스…2억4000만원짜리 車 타보니 [신차털기]",
-      "link": "https://www.hankyung.com/article/202612213262g",
+      "title": "초고수들의 역발상…반등한 현대차·기아 팔고, 하락한 삼전닉스 사고",
+      "link": "https://www.hankyung.com/article/202612224600i",
       "source": "한국경제",
-      "ts": 1797890401000,
-      "pub": "Tue, 22 Dec 2026 07:00:01 +0900",
+      "ts": 1797905555000,
+      "pub": "Tue, 22 Dec 2026 11:12:35 +0900",
       "sentiment": "neutral"
+    },
+    {
+      "title": "[특징주] 현대차, 장중 2%대 강세…이틀 연속 급등 흐름 지속",
+      "link": "https://www.yna.co.kr/view/AKR20261222059200008",
+      "source": "연합뉴스 경제",
+      "ts": 1797901160000,
+      "pub": "Tue, 22 Dec 2026 09:59:20 +0900",
+      "sentiment": "positive",
+      "desc": "(서울=연합뉴스) 황철환 기자 = 세계 최대 가전·정보기술(IT) 전시회 'CES 2027' 개막을 앞두고 피지컬 인공지능(AI)에 대한 기대감...",
+      "image": "https://img.yna.co.kr/photo/yna/YH/2026/11/25/PYH2026112510510001300_P2.jpg"
     },
     {
       "title": "튀르키예, '메이드 인 유럽' 제외 반발…현대차 공장도 영향권(종합)",
@@ -30,24 +40,6 @@
       "sentiment": "neutral",
       "desc": "(이스탄불=연합뉴스) 류미나 특파원 = 튀르키예가 유럽연합(EU)의 역내 생산 우대 정책인 '메이드 인 유럽' 규정에서 빠지지 않기 위해 총력 ...",
       "image": "https://img.yna.co.kr/photo/yna/YH/2026/08/15/PYH2026081500100010800_P2.jpg"
-    },
-    {
-      "title": "\"현대차가 돌아왔다\"…이재용 GV90·아틀라스 쌍끌이 주가 폭발 [분석+]",
-      "link": "https://www.hankyung.com/article/2026122133256",
-      "source": "한국경제",
-      "ts": 1797858002000,
-      "pub": "Mon, 21 Dec 2026 22:00:02 +0900",
-      "sentiment": "negative"
-    },
-    {
-      "title": "현대차증권도 해킹 피해…고객 1만9천여명 정보 유출",
-      "link": "https://www.yna.co.kr/view/AKR20261221084700008",
-      "source": "연합뉴스 경제",
-      "ts": 1797827320000,
-      "pub": "Mon, 21 Dec 2026 13:28:40 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 김태종 기자 = 금융권을 중심으로 외부로부터 시스템 침입 사태가 전방위적으로 발생하고 있는 가운데 현대차증권에서도 해킹 사고가...",
-      "image": "https://img.yna.co.kr/photo/cms/2026/12/21/43/PCM20261221000043990_P2.jpg"
     }
   ]
 }

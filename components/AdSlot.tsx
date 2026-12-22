@@ -16,7 +16,8 @@ import { ADSENSE_CLIENT, ensureAdsenseScript, isAutoAdsExcludedPath } from "@/li
  *      navigator.webdriver, 비-프로덕션 빌드(VERCEL_ENV !== 'production'), *.vercel.app, localhost.
  *  - 내부 방문자(쿠키/localStorage krs_noads=1, ?noads=1 로 설정) 도 AdSense·AdFit 모두 미로드 — lib/noads.ts (2026-10-29).
  *  - 고정 높이(모바일 100 / 데스크톱 90) → CLS 0. '광고' 라벨 + 상하 32px 여백 + 구분선.
- *  - 섹션 경계에만 배치, 첫 화면(first viewport) 금지, 모바일 페이지당 최대 2개 (배치 규칙 — 호출부 책임).
+ *  - 섹션 경계에만 배치, 첫 화면(first viewport) 금지, 모바일 페이지당 최대 2개 (배치 규칙 — 호출부 책임.
+ *    2026-12-22 한국 종목 3종만 상단 칸 시험으로 3개).
  *  - 뷰포트 근처에 오기 전엔 로드하지 않음(IntersectionObserver) + 첫 화면 안에서 마운트되면 스크롤 전까지 보류.
  */
 

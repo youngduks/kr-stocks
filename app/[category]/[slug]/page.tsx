@@ -379,6 +379,10 @@ export default async function SymbolPage({ params }: Props) {
   const symbolSlotDefault = process.env.NEXT_PUBLIC_ADSENSE_SLOT_STOCK || process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME;
   const symbolSlotMid = process.env.NEXT_PUBLIC_ADSENSE_SLOT_SYMBOL_MID || symbolSlotDefault;
   const symbolSlotBottom = process.env.NEXT_PUBLIC_ADSENSE_SLOT_SYMBOL_BOTTOM || symbolSlotDefault;
+  // 2026-12-22 상단 칸 3일 시험(대표님 승인): ①·② 첫 칸이 y≈3,294px(모바일)라 거의 안 보임 → 2×2 카드 바로 아래(y≈1,220px)에 1칸 추가.
+  //   전용 값이 있을 때만 그림(공용 값으로 대체하지 않음) → 되돌리기 = 배포 설정에서 이 값만 삭제.
+  //   이름이 NEXT_PUBLIC_ADSENSE_SLOT_* 이라 의심 클릭 자동 끄기(autoads_kill --all-adsense)에 같이 걸림.
+  const symbolSlotTop = process.env.NEXT_PUBLIC_ADSENSE_SLOT_SYMBOL_TOP;
   // 가격 차트가 있을 때만 ① 중단 칸을 그림 — 차트 없는 종목(VIX·DXY 등)은 Stat 그리드 끝이 y≈780px(모바일)라
   //   ① 자리가 첫 화면(844px) 안에 들어감(12/19 실측). 이 경우 ② 하단 칸만.
   const showPriceChart = !row.is_fx && (candles.bars1H.length > 0 || candles.bars4H.length > 0);
@@ -693,6 +697,9 @@ export default async function SymbolPage({ params }: Props) {
 
         {/* ② 가격 × 외국인 2×2 — 같은 5거래일 창, 둘 다 실측일 때만 */}
         {flow && quad && <QuadGrid className="mb-4" {...quad} />}
+
+        {/* 상단 수동 광고 자리(3일 시험) — 위: 2×2 카드(링크 0) / 아래: 프리미엄 카드(링크 0). 2×2 가 없으면 첫 화면에 걸릴 수 있어 생략 */}
+        {symbolSlotTop && flow && quad && <AdSlot adsenseSlot={symbolSlotTop} className="my-10" />}
 
         {isAdr && m.adr_premium_pct != null && (() => {
           const ratio = row.adr_ratio ?? 1;

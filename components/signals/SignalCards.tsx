@@ -418,6 +418,7 @@ export function TomorrowStatusCard({
         <Link
           href={moreHref as any}
           prefetch={false}
+          data-tap="signal_more"
           className="mt-4 flex items-center justify-between gap-3 min-h-[48px] text-[14px] font-bold text-text-muted hover:text-text border-t border-line"
         >
           <span className="truncate">신호 기록 · 과거 사례 · 최근 급변 보기</span>

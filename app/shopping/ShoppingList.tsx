@@ -2,9 +2,8 @@
 
 import { useRef, useState } from "react";
 import { AdSlot } from "@/components/AdSlot";
-import { MoreDetails } from "@/components/ui/MoreDetails";
 
-/** 필터/섹션 분류에 필요한 최소 필드 — 카드 자체는 서버에서 렌더(DealCard.tsx)해 cards 슬롯으로 받음 */
+/** 필터/섹션 분류에 필요한 최소 필드 — 카드 자체는 서버에서 렌더(DealCard.tsx: 확인된 딜 = DealCard, 나머지 = DealRow)해 cards 슬롯으로 받음 */
 export type DealMeta = {
   id: string;
   store: string;
@@ -32,6 +31,9 @@ const AD_PROPS = {
 
 const CHIP = "ds-chip !h-11 !px-3 !text-[14px] hover:text-text transition aria-pressed:!bg-ink aria-pressed:!text-on-ink";
 
+/** 확인 안 된 딜을 한 번에 보여 주는 수(2026-12-24, 예전엔 전부 한 줄에 접혀 있었음) */
+const FLAT_PAGE = 20;
+
 export function ShoppingList({
   deals,
   cards,
@@ -43,6 +45,7 @@ export function ShoppingList({
 }) {
   const [filter, setFilter] = useState<string>("전체");
   const [store, setStore] = useState<string | null>(null);
+  const [flatShown, setFlatShown] = useState(FLAT_PAGE);
   const barRef = useRef<HTMLDivElement>(null);
   // barRef = sticky 바 앞의 빈 앵커(바 자체는 붙어 있으면 위치가 고정돼 기준이 안 됨).
   // 깊이 스크롤한 상태에서 필터를 바꾸면 목록 맨 위로(sticky 바 자리 기준) — 빈 화면 방지
@@ -51,6 +54,13 @@ export function ShoppingList({
     if (!el) return;
     const y = el.getBoundingClientRect().top + window.scrollY - 56 + 16; // 앵커는 sticky 바 직전(mt-4) 자리
     if (window.scrollY > y + 1) window.scrollTo({ top: y });
+  };
+
+  const choose = (f: string, s: string | null) => {
+    setFilter(f);
+    setStore(s);
+    setFlatShown(FLAT_PAGE);
+    toTop();
   };
 
   // 칩 개수는 현재 스토어 선택 기준
@@ -93,23 +103,18 @@ export function ShoppingList({
             if (f !== "전체" && n === 0 && filter !== f) return null;
             const on = filter === f;
             return (
-              <button key={f} type="button" onClick={() => {
-                  setFilter(f);
-                  toTop();
-                }} aria-pressed={on} className={CHIP}>
+              <button key={f} type="button" onClick={() => choose(f, store)} aria-pressed={on} className={CHIP}>
                 {f}
                 <span className={`ml-1 num text-[12px] ${on ? "opacity-70" : "text-text-dim"}`}>{n}</span>
               </button>
             );
           })}
-          <span className="flex-none w-px my-1.5 bg-line" aria-hidden="true" />
+          {STORES.some((s) => storeCounts[s] || store === s) && <span className="flex-none w-px my-1.5 bg-line" aria-hidden="true" />}
           {STORES.map((s) => {
             const on = store === s;
+            if (!storeCounts[s] && !on) return null; // 0건 칩은 숨김
             return (
-              <button key={s} type="button" onClick={() => {
-                  setStore(on ? null : s);
-                  toTop();
-                }} aria-pressed={on} className={CHIP}>
+              <button key={s} type="button" onClick={() => choose(filter, on ? null : s)} aria-pressed={on} className={CHIP}>
                 {s}
                 <span className={`ml-1 num text-[12px] ${on ? "opacity-70" : "text-text-dim"}`}>{storeCounts[s] ?? 0}</span>
               </button>
@@ -120,7 +125,12 @@ export function ShoppingList({
       </div>
 
       {shown.length === 0 ? (
-        <div className="ds-card mt-3 text-center ds-explain">이 조건엔 아직 딜이 없어요.</div>
+        <div className="ds-card mt-3 text-center ds-explain">
+          이 조건엔 아직 딜이 없어요.
+          <button type="button" onClick={() => choose("전체", null)} className="mt-3 w-full h-12 rounded-tile bg-bg-hover text-[15px] font-bold text-text">
+            전체 딜 {deals.length}개 보기
+          </button>
+        </div>
       ) : (
         <>
           {lows.length > 0 && (
@@ -147,17 +157,33 @@ export function ShoppingList({
 
           {adAfterOthers && <AdSlot key="ad-2" {...AD_PROPS} />}
 
+          {/* 확인 안 된 딜 — 접지 않고 배지 없는 회색 한 줄로. 배지·큰 카드는 할인이 확인된 딜에만 */}
           {flat.length > 0 && (
             <section
               className={`ds-card ${adAfterOthers ? "" : lows.length + others.length > 0 ? "mt-8" : "mt-3"}`}
-              style={{ paddingTop: 4, paddingBottom: 4 }}
+              style={{ padding: "16px 16px 8px" }}
+              aria-labelledby="sec-flat"
             >
-              <MoreDetails summary={`평소 가격 수준·비교 시세 없는 딜 ${flat.length}개`} className="!border-t-0 !mt-0">
-                <p className="ds-meta -mt-1">
-                  싸 보이지만 시세와 비교해 확인된 할인이 없거나 {flatMinPct}% 미만인 딜이에요.
-                </p>
-                <div className="pb-1">{list(flat)}</div>
-              </MoreDetails>
+              <h2 id="sec-flat" className="text-[17px] font-extrabold text-text-muted">
+                {lows.length + others.length > 0 ? "그 밖의 딜" : "할인을 확인하지 못한 딜"} {flat.length}개
+              </h2>
+              <p className="ds-meta mt-0.5">시세와 비교해 확인된 할인이 없거나 {flatMinPct}% 미만이라 배지를 달지 않았어요. 제휴 링크가 많아 구매 시 수수료를 받을 수 있어요(제휴가 아닌 딜은 따로 표시).</p>
+              <ul className="mt-1">
+                {flat.slice(0, flatShown).map((d) => (
+                  <li key={d.id} className="border-b border-line last:border-b-0">
+                    {cards[d.id]}
+                  </li>
+                ))}
+              </ul>
+              {flat.length > flatShown && (
+                <button
+                  type="button"
+                  onClick={() => setFlatShown((n) => n + FLAT_PAGE)}
+                  className="my-2 w-full h-12 rounded-tile bg-bg-hover text-[15px] font-bold text-text"
+                >
+                  {Math.min(FLAT_PAGE, flat.length - flatShown)}개 더 보기 <span className="num font-medium text-text-dim">({flatShown}/{flat.length})</span>
+                </button>
+              )}
             </section>
           )}
         </>

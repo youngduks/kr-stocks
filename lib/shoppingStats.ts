@@ -40,8 +40,21 @@ export async function trackClick(source: string, store: string): Promise<void> {
   }
 }
 
+/** 봇으로 걸러 낸 클릭 — 채널별 숫자에는 넣지 않고 하루 총수만 남김(2026-12-24, 예전엔 봇이 섞여 하루 direct 259건처럼 부풀었음) */
+export async function trackBotClick(): Promise<void> {
+  const r = redis();
+  if (!r) return;
+  try {
+    await r.incr(`kr-stocks:clicks:${todayKST()}:bot`);
+  } catch {
+    /* ignore */
+  }
+}
+
 export type ClickStats = {
   date: string;
+  /** 오늘 봇으로 걸러 낸 클릭 수(today·total 에는 안 들어감) */
+  filteredBots?: number;
   today: Record<string, number>;
   total: Record<string, number>;
 };
@@ -52,9 +65,10 @@ export async function getClickStats(): Promise<ClickStats> {
   const r = redis();
   if (!r) return { date: day, today: {}, total: {} };
   try {
-    const [todayVals, totalVals] = await Promise.all([
+    const [todayVals, totalVals, bots] = await Promise.all([
       Promise.all(SOURCES.map((s) => r.get<number>(`kr-stocks:clicks:${day}:${s}`))),
       Promise.all(SOURCES.map((s) => r.get<number>(`kr-stocks:clicks:total:${s}`))),
+      r.get<number>(`kr-stocks:clicks:${day}:bot`),
     ]);
     const today: Record<string, number> = {};
     const total: Record<string, number> = {};
@@ -62,7 +76,7 @@ export async function getClickStats(): Promise<ClickStats> {
       today[s] = todayVals[i] ?? 0;
       total[s] = totalVals[i] ?? 0;
     });
-    return { date: day, today, total };
+    return { date: day, filteredBots: bots ?? 0, today, total };
   } catch {
     return { date: day, today: {}, total: {} };
   }

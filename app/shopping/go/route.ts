@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { trackClick, trackPickClick } from "@/lib/shoppingStats";
+import { isBotRequest } from "@/lib/humanRequest";
+import { trackBotClick, trackClick, trackPickClick } from "@/lib/shoppingStats";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -47,7 +48,9 @@ export async function GET(req: NextRequest) {
   // 채널별 기여도 추적 (2026-08-17) — kr-stocks 자체 페이지는 source 생략 시 기본값,
   // 쓰레드 포스팅은 threads_poster.py가 명시적으로 &source=threads를 붙여서 넘김.
   const source = req.nextUrl.searchParams.get("source") || "kr-stocks";
-  if (pick) {
+  if (isBotRequest(req, { goto: true })) {
+    await trackBotClick(); // 봇·미리보기·링크 검사 — 이동은 그대로, 채널·숙소 순위 집계에서만 뺌(2026-12-24)
+  } else if (pick) {
     await trackPickClick(pick, source);
   } else {
     const store = dest.hostname.includes("coupang") ? "쿠팡" : dest.hostname.endsWith("naver.com") ? "네이버" : "토스쇼핑";

@@ -42,7 +42,7 @@ export type DealView = {
 };
 
 export const NOTIFY_SCORE_MIN = 4;
-/** '평소 가격 수준' 경계 — 확인된 할인이 이보다 작으면 접어서 보여줌 */
+/** '평소 가격 수준' 경계 — 확인된 할인이 이보다 작으면 배지 없는 한 줄(DealRow)로 보여줌 */
 export const VERIFIED_MIN_PCT = 5;
 
 export function isVerified(d: DealView): boolean {
@@ -52,14 +52,38 @@ export function isVerified(d: DealView): boolean {
 // 이미지 없는 카드의 중립 타일 — 카테고리 이모지(고정 크기, 네트워크 0)
 const CAT_EMOJI: Record<string, string> = { 가전: "🔌", 육아: "🧸", 식품: "🍚", 생활: "🧴", 뷰티: "💄", 기타: "📦" };
 
-export function DealCard({ d }: { d: DealView }) {
-  const flat = !isVerified(d);
+/** 구매 링크 — /shopping/go 경유(클릭 집계). 제휴링크 없는 딜만 원문으로 */
+function buyLink(d: DealView): { href: string; rel: string } {
+  return d.affiliate_url
+    ? { href: `/shopping/go?url=${encodeURIComponent(d.affiliate_url)}&source=kr-stocks`, rel: "noopener sponsored nofollow" }
+    : { href: d.link, rel: "noopener" };
+}
+
+/** 확인 안 된 딜 한 줄 — 이름 · 가격 · 시세 비교 여부. 배지·할인율·그래프 없음(확인된 할인에만 배지) */
+export function DealRow({ d }: { d: DealView }) {
+  const { href, rel } = buyLink(d);
   const isHot = (d.score ?? 0) >= NOTIFY_SCORE_MIN;
-  // 구매 링크는 /shopping/go 경유(클릭 집계) — 제휴링크 없는 딜만 원문으로
-  const buyHref = d.affiliate_url
-    ? `/shopping/go?url=${encodeURIComponent(d.affiliate_url)}&source=kr-stocks`
-    : d.link;
-  const rel = d.affiliate_url ? "noopener sponsored nofollow" : "noopener";
+  return (
+    <a href={href} target="_blank" rel={rel} className="group flex min-h-[64px] items-center gap-3 py-2.5">
+      <span className="flex-none w-10 h-10 rounded-xl bg-bg-hover grid place-items-center text-[19px]" aria-hidden="true">
+        {CAT_EMOJI[d.catGroup] ?? "📦"}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="font-sys text-[14.5px] font-semibold leading-snug text-text-muted line-clamp-2 group-hover:underline">{d.product || d.title}</span>
+        <span className="block text-[13px] leading-snug text-text-dim mt-0.5">
+          {d.store} · {d.timeAgoStr} · {d.market_price && d.price_ref ? "평소 가격 수준" : "시세 비교 없음"}
+          {!d.affiliate_url && " · 제휴 링크 아님"}
+          {isHot && <span className="text-warn"> · ⚠ 가격오류 의심</span>}
+        </span>
+      </span>
+      {d.price && <span className="flex-none num text-[15px] font-bold text-text-muted">{d.price}</span>}
+    </a>
+  );
+}
+
+export function DealCard({ d }: { d: DealView }) {
+  const isHot = (d.score ?? 0) >= NOTIFY_SCORE_MIN;
+  const { href: buyHref, rel } = buyLink(d);
   const pct = d.lowest60 ? d.avgDropPct : d.discount_pct;
   // 원문(커뮤니티 게시글) — 폴센트 행은 원문이 없음(link=제휴링크)
   const showOrig = !!d.affiliate_url && !d.lowest60 && !!d.link && d.link !== d.affiliate_url;
@@ -142,11 +166,6 @@ export function DealCard({ d }: { d: DealView }) {
                 ⚠ 가격오류 의심
               </span>
             )}
-            {flat && !d.lowest60 && (
-              <span className="ds-pill ds-pill-flat" style={{ padding: "2px 8px" }}>
-                평소 가격
-              </span>
-            )}
             <span className="ds-meta">{d.lowest60 && d.checkedStr ? d.checkedStr : d.timeAgoStr}</span>
           </div>
           <div className="font-sys text-[15px] font-bold mt-1 leading-snug line-clamp-2 group-hover:underline decoration-text-dim/40">
@@ -155,7 +174,7 @@ export function DealCard({ d }: { d: DealView }) {
           <div className="mt-1 flex items-baseline gap-2">
             {d.price && <span className="num text-[20px] font-extrabold">{d.price}</span>}
             {pct != null && pct > 0 && (
-              <span className={`num text-[14px] font-extrabold ${flat ? "text-flat" : "text-up"}`}>−{pct}%</span>
+              <span className="num text-[14px] font-extrabold text-up">−{pct}%</span>
             )}
           </div>
           <div className="ds-meta">

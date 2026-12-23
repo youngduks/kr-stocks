@@ -3,7 +3,7 @@ import { Footer } from "@/components/Footer";
 import { fetchAllPrices } from "@/lib/fetchPrices";
 import type { Metadata } from "next";
 import { ShoppingList, type DealMeta } from "./ShoppingList";
-import { DealCard, isVerified, VERIFIED_MIN_PCT, type DealView } from "./DealCard";
+import { DealCard, DealRow, isVerified, VERIFIED_MIN_PCT, type DealView } from "./DealCard";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { MoreDetails } from "@/components/ui/MoreDetails";
 import { AsOf } from "@/components/ui/AsOf";
@@ -322,7 +322,7 @@ export default async function ShoppingPage() {
             deals={views.map(
               (v): DealMeta => ({ id: v.id, store: v.store, catGroup: v.catGroup, lowest60: !!v.lowest60, ownLow: !v.lowest60 && !!v.ownLowDays, verified: isVerified(v) }),
             )}
-            cards={Object.fromEntries(views.map((v) => [v.id, <DealCard key={v.id} d={v} />]))}
+            cards={Object.fromEntries(views.map((v) => [v.id, isVerified(v) ? <DealCard key={v.id} d={v} /> : <DealRow key={v.id} d={v} />]))}
             flatMinPct={VERIFIED_MIN_PCT}
           />
         )}

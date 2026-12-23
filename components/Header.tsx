@@ -118,7 +118,7 @@ export function Header({ fxRate, fxChange, asOf }: { fxRate: number; fxChange: n
             </div>
           </Link>
           <div className="flex items-center gap-2 shrink-0">
-            <SearchPalette variant="icon" locale={isEn ? "en" : "ko"} />
+            <SearchPalette variant="icon" locale={isEn ? "en" : "ko"} fxRate={fxRate} />
             <ThemeToggle />
             <LangToggle />
           </div>

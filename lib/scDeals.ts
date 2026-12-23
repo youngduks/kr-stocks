@@ -12,6 +12,8 @@ import "server-only";
  *   묵은 가격을 보여주지 않는다(운영정책 YELLOW '잘못된 정보 기재').
  * - 대가성 문구는 공식 문구 그대로(DealsPreviewCard 가 쇼핑커넥트 줄이 1개 이상일 때만 표시).
  * - 데이터: data/sc_deals.json (빌드 커밋 스냅샷, 정적 import — lib/staysServer.ts 와 같은 이유).
+ * - 2026-12-21 그래픽 개선(대표님 '가격 기록으로 지금 사야 하는 이유'): price_hist(최근 30일 판매가)·low_days(기록 N일 중 최저)·
+ *   list_price(정가)·category 를 화면용으로 넘김. 근거 필드가 없거나 오늘 가격과 안 맞으면 그 장식은 그리지 않는다(지어낸 값 없음).
  */
 import snapshot from "../data/sc_deals.json";
 
@@ -29,6 +31,14 @@ export type ScDeal = {
   href: string;
   /** 화면 표시용 'M/D 기준' */
   checkedLabel: string;
+  /** 카테고리 칩(육아·살림·식품 …) — 없으면 null */
+  cat: string | null;
+  /** 정가(취소선 표시용) — 판매가보다 클 때만 */
+  listPrice: string | null;
+  /** 최근 30일 판매가(기록 있는 날만, 7점 이상일 때만) — 스파크라인 */
+  spark: { d: string; v: number }[] | null;
+  /** 우리 가격 기록 전체 N일 중 오늘이 최저(14일 이상)일 때만 N */
+  lowDays: number | null;
 };
 
 type Raw = {
@@ -43,7 +53,25 @@ type Raw = {
   url?: unknown;
   checked_at?: unknown;
   category?: unknown;
+  list_price?: unknown;
+  price_hist?: unknown;
+  low_days?: unknown;
 };
+
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** price_hist 검사 — [날짜, 원] 쌍 7~60개, 날짜 오름차순, 마지막 점 = checked_at·오늘 판매가일 때만 사용 */
+function parseHist(raw: unknown, checked: string, price: number): { d: string; v: number }[] | null {
+  if (!Array.isArray(raw) || raw.length < 7 || raw.length > 60) return null;
+  const out: { d: string; v: number }[] = [];
+  for (const p of raw) {
+    if (!Array.isArray(p) || typeof p[0] !== "string" || !DAY.test(p[0]) || typeof p[1] !== "number" || !(p[1] > 0)) return null;
+    if (out.length && p[0] <= out[out.length - 1].d) return null;
+    out.push({ d: p[0], v: p[1] });
+  }
+  const last = out[out.length - 1];
+  return last.d === checked && last.v === price ? out : null;
+}
 
 const NAVER_ME = /^https:\/\/naver\.me\/[A-Za-z0-9]+$/;
 const PHINF = /^https:\/\/shop-phinf\.pstatic\.net\//;
@@ -78,6 +106,13 @@ export function getScDeals(limit = 3, now: Date = new Date()): ScDeal[] {
     const age = ageDays(r.checked_at, now);
     if (!preview && (age < 0 || age > maxAge)) continue;
     const [, m, d] = r.checked_at.split("-").map(Number);
+    const price: number = r.price;
+    const spark = parseHist(r.price_hist, r.checked_at, price);
+    // 최저 배지: 기록 14일 이상 + (그래프가 있으면) 그래프 안에서도 오늘이 최저일 때만
+    const lowDays =
+      typeof r.low_days === "number" && Number.isInteger(r.low_days) && r.low_days >= 14 && (!spark || spark.every((p) => p.v >= price))
+        ? r.low_days
+        : null;
     ok.push({
       cat: typeof r.category === "string" && r.category ? r.category : `_${r.id}`,
       deal: {
@@ -90,6 +125,11 @@ export function getScDeals(limit = 3, now: Date = new Date()): ScDeal[] {
         img: typeof r.img === "string" && PHINF.test(r.img) ? r.img : null,
         href: r.url,
         checkedLabel: `${m}/${d} 기준`,
+        cat: typeof r.category === "string" && r.category.length <= 6 ? r.category : null,
+        listPrice:
+          typeof r.list_price === "number" && r.list_price > price ? `${r.list_price.toLocaleString("ko-KR")}원` : null,
+        spark,
+        lowDays,
       },
     });
   }

@@ -13,7 +13,14 @@
 // 가격·할인율·이미지·checked_at 은 오늘 기록 값 그대로 — 화면은 checked_at 이 3일 지나면 자동으로 뺀다(lib/scDeals.ts).
 //
 //   node scripts/update-sc-deals.mjs [--pool <sc_pool 파일>] [--links <sc_links.json>] [--pin a,b] [--max 8] [--dry]
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+//   node scripts/update-sc-deals.mjs --attach-hist [--pool …]   ← 상품 고르기 없이 지금 data/sc_deals.json 에 가격 기록만 붙임
+//
+// 가격 기록 붙이기(2026-12-21 그래픽 개선 — 스파크라인·'우리 기록 N일 중 최저가' 배지):
+//   - price_hist : checked_at 까지 최근 30일 sc_pool 기록의 판매가 [[YYYY-MM-DD, 원], …] (기록 있는 날만, 빠진 날 그대로)
+//   - low_days   : 기록 전체(모든 sc_pool 파일) 일수 — 오늘 판매가가 기록 최저값 이하이고 더 비쌌던 날이 있으며 기록 14일 이상일 때만, 아니면 null
+//   - week_drop  : 7일 전(없으면 그 이전 가장 가까운 날) 판매가 − 오늘 판매가 (0 이하면 null)
+//   셀링포인트 계산 모듈(sc_popular_1221 작업)이 완성되면 같은 이름 필드를 그 출력으로 바꿔 넣는다(DATA_CONTRACT.md).
+import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
@@ -33,6 +40,47 @@ const linksPath = opt("--links", join(NB, "sc_links.json"));
 const pins = opt("--pin", "").split(",").map((s) => s.trim()).filter(Boolean);
 const maxItems = Number(opt("--max", "8"));
 const dry = args.includes("--dry");
+const attachOnly = args.includes("--attach-hist");
+const HIST_DAYS = 30;
+const LOW_MIN_DAYS = 14;
+
+/** sc_pool 폴더의 날짜별 기록에서 ids 상품의 판매가 기록을 모아 price_hist·low_days·week_drop 를 붙인다(지어낸 값 없음). */
+function attachHist(items, poolFile, upto) {
+  const dir = dirname(poolFile);
+  const files = readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f.slice(0, 10) <= upto).sort();
+  const ids = new Set(items.map((it) => it.id));
+  const hist = new Map([...ids].map((id) => [id, new Map()]));
+  for (const f of files) {
+    const day = f.slice(0, 10);
+    const snap = JSON.parse(readFileSync(join(dir, f), "utf8"));
+    for (const r of snap.items || []) {
+      const id = String(r.product_id || "");
+      if (ids.has(id) && Number(r.sale_price) > 0) hist.get(id).set(day, Number(r.sale_price));
+    }
+  }
+  const dayMs = 86400e3;
+  for (const it of items) {
+    const h = [...hist.get(it.id).entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1));
+    const last = h[h.length - 1];
+    // 오늘(checked_at) 기록이 없거나 화면 가격과 다르면 기록을 붙이지 않는다(엇갈린 그래프 방지)
+    if (!last || last[0] !== upto || last[1] !== it.price) {
+      it.price_hist = null;
+      it.low_days = null;
+      it.week_drop = null;
+      continue;
+    }
+    const cut = new Date(Date.parse(upto) - (HIST_DAYS - 1) * dayMs).toISOString().slice(0, 10);
+    it.price_hist = h.filter(([d]) => d >= cut);
+    const min = Math.min(...h.map(([, v]) => v));
+    // 값이 한 번도 바뀌지 않은 상품은 '최저가'라고 부르지 않는다(더 비쌌던 날이 있어야 함)
+    const moved = h.some(([, v]) => v > it.price);
+    it.low_days = h.length >= LOW_MIN_DAYS && it.price <= min && moved ? h.length : null;
+    const ref = new Date(Date.parse(upto) - 7 * dayMs).toISOString().slice(0, 10);
+    const prev = h.filter(([d]) => d <= ref).pop();
+    it.week_drop = prev && prev[1] - it.price > 0 ? { from: prev[0], won: prev[1] - it.price } : null;
+  }
+  return items;
+}
 
 if (!existsSync(poolPath)) {
   console.error(`가격 기록 없음: ${poolPath}`);
@@ -44,6 +92,19 @@ const checkedAt = String(pool.fetched_at || "").slice(0, 10);
 if (!/^\d{4}-\d{2}-\d{2}$/.test(checkedAt)) {
   console.error("가격 기록에 fetched_at 날짜가 없음");
   process.exit(2);
+}
+
+if (attachOnly) {
+  const cur = JSON.parse(readFileSync(OUT, "utf8"));
+  const upto = (cur.items || [])[0]?.checked_at;
+  if (!upto || upto !== checkedAt) {
+    console.error(`data/sc_deals.json checked_at(${upto})과 가격 기록 날짜(${checkedAt})가 다름 — --pool 로 같은 날 파일을 주세요`);
+    process.exit(2);
+  }
+  attachHist(cur.items, poolPath, upto);
+  for (const it of cur.items) console.log(`${it.slot}\t기록 ${it.price_hist?.length ?? 0}점\t최저 ${it.low_days ?? "-"}\t주간 ${it.week_drop?.won ?? "-"}\t${it.name.slice(0, 30)}`);
+  if (!dry) writeFileSync(OUT, JSON.stringify(cur, null, 1) + "\n");
+  process.exit(0);
 }
 
 const NAVER_ME = /^https:\/\/naver\.me\/[A-Za-z0-9]+$/;
@@ -106,6 +167,7 @@ const items = picked.map((r, i) => ({
   url: links[String(r.product_id)].url,
   checked_at: checkedAt,
 }));
+attachHist(items, poolPath, checkedAt);
 
 const out = {
   _note:

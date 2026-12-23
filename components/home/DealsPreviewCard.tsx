@@ -12,6 +12,11 @@
  * 2026-12-11 네이버 쇼핑커넥트 시험 줄(홈만, scDeals 를 넘길 때만 — lib/scDeals.ts):
  * - 쿠팡 줄 아래에 덧붙임(쿠팡 줄 개수·순서·링크 불변). 링크는 naver.me 발급 주소로 직행(경유 금지).
  * - 대가성 고지는 카드 위쪽 쿠팡 고지 바로 아래에 공식 문구 그대로 한 줄 더(쇼핑커넥트 줄이 있을 때만).
+ *
+ * 2026-12-21 그래픽 개선(대표님 '가격 기록으로 지금 사야 하는 이유를 보여 주되 그래픽 개선'):
+ * - 줄마다 카테고리 칩. 쇼핑커넥트 줄은 우리 가격 기록이 있을 때만 '우리 기록 N일 중 최저가' 배지·최근 30일 판매가 스파크라인·정가 취소선.
+ *   근거 필드가 없으면 그 장식을 그리지 않음(lib/scDeals.ts 가 오늘 가격과 기록 마지막 점이 같을 때만 넘김).
+ * - 링크 주소·rel·고지 문구·krs-zone-deals 선택자는 그대로.
  */
 import Link from "next/link";
 import type { DealPreview } from "@/lib/dealsPreview";
@@ -29,6 +34,43 @@ function scThumbSrc(url: string): string {
 
 // 이미지 없는 줄의 중립 타일 — DealCard 와 같은 카테고리 이모지
 const CAT_EMOJI: Record<string, string> = { 가전: "🔌", 육아: "🧸", 식품: "🍚", 생활: "🧴", 뷰티: "💄", 기타: "📦" };
+
+function CatChip({ label }: { label: string }) {
+  return (
+    <span className="inline-block text-[11px] font-bold leading-none rounded-md px-1.5 py-[3px] bg-bg-hover text-text-dim">{label}</span>
+  );
+}
+
+const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
+
+/**
+ * 최근 판매가 스파크라인(우리 가격 기록, 기록 있는 날만) — 계단선(그날 값이 다음 기록까지 유지), 세로는 기록 최저~최고 구간.
+ * 단일 계열이라 범례 없음, 오늘 점만 강조색. 마우스를 올리면 요약(<title>), 화면 읽기는 aria-label.
+ */
+function PriceSpark({ points }: { points: { d: string; v: number }[] }) {
+  const W = 56;
+  const H = 18;
+  const vs = points.map((p) => p.v);
+  const lo = Math.min(...vs);
+  const hi = Math.max(...vs);
+  const t0 = Date.parse(points[0].d);
+  const span = Math.max(1, Date.parse(points[points.length - 1].d) - t0);
+  const x = (d: string) => 1.5 + ((W - 5) * (Date.parse(d) - t0)) / span;
+  const y = (v: number) => (hi === lo ? H / 2 : 2 + (H - 6) * (1 - (v - lo) / (hi - lo)));
+  let path = "";
+  points.forEach((p, i) => {
+    path += i === 0 ? `M${x(p.d).toFixed(1)},${y(p.v).toFixed(1)}` : `H${x(p.d).toFixed(1)}V${y(p.v).toFixed(1)}`;
+  });
+  const last = points[points.length - 1];
+  const label = `최근 ${points.length}일 판매가 · 최저 ${won(lo)} · 최고 ${won(hi)} · 오늘 ${won(last.v)}`;
+  return (
+    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} className="flex-none text-text-muted overflow-visible">
+      <title>{label}</title>
+      <path d={path} fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx={x(last.d)} cy={y(last.v)} r={2.5} className="fill-up" />
+    </svg>
+  );
+}
 
 export function DealsPreviewCard({
   deals,
@@ -98,15 +140,18 @@ export function DealsPreviewCard({
             )}
           </div>
           <div className="flex-1 min-w-0">
-            {d.lowest60 ? (
-              <span className="inline-block text-[11px] font-extrabold rounded-md px-1.5 py-0.5 bg-up text-white mb-0.5">
-                최근 2개월 최저가
-              </span>
-            ) : d.ownLowDays ? (
-              <span className="inline-block text-[11px] font-extrabold rounded-md px-1.5 py-0.5 border border-accent-purple text-accent-purple mb-0.5">
-                우리 기록 {d.ownLowDays}일 중 최저가
-              </span>
-            ) : null}
+            <div className="flex flex-wrap items-center gap-1 mb-0.5">
+              {d.catGroup !== "기타" && <CatChip label={d.catGroup} />}
+              {d.lowest60 ? (
+                <span className="inline-block text-[11px] font-extrabold leading-none rounded-md px-1.5 py-[3px] bg-up text-white">
+                  최근 2개월 최저가
+                </span>
+              ) : d.ownLowDays ? (
+                <span className="inline-block text-[11px] font-extrabold leading-none rounded-md px-1.5 py-[2px] border border-accent-purple text-accent-purple">
+                  우리 기록 {d.ownLowDays}일 중 최저가
+                </span>
+              ) : null}
+            </div>
             <div className="font-sys text-[15px] font-semibold leading-snug line-clamp-2 text-text">{d.product}</div>
             <div className="text-[12px] truncate mt-[2px] text-text-dim">{d.store}</div>
           </div>
@@ -150,16 +195,30 @@ export function DealsPreviewCard({
             )}
           </div>
           <div className="flex-1 min-w-0">
+            {(d.cat || d.lowDays) && (
+              <div className="flex flex-wrap items-center gap-1 mb-0.5">
+                {d.cat && <CatChip label={d.cat} />}
+                {d.lowDays && (
+                  <span className="inline-block text-[11px] font-extrabold leading-none rounded-md px-1.5 py-[2px] border border-accent-purple text-accent-purple">
+                    우리 기록 {d.lowDays}일 중 최저가
+                  </span>
+                )}
+              </div>
+            )}
             <div className="font-sys text-[15px] font-semibold leading-snug line-clamp-2 text-text">{d.product}</div>
-            <div className="text-[12px] truncate mt-[2px] text-text-dim">
-              네이버쇼핑{d.store ? ` · ${d.store}` : ""}
+            <div className="flex items-center gap-1.5 mt-[3px] min-w-0">
+              {d.spark && <PriceSpark points={d.spark} />}
+              <span className="text-[12px] truncate text-text-dim">
+                네이버쇼핑{d.store ? ` · ${d.store}` : ""}
+              </span>
             </div>
           </div>
           <div className="text-right flex-none max-w-[40%]">
             {d.discountPct != null && (
               <div className="num text-[20px] leading-none font-extrabold text-up">−{d.discountPct}%</div>
             )}
-            <div className="num text-[15px] font-bold text-text truncate mt-0.5">{d.price}</div>
+            {d.listPrice && <div className="num text-[11px] text-text-muted line-through mt-1 truncate">{d.listPrice}</div>}
+            <div className={`num text-[15px] font-bold text-text truncate ${d.listPrice ? "" : "mt-0.5"}`}>{d.price}</div>
             <div className="text-[11px] text-text-muted mt-0.5">{d.checkedLabel}</div>
           </div>
         </a>

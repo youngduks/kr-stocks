@@ -35,6 +35,8 @@ const config: Config = {
           DEFAULT: "rgb(var(--down) / <alpha-value>)",
           bg:      "rgb(var(--down-bg) / <alpha-value>)",
         },
+        // 링크 글자 — 값은 하락 파랑과 같지만 이름을 나눔(등락 색을 바꿔도 링크가 따라가지 않게, 2026-12-24)
+        link: "rgb(var(--link) / <alpha-value>)",
         flat: {
           DEFAULT: "rgb(var(--flat) / <alpha-value>)",
           bg:      "rgb(var(--flat-bg) / <alpha-value>)",

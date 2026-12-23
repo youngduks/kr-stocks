@@ -29,7 +29,7 @@ function marketsLine(restRows: PriceRow[]): React.ReactNode {
   if (!top) return "한국·미국·비상장·글로벌 지수 24시간 시세";
   return (
     <>
-      지금 가장 많이 움직인 종목 · {rowName(top.row)}{" "}
+      가장 많이 움직인 종목 · {rowName(top.row)}{" "}
       <b className={`num ${changeTextClass(top.chg)}`}>{formatPct(top.chg)}</b>
     </>
   );
@@ -41,7 +41,7 @@ function signalsLine(semi: SemiSignal): React.ReactNode {
   const cls = c.tone === "up" ? "text-up" : c.tone === "down" ? "text-down" : "text-text-muted";
   return (
     <>
-      반도체 야간 <b className={cls}>{c.pill}</b> · 급변 · 청산맵 · 인간지표
+      최근 반도체 신호 <b className={cls}>{c.pill.replace(/ 신호$/, "")}</b> · 급변 · 청산맵
     </>
   );
 }
@@ -57,7 +57,7 @@ function analysisLine(rows: PriceRow[]): React.ReactNode {
   const upside = ((target - cur) / cur) * 100;
   return (
     <>
-      삼성전자 증권사 평균 목표가까지 <b className={`num ${changeTextClass(upside)}`}>{formatPct(upside)}</b> · 뉴스 · 리서치
+      삼성전자 평균 목표가까지 <b className={`num ${changeTextClass(upside)}`}>{formatPct(upside, 0)}</b> · 뉴스 · 리서치
     </>
   );
 }
@@ -104,7 +104,7 @@ export function HomeEntries({
               <div className="text-[16px] font-bold text-text">
                 {c.ko} <span className="ds-meta font-medium">{l.note}</span>
               </div>
-              <div className="text-[13px] truncate mt-[2px] text-text-muted">{l.line}</div>
+              <div className="text-[13px] leading-[1.45] line-clamp-2 mt-[2px] text-text-muted">{l.line}</div>
             </div>
             <span className="shrink-0 text-text-dim" aria-hidden="true">
               →

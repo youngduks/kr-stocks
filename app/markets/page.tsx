@@ -11,6 +11,7 @@ import { AdSlot } from "@/components/AdSlot";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { LinkRow } from "@/components/ui/LinkRow";
 import AffiliateStrip from "@/components/AffiliateStrip";
+import { SortControl, SortProvider } from "@/components/markets/SortRows";
 import { KoreaStocksCard, CategoryStockCards, groupRest } from "@/components/markets/MarketLists";
 
 export const revalidate = 120; // 홈과 같은 주기 — 같은 fetch 캐시를 공유
@@ -74,7 +75,7 @@ export default async function MarketsPage() {
   const groupsAfterAd = usIdx > 0 ? groups.slice(usIdx) : [];
 
   return (
-    <>
+    <SortProvider>
       {LD.map((d) => (
         <script key={d["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />
       ))}
@@ -95,6 +96,8 @@ export default async function MarketsPage() {
             </a>
           ))}
         </nav>
+        {/* 정렬은 여기 한 곳만 — 미국 카드 제목은 광고 칸 바로 아래라 누르는 요소를 넣지 않는다 */}
+        <SortControl className="mt-2" />
 
         <KoreaStocksCard rows={koreaRows} sparks={sparks} className="mt-4 mb-4" />
 
@@ -134,6 +137,6 @@ export default async function MarketsPage() {
       </main>
 
       <Footer />
-    </>
+    </SortProvider>
   );
 }

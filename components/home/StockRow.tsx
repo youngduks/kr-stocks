@@ -14,7 +14,7 @@ function fmtKRW(n: number | null | undefined) {
 function fmtUSD(n: number | null | undefined) {
   if (n == null || !Number.isFinite(n)) return "—";
   if (n >= 10_000) return n.toLocaleString("en-US", { maximumFractionDigits: 0 });
-  if (n >= 1) return n.toFixed(2);
+  if (n >= 1) return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   return n.toFixed(4);
 }
 
@@ -48,6 +48,18 @@ export function phaseLabel(row: PriceRow, locale: "ko" | "en" = "ko"): string {
   return "24시간 참조가";
 }
 
+/** 이 행의 등락률이 무엇 대비인지 — 정규장·NXT·지수는 전일 종가, 정규장이 닫힌 동안의 참조가는 24시간 전 */
+export function basisLabel(row: PriceRow): string {
+  return /24h/.test(row.market?.main_change_label ?? "") ? "24시간 전 대비" : "전일 종가 대비";
+}
+
+/** 카드 머리에 한 번만 적을 기준(가장 많은 것). 다른 기준인 행만 행 안에 따로 적는다 */
+export function commonBasis(rows: PriceRow[]): string {
+  const n = new Map<string, number>();
+  for (const r of rows) if (r.market) n.set(basisLabel(r), (n.get(basisLabel(r)) ?? 0) + 1);
+  return [...n].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "전일 종가 대비";
+}
+
 export function StockRow({
   row,
   sub,
@@ -56,7 +68,7 @@ export function StockRow({
 }: {
   row: PriceRow;
   locale?: "ko" | "en";
-  /** 보조 설명 (ReactNode) — 없으면 시장 상태 라벨 */
+  /** 보조 설명 (ReactNode) — undefined 면 시장 상태 라벨, null 이면 줄 생략 */
   sub?: React.ReactNode;
   /** 스파크라인 값 (undefined = 영역 생략, [] = 같은 크기 빈 칸 → 열 정렬 유지). 색은 등락률 방향과 일치 */
   spark?: number[];
@@ -67,7 +79,9 @@ export function StockRow({
     <Link href={`/${row.category}/${row.slug}` as any} prefetch={false} className="ds-row hover:bg-bg-hover/60 -mx-2 px-2 rounded-xl transition">
       <div className="flex-1 min-w-0">
         <div className="text-[16px] font-bold truncate text-text">{name}</div>
-        <div className="text-[12px] truncate mt-[2px] text-text-dim">{sub ?? phaseLabel(row, locale)}</div>
+        {sub !== null && (
+          <div className="text-[12px] leading-[1.45] line-clamp-2 mt-[2px] text-text-dim">{sub ?? phaseLabel(row, locale)}</div>
+        )}
       </div>
       {spark && (
         <Sparkline values={spark} width={52} height={26} tone={direction(chg)} ariaLabel={spark.length >= 2 ? (locale === "en" ? `${name} last 24h` : `${name} 최근 24시간 흐름`) : undefined} />

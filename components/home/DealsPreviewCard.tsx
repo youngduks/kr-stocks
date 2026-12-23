@@ -167,7 +167,7 @@ export function DealsPreviewCard({
       <Link
         href="/shopping"
         prefetch={false}
-        className="flex items-center justify-center min-h-[48px] text-[15px] font-bold text-down border-t border-line"
+        className="flex items-center justify-center min-h-[48px] text-[15px] font-bold text-link border-t border-line"
       >
         핫딜 전체 보기 →
       </Link>

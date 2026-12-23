@@ -133,7 +133,7 @@ export default async function Home() {
             <Link
               href="/markets"
               prefetch={false}
-              className="flex items-center justify-center min-h-[48px] text-[15px] font-bold text-down border-t border-line"
+              className="flex items-center justify-center min-h-[48px] text-[15px] font-bold text-link border-t border-line"
             >
               미국·비상장·지수 {restRows.length}종목 전체 시세 보기 →
             </Link>

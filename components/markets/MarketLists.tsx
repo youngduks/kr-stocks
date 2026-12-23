@@ -7,13 +7,22 @@
 import Link from "next/link";
 import type { PriceRow } from "@/lib/fetchPrices";
 import { CATEGORY_LABELS, type SymbolMeta } from "@/lib/universe";
-import { StockRow } from "@/components/home/StockRow";
+import { StockRow, basisLabel, commonBasis, rowPrice } from "@/components/home/StockRow";
+import { SortedRows } from "@/components/markets/SortRows";
 import { getTradingFlow, formatBigKRW } from "@/lib/tradingFlow";
 import { changeTextClass } from "@/lib/colors";
 
+/** 카드 머리에 적은 기준과 다른 행만 "등락은 …" 을 붙인다 */
+function otherBasis(row: PriceRow, common: string): string | null {
+  if (!row.market) return null;
+  const b = basisLabel(row);
+  return b === common ? null : `등락은 ${b}`;
+}
+
 /** 한국 주식 행 보조 설명 — 실데이터만: ADR 괴리율 / 외국인 5일 순매수(data/trading_flow) / 시장 상태 */
-function koreaSub(row: PriceRow): React.ReactNode {
+function koreaSub(row: PriceRow, common: string): React.ReactNode {
   const m = row.market;
+  const other = otherBasis(row, common);
   if (row.is_adr && m?.adr_premium_pct != null) {
     const p = m.adr_premium_pct;
     return (
@@ -22,11 +31,12 @@ function koreaSub(row: PriceRow): React.ReactNode {
           본주 대비 {p > 0 ? "+" : p < 0 ? "−" : ""}
           {Math.abs(p).toFixed(1)}%
         </span>
-        <span> · 미국 ADR</span>
+        <span> · {other ?? "미국 ADR"}</span>
       </>
     );
   }
-  const phase = m?.market_phase === "live" ? "정규장" : m?.market_phase === "nxt" ? "NXT 시간외" : "24시간 참조가";
+  const phase =
+    other ?? (m?.market_phase === "live" ? "정규장" : m?.market_phase === "nxt" ? "NXT 시간외" : "24시간 참조가");
   const flow = getTradingFlow(row.slug);
   if (flow) {
     const w = flow.cumulative_5d.foreign_won;
@@ -58,6 +68,7 @@ export function KoreaStocksCard({
   footer?: React.ReactNode;
 }) {
   if (rows.length === 0) return null;
+  const common = commonBasis(rows);
   return (
     // krs-zone-quotes: 애드센스 '영역 제외'용 고정 선택자(시세 목록 사이 인페이지 광고 방지) — 유지할 것(2026-12-04)
     <section id="korea" className={`ds-card scroll-mt-20 krs-zone-quotes ${className}`} style={{ padding: "8px 20px" }} aria-labelledby="kr-stocks-h">
@@ -65,19 +76,21 @@ export function KoreaStocksCard({
         <h2 id="kr-stocks-h" className="text-[17px] font-extrabold">
           한국 주식
         </h2>
-        <span className="ds-meta truncate">선 = 최근 24시간</span>
+        <span className="ds-meta text-right">등락 = {common} · 선 = 24시간</span>
       </div>
       <div>
-        {rows.map((row, i) => (
-          <StockRow key={row.slug} row={row} sub={koreaSub(row)} spark={sparks[i]} />
-        ))}
+        <SortedRows chgs={rows.map((r) => rowPrice(r).chg)}>
+          {rows.map((row, i) => (
+            <StockRow key={row.slug} row={row} sub={koreaSub(row, common)} spark={sparks[i]} />
+          ))}
+        </SortedRows>
       </div>
       <Link
         href="/korea/kospi-night"
         prefetch={false}
         className="flex items-center justify-between gap-3 min-h-[48px] text-[14px] font-semibold text-text-muted hover:text-text border-t border-line"
       >
-        <span className="truncate">코스피 야간선물 대신 보는 한국 ETF(EWY) 24시간 시세</span>
+        <span>코스피 야간선물 대신 보는 한국 ETF(EWY)</span>
         <span className="shrink-0">→</span>
       </Link>
       {footer}
@@ -101,23 +114,33 @@ export function groupRest(symbols: PriceRow[]) {
   );
 }
 
+/** 비상장·미국 등 행 보조 설명 — 카드 머리에 적은 기준·상태를 줄마다 되풀이하지 않는다 */
+function restSub(row: PriceRow, common: string): string | null {
+  return otherBasis(row, common) ?? (!row.is_private && row.market?.market_phase === "live" ? "정규장" : null);
+}
+
 /** 비상장·미국·ETF·글로벌 — 1줄 = 1종목. 각 카드 id = 카테고리명(#private · #us · #global) → /private 등 짧은 주소가 여기로 온다. */
 export function CategoryStockCards({ groups }: { groups: ReturnType<typeof groupRest> }) {
   return (
     <>
-      {groups.map(({ cat, label, rows }) => (
-        <section key={cat} id={cat} className="ds-card mb-4 scroll-mt-20" style={{ padding: "8px 20px" }} aria-labelledby={`cat-${cat}`}>
-          <div className="flex items-center justify-between pt-3 pb-1">
-            <h2 id={`cat-${cat}`} className="text-[17px] font-extrabold">
-              {label.ko}
-            </h2>
-            <span className="ds-meta">{rows.length}종목</span>
-          </div>
-          {rows.map((row) => (
-            <StockRow key={row.slug} row={row} />
-          ))}
-        </section>
-      ))}
+      {groups.map(({ cat, label, rows }) => {
+        const common = commonBasis(rows);
+        return (
+          <section key={cat} id={cat} className="ds-card mb-4 scroll-mt-20" style={{ padding: "8px 20px" }} aria-labelledby={`cat-${cat}`}>
+            <div className="flex items-center justify-between gap-3 pt-3 pb-1">
+              <h2 id={`cat-${cat}`} className="text-[17px] font-extrabold">
+                {label.ko}
+              </h2>
+              <span className="ds-meta text-right">등락 = {common} · {rows.length}종목</span>
+            </div>
+            <SortedRows chgs={rows.map((r) => rowPrice(r).chg)}>
+              {rows.map((row) => (
+                <StockRow key={row.slug} row={row} sub={restSub(row, common)} />
+              ))}
+            </SortedRows>
+          </section>
+        );
+      })}
     </>
   );
 }

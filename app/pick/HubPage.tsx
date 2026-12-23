@@ -8,6 +8,7 @@
  */
 import Link from "next/link";
 import type { Metadata } from "next";
+import { ScrollTable, STICKY_COL } from "@/components/ui/ScrollTable";
 import { notFound } from "next/navigation";
 import type { Stay } from "@/lib/stays";
 import { getStaysWithLocal } from "@/lib/staysServer";
@@ -214,12 +215,11 @@ export async function HubPage({ kind, slug }: { kind: HubKind; slug: string }) {
         <h2 id="hub-table" className="ds-h2">
           한눈에 보기
         </h2>
-        <div className="mt-2 -mx-4 px-4 overflow-x-auto">
-          <table className="w-full min-w-[640px] text-[13.5px] leading-snug">
+        <ScrollTable label={`${hub.label} 숙소 한눈에 보기`} minWidth={600}>
+          <table className="w-full text-[13.5px] leading-snug">
             <thead>
               <tr>
-                <th scope="col" className={`${TH} w-[3.5rem]`}>번호</th>
-                <th scope="col" className={`${TH} min-w-[8rem]`}>숙소</th>
+                <th scope="col" className={`${TH} ${STICKY_COL} !pl-0 w-[10rem] min-w-[10rem]`}>번호·숙소</th>
                 <th scope="col" className={`${TH} min-w-[6rem]`}>지역</th>
                 <th scope="col" className={TH}>유형·특징</th>
               </tr>
@@ -227,10 +227,9 @@ export async function HubPage({ kind, slug }: { kind: HubKind; slug: string }) {
             <tbody>
               {list.map((s) => (
                 <tr key={s.no}>
-                  <td className={`${TD} num`}>{s.no}</td>
-                  <th scope="row" className={`${TD} text-left font-semibold`}>
-                    <Link href={stayPath(s.no)} prefetch={false} className="underline">
-                      {s.name}
+                  <th scope="row" className={`${TD} ${STICKY_COL} !pl-0 text-left font-semibold`}>
+                    <Link href={stayPath(s.no)} prefetch={false} className="block underline">
+                      <span className="num">{s.no}.</span> {s.name}
                     </Link>
                   </th>
                   <td className={TD}>{regionName(s.region) || "-"}</td>
@@ -239,7 +238,7 @@ export async function HubPage({ kind, slug }: { kind: HubKind; slug: string }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollTable>
       </section>
 
       <section className="mt-6" aria-labelledby="hub-stays">

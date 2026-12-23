@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { fetchAllPrices } from "@/lib/fetchPrices";
 import { getAllConsensus, enrichWithCurrentPrice } from "@/lib/consensus";
 import { ConsensusView } from "@/components/ConsensusView";
@@ -6,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import type { Metadata } from "next";
 import { PageTitle } from "@/components/ui/PageTitle";
+import { ConsensusCompareTable } from "@/components/ui/ConsensusCompareTable";
 import { MoreDetails } from "@/components/ui/MoreDetails";
 
 // ISR(30분) — force-dynamic 을 제거해 루트 loading.tsx 폴백 스트리밍 방지(2026-12-07).
@@ -111,52 +111,7 @@ export default async function ConsensusPage() {
           <h2 id="consensus-summary-h" className="text-[17px] font-extrabold mb-3">
             삼성전자 · SK하이닉스 · 현대차 목표주가 한눈에 비교
           </h2>
-          <div className="overflow-x-auto">
-            <table className="w-full text-[14px]">
-              <thead>
-                <tr className="ds-meta text-left border-b border-line">
-                  <th scope="col" className="py-2 pr-3 font-medium">종목</th>
-                  <th scope="col" className="py-2 pr-3 text-right font-medium">현재가</th>
-                  <th scope="col" className="py-2 pr-3 text-right font-medium">평균 목표가</th>
-                  <th scope="col" className="py-2 pr-3 text-right font-medium">상승여력</th>
-                  <th scope="col" className="py-2 text-right font-medium">투자의견</th>
-                </tr>
-              </thead>
-              <tbody className="tabular">
-                {enriched.map((item) => {
-                  const cur = item.consensus.current_price_krw;
-                  const up = item.consensus.upside_pct;
-                  const snap = item.naver_snapshot;
-                  return (
-                    <tr key={item.slug} className="border-b border-line last:border-b-0">
-                      <th scope="row" className="py-2.5 pr-3 text-left font-bold whitespace-nowrap">
-                        <Link href={`/korea/${item.slug}` as any} prefetch={false} className="text-accent-blue hover:underline">
-                          {item.name_ko}
-                        </Link>
-                        <div className="ds-meta font-normal">{item.ticker}</div>
-                      </th>
-                      <td className="py-2.5 pr-3 text-right whitespace-nowrap">
-                        {cur != null ? `₩${Math.round(cur).toLocaleString("ko-KR")}` : "—"}
-                      </td>
-                      <td className="py-2.5 pr-3 text-right font-bold whitespace-nowrap">
-                        ₩{Math.round(item.consensus.avg_target_krw).toLocaleString("ko-KR")}
-                      </td>
-                      <td
-                        className={`py-2.5 pr-3 text-right font-bold whitespace-nowrap ${
-                          up == null ? "text-text-muted" : up > 0 ? "text-up" : up < 0 ? "text-down" : "text-text-muted"
-                        }`}
-                      >
-                        {up != null ? `${up > 0 ? "+" : up < 0 ? "−" : ""}${Math.abs(up).toFixed(1)}%` : "—"}
-                      </td>
-                      <td className="py-2.5 text-right text-text-muted whitespace-nowrap">
-                        {snap ? `${snap.opinion_label} (${snap.opinion_score.toFixed(1)}/5)` : "—"}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+          <ConsensusCompareTable items={enriched} locale="ko" />
           <p className="ds-meta mt-2">
             출처: 네이버 금융 종합 컨센서스(매 평일 갱신) · 현재가는 시간대에 따라 KRX 정규장·NXT·바이낸스 24시간 선물 기준. 종목명을 누르면
             24시간 시세·외국인 수급 상세로 이동해요.

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { fetchAllPrices } from "@/lib/fetchPrices";
 import { getAllConsensus, enrichWithCurrentPrice } from "@/lib/consensus";
 import { ConsensusView } from "@/components/ConsensusView";
@@ -6,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import type { Metadata } from "next";
 import { PageTitle } from "@/components/ui/PageTitle";
+import { ConsensusCompareTable } from "@/components/ui/ConsensusCompareTable";
 import { MoreDetails } from "@/components/ui/MoreDetails";
 
 // ISR(30m) — remove force-dynamic to avoid streaming root loading.tsx fallback (2026-12-07).
@@ -105,52 +105,7 @@ export default async function ConsensusPageEN() {
           <h2 id="consensus-en-summary-h" className="text-[17px] font-extrabold mb-3">
             Samsung · SK Hynix · Hyundai — Target Comparison
           </h2>
-          <div className="overflow-x-auto">
-            <table className="w-full text-[14px]">
-              <thead>
-                <tr className="ds-meta text-left border-b border-line">
-                  <th scope="col" className="py-2 pr-3 font-medium">Stock</th>
-                  <th scope="col" className="py-2 pr-3 text-right font-medium">Current</th>
-                  <th scope="col" className="py-2 pr-3 text-right font-medium">Avg Target</th>
-                  <th scope="col" className="py-2 pr-3 text-right font-medium">Upside</th>
-                  <th scope="col" className="py-2 text-right font-medium">Rating</th>
-                </tr>
-              </thead>
-              <tbody className="tabular">
-                {enriched.map((item) => {
-                  const cur = item.consensus.current_price_krw;
-                  const up = item.consensus.upside_pct;
-                  const snap = item.naver_snapshot;
-                  return (
-                    <tr key={item.slug} className="border-b border-line last:border-b-0">
-                      <th scope="row" className="py-2.5 pr-3 text-left font-bold whitespace-nowrap">
-                        <Link href={`/korea/${item.slug}` as any} prefetch={false} className="text-accent-blue hover:underline">
-                          {item.name_en}
-                        </Link>
-                        <div className="ds-meta font-normal">{item.ticker}</div>
-                      </th>
-                      <td className="py-2.5 pr-3 text-right whitespace-nowrap">
-                        {cur != null ? `₩${Math.round(cur).toLocaleString("en-US")}` : "—"}
-                      </td>
-                      <td className="py-2.5 pr-3 text-right font-bold whitespace-nowrap">
-                        ₩{Math.round(item.consensus.avg_target_krw).toLocaleString("en-US")}
-                      </td>
-                      <td
-                        className={`py-2.5 pr-3 text-right font-bold whitespace-nowrap ${
-                          up == null ? "text-text-muted" : up > 0 ? "text-up" : up < 0 ? "text-down" : "text-text-muted"
-                        }`}
-                      >
-                        {up != null ? `${up > 0 ? "+" : up < 0 ? "−" : ""}${Math.abs(up).toFixed(1)}%` : "—"}
-                      </td>
-                      <td className="py-2.5 text-right text-text-muted whitespace-nowrap">
-                        {snap ? `${snap.opinion_score.toFixed(1)}/5` : "—"}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+          <ConsensusCompareTable items={enriched} locale="en" />
           <p className="ds-meta mt-2">
             Source: Naver Finance aggregated broker consensus (refreshed every weekday). Informational only, not investment advice.
           </p>

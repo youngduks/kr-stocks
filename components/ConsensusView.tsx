@@ -130,7 +130,7 @@ export function ConsensusView({
   return (
     <div className="space-y-4">
       {/* 종목 토글 — 칩 */}
-      <div className="flex gap-2 overflow-x-auto ds-chipnav -mx-4 px-4 py-2 -my-2" role="tablist">
+      <div className="flex gap-2 overflow-x-auto ds-chipnav ds-fade-right -mx-4 px-4 py-2 -my-2" role="tablist">
         {all.map((cd) => {
           const isActive = cd.slug === activeSlug;
           const label = locale === "en" ? cd.name_en : cd.name_ko;
@@ -149,6 +149,7 @@ export function ConsensusView({
             </button>
           );
         })}
+        <span className="flex-none w-4" aria-hidden="true" />
       </div>
 
       {/* 상태 카드 — 목표가까지 +N% · 52주 최저~지금~목표가 바 · 쉬운 해석 */}

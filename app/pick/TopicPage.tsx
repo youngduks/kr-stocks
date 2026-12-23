@@ -8,6 +8,7 @@
  */
 import Link from "next/link";
 import type { Metadata } from "next";
+import { ScrollTable, STICKY_COL } from "@/components/ui/ScrollTable";
 import { getStays, type Stay } from "@/lib/stays";
 import { PICK_TOPICS, topicBySlug, topicPath, topicUrl, type PickTopic } from "@/lib/pickTopics";
 import { ORG_ID, PICK_URL, SITE_NAME, OG_IMAGE, dateKo, jsonLdHtml, pickOrgNode, regionName, stayPath, stayUrl } from "@/lib/pick";
@@ -121,11 +122,11 @@ export async function TopicPage({ slug }: { slug: string }) {
         <h2 id="topic-table" className="ds-h2">
           한눈에 비교
         </h2>
-        <div className="mt-2 -mx-4 px-4 overflow-x-auto">
-          <table className="w-full min-w-[760px] text-[13.5px] leading-snug">
+        <ScrollTable label="조건 비교표" minWidth={760}>
+          <table className="w-full text-[13.5px] leading-snug">
             <thead>
               <tr>
-                <th scope="col" className={`${TH} min-w-[8rem]`}>숙소</th>
+                <th scope="col" className={`${TH} ${STICKY_COL} !pl-0 w-[9rem] min-w-[9rem]`}>숙소</th>
                 <th scope="col" className={`${TH} min-w-[5.5rem]`}>지역</th>
                 <th scope="col" className={TH}>{t.columns[0]}</th>
                 <th scope="col" className={TH}>{t.columns[1]}</th>
@@ -136,7 +137,7 @@ export async function TopicPage({ slug }: { slug: string }) {
             <tbody>
               {rows.map((r) => (
                 <tr key={r.no}>
-                  <th scope="row" className={`${TD} text-left font-semibold`}>{r.stay.name}</th>
+                  <th scope="row" className={`${TD} ${STICKY_COL} !pl-0 text-left font-semibold`}>{r.stay.name}</th>
                   <td className={TD}>{regionName(r.stay.region) || "-"}</td>
                   <td className={TD}>{r.pool || "-"}</td>
                   <td className={TD}>{r.hours || "-"}</td>
@@ -152,7 +153,7 @@ export async function TopicPage({ slug }: { slug: string }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollTable>
         <p className="ds-meta mt-2">{t.source_note}</p>
       </section>
 

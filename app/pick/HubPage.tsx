@@ -228,7 +228,7 @@ export async function HubPage({ kind, slug }: { kind: HubKind; slug: string }) {
               {list.map((s) => (
                 <tr key={s.no}>
                   <th scope="row" className={`${TD} ${STICKY_COL} !pl-0 text-left font-semibold`}>
-                    <Link href={stayPath(s.no)} prefetch={false} className="block underline">
+                    <Link href={stayPath(s.no)} prefetch={false} className="-my-2 block py-[13px] underline">
                       <span className="num">{s.no}.</span> {s.name}
                     </Link>
                   </th>

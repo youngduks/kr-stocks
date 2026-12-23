@@ -6,9 +6,10 @@ import { getStayPriceDrops, getStayPriceViews, type StayPriceDrops, type StayPri
 import { fetchBlogOutings, fetchFamilyDeals, kstToday, newThisWeek } from "@/lib/pickHome";
 import { TodayHub } from "./TodayHub";
 import { StayMiniCard, StayRow, intro } from "./StayCard";
+import { StayDataProvider, StayFinder } from "./StayFinder";
 import { StaySearch } from "./StaySearch";
 import { stayCountry } from "@/lib/stayCategory";
-import { CHANNELS, DISCLOSURE, ORG_ID, PICK_URL, SITE_NAME, canonicalNo, dateKo, isDate, jsonLdHtml, pickOrgNode, regionName, stayUrl } from "@/lib/pick";
+import { CHANNELS, DISCLOSURE, ORG_ID, PICK_URL, SITE_NAME, dateKo, isDate, jsonLdHtml, pickOrgNode, regionName, stayUrl, uniqueStayNos } from "@/lib/pick";
 import { PICK_TOPICS, topicPath } from "@/lib/pickTopics";
 import { hubPath, liveHubs } from "@/lib/pickHubs";
 import { DisclosureNote } from "./PickParts";
@@ -24,24 +25,32 @@ import { DisclosureNote } from "./PickParts";
 // 2026-11-30 GEO 2·3단계: 카드·TOP 목록 숙소 이름 → 숙소 페이지(/pick/stay/N), 머리말 아래 "질문으로 찾기"(주제 페이지 3개).
 // 2026-12-21 성장안 1단계: 제휴 고지 바로 아래 '오늘의 줍줍'(app/pick/TodayHub.tsx, 데이터 lib/pickHome.ts) — 즐겨찾기해 두고 다시 오는 첫 화면.
 //   발행 주체·채널·제휴 고지 상수는 lib/pick.ts 로 옮겨 숙소·주제 페이지와 같이 씀.
+// 2026-12-24: 번호 검색을 제휴 고지 바로 아래로(StayFinder), 최근 번호 칩·지역 링크 한 줄, TOP 20은 1~5위 먼저(6~20위는 HTML에 둔 채 접기),
+//   소개 문단은 '운영자·고르는 기준' 위로 옮김(글은 그대로). "N곳"은 같은 숙소가 두 영상에 나와도 한 번만 셈(uniqueStayNos).
 export const dynamic = "force-dynamic";
+
+/** 주간 TOP 20 중 처음부터 보이는 순위 */
+const TOP_FIRST = 5;
 
 const QUESTION_WORDS = "아이랑 호캉스·실내 수영장·일본 가족 호텔";
 
-type PickStats = { count: number; kr: number; jp: number; overseas: number; published?: string; modified?: string };
+/** count = 숙소 수(같은 숙소는 한 번), videos = 영상 편수 */
+type PickStats = { count: number; videos: number; kr: number; jp: number; overseas: number; published?: string; modified?: string };
 
 /** 숙소 수·나라별 수·첫 등록일·갱신일(added·가격 확인일 중 가장 최근) — 렌더 시각은 쓰지 않음 */
 function pickStats(stays: Stay[]): PickStats {
+  const uniq = uniqueStayNos(stays);
   const dates = stays.flatMap((s) => [s.added, s.checkedAt]).filter(isDate).sort();
   const added = stays.map((s) => s.added).filter(isDate).sort();
   let kr = 0, jp = 0, overseas = 0;
   for (const s of stays) {
+    if (!uniq.has(s.no)) continue;
     const cc = stayCountry(s.region);
     if (cc === "KR") kr++;
     else if (cc === "JP") jp++;
     else if (cc) overseas++;
   }
-  return { count: stays.length, kr, jp, overseas, published: added[0], modified: dates[dates.length - 1] };
+  return { count: uniq.size, videos: stays.length, kr, jp, overseas, published: added[0], modified: dates[dates.length - 1] };
 }
 
 /** "국내 41곳·일본 23곳·해외 4곳" (0곳은 뺌) */
@@ -109,12 +118,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * 구조화 데이터 — 한 블록 @graph: 줍줍파파 Organization(sameAs 인스타·유튜브·블로그) ← author·publisher ← CollectionPage → ItemList.
- * 숙소 항목은 화면의 "📚 숙소 리스트"(번호 오름차순 전체)와 같은 순서·같은 문구만:
+ * 숙소 항목은 화면의 "📚 숙소 리스트"(번호 오름차순)와 같은 순서·같은 문구만(같은 숙소가 두 번이면 대표 번호 하나 — numberOfItems = 제목의 N곳):
  * name = 카드 숙소 이름, description = 카드 소개(intro), address = 카드 지역 줄의 region(+나라 코드), image = 썸네일, url = 개별 숙소 canonical 페이지(/pick/stay/N).
  * 가격(Offer·priceRange)·별점·Review는 넣지 않음 — 조회일 가격이 현재가로 읽히고, 별점 근거가 없음. 제휴 링크도 넣지 않음.
  * 주식 브랜드(홈의 #website·#organization) 참조는 두지 않음 — /pick 발행 주체는 줍줍파파.
  */
-function pickJsonLd(stays: Stay[], st: PickStats, title: string, description: string) {
+function pickJsonLd(all: Stay[], st: PickStats, title: string, description: string) {
+  const uniq = uniqueStayNos(all);
+  const stays = all.filter((s) => uniq.has(s.no)).sort((a, b) => a.no - b.no);
   const org = pickOrgNode();
   const page = {
     "@type": "CollectionPage",
@@ -155,7 +166,7 @@ function pickJsonLd(stays: Stay[], st: PickStats, title: string, description: st
               }
             : {}),
           ...(s.thumb ? { image: s.thumb } : {}),
-          url: stayUrl(canonicalNo(s, stays)),
+          url: stayUrl(s.no),
         },
       };
     }),
@@ -233,20 +244,16 @@ export default async function PickPage() {
   const description = descOf(st);
 
   return (
+    <StayDataProvider stays={stays} prices={prices}>
     <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-5 pb-12">
-      <h1 className="text-[24px] font-extrabold tracking-tight leading-tight">
-        아이랑 숙소 PICK{st.count > 0 && ` ${st.count}곳`}
-        <span className="block text-[17px] font-bold text-text-muted mt-1">{QUESTION_WORDS} — 줍줍스테이·줍줍파파</span>
-      </h1>
-      <p className="ds-explain mt-1">
-        {st.count > 0
-          ? `국내 호텔·리조트부터 실내 수영장·온천이 있는 일본 가족 호텔까지, 아이랑 호캉스 가기 좋은 숙소 ${st.count}곳(${breakdown(st)})을 모았어요. 영상 번호로 찾아보세요.`
-          : "아이랑 호캉스 가기 좋은 숙소를 모으는 중이에요."}
+      <h1 className="text-[24px] font-extrabold tracking-tight leading-tight">아이랑 숙소 PICK{st.count > 0 && ` ${st.count}곳`}</h1>
+      <p className="mt-1 text-[14.5px] leading-snug text-text-muted">
+        {st.count > 0 ? "영상에 나온 번호 그대로 찾아보세요" : "아이랑 호캉스 가기 좋은 숙소를 모으는 중이에요."}
         {st.modified && (
           <>
-            {" "}
-            <time dateTime={st.modified} className="text-text-dim">
-              {dateKo(st.modified)} 갱신
+            {" · "}
+            <time dateTime={st.modified} className="whitespace-nowrap">
+              {dateKo(st.modified).replace(/^\d+년 /, "")} 갱신
             </time>
           </>
         )}
@@ -256,13 +263,29 @@ export default async function PickPage() {
           type="application/ld+json"
           // 숙소 이름·소개에 "<"가 들어가도 script 태그가 닫히지 않게 이스케이프
           dangerouslySetInnerHTML={{
-            __html: jsonLdHtml(pickJsonLd([...stays].sort((a, b) => a.no - b.no), st, title, description)),
+            __html: jsonLdHtml(pickJsonLd(stays, st, title, description)),
           }}
         />
       )}
 
       {/* 제휴 고지 — 공정위 추천·보증 심사지침: 게시물 첫 부분에 눈에 띄게 */}
       <DisclosureNote />
+
+      {/* 영상 번호로 바로 찾기 — 영상에서 온 사람의 첫 할 일(2026-12-24, 예전엔 숙소 리스트 위 7.8화면 아래) */}
+      {stays.length > 0 && <StayFinder />}
+
+      {/* 지역·테마 링크 한 줄 — 아래 '지역·테마로 찾기'와 같은 주소·같은 숫자 */}
+      {hubs.length > 0 && (
+        <nav aria-label="지역·테마 바로가기" className="-mx-4 px-4 sm:-mx-5 sm:px-5 mt-3 py-1 ds-chipnav ds-fade-right flex gap-2 overflow-x-auto">
+          {hubs.map(({ hub, stays: list }) => (
+            <Link key={`${hub.kind}-${hub.slug}`} href={hubPath(hub)} prefetch={false} className="ds-chip !px-3.5 !text-[14px]">
+              {hub.label}
+              <span className="ml-1 num text-[12.5px] text-text-dim">{list.length}곳</span>
+            </Link>
+          ))}
+          <span className="flex-none w-4" aria-hidden="true" />
+        </nav>
+      )}
 
       {/* 오늘의 줍줍 — 매일 바뀌는 첫 화면 허브(2026-12-21 성장안 1단계): 새 숙소·핫딜·아이랑 갈 곳·가격 내린 숙소 + 홈 화면 추가 안내 */}
       <TodayHub today={today} newStays={fresh} prices={prices} drops={drops} stays={stays} deals={deals} outings={outings} />
@@ -301,6 +324,19 @@ export default async function PickPage() {
         </nav>
       )}
 
+      {/* 소개 — 예전 맨 위 부제목·문단을 그대로 옮김(2026-12-24, 글은 지우지 않음) */}
+      {st.count > 0 && (
+        <section className="mt-5" aria-labelledby="pick-intro">
+          <h2 id="pick-intro" className="text-[15px] font-extrabold text-text">
+            {QUESTION_WORDS} — 줍줍스테이·줍줍파파
+          </h2>
+          <p className="ds-explain mt-1" style={{ fontSize: 14 }}>
+            국내 호텔·리조트부터 실내 수영장·온천이 있는 일본 가족 호텔까지, 아이랑 호캉스 가기 좋은 숙소 {st.count}곳({breakdown(st)})을 모았어요.
+            {st.videos > st.count && ` 영상은 ${st.videos}편이에요(두 번 소개한 숙소 포함).`} 영상 번호로 찾아보세요.
+          </p>
+        </section>
+      )}
+
       <AboutCurator />
 
       {stays.length === 0 ? (
@@ -320,13 +356,28 @@ export default async function PickPage() {
 
           <SectionTitle note={ranks.week.length ? "최근 7일 클릭 기준" : undefined}>📅 주간 인기 숙소 TOP 20</SectionTitle>
           <ul className="mt-3 space-y-3">
-            {top20.map((s, i) => (
+            {top20.slice(0, TOP_FIRST).map((s, i) => (
               <StayRow key={s.no} stay={s} rank={i + 1} price={prices[s.no]} />
             ))}
           </ul>
+          {top20.length > TOP_FIRST && (
+            <details className="ds-more group mt-3 !border-t-0">
+              <summary className="ds-card" style={{ padding: "0 16px" }}>
+                <span>
+                  {TOP_FIRST + 1}~{top20.length}위 <span className="group-open:hidden">펼쳐 보기</span>
+                  <span className="hidden group-open:inline">접기</span>
+                </span>
+              </summary>
+              <ul className="mt-3 space-y-3">
+                {top20.slice(TOP_FIRST).map((s, i) => (
+                  <StayRow key={s.no} stay={s} rank={TOP_FIRST + i + 1} price={prices[s.no]} />
+                ))}
+              </ul>
+            </details>
+          )}
 
-          <SectionTitle note={`총 ${stays.length}곳`}>📚 숙소 리스트</SectionTitle>
-          <StaySearch stays={stays} prices={prices} />
+          <SectionTitle note={st.videos > st.count ? `숙소 ${st.count}곳 · 영상 ${st.videos}편` : `총 ${st.count}곳`}>📚 숙소 리스트</SectionTitle>
+          <StaySearch />
         </>
       )}
 
@@ -351,5 +402,6 @@ export default async function PickPage() {
         </p>
       </footer>
     </main>
+    </StayDataProvider>
   );
 }

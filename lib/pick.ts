@@ -82,6 +82,19 @@ export function canonicalNo(stay: Stay, stays: Stay[]): number {
   return Math.max(stay.no, ...sameStayOthers(stay, stays).map((s) => s.no));
 }
 
+/**
+ * 같은 숙소를 한 번만 셀 때 쓰는 대표 번호 모음(canonicalNo 와 같은 규칙 — 트립닷컴 hotelId 가 같으면 가장 최신 번호만).
+ * 2026-12-24: /pick 의 "N곳" 숫자(제목·지역 링크·목록 칩)를 모두 이것으로 셈 — 영상은 104편, 숙소는 102곳처럼 다름.
+ */
+export function uniqueStayNos(stays: Stay[]): Set<number> {
+  const best = new Map<string, number>();
+  for (const s of stays) {
+    const key = tripHotelId(s) ?? `no:${s.no}`;
+    best.set(key, Math.max(best.get(key) ?? 0, s.no));
+  }
+  return new Set(best.values());
+}
+
 /** 숙소 데이터 변경일 — added·가격 확인일 중 가장 최근(렌더 시각은 쓰지 않음) */
 export function stayModified(stay: Stay): string | undefined {
   const d = [stay.added, stay.checkedAt].filter(isDate).sort();

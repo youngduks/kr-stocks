@@ -8,6 +8,7 @@ import Link from "next/link";
 import type { Stay } from "@/lib/stays";
 import type { StayPriceDrops, StayPriceView } from "@/lib/stayPrices";
 import { stayPath } from "@/lib/pick";
+import { StayVisual } from "./StayVisual";
 import { BLOG_URL, mdw, todayLabel, type BlogOuting, type FamilyDeal } from "@/lib/pickHome";
 
 const REL_AFF = "noopener sponsored nofollow";
@@ -19,78 +20,6 @@ function HubHead({ id, children, more }: { id: string; children: React.ReactNode
         {children}
       </h3>
       {more && <span className="ds-meta flex-none">{more}</span>}
-    </div>
-  );
-}
-
-function Thumb({ stay, size }: { stay: Stay; size: number }) {
-  return (
-    <div className="flex-none rounded-tile overflow-hidden bg-bg-hover grid place-items-center text-[24px]" style={{ width: size, height: size }}>
-      {stay.thumb ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={stay.thumb}
-          alt={stay.region ? `${stay.name} (${stay.region})` : stay.name}
-          width={size}
-          height={size}
-          loading="lazy"
-          decoding="async"
-          referrerPolicy="no-referrer"
-          className="w-full h-full object-cover"
-        />
-      ) : (
-        <span aria-hidden="true">🏡</span>
-      )}
-    </div>
-  );
-}
-
-/**
- * 사진 없는 새 숙소 카드(2026-12-21 검토 반영 — thumb 있는 숙소 3/100이라 빈 상자 줄이 허전했음).
- * 테마 = stays.json type 글자(기존 필드) 키워드, 앞에서부터 처음 걸리는 것 하나. 지어낸 정보 없음 — 글자에 있는 낱말로만 고름.
- */
-const NEW_THEMES: { re: RegExp; emoji: string; label: string; from: string; to: string }[] = [
-  { re: /스키/, emoji: "⛷️", label: "스키", from: "#7FB8E8", to: "#3D6FB6" },
-  { re: /온천|대욕장|료칸|노천/, emoji: "♨️", label: "온천", from: "#F59E6B", to: "#D9466F" },
-  { re: /워터파크|파도풀/, emoji: "🌊", label: "워터파크", from: "#34C6E0", to: "#2563C9" },
-  { re: /바닷가|해변|오션|바다/, emoji: "🏖️", label: "바다", from: "#5CC8F0", to: "#1F9E9A" },
-  { re: /수영장|풀/, emoji: "🏊", label: "수영장", from: "#3DBDE8", to: "#4F7BDB" },
-  { re: /키즈|디즈니|테마파크|놀이/, emoji: "🧸", label: "키즈", from: "#F49AC1", to: "#8B5CF6" },
-  { re: /크리스마스|산타/, emoji: "🎄", label: "크리스마스", from: "#3FAE6A", to: "#C2413A" },
-];
-const DEFAULT_THEME = { emoji: "🏨", label: "숙소", from: "#8A94A6", to: "#4B5567" };
-
-function newTheme(stay: Stay) {
-  return NEW_THEMES.find((t) => t.re.test(stay.type)) ?? DEFAULT_THEME;
-}
-
-// 도·나라 단위 낱말은 건너뛰고 첫 지명 — "강원 강릉(경포해변)" → 강릉, "오사카 우메다(JR 오사카역)" → 오사카
-const WIDE_PLACES = new Set(["강원", "경기", "경북", "경남", "전북", "전남", "충북", "충남", "일본", "미국", "에히메"]);
-function shortPlace(region: string): string {
-  const tokens = region.replace(/\([^)]*\)/g, " ").split(/\s+/).filter(Boolean);
-  return (tokens.find((t) => !WIDE_PLACES.has(t)) ?? tokens[0] ?? "").slice(0, 8);
-}
-
-/** 새 숙소 카드 그림 자리 — thumb 있으면 사진, 없으면 테마 그라데이션 + 큰 이모지 + 지역 짧은 이름 */
-function NewStayVisual({ stay, size }: { stay: Stay; size: number }) {
-  if (stay.thumb) return <Thumb stay={stay} size={size} />;
-  const t = newTheme(stay);
-  const place = shortPlace(stay.region);
-  return (
-    <div
-      className="flex-none rounded-tile overflow-hidden flex flex-col items-center justify-center text-white"
-      style={{ width: size, height: size, background: `linear-gradient(140deg, ${t.from}, ${t.to})` }}
-      role="img"
-      aria-label={`${t.label}${place ? ` · ${place}` : ""}`}
-    >
-      <span aria-hidden="true" className="text-[44px] leading-none" style={{ filter: "drop-shadow(0 2px 3px rgba(0,0,0,.25))" }}>
-        {t.emoji}
-      </span>
-      {place && (
-        <span aria-hidden="true" className="mt-2 text-[17px] font-extrabold tracking-tight" style={{ textShadow: "0 1px 3px rgba(0,0,0,.35)" }}>
-          {place}
-        </span>
-      )}
     </div>
   );
 }
@@ -110,7 +39,7 @@ function NewStays({ stays, prices }: { stays: Stay[]; prices: Record<number, Sta
             <li key={s.no} className="flex-none w-[128px] snap-start">
               <Link href={stayPath(s.no)} prefetch={false} className="block group">
                 <div className="relative">
-                  <NewStayVisual stay={s} size={128} />
+                  <StayVisual stay={s} size={128} />
                   <span className="absolute top-1.5 left-1.5 text-[11px] font-extrabold rounded-md px-1.5 py-0.5 bg-ink text-on-ink num">
                     {mdw(s.added)}
                   </span>

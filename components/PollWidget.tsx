@@ -246,7 +246,7 @@ export function PollWidget({
         <Link
           href={historyHref as any}
           prefetch={false}
-          className="mt-3 inline-flex items-center min-h-[32px] text-[13px] font-bold text-text-muted hover:text-text transition"
+          className="mt-1 inline-flex items-center min-h-[44px] text-[13px] font-bold text-text-muted hover:text-text transition"
         >
           지난 투표 결과 · 적중률 보기 →
         </Link>

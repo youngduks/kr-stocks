@@ -74,7 +74,7 @@ function HistoryCard({ p }: { p: EnrichedPollHistory }) {
           {p.corrected && <span className="ds-pill ds-pill-warn ml-2">정정</span>}
         </div>
         {p.correct !== null ? (
-          <span className={`ds-pill ${p.correct ? "bg-live/15 text-live" : "ds-pill-flat"}`}>
+          <span className={`ds-pill ${p.correct ? "bg-live/[0.08] text-live" : "ds-pill-flat"}`}>
             {p.correct ? "적중" : "빗나감"}
           </span>
         ) : (
@@ -82,11 +82,11 @@ function HistoryCard({ p }: { p: EnrichedPollHistory }) {
         )}
       </div>
       <div className="flex items-center justify-between gap-2 mt-3 text-[13px] font-bold num">
-        <span className={`text-up ${p.crowdPick === "up" ? "" : "opacity-70"}`}>
+        <span className="text-up">
           ▲ {yesL} {p.yesPct}%
         </span>
         <span className="ds-meta">{p.total}표</span>
-        <span className={`text-down ${p.crowdPick === "down" ? "" : "opacity-70"}`}>
+        <span className="text-down">
           ▼ {noL} {p.noPct}%
         </span>
       </div>

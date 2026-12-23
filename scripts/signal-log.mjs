@@ -6,7 +6,10 @@
 //     미국 정규장이 진행 중이면(신호가 아직 움직이는 중) 기록하지 않음.
 //   - 과거 신호를 일봉으로 재구성해 채우지 않는다. 기록이 없는 날은 그냥 없음.
 //   - 이미 있는 날짜의 기록은 절대 덮어쓰지 않음. 틀린 기록도 지우지 않음.
-//   - 채점(grade)은 그날 KRX 정규장 종가가 확정된 뒤(16:00 KST 이후) 네이버 fchart 일봉(거래소 공식 종가)으로만.
+//   - 채점(grade)은 그날 KRX 정규장 종가(15:30)가 확정된 뒤에만. 공개 자료 여러 곳의 값이 맞을 때만 확정으로 본다
+//     (scripts/lib/krx-close.mjs). 확정 전이면 미뤄 두고 다음 실행(그날 저녁·다음 날 아침)이 다시 확인한다.
+//     2026-12-23까지는 네이버 일봉을 16:30쯤 받아 써서 시간외 가격이 섞였다 → 그 값은 고치지 않고 그대로 둔다.
+//   - status "void" = 원천 자료 오류로 신호가 틀리게 기록된 날. 사람이 표시하며 채점하지 않는다.
 //
 // 신호 = lib/semiSignal.ts 와 같은 계산: SOXL 마지막 완료 거래일 종가 ÷ 그 전 거래일 종가 − 1 → ÷3 → 임계값 ±0.4 / ±1.5
 // 채점 기준 = 그날 종가가 전 거래일 종가보다 높으면 "상승", 낮으면 "하락", 같으면 "보합".
@@ -23,10 +26,14 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { closesWithGapFilled, hourlyUrl } from "../lib/yahooGap.mjs";
+import { dayChange, fetchKrxCloses } from "./lib/krx-close.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(__dirname, "../data/signal-log.json");
 const UAS = ["Mozilla/5.0", "Mozilla/5.0 (compatible; kr-stocks-bot/1.0; +https://kr-stocks.com)"];
+const GRADING =
+  "그날 KRX 정규장 종가(15:30) vs 전 거래일 정규장 종가. 야후 일봉·네이버 공식 기준가·네이버 15:30 분봉 중 둘 이상이 같을 때만 확정(results.*.basis = krx-regular). " +
+  "basis 가 없는 예전 기록은 16:30쯤 받은 네이버 일봉 값(시간외 가격이 섞일 수 있음). 강세 신호→상승이면 맞음, 약세 신호→하락이면 맞음, 보합은 틀림. 보합 신호는 채점 안 함";
 const STOCKS = [
   { slug: "samsung", code: "005930", name: "삼성전자" },
   { slug: "hynix", code: "000660", name: "SK하이닉스" },
@@ -83,7 +90,7 @@ function emptyLog() {
     method: {
       signal: "SOXL 마지막 완료 거래일 종가 ÷ 전 거래일 종가 − 1, ÷3 = 반도체지수 환산. ±0.4% 이상 강세/약세, ±1.5% 이상 강한 신호 (lib/semiSignal.ts 와 동일)",
       recordWindow: "한국 평일 06:30~09:00 KST (정규장 개장 전), 미국 정규장 진행 중이면 기록 안 함. 기존 기록 덮어쓰기 금지",
-      grading: "그날 KRX 정규장 종가 vs 전 거래일 종가 (네이버 fchart 일봉, 거래소 공식 종가). 강세 신호→상승이면 맞음, 약세 신호→하락이면 맞음, 보합은 틀림. 보합 신호는 채점 안 함",
+      grading: GRADING,
       noReconstruction: "과거 신호를 재구성해 채우지 않음. 틀린 기록도 지우지 않음",
     },
     records: [],
@@ -117,17 +124,6 @@ async function soxlBars() {
   const hole = !live && from ? holes.find((d) => d > from) : null;
   if (hole) throw new Error(`SOXL ${hole} 종가가 비어 있어 신호를 계산할 수 없음 — 기록하지 않음`);
   return { bars, live };
-}
-
-/** 네이버 fchart 일봉 Map<YYYY-MM-DD, close> */
-async function naverDaily(code) {
-  const buf = await fetchWithRetry(`https://fchart.stock.naver.com/sise.nhn?symbol=${code}&timeframe=day&count=30&requestType=0`, { asText: true });
-  const text = new TextDecoder("latin1").decode(buf);
-  const m = new Map();
-  for (const x of text.matchAll(/<item data="(\d{8})\|([\d.]+)\|([\d.]+)\|([\d.]+)\|([\d.]+)\|(\d+)"/g)) {
-    m.set(`${x[1].slice(0, 4)}-${x[1].slice(4, 6)}-${x[1].slice(6, 8)}`, +x[5]);
-  }
-  return m;
 }
 
 async function record(log) {
@@ -185,37 +181,37 @@ async function grade(log) {
   const nowMs = Date.now();
   const k = kst(nowMs);
   const daily = {};
-  for (const s of STOCKS) daily[s.slug] = await naverDaily(s.code);
+  for (const s of STOCKS) daily[s.slug] = await fetchKrxCloses(s.code);
   let changed = false;
   for (const r of pending) {
-    // 그날 종가 확정 전(당일 16:00 KST 이전)이면 채점하지 않음
-    if (r.krDate > k.date || (r.krDate === k.date && k.hhmm < 1600)) continue;
+    // 그날 정규장이 끝나기 전이면 채점하지 않음
+    if (r.krDate > k.date || (r.krDate === k.date && k.hhmm < 1531)) continue;
     const res = {};
-    let any = false;
+    const wait = [];
     for (const s of STOCKS) {
-      const m = daily[s.slug];
-      const close = m.get(r.krDate);
-      if (close == null) continue;
-      const prevDates = [...m.keys()].filter((d) => d < r.krDate).sort();
-      const pd = prevDates[prevDates.length - 1];
-      if (!pd) continue;
-      const prevClose = m.get(pd);
-      const pct = (close / prevClose - 1) * 100;
-      const outcome = close > prevClose ? "up" : close < prevClose ? "down" : "flat";
+      const d = dayChange(daily[s.slug], r.krDate);
+      if (!d.ok) {
+        wait.push(`${s.name} ${d.why} ${d.detail ?? ""}`);
+        continue;
+      }
+      const outcome = d.close > d.prevClose ? "up" : d.close < d.prevClose ? "down" : "flat";
       const hit = r.call === "none" ? null : r.call === outcome;
-      res[s.slug] = { prevDate: pd, prevClose, close, pct: +pct.toFixed(3), outcome, hit };
-      any = true;
+      res[s.slug] = { prevDate: d.prevDate, prevClose: d.prevClose, close: d.close, pct: +d.pct.toFixed(3), outcome, hit, basis: "krx-regular" };
     }
+    const any = Object.keys(res).length === STOCKS.length; // 두 종목 모두 확정된 뒤에만
+    if (!any && wait.length) console.log(`[grade] ${r.krDate} 아직 확정 전 → 다음 실행에서 다시 확인: ${wait.join(" / ")}`);
     if (any) {
       r.results = res;
       r.status = "graded";
       r.gradedAt = new Date(nowMs).toISOString();
+      if (log.method) log.method.grading = GRADING;
       changed = true;
       console.log(`[grade] ${r.krDate} 채점:`, JSON.stringify(res));
     } else {
       // 4일 지나도 그날 일봉이 없으면 휴장으로 처리 (채점 제외, 기록은 남김)
       const ageDays = (Date.parse(`${k.date}T00:00:00Z`) - Date.parse(`${r.krDate}T00:00:00Z`)) / 86400000;
-      if (ageDays >= 4) {
+      const noBar = STOCKS.every((s) => dayChange(daily[s.slug], r.krDate).why === "no_session");
+      if (ageDays >= 4 && noBar) {
         r.status = "no_session";
         changed = true;
         console.log(`[grade] ${r.krDate} 일봉 없음 → 휴장 처리`);

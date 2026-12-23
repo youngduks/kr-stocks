@@ -10,8 +10,65 @@
       "yes": 4,
       "no": 2,
       "outcome": "up",
-      "outcomeDetail": "코스피 상승 — 삼성전자 +2.65%, SK하이닉스 +1.45%, 현대차 +1.60%",
-      "resolvedAt": "2026-12-23T14:24:18.825Z"
+      "outcomeDetail": "3종목 평균 +0.27% — 삼성전자 +1.06%, SK하이닉스 −0.42%, 현대차 +0.16%",
+      "resolvedAt": "2026-12-23T14:24:18.825Z",
+      "corrected": {
+        "at": "2026-12-23T21:49:55.698Z",
+        "original": {
+          "outcome": "up",
+          "outcomeDetail": "코스피 상승 — 삼성전자 +2.65%, SK하이닉스 +1.45%, 현대차 +1.60%",
+          "resolvedAt": "2026-12-23T14:24:18.825Z"
+        }
+      },
+      "closes": {
+        "005930": {
+          "prevDate": "2026-12-22",
+          "prevClose": 178900,
+          "close": 180800
+        },
+        "000660": {
+          "prevDate": "2026-12-22",
+          "prevClose": 1182000,
+          "close": 1177000
+        },
+        "005380": {
+          "prevDate": "2026-12-22",
+          "prevClose": 316000,
+          "close": 316500
+        }
+      },
+      "basis": "krx-regular"
+    },
+    {
+      "pollId": "market-updown-2026-12-21",
+      "date": "2026-12-21",
+      "dateLabel": "12/21 (월)",
+      "question": "12/21(월) 한국 증시, 오를까요 내릴까요?",
+      "yesLabel": "📈 상승",
+      "noLabel": "📉 하락",
+      "yes": 21,
+      "no": 5,
+      "outcome": "up",
+      "outcomeDetail": "3종목 평균 +7.08% — 삼성전자 +4.21%, SK하이닉스 +1.80%, 현대차 +15.23%",
+      "closes": {
+        "005930": {
+          "prevDate": "2026-12-18",
+          "prevClose": 178100,
+          "close": 185600
+        },
+        "000660": {
+          "prevDate": "2026-12-18",
+          "prevClose": 1225000,
+          "close": 1247000
+        },
+        "005380": {
+          "prevDate": "2026-12-18",
+          "prevClose": 272500,
+          "close": 314000
+        }
+      },
+      "basis": "krx-regular",
+      "resolvedAt": "2026-12-23T21:49:55.698Z"
     },
     {
       "pollId": "market-updown-2026-12-18",
@@ -22,9 +79,35 @@
       "noLabel": "📉 하락",
       "yes": 9,
       "no": 0,
-      "outcome": "down",
-      "outcomeDetail": "코스피 하락 — 삼성전자 −1.66%, SK하이닉스 −1.69%, 현대차 +3.00%",
-      "resolvedAt": "2026-12-18T13:25:19.502Z"
+      "outcome": "up",
+      "outcomeDetail": "3종목 평균 +0.80% — 삼성전자 −0.50%, SK하이닉스 +0.08%, 현대차 +2.83%",
+      "resolvedAt": "2026-12-18T13:25:19.502Z",
+      "corrected": {
+        "at": "2026-12-23T21:49:55.698Z",
+        "original": {
+          "outcome": "down",
+          "outcomeDetail": "코스피 하락 — 삼성전자 −1.66%, SK하이닉스 −1.69%, 현대차 +3.00%",
+          "resolvedAt": "2026-12-18T13:25:19.502Z"
+        }
+      },
+      "closes": {
+        "005930": {
+          "prevDate": "2026-12-17",
+          "prevClose": 179000,
+          "close": 178100
+        },
+        "000660": {
+          "prevDate": "2026-12-17",
+          "prevClose": 1224000,
+          "close": 1225000
+        },
+        "005380": {
+          "prevDate": "2026-12-17",
+          "prevClose": 265000,
+          "close": 272500
+        }
+      },
+      "basis": "krx-regular"
     },
     {
       "pollId": "market-updown-2026-12-17",
@@ -36,8 +119,34 @@
       "yes": 2,
       "no": 0,
       "outcome": "up",
-      "outcomeDetail": "코스피 상승 — 삼성전자 +1.63%, SK하이닉스 +2.52%, 현대차 −1.12%",
-      "resolvedAt": "2026-12-16T17:37:22.273Z"
+      "outcomeDetail": "3종목 평균 +2.19% — 삼성전자 +2.87%, SK하이닉스 +4.08%, 현대차 −0.38%",
+      "resolvedAt": "2026-12-16T17:37:22.273Z",
+      "corrected": {
+        "at": "2026-12-23T21:49:55.698Z",
+        "original": {
+          "outcome": "up",
+          "outcomeDetail": "코스피 상승 — 삼성전자 +1.63%, SK하이닉스 +2.52%, 현대차 −1.12%",
+          "resolvedAt": "2026-12-16T17:37:22.273Z"
+        }
+      },
+      "closes": {
+        "005930": {
+          "prevDate": "2026-12-16",
+          "prevClose": 174000,
+          "close": 179000
+        },
+        "000660": {
+          "prevDate": "2026-12-16",
+          "prevClose": 1176000,
+          "close": 1224000
+        },
+        "005380": {
+          "prevDate": "2026-12-16",
+          "prevClose": 266000,
+          "close": 265000
+        }
+      },
+      "basis": "krx-regular"
     },
     {
       "pollId": "market-updown-2026-12-16",
@@ -48,9 +157,66 @@
       "noLabel": "📉 하락",
       "yes": 2,
       "no": 2,
-      "outcome": "down",
-      "outcomeDetail": "코스피 하락 — 삼성전자 −0.23%, SK하이닉스 +1.13%, 현대차 −2.14%",
-      "resolvedAt": "2026-12-16T02:40:19.485Z"
+      "outcome": "up",
+      "outcomeDetail": "3종목 평균 +0.68% — 삼성전자 +1.34%, SK하이닉스 +1.82%, 현대차 −1.12%",
+      "resolvedAt": "2026-12-16T02:40:19.485Z",
+      "corrected": {
+        "at": "2026-12-23T21:49:55.698Z",
+        "original": {
+          "outcome": "down",
+          "outcomeDetail": "코스피 하락 — 삼성전자 −0.23%, SK하이닉스 +1.13%, 현대차 −2.14%",
+          "resolvedAt": "2026-12-16T02:40:19.485Z"
+        }
+      },
+      "closes": {
+        "005930": {
+          "prevDate": "2026-12-15",
+          "prevClose": 171700,
+          "close": 174000
+        },
+        "000660": {
+          "prevDate": "2026-12-15",
+          "prevClose": 1155000,
+          "close": 1176000
+        },
+        "005380": {
+          "prevDate": "2026-12-15",
+          "prevClose": 269000,
+          "close": 266000
+        }
+      },
+      "basis": "krx-regular"
+    },
+    {
+      "pollId": "market-updown-2026-12-14",
+      "date": "2026-12-14",
+      "dateLabel": "12/14 (월)",
+      "question": "12/14(월) 한국 증시, 오를까요 내릴까요?",
+      "yesLabel": "📈 상승",
+      "noLabel": "📉 하락",
+      "yes": 15,
+      "no": 4,
+      "outcome": "up",
+      "outcomeDetail": "3종목 평균 +0.61% — 삼성전자 −0.23%, SK하이닉스 +2.23%, 현대차 −0.18%",
+      "closes": {
+        "005930": {
+          "prevDate": "2026-12-11",
+          "prevClose": 175900,
+          "close": 175500
+        },
+        "000660": {
+          "prevDate": "2026-12-11",
+          "prevClose": 1165000,
+          "close": 1191000
+        },
+        "005380": {
+          "prevDate": "2026-12-11",
+          "prevClose": 271500,
+          "close": 271000
+        }
+      },
+      "basis": "krx-regular",
+      "resolvedAt": "2026-12-23T21:49:55.698Z"
     },
     {
       "pollId": "market-updown-2026-12-11",
@@ -61,9 +227,35 @@
       "noLabel": "📉 하락",
       "yes": 4,
       "no": 1,
-      "outcome": "up",
-      "outcomeDetail": "코스피 상승 — 삼성전자 +2.36%, SK하이닉스 +1.70%, 현대차 +1.10%",
-      "resolvedAt": "2026-12-10T23:34:46.272Z"
+      "outcome": "down",
+      "outcomeDetail": "3종목 평균 −5.45% — 삼성전자 −5.89%, SK하이닉스 −8.12%, 현대차 −2.34%",
+      "resolvedAt": "2026-12-10T23:34:46.272Z",
+      "corrected": {
+        "at": "2026-12-23T21:49:55.698Z",
+        "original": {
+          "outcome": "up",
+          "outcomeDetail": "코스피 상승 — 삼성전자 +2.36%, SK하이닉스 +1.70%, 현대차 +1.10%",
+          "resolvedAt": "2026-12-10T23:34:46.272Z"
+        }
+      },
+      "closes": {
+        "005930": {
+          "prevDate": "2026-12-10",
+          "prevClose": 186900,
+          "close": 175900
+        },
+        "000660": {
+          "prevDate": "2026-12-10",
+          "prevClose": 1268000,
+          "close": 1165000
+        },
+        "005380": {
+          "prevDate": "2026-12-10",
+          "prevClose": 278000,
+          "close": 271500
+        }
+      },
+      "basis": "krx-regular"
     },
     {
       "pollId": "market-updown-2026-12-10",
@@ -74,9 +266,35 @@
       "noLabel": "📉 하락",
       "yes": 5,
       "no": 7,
-      "outcome": "down",
-      "outcomeDetail": "코스피 하락 — 삼성전자 −2.04%, SK하이닉스 −2.30%, 현대차 +1.30%",
-      "resolvedAt": "2026-12-09T21:45:58.810Z"
+      "outcome": "up",
+      "outcomeDetail": "3종목 평균 +2.31% — 삼성전자 +2.47%, SK하이닉스 +3.17%, 현대차 +1.28%",
+      "resolvedAt": "2026-12-09T21:45:58.810Z",
+      "corrected": {
+        "at": "2026-12-23T21:49:55.698Z",
+        "original": {
+          "outcome": "down",
+          "outcomeDetail": "코스피 하락 — 삼성전자 −2.04%, SK하이닉스 −2.30%, 현대차 +1.30%",
+          "resolvedAt": "2026-12-09T21:45:58.810Z"
+        }
+      },
+      "closes": {
+        "005930": {
+          "prevDate": "2026-12-09",
+          "prevClose": 182400,
+          "close": 186900
+        },
+        "000660": {
+          "prevDate": "2026-12-09",
+          "prevClose": 1229000,
+          "close": 1268000
+        },
+        "005380": {
+          "prevDate": "2026-12-09",
+          "prevClose": 274500,
+          "close": 278000
+        }
+      },
+      "basis": "krx-regular"
     },
     {
       "pollId": "market-updown-2026-12-09",
@@ -87,9 +305,97 @@
       "noLabel": "📉 하락",
       "yes": 5,
       "no": 6,
-      "outcome": "up",
-      "outcomeDetail": "코스피 상승 — 삼성전자 +0.05%, SK하이닉스 +2.77%, 현대차 +0.75%",
-      "resolvedAt": "2026-12-08T19:06:40.283Z"
+      "outcome": "down",
+      "outcomeDetail": "3종목 평균 −1.40% — 삼성전자 −2.46%, SK하이닉스 −3.23%, 현대차 +1.48%",
+      "resolvedAt": "2026-12-08T19:06:40.283Z",
+      "corrected": {
+        "at": "2026-12-23T21:49:55.698Z",
+        "original": {
+          "outcome": "up",
+          "outcomeDetail": "코스피 상승 — 삼성전자 +0.05%, SK하이닉스 +2.77%, 현대차 +0.75%",
+          "resolvedAt": "2026-12-08T19:06:40.283Z"
+        }
+      },
+      "closes": {
+        "005930": {
+          "prevDate": "2026-12-08",
+          "prevClose": 187000,
+          "close": 182400
+        },
+        "000660": {
+          "prevDate": "2026-12-08",
+          "prevClose": 1270000,
+          "close": 1229000
+        },
+        "005380": {
+          "prevDate": "2026-12-08",
+          "prevClose": 270500,
+          "close": 274500
+        }
+      },
+      "basis": "krx-regular"
+    },
+    {
+      "pollId": "market-updown-2026-12-07",
+      "date": "2026-12-07",
+      "dateLabel": "12/7 (월)",
+      "question": "12/7(월) 한국 증시, 오를까요 내릴까요?",
+      "yesLabel": "📈 상승",
+      "noLabel": "📉 하락",
+      "yes": 41,
+      "no": 18,
+      "outcome": "down",
+      "outcomeDetail": "3종목 평균 −1.27% — 삼성전자 −1.75%, SK하이닉스 −1.52%, 현대차 −0.56%",
+      "closes": {
+        "005930": {
+          "prevDate": "2026-12-04",
+          "prevClose": 188800,
+          "close": 185500
+        },
+        "000660": {
+          "prevDate": "2026-12-04",
+          "prevClose": 1253000,
+          "close": 1234000
+        },
+        "005380": {
+          "prevDate": "2026-12-04",
+          "prevClose": 269500,
+          "close": 268000
+        }
+      },
+      "basis": "krx-regular",
+      "resolvedAt": "2026-12-23T21:49:55.698Z"
+    },
+    {
+      "pollId": "market-updown-2026-12-04",
+      "date": "2026-12-04",
+      "dateLabel": "12/4 (금)",
+      "question": "12/4(금) 한국 증시, 오를까요 내릴까요?",
+      "yesLabel": "📈 상승",
+      "noLabel": "📉 하락",
+      "yes": 12,
+      "no": 2,
+      "outcome": "down",
+      "outcomeDetail": "3종목 평균 −5.37% — 삼성전자 −6.07%, SK하이닉스 −6.28%, 현대차 −3.75%",
+      "closes": {
+        "005930": {
+          "prevDate": "2026-12-03",
+          "prevClose": 201000,
+          "close": 188800
+        },
+        "000660": {
+          "prevDate": "2026-12-03",
+          "prevClose": 1337000,
+          "close": 1253000
+        },
+        "005380": {
+          "prevDate": "2026-12-03",
+          "prevClose": 280000,
+          "close": 269500
+        }
+      },
+      "basis": "krx-regular",
+      "resolvedAt": "2026-12-23T21:49:55.698Z"
     },
     {
       "pollId": "market-updown-2026-12-03",
@@ -101,8 +407,34 @@
       "yes": 7,
       "no": 3,
       "outcome": "up",
-      "outcomeDetail": "코스피 상승 — 삼성전자 +4.69%, SK하이닉스 +5.85%, 현대차 +3.88%",
-      "resolvedAt": "2026-12-03T08:18:47.024Z"
+      "outcomeDetail": "3종목 평균 +2.92% — 삼성전자 +2.81%, SK하이닉스 +3.56%, 현대차 +2.38%",
+      "resolvedAt": "2026-12-03T08:18:47.024Z",
+      "corrected": {
+        "at": "2026-12-23T21:49:55.698Z",
+        "original": {
+          "outcome": "up",
+          "outcomeDetail": "코스피 상승 — 삼성전자 +4.69%, SK하이닉스 +5.85%, 현대차 +3.88%",
+          "resolvedAt": "2026-12-03T08:18:47.024Z"
+        }
+      },
+      "closes": {
+        "005930": {
+          "prevDate": "2026-12-02",
+          "prevClose": 195500,
+          "close": 201000
+        },
+        "000660": {
+          "prevDate": "2026-12-02",
+          "prevClose": 1291000,
+          "close": 1337000
+        },
+        "005380": {
+          "prevDate": "2026-12-02",
+          "prevClose": 273500,
+          "close": 280000
+        }
+      },
+      "basis": "krx-regular"
     },
     {
       "pollId": "market-updown-2026-12-02",
@@ -113,9 +445,66 @@
       "noLabel": "📉 하락",
       "yes": 19,
       "no": 4,
-      "outcome": "down",
-      "outcomeDetail": "코스피 하락 — 삼성전자 −0.41%, SK하이닉스 +0.08%, 현대차 −4.09%",
-      "resolvedAt": "2026-12-02T03:38:25.953Z"
+      "outcome": "up",
+      "outcomeDetail": "3종목 평균 +0.44% — 삼성전자 +1.19%, SK하이닉스 +2.46%, 현대차 −2.32%",
+      "resolvedAt": "2026-12-02T03:38:25.953Z",
+      "corrected": {
+        "at": "2026-12-23T21:49:55.698Z",
+        "original": {
+          "outcome": "down",
+          "outcomeDetail": "코스피 하락 — 삼성전자 −0.41%, SK하이닉스 +0.08%, 현대차 −4.09%",
+          "resolvedAt": "2026-12-02T03:38:25.953Z"
+        }
+      },
+      "closes": {
+        "005930": {
+          "prevDate": "2026-12-01",
+          "prevClose": 193200,
+          "close": 195500
+        },
+        "000660": {
+          "prevDate": "2026-12-01",
+          "prevClose": 1260000,
+          "close": 1291000
+        },
+        "005380": {
+          "prevDate": "2026-12-01",
+          "prevClose": 280000,
+          "close": 273500
+        }
+      },
+      "basis": "krx-regular"
+    },
+    {
+      "pollId": "market-updown-2026-11-30",
+      "date": "2026-11-30",
+      "dateLabel": "11/30 (월)",
+      "question": "11/30(월) 한국 증시, 오를까요 내릴까요?",
+      "yesLabel": "📈 상승",
+      "noLabel": "📉 하락",
+      "yes": 37,
+      "no": 7,
+      "outcome": "up",
+      "outcomeDetail": "3종목 평균 +7.77% — 삼성전자 +7.04%, SK하이닉스 +11.44%, 현대차 +4.83%",
+      "closes": {
+        "005930": {
+          "prevDate": "2026-11-27",
+          "prevClose": 179100,
+          "close": 191700
+        },
+        "000660": {
+          "prevDate": "2026-11-27",
+          "prevClose": 1110000,
+          "close": 1237000
+        },
+        "005380": {
+          "prevDate": "2026-11-27",
+          "prevClose": 269000,
+          "close": 282000
+        }
+      },
+      "basis": "krx-regular",
+      "resolvedAt": "2026-12-23T21:49:55.698Z"
     },
     {
       "pollId": "market-updown-2026-11-27",
@@ -127,8 +516,34 @@
       "yes": 15,
       "no": 5,
       "outcome": "up",
-      "outcomeDetail": "코스피 상승 — 삼성전자 +2.76%, SK하이닉스 +4.04%, 현대차 −2.08%",
-      "resolvedAt": "2026-11-26T17:20:35.057Z"
+      "outcomeDetail": "3종목 평균 +4.61% — 삼성전자 +4.55%, SK하이닉스 +5.41%, 현대차 +3.86%",
+      "resolvedAt": "2026-11-26T17:20:35.057Z",
+      "corrected": {
+        "at": "2026-12-23T21:49:55.698Z",
+        "original": {
+          "outcome": "up",
+          "outcomeDetail": "코스피 상승 — 삼성전자 +2.76%, SK하이닉스 +4.04%, 현대차 −2.08%",
+          "resolvedAt": "2026-11-26T17:20:35.057Z"
+        }
+      },
+      "closes": {
+        "005930": {
+          "prevDate": "2026-11-26",
+          "prevClose": 171300,
+          "close": 179100
+        },
+        "000660": {
+          "prevDate": "2026-11-26",
+          "prevClose": 1053000,
+          "close": 1110000
+        },
+        "005380": {
+          "prevDate": "2026-11-26",
+          "prevClose": 259000,
+          "close": 269000
+        }
+      },
+      "basis": "krx-regular"
     },
     {
       "pollId": "market-updown-2026-11-26",
@@ -140,8 +555,34 @@
       "yes": 4,
       "no": 10,
       "outcome": "down",
-      "outcomeDetail": "코스피 하락 — 삼성전자 −8.75%, SK하이닉스 −8.89%, 현대차 +0.19%",
-      "resolvedAt": "2026-11-25T17:38:29.749Z"
+      "outcomeDetail": "3종목 평균 −0.44% — 삼성전자 +0.35%, SK하이닉스 +2.23%, 현대차 −3.90%",
+      "resolvedAt": "2026-11-25T17:38:29.749Z",
+      "corrected": {
+        "at": "2026-12-23T21:49:55.698Z",
+        "original": {
+          "outcome": "down",
+          "outcomeDetail": "코스피 하락 — 삼성전자 −8.75%, SK하이닉스 −8.89%, 현대차 +0.19%",
+          "resolvedAt": "2026-11-25T17:38:29.749Z"
+        }
+      },
+      "closes": {
+        "005930": {
+          "prevDate": "2026-11-25",
+          "prevClose": 170700,
+          "close": 171300
+        },
+        "000660": {
+          "prevDate": "2026-11-25",
+          "prevClose": 1030000,
+          "close": 1053000
+        },
+        "005380": {
+          "prevDate": "2026-11-25",
+          "prevClose": 269500,
+          "close": 259000
+        }
+      },
+      "basis": "krx-regular"
     },
     {
       "pollId": "market-updown-2026-11-25",
@@ -152,9 +593,35 @@
       "noLabel": "📉 하락",
       "yes": 21,
       "no": 4,
-      "outcome": "up",
-      "outcomeDetail": "코스피 상승 — 삼성전자 +1.27%, SK하이닉스 +1.09%, 현대차 +6.44%",
-      "resolvedAt": "2026-11-24T18:21:30.505Z"
+      "outcome": "down",
+      "outcomeDetail": "3종목 평균 −7.64% — 삼성전자 −9.87%, SK하이닉스 −11.05%, 현대차 −2.00%",
+      "resolvedAt": "2026-11-24T18:21:30.505Z",
+      "corrected": {
+        "at": "2026-12-23T21:49:55.698Z",
+        "original": {
+          "outcome": "up",
+          "outcomeDetail": "코스피 상승 — 삼성전자 +1.27%, SK하이닉스 +1.09%, 현대차 +6.44%",
+          "resolvedAt": "2026-11-24T18:21:30.505Z"
+        }
+      },
+      "closes": {
+        "005930": {
+          "prevDate": "2026-11-24",
+          "prevClose": 189400,
+          "close": 170700
+        },
+        "000660": {
+          "prevDate": "2026-11-24",
+          "prevClose": 1158000,
+          "close": 1030000
+        },
+        "005380": {
+          "prevDate": "2026-11-24",
+          "prevClose": 275000,
+          "close": 269500
+        }
+      },
+      "basis": "krx-regular"
     },
     {
       "pollId": "market-updown-2026-11-20",
@@ -165,9 +632,35 @@
       "noLabel": "📉 하락",
       "yes": 9,
       "no": 7,
-      "outcome": "up",
-      "outcomeDetail": "코스피 상승 — 삼성전자 +0.51%, SK하이닉스 +2.23%, 현대차 −0.19%",
-      "resolvedAt": "2026-11-19T16:05:13.937Z"
+      "outcome": "down",
+      "outcomeDetail": "3종목 평균 −5.87% — 삼성전자 −7.01%, SK하이닉스 −5.92%, 현대차 −4.67%",
+      "resolvedAt": "2026-11-19T16:05:13.937Z",
+      "corrected": {
+        "at": "2026-12-23T21:49:55.698Z",
+        "original": {
+          "outcome": "up",
+          "outcomeDetail": "코스피 상승 — 삼성전자 +0.51%, SK하이닉스 +2.23%, 현대차 −0.19%",
+          "resolvedAt": "2026-11-19T16:05:13.937Z"
+        }
+      },
+      "closes": {
+        "005930": {
+          "prevDate": "2026-11-19",
+          "prevClose": 196900,
+          "close": 183100
+        },
+        "000660": {
+          "prevDate": "2026-11-19",
+          "prevClose": 1183000,
+          "close": 1113000
+        },
+        "005380": {
+          "prevDate": "2026-11-19",
+          "prevClose": 267500,
+          "close": 255000
+        }
+      },
+      "basis": "krx-regular"
     },
     {
       "pollId": "market-updown-2026-11-19",
@@ -179,8 +672,34 @@
       "yes": 15,
       "no": 0,
       "outcome": "up",
-      "outcomeDetail": "코스피 상승 — 삼성전자 +3.48%, SK하이닉스 +5.82%, 현대차 +4.28%",
-      "resolvedAt": "2026-11-18T15:58:51.665Z"
+      "outcomeDetail": "3종목 평균 +1.58% — 삼성전자 +1.13%, SK하이닉스 +3.41%, 현대차 +0.19%",
+      "resolvedAt": "2026-11-18T15:58:51.665Z",
+      "corrected": {
+        "at": "2026-12-23T21:49:55.698Z",
+        "original": {
+          "outcome": "up",
+          "outcomeDetail": "코스피 상승 — 삼성전자 +3.48%, SK하이닉스 +5.82%, 현대차 +4.28%",
+          "resolvedAt": "2026-11-18T15:58:51.665Z"
+        }
+      },
+      "closes": {
+        "005930": {
+          "prevDate": "2026-11-18",
+          "prevClose": 194700,
+          "close": 196900
+        },
+        "000660": {
+          "prevDate": "2026-11-18",
+          "prevClose": 1144000,
+          "close": 1183000
+        },
+        "005380": {
+          "prevDate": "2026-11-18",
+          "prevClose": 267000,
+          "close": 267500
+        }
+      },
+      "basis": "krx-regular"
     },
     {
       "pollId": "market-updown-2026-11-18",
@@ -191,9 +710,35 @@
       "noLabel": "📉 하락",
       "yes": 11,
       "no": 10,
-      "outcome": "down",
-      "outcomeDetail": "코스피 하락 — 삼성전자 −2.67%, SK하이닉스 −1.61%, 현대차 −2.65%",
-      "resolvedAt": "2026-11-17T16:30:01.907Z"
+      "outcome": "up",
+      "outcomeDetail": "3종목 평균 +3.20% — 삼성전자 +2.31%, SK하이닉스 +4.19%, 현대차 +3.09%",
+      "resolvedAt": "2026-11-17T16:30:01.907Z",
+      "corrected": {
+        "at": "2026-12-23T21:49:55.698Z",
+        "original": {
+          "outcome": "down",
+          "outcomeDetail": "코스피 하락 — 삼성전자 −2.67%, SK하이닉스 −1.61%, 현대차 −2.65%",
+          "resolvedAt": "2026-11-17T16:30:01.907Z"
+        }
+      },
+      "closes": {
+        "005930": {
+          "prevDate": "2026-11-17",
+          "prevClose": 190300,
+          "close": 194700
+        },
+        "000660": {
+          "prevDate": "2026-11-17",
+          "prevClose": 1098000,
+          "close": 1144000
+        },
+        "005380": {
+          "prevDate": "2026-11-17",
+          "prevClose": 259000,
+          "close": 267000
+        }
+      },
+      "basis": "krx-regular"
     },
     {
       "pollId": "market-updown-2026-11-11",
@@ -205,8 +750,34 @@
       "yes": 12,
       "no": 3,
       "outcome": "up",
-      "outcomeDetail": "코스피 상승 — 삼성전자 +5.51%, SK하이닉스 +7.44%, 현대차 +2.24%",
-      "resolvedAt": "2026-11-10T15:14:59.141Z"
+      "outcomeDetail": "3종목 평균 +2.67% — 삼성전자 +3.57%, SK하이닉스 +5.36%, 현대차 −0.91%",
+      "resolvedAt": "2026-11-10T15:14:59.141Z",
+      "corrected": {
+        "at": "2026-12-23T21:49:55.698Z",
+        "original": {
+          "outcome": "up",
+          "outcomeDetail": "코스피 상승 — 삼성전자 +5.51%, SK하이닉스 +7.44%, 현대차 +2.24%",
+          "resolvedAt": "2026-11-10T15:14:59.141Z"
+        }
+      },
+      "closes": {
+        "005930": {
+          "prevDate": "2026-11-10",
+          "prevClose": 198900,
+          "close": 206000
+        },
+        "000660": {
+          "prevDate": "2026-11-10",
+          "prevClose": 1212000,
+          "close": 1277000
+        },
+        "005380": {
+          "prevDate": "2026-11-10",
+          "prevClose": 275000,
+          "close": 272500
+        }
+      },
+      "basis": "krx-regular"
     },
     {
       "pollId": "market-updown-2026-11-04",
@@ -218,8 +789,34 @@
       "yes": 5,
       "no": 12,
       "outcome": "up",
-      "outcomeDetail": "코스피 상승 — 삼성전자 −0.23%, SK하이닉스 +0.42%, 현대차 +3.05%",
-      "resolvedAt": "2026-11-04T14:53:28.409Z"
+      "outcomeDetail": "3종목 평균 +0.45% — 삼성전자 −0.68%, SK하이닉스 −0.14%, 현대차 +2.16%",
+      "resolvedAt": "2026-11-04T14:53:28.409Z",
+      "corrected": {
+        "at": "2026-12-23T21:49:55.698Z",
+        "original": {
+          "outcome": "up",
+          "outcomeDetail": "코스피 상승 — 삼성전자 −0.23%, SK하이닉스 +0.42%, 현대차 +3.05%",
+          "resolvedAt": "2026-11-04T14:53:28.409Z"
+        }
+      },
+      "closes": {
+        "005930": {
+          "prevDate": "2026-11-03",
+          "prevClose": 219500,
+          "close": 218000
+        },
+        "000660": {
+          "prevDate": "2026-11-03",
+          "prevClose": 1398000,
+          "close": 1396000
+        },
+        "005380": {
+          "prevDate": "2026-11-03",
+          "prevClose": 277500,
+          "close": 283500
+        }
+      },
+      "basis": "krx-regular"
     },
     {
       "pollId": "market-updown-2026-10-30",

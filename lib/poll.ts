@@ -26,6 +26,8 @@ export type PollResult = {
   voted: PollChoice | null;
   closedAt: string;
   isClosed: boolean;
+  /** 바로 전에 마감된 투표의 표 수 (요청했을 때만) */
+  last?: { pollId: string; yes: number; no: number };
 };
 
 export type VoteResult = PollResult & { ok: boolean; error?: string };
@@ -41,6 +43,7 @@ export async function getPoll(
   pollId: string,
   sessionId: string | null,
   closedAtISO: string,
+  lastPollId?: string,
 ): Promise<PollResult> {
   const isClosed = new Date(closedAtISO).getTime() < Date.now();
   const empty: PollResult = {
@@ -55,23 +58,24 @@ export async function getPoll(
   const r = redis();
   if (!r) return empty;
   try {
-    const [yesV, noV, votedV] = await Promise.all([
-      r.get<number>(keyCount(pollId, "yes")),
-      r.get<number>(keyCount(pollId, "no")),
-      sessionId
-        ? r.get<PollChoice>(keyVoted(pollId, sessionId))
-        : Promise.resolve(null),
-    ]);
-    const yes = yesV ?? 0;
-    const no = noV ?? 0;
+    // GET 3~5번 대신 MGET 한 번 — Upstash 무료 한도 절약
+    const keys = [keyCount(pollId, "yes"), keyCount(pollId, "no")];
+    if (lastPollId) keys.push(keyCount(lastPollId, "yes"), keyCount(lastPollId, "no"));
+    if (sessionId) keys.push(keyVoted(pollId, sessionId));
+    const vals = await r.mget<(number | string | null)[]>(...keys);
+    const n = (v: unknown) => Number(v ?? 0) || 0;
+    const yes = n(vals[0]);
+    const no = n(vals[1]);
+    const votedV = sessionId ? vals[vals.length - 1] : null;
     return {
       pollId,
       yes,
       no,
       total: yes + no,
-      voted: votedV ?? null,
+      voted: votedV === "yes" || votedV === "no" ? votedV : null,
       closedAt: closedAtISO,
       isClosed,
+      ...(lastPollId ? { last: { pollId: lastPollId, yes: n(vals[2]), no: n(vals[3]) } } : {}),
     };
   } catch {
     return empty;

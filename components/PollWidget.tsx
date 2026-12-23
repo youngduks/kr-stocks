@@ -11,6 +11,14 @@ type PollResult = {
   voted: PollChoice | null;
   closedAt: string;
   isClosed: boolean;
+  last?: { pollId: string; yes: number; no: number };
+};
+
+/** 바로 전에 마감된 투표 — 한 줄로만 보여 준다 */
+export type LastPollLine = {
+  label: string; // "12/23(수)"
+  /** 채점이 끝났으면 결과, 아니면 null(표 수는 열린 투표와 함께 받아 온다) */
+  result: { yesPct: number; total: number; outcome: "up" | "down" | "flat"; correct: boolean | null } | null;
 };
 
 const SID_KEY = "kr-stocks-sid";
@@ -28,19 +36,49 @@ function getSessionId(): string {
   return sid;
 }
 
+/** "12/28(월) 08:00" (KST) */
 function formatCloseDate(iso: string): string {
-  try {
-    const d = new Date(iso);
-    return d.toLocaleString("ko-KR", {
-      timeZone: "Asia/Seoul",
-      month: "numeric",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  } catch {
-    return "";
-  }
+  const d = new Date(Date.parse(iso) + 9 * 3600_000);
+  if (Number.isNaN(d.getTime())) return "";
+  const p2 = (n: number) => String(n).padStart(2, "0");
+  return `${d.getUTCMonth() + 1}/${d.getUTCDate()}(${"일월화수목금토"[d.getUTCDay()]}) ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}`;
+}
+
+const OUTCOME = {
+  up: { text: "상승", cls: "text-up" },
+  down: { text: "하락", cls: "text-down" },
+  flat: { text: "보합", cls: "text-text" },
+} as const;
+
+/** 마감된 투표 한 줄 — 높이 고정(44px), 누르는 요소 없음 */
+function LastLine({ last, votes }: { last: LastPollLine; votes: { yes: number; no: number } | null }) {
+  const r = last.result;
+  const total = r ? r.total : votes ? votes.yes + votes.no : 0;
+  const yesPct = r ? r.yesPct : total > 0 ? Math.round(((votes?.yes ?? 0) / total) * 100) : 0;
+  const side = yesPct === 50 ? null : yesPct > 50;
+  const crowd =
+    side === null ? "반반" : side ? `오른다 ${yesPct}%` : `내린다 ${100 - yesPct}%`;
+  return (
+    <div className="mt-3 h-[44px] rounded-tile bg-bg-hover px-3 flex items-center justify-between gap-2 text-[13px] text-text-muted">
+      <span className="truncate num">
+        <b className="text-text">{last.label}</b>{" "}
+        {r ? (
+          <>
+            {crowd} → 실제 <b className={OUTCOME[r.outcome].cls}>{OUTCOME[r.outcome].text}</b>
+          </>
+        ) : total > 0 ? (
+          <>
+            {crowd} · {total}명
+          </>
+        ) : (
+          "투표 마감"
+        )}
+      </span>
+      <span className="shrink-0 font-bold">
+        {r ? (r.correct === null ? "판정 없음" : r.correct ? "맞음" : "빗나감") : "장 마감 뒤 채점"}
+      </span>
+    </div>
+  );
 }
 
 export function PollWidget({
@@ -50,6 +88,7 @@ export function PollWidget({
   yesLabel = "👍 YES",
   noLabel = "👎 NO",
   historyHref,
+  last = null,
 }: {
   pollId: string;
   title: string;
@@ -57,23 +96,28 @@ export function PollWidget({
   yesLabel?: string;
   noLabel?: string;
   historyHref?: string;
+  last?: LastPollLine | null;
 }) {
   const [result, setResult] = useState<PollResult | null>(null);
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
+  const needLast = last != null && last.result === null;
+  const [lastVotes, setLastVotes] = useState<{ yes: number; no: number } | null>(null);
+
   useEffect(() => {
     const sid = getSessionId();
     fetch(
-      `/api/poll?pollId=${encodeURIComponent(pollId)}&sessionId=${encodeURIComponent(sid)}`,
+      `/api/poll?pollId=${encodeURIComponent(pollId)}&sessionId=${encodeURIComponent(sid)}${needLast ? "&last=1" : ""}`,
       { cache: "no-store" },
     )
       .then((r) => r.json())
       .then((d) => {
         if (d && typeof d.yes === "number") setResult(d);
+        if (d?.last) setLastVotes(d.last);
       })
       .catch(() => setErr("로드 실패"));
-  }, [pollId]);
+  }, [pollId, needLast]);
 
   async function castVote(choice: PollChoice) {
     if (loading || !result) return;
@@ -110,6 +154,7 @@ export function PollWidget({
   //  ① 선택 타일 2개 (h-56): 투표 전 = 버튼, 투표 후·마감 = 같은 크기 결과 타일(%·표)
   //  ② 분포 바 (h-2): 한 줄 split bar
   //  ③ 메타 한 줄 (h-[18px], truncate): 마감시각 / 마감 안내 / 에러
+  //  (2026-12-24) 맨 위에 바로 전 투표 한 줄(44px 고정) — 마감된 투표가 카드를 차지하지 않고 다음 투표를 바로 할 수 있게.
   // → 광고·다른 섹션이 투표 중 밀리지 않음(CLS 0, 오클릭 방지).
   const loaded = !!result;
   const total = result?.total ?? 0;
@@ -126,10 +171,10 @@ export function PollWidget({
     : !loaded
       ? "투표 불러오는 중…"
       : isClosed
-        ? "투표 마감 — 결과만 표시 · 장 마감 후 자동 채점"
+        ? "방금 마감됐어요 · 장 마감 뒤 채점"
         : voted
-          ? `투표 완료${closeStr ? ` · ${closeStr} 마감` : ""} · 결과는 장 마감 후 자동 채점`
-          : `${closeStr ? `${closeStr} 마감 · ` : ""}결과는 장 마감 후 자동 채점`;
+          ? `투표 완료${closeStr ? ` · ${closeStr} 마감` : ""} · 결과는 장 마감 뒤 채점`
+          : `${closeStr ? `${closeStr} 마감 · ` : ""}결과는 장 마감 뒤 채점`;
 
   const tile = (choice: PollChoice) => {
     const isYes = choice === "yes";
@@ -142,7 +187,7 @@ export function PollWidget({
       return (
         <div
           className={`h-14 rounded-2xl ${tone} flex items-center justify-between px-4 ${
-            mine ? "ring-2 ring-current" : "opacity-80"
+            mine ? "ring-2 ring-current" : ""
           }`}
           aria-label={`${label} ${pct}% ${cnt}표${mine ? " (내 투표)" : ""}`}
         >
@@ -151,7 +196,7 @@ export function PollWidget({
             {mine ? " ✓" : ""}
           </span>
           <span className="num text-[15px] font-extrabold shrink-0">
-            {pct}%<span className="text-[12px] font-bold opacity-80 ml-1">{cnt}표</span>
+            {pct}%<span className="text-[13px] font-bold ml-1">{cnt}표</span>
           </span>
         </div>
       );
@@ -161,7 +206,7 @@ export function PollWidget({
         type="button"
         onClick={() => castVote(choice)}
         disabled={!canVote}
-        className={`h-14 rounded-2xl ${tone} text-[17px] font-extrabold transition disabled:opacity-60`}
+        className={`h-14 rounded-2xl ${tone} text-[17px] font-extrabold transition`}
       >
         {label}
       </button>
@@ -175,7 +220,8 @@ export function PollWidget({
         <div className="ds-eyebrow truncate">{title}</div>
         <span className="ds-pill ds-pill-flat num shrink-0">{loaded ? `${total}명 참여` : "— 명 참여"}</span>
       </div>
-      <h2 className="ds-h2 mt-2">{question}</h2>
+      {last && <LastLine last={last} votes={lastVotes} />}
+      <h2 className="ds-h2 mt-3">{question}</h2>
 
       <div className="grid grid-cols-2 gap-3 mt-4">
         {tile("yes")}
@@ -192,7 +238,7 @@ export function PollWidget({
         )}
       </div>
 
-      <div className={`mt-2 h-[18px] text-[12px] leading-[18px] truncate ${err ? "text-up" : "text-text-dim"}`}>
+      <div className={`mt-2 h-[18px] text-[13px] leading-[18px] truncate ${err ? "text-up" : "text-text-dim"}`}>
         {metaLine}
       </div>
 

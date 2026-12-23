@@ -1,5 +1,6 @@
 import { fetchAllPrices } from "@/lib/fetchPrices";
-import { getPollHistory, getCrowdPickGroups, type EnrichedPollHistory } from "@/lib/pollHistory";
+import { getPollHistory, getCrowdPickGroups, lastPollLine, outcomeText, type EnrichedPollHistory } from "@/lib/pollHistory";
+import { openPoll } from "@/lib/pollSchedule";
 import { HistoryDots } from "@/components/HistoryDots";
 import { getHumanIndicators } from "@/lib/humanIndicators";
 import { Header } from "@/components/Header";
@@ -51,6 +52,9 @@ function outcomeLabel(o: EnrichedPollHistory["outcome"]): string {
   return o === "up" ? "상승" : o === "down" ? "하락" : "보합";
 }
 
+/** "2026-12-24" → "12/24" */
+const md = (d: string) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`;
+
 const RECENT_N = 5;
 
 /** history.json 라벨의 앞머리 이모지(📈/📉 등) 제거 — 이모지 폰트 의존·시각 소음 줄이기 */
@@ -65,7 +69,10 @@ function HistoryCard({ p }: { p: EnrichedPollHistory }) {
   return (
     <div className="ds-card" style={{ padding: 16 }}>
       <div className="flex items-center justify-between gap-3">
-        <div className="text-[15px] font-extrabold text-text">{p.dateLabel}</div>
+        <div className="text-[15px] font-extrabold text-text">
+          {p.dateLabel}
+          {p.corrected && <span className="ds-pill ds-pill-warn ml-2">정정</span>}
+        </div>
         {p.correct !== null ? (
           <span className={`ds-pill ${p.correct ? "bg-live/15 text-live" : "ds-pill-flat"}`}>
             {p.correct ? "적중" : "빗나감"}
@@ -97,14 +104,20 @@ function HistoryCard({ p }: { p: EnrichedPollHistory }) {
           {outcomeLabel(p.outcome)}
         </b>
       </div>
-      <div className="ds-meta mt-1">{p.outcomeDetail}</div>
+      <div className="ds-meta mt-1">{outcomeText(p.outcomeDetail)}</div>
+      {p.corrected && (
+        <div className="ds-meta mt-1">
+          처음 기록: {outcomeLabel(p.corrected.original.outcome)} ({outcomeText(p.corrected.original.outcomeDetail)})
+        </div>
+      )}
     </div>
   );
 }
 
 export default async function PollPage() {
   const [prices, people] = await Promise.all([fetchAllPrices(), getHumanIndicators()]);
-  const { polls, resolvedCount, correctCount, hitRate } = getPollHistory();
+  const { polls, resolvedCount, correctCount, hitRate, correction } = getPollHistory();
+  const poll = openPoll();
 
   // 실데이터(data/polls/history.json)에서만 계산
   const judged = polls.filter((p) => p.correct !== null);
@@ -125,13 +138,14 @@ export default async function PollPage() {
       <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-2 pb-12">
         <PageTitle eyebrow="재미로 보는 군중 예측 · 인물 지표" title="인간지표" backHref="/" className="mb-4" />
 
-        {/* ① 오늘의 투표 — ⚠ pollId / question 은 scripts/update-poll.mjs 가 정규식으로 매일 교체 — 속성 형태 유지 */}
+        {/* ① 지금 열려 있는 투표 — 날짜는 lib/pollSchedule.ts 가 계산 */}
         <PollWidget
-          pollId="market-updown-2026-12-24"
-          title="인간지표 — 내일 상승 vs 하락"
-          question="12/24(목) 한국 증시, 오를까요 내릴까요?"
+          pollId={poll.pollId}
+          title="인간지표 — 다음 거래일 상승 vs 하락"
+          question={poll.question}
           yesLabel="▲ 오른다"
           noLabel="▼ 내린다"
+          last={lastPollLine()}
         />
 
         {/* ② 군중 적중률 상태 카드 — history.json 집계만 */}
@@ -161,7 +175,8 @@ export default async function PollPage() {
                 <>
                   투표는 NXT 프리장 오픈(08:00) 전에 마감되고, 삼성전자·SK하이닉스·현대차 세 종목의 정규장 종가
                   등락(전날 종가 대비)을 평균 내 상승·하락을 판정해요(평균 ±0.1% 이내는 보합). 표가 같거나(동률)
-                  보합으로 끝난 날은 채점에서 빼요({polls.length - resolvedCount}번). 재미로 보는 지표예요.
+                  보합으로 끝난 날은 채점에서 빼요({polls.length - resolvedCount}번). 11월부터의 기록은 정규장 종가(15:30)로
+                  확인했고, 그 전 기록은 당시 받은 값 그대로예요. 재미로 보는 지표예요.
                 </>
               ),
             }}
@@ -229,6 +244,22 @@ export default async function PollPage() {
           <h2 id="history-h" className="ds-h2 mb-3">
             지난 결과
           </h2>
+          {correction && (
+            <div className="ds-card mb-3" style={{ padding: 16 }}>
+              <div className="text-[15px] font-extrabold">
+                <span className="ds-pill ds-pill-warn mr-2">정정</span>
+                {md(correction.date)}에 지난 결과를 바로잡았어요
+              </div>
+              <p className="text-[14px] leading-relaxed text-text-muted mt-2">
+                채점이 늦게 돌면서 전날 등락이나 시간외 가격으로 판정한 날이 있었어요. {md(correction.from)} 이후{" "}
+                {correction.count}건을 정규장 종가로 다시 확인해 고쳤고, 그중 {correction.flipped}건은 상승·하락이 바뀌었어요.
+                {correction.lateLabels.length > 0 &&
+                  ` 빠져 있던 ${correction.lateLabels.length}건(${correction.lateLabels.join("·")})은 남아 있던 실제 표 수로 채웠어요.`}{" "}
+                적중 기록은 고치기 전 {correction.before.judged}번 중 {correction.before.hits}번이었어요. 처음 기록도 각 날짜에
+                함께 남겨 두었어요.
+              </p>
+            </div>
+          )}
           {polls.length === 0 ? (
             <div className="ds-card ds-explain">아직 마감된 투표가 없어요. 첫 결과를 기다리는 중이에요.</div>
           ) : (

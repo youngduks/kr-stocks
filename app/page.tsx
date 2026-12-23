@@ -15,6 +15,8 @@ import { DealsPreviewCard } from "@/components/home/DealsPreviewCard";
 import { getScDeals, SC_DISCLOSURE } from "@/lib/scDeals";
 import { AllStocksIndex } from "@/components/markets/AllStocksIndex";
 import { getUpcomingEvents } from "@/lib/events";
+import { openPoll } from "@/lib/pollSchedule";
+import { lastPollLine } from "@/lib/pollHistory";
 import { TomorrowStatusCard, SIGNAL_METHOD_A } from "@/components/signals/SignalCards";
 import { KoreaStocksCard, groupRest } from "@/components/markets/MarketLists";
 
@@ -80,6 +82,7 @@ export default async function Home() {
   const koreaRows = data.symbols.filter((r) => r.category === "korea" && !r.is_fx);
   const sparks = await Promise.all(koreaRows.map((r) => fetchSparkCloses(r)));
   const restRows = groupRest(data.symbols).flatMap((g) => g.rows);
+  const poll = openPoll();
 
   return (
     <>
@@ -130,14 +133,15 @@ export default async function Home() {
         <DealsPreviewCard deals={deals} scDeals={getScDeals(3)} scDisclosure={SC_DISCLOSURE} />
 
         {/* ④ 인간지표 — 내일 상승/하락 투표 (NXT 프리장 오픈 전 마감). 지난 결과 → /poll
-            ⚠ pollId / question 은 scripts/update-poll.mjs 가 정규식으로 매일 교체 — 이 파일(app/page.tsx)·속성 형태 유지 */}
+            투표 날짜는 lib/pollSchedule.ts 가 계산(자동 작업이 이 파일을 고치지 않음, 2026-12-24) */}
         <div className="mt-4">
           <PollWidget
-            pollId="market-updown-2026-12-24"
+            pollId={poll.pollId}
             title="인간지표 · 재미로 보는 군중 예측"
-            question="12/24(목) 한국 증시, 오를까요 내릴까요?"
+            question={poll.question}
             yesLabel="▲ 오른다"
             noLabel="▼ 내린다"
+            last={lastPollLine()}
             historyHref="/poll"
           />
         </div>

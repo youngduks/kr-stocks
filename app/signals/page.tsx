@@ -1,7 +1,7 @@
 // 시장 신호 허브 (2026-11-16 정보 구조 재정비) — 홈에 있던 신호 섹션을 옮겨 온 곳:
 //   반도체 야간 신호(실제 기록·채점표 포함) · 과거 사례 · 최근 급변 · 인물 지표(요약)
 // + 청산맵·인간지표·야간 지표로 가는 입구. 문구·계산은 홈에 있던 그대로(components/signals/SignalCards.tsx).
-// 투표 위젯은 여기에 두지 않는다 — scripts/update-poll.mjs 가 고치는 파일은 app/page.tsx 와 app/poll/page.tsx 둘뿐.
+// 투표 위젯은 홈과 /poll 에만 둔다.
 import type { Metadata } from "next";
 import Link from "next/link";
 import { fetchAllPrices } from "@/lib/fetchPrices";

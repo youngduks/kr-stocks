@@ -1,6 +1,25 @@
 {
   "category": "samsung",
-  "updated_at": "2026-12-23T06:42:29.476Z",
-  "count": 0,
-  "items": []
+  "updated_at": "2026-12-23T14:29:01.952Z",
+  "count": 2,
+  "items": [
+    {
+      "title": "“글로벌파운드리 256% 더 오른다”…월가 IB가 꼽은 내년 AI 수혜주 [월가 업&다운]",
+      "link": "https://www.hankyung.com/article/202612239166i",
+      "source": "한국경제",
+      "ts": 1798031689000,
+      "pub": "Wed, 23 Dec 2026 22:14:49 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "삼전, 美반도체 급락에도 1%대 상승마감…SK하이닉스는 0.4%↓(종합)",
+      "link": "https://www.yna.co.kr/view/AKR20261223037651008",
+      "source": "연합뉴스 경제",
+      "ts": 1798008538000,
+      "pub": "Wed, 23 Dec 2026 15:48:58 +0900",
+      "sentiment": "negative",
+      "desc": "(서울=연합뉴스) 황철환 기자 = 삼성전자[005930]가 미국 반도체주 급락에도 불구, 23일 1%대의 상승률을 유지한 채 정규장 거래를 마무...",
+      "image": "https://img.yna.co.kr/photo/cms/2026/10/29/28/PCM20261029000028990_P2.jpg"
+    }
+  ]
 }

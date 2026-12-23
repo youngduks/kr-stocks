@@ -31,7 +31,9 @@ export function rowPrice(row: PriceRow): { main: string; chg: number | null } {
     : isKR
       ? `₩${fmtKRW(krw)}`
       : `$${fmtUSD(usd)}`;
-  return { main, chg: m.main_change_pct ?? m.change_24h_pct ?? null };
+  // 전일 종가를 확인하지 못했는데(야후 빈칸) 등락 0.00% 로 보이는 일을 막는다 → "—"
+  const unknown = m.regular_source === "yahoo" && m.regular_prev_close_usd == null && basisLabel(row) === "전일 종가 대비";
+  return { main, chg: unknown ? null : m.main_change_pct ?? m.change_24h_pct ?? null };
 }
 
 export function phaseLabel(row: PriceRow, locale: "ko" | "en" = "ko"): string {
@@ -53,11 +55,11 @@ export function basisLabel(row: PriceRow): string {
   return /24h/.test(row.market?.main_change_label ?? "") ? "24시간 전 대비" : "전일 종가 대비";
 }
 
-/** 카드 머리에 한 번만 적을 기준(가장 많은 것). 다른 기준인 행만 행 안에 따로 적는다 */
-export function commonBasis(rows: PriceRow[]): string {
+/** 카드 머리에 한 번만 적을 기준(가장 많은 것). 다른 기준인 행만 행 안에 따로 적는다. 시세를 하나도 못 받았으면 null */
+export function commonBasis(rows: PriceRow[]): string | null {
   const n = new Map<string, number>();
   for (const r of rows) if (r.market) n.set(basisLabel(r), (n.get(basisLabel(r)) ?? 0) + 1);
-  return [...n].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "전일 종가 대비";
+  return [...n].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
 }
 
 export function StockRow({
@@ -80,7 +82,7 @@ export function StockRow({
       <div className="flex-1 min-w-0">
         <div className="text-[16px] font-bold truncate text-text">{name}</div>
         {sub !== null && (
-          <div className="text-[12px] leading-[1.45] line-clamp-2 mt-[2px] text-text-dim">{sub ?? phaseLabel(row, locale)}</div>
+          <div className="text-[12px] leading-[1.45] line-clamp-2 break-keep mt-[2px] text-text-dim">{sub ?? phaseLabel(row, locale)}</div>
         )}
       </div>
       {spark && (

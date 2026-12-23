@@ -13,14 +13,14 @@ import { getTradingFlow, formatBigKRW } from "@/lib/tradingFlow";
 import { changeTextClass } from "@/lib/colors";
 
 /** 카드 머리에 적은 기준과 다른 행만 "등락은 …" 을 붙인다 */
-function otherBasis(row: PriceRow, common: string): string | null {
+function otherBasis(row: PriceRow, common: string | null): string | null {
   if (!row.market) return null;
   const b = basisLabel(row);
   return b === common ? null : `등락은 ${b}`;
 }
 
 /** 한국 주식 행 보조 설명 — 실데이터만: ADR 괴리율 / 외국인 5일 순매수(data/trading_flow) / 시장 상태 */
-function koreaSub(row: PriceRow, common: string): React.ReactNode {
+function koreaSub(row: PriceRow, common: string | null): React.ReactNode {
   const m = row.market;
   const other = otherBasis(row, common);
   if (row.is_adr && m?.adr_premium_pct != null) {
@@ -31,12 +31,13 @@ function koreaSub(row: PriceRow, common: string): React.ReactNode {
           본주 대비 {p > 0 ? "+" : p < 0 ? "−" : ""}
           {Math.abs(p).toFixed(1)}%
         </span>
-        <span> · {other ?? "미국 ADR"}</span>
+        {other && <span> · {other}</span>}
       </>
     );
   }
-  const phase =
-    other ?? (m?.market_phase === "live" ? "정규장" : m?.market_phase === "nxt" ? "NXT 시간외" : "24시간 참조가");
+  // 정규장·24시간 참조가는 카드 머리의 기준("전일 종가 대비"·"24시간 전 대비")으로 갈리므로 줄마다 되풀이하지 않는다.
+  // 시간외(NXT) 가격만 줄에 표시 — 390px 한 줄에 들어가는 길이로.
+  const phase = other ?? (m?.market_phase === "nxt" ? "NXT" : null);
   const flow = getTradingFlow(row.slug);
   if (flow) {
     const w = flow.cumulative_5d.foreign_won;
@@ -47,11 +48,11 @@ function koreaSub(row: PriceRow, common: string): React.ReactNode {
           외국인 5일 {sign}
           {display}
         </span>
-        <span> · {phase}</span>
+        {phase && <span> · {phase}</span>}
       </>
     );
   }
-  return phase;
+  return phase ?? (m?.market_phase === "live" ? "정규장" : "24시간 참조가");
 }
 
 /** 한국 주식 카드 — 스파크라인(최근 24시간)은 호출부가 fetchSparkCloses 로 받아 넘긴다(같은 fetch 캐시 공유). */
@@ -76,7 +77,7 @@ export function KoreaStocksCard({
         <h2 id="kr-stocks-h" className="text-[17px] font-extrabold">
           한국 주식
         </h2>
-        <span className="ds-meta text-right">등락 = {common} · 선 = 24시간</span>
+        <span className="ds-meta text-right">{common && `등락 = ${common} · `}선 = 24시간</span>
       </div>
       <div>
         <SortedRows chgs={rows.map((r) => rowPrice(r).chg)}>
@@ -115,7 +116,7 @@ export function groupRest(symbols: PriceRow[]) {
 }
 
 /** 비상장·미국 등 행 보조 설명 — 카드 머리에 적은 기준·상태를 줄마다 되풀이하지 않는다 */
-function restSub(row: PriceRow, common: string): string | null {
+function restSub(row: PriceRow, common: string | null): string | null {
   return otherBasis(row, common) ?? (!row.is_private && row.market?.market_phase === "live" ? "정규장" : null);
 }
 
@@ -131,7 +132,7 @@ export function CategoryStockCards({ groups }: { groups: ReturnType<typeof group
               <h2 id={`cat-${cat}`} className="text-[17px] font-extrabold">
                 {label.ko}
               </h2>
-              <span className="ds-meta text-right">등락 = {common} · {rows.length}종목</span>
+              <span className="ds-meta text-right">{common && `등락 = ${common} · `}{rows.length}종목</span>
             </div>
             <SortedRows chgs={rows.map((r) => rowPrice(r).chg)}>
               {rows.map((row) => (

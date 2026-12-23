@@ -1,6 +1,8 @@
 // 정규장 종가 fetch — Naver (한국) + Yahoo Finance (미국/글로벌)
 // HL 가격 vs 정규장 종가 비교용. 비상장(OpenAI)은 매핑 없음. (SpaceX 2026-06, Anthropic 2026-11-19 상장)
 
+import { closesWithGapFilled, hourlyUrl } from "./yahooGap.mjs";
+
 type RegularSource =
   | { source: "naver"; code: string }
   | { source: "yahoo"; symbol: string; fallbackSymbol?: string }
@@ -171,6 +173,10 @@ async function fetchNaver(code: string): Promise<RegularClose | null> {
   }
 }
 
+/** 등락률을 야후 종가로만 만드는 행(24시간 참조가가 없음) — 전일 종가가 비어 오면 60분봉으로 확인해 채운다.
+ *  나머지 50여 종목은 24시간 전 대비로 표시되므로 추가 요청을 하지 않는다(하위 요청 수 한도). */
+const FILL_GAP = new Set(["SKHY", "SKHYV", "^GSPC", "^N225", "^NSEI", "^VIX", "DX-Y.NYB"]);
+
 async function fetchYahoo(symbol: string): Promise<RegularClose | null> {
   try {
     // range=1d → close 배열이 1개뿐이라 meta.chartPreviousClose를 검증 없이 그대로
@@ -195,9 +201,11 @@ async function fetchYahoo(symbol: string): Promise<RegularClose | null> {
     const currency = meta?.currency === "KRW" ? "KRW" : "USD";
 
     // 바로 앞 봉이 비어 오면(2026-12-24, 12/22 전 종목 null) 이틀 전 종가를 전일 종가로 쓰지 않고 '모름'으로 둔다
-    const closes: (number | null)[] = (result?.indicators?.quote?.[0]?.close ?? []).map((v: any) =>
-      typeof v === "number" && v > 0 ? v : null
-    );
+    const closes: (number | null)[] = FILL_GAP.has(symbol)
+      ? await closesWithGapFilled(result, () =>
+          fetch(hourlyUrl(symbol), { headers: { "User-Agent": UA }, next: { revalidate: 1800 } }).then((x) => x.json())
+        )
+      : (result?.indicators?.quote?.[0]?.close ?? []).map((v: any) => (typeof v === "number" && v > 0 ? v : null));
     let previousClose: number | null = closes.length >= 2 ? closes[closes.length - 2] : null;
     if (closes.length < 2) {
       previousClose =

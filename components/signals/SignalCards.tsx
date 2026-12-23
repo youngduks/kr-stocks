@@ -356,7 +356,7 @@ function MorningSignalCard({
               </>
             }
             sub={
-              <>
+              <span className="break-keep">
                 삼성전자 기준{s1 ? ` · SK하이닉스 ${s1.hits}/${s1.graded}` : ""}
                 {log?.startedAt && (
                   <>
@@ -364,7 +364,7 @@ function MorningSignalCard({
                     {mdw(kstYmd(log.startedAt)).replace(/\(.*/, "")}부터 장 시작 전에 기록
                   </>
                 )}
-              </>
+              </span>
             }
           />
         ) : (

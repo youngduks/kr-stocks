@@ -70,7 +70,8 @@ function parseHist(raw: unknown, checked: string, price: number): { d: string; v
     out.push({ d: p[0], v: p[1] });
   }
   const last = out[out.length - 1];
-  return last.d === checked && last.v === price ? out : null;
+  // 값이 한 번도 안 바뀌었으면 그리지 않는다(평평한 선은 알려 주는 것이 없음)
+  return last.d === checked && last.v === price && out.some((p) => p.v !== price) ? out : null;
 }
 
 const NAVER_ME = /^https:\/\/naver\.me\/[A-Za-z0-9]+$/;

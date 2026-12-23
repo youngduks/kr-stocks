@@ -77,7 +77,7 @@ export function HomeEntries({
     markets: { note: `${restRows.length + rows.filter((r) => r.category === "korea" && !r.is_fx).length}종목`, line: marketsLine(restRows) },
     signals: { note: "밤사이 분위기", line: signalsLine(semi) },
     analysis: { note: "목표가 · 뉴스", line: analysisLine(rows) },
-    guide: { note: `${GUIDES.length}편`, line: "야간 시세 · 청산맵 · VIX · 공포탐욕지수 읽는 법 · 커뮤니티" },
+    guide: { note: `${GUIDES.length}편`, line: "야간 시세 · 청산맵 · VIX · 공포탐욕지수 · 커뮤니티" },
   };
   // 핫딜은 입구 줄로 묶지 않고 홈에 '오늘의 핫딜' 섹션으로 따로 둔다(대표님 결정 2026-11-16) — components/home/DealsPreviewCard.tsx
   const cats = CATEGORIES.filter((c) => c.key !== "home" && c.key !== "deals");
@@ -104,7 +104,7 @@ export function HomeEntries({
               <div className="text-[16px] font-bold text-text">
                 {c.ko} <span className="ds-meta font-medium">{l.note}</span>
               </div>
-              <div className="text-[13px] leading-[1.45] line-clamp-2 mt-[2px] text-text-muted">{l.line}</div>
+              <div className="text-[13px] leading-[1.45] line-clamp-2 break-keep mt-[2px] text-text-muted">{l.line}</div>
             </div>
             <span className="shrink-0 text-text-dim" aria-hidden="true">
               →

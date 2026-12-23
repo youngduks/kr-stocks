@@ -186,7 +186,7 @@ export default async function NewsPage() {
       <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-4 pb-12">
         <PageTitle eyebrow="국제정세 · 삼성전자 · SK하이닉스 · 현대차" title="뉴스룸" backHref="/">
           {latestUpdate ? (
-            <AsOf at={latestUpdate} plain note="하루 여러 번 수집 · 한경·머투·연합" />
+            <AsOf at={latestUpdate} plain note="하루 여러 번 수집" />
           ) : (
             <div className="ds-meta">한경 / 머투 / 연합뉴스에서 키워드 필터링 (하루 여러 번 새로 모아요)</div>
           )}

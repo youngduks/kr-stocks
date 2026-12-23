@@ -1,6 +1,7 @@
 /**
  * 시장 신호 카드 모음 — 2026-11-16 정보 구조 재정비 때 app/page.tsx 에서 그대로 옮김(문구·계산 변경 없음).
  *   - TomorrowStatusCard : 미국 반도체 야간 신호 상태 카드. 홈은 요약(detail 없음), /signals 는 기록·채점표 포함.
+ *                          2026-12-24: 시간대별 4단계(미국장 중·한국장 전·장중·마감 뒤)+휴장·주말 문구 (lib/signalPhase.ts)
  *   - HistoryCard        : 같은 구간이었던 날의 다음 한국 거래일 (data/history-stats.json)
  *   - SuddenMovesCard    : 최근 급변 (바이낸스 5분봉, lib/suddenMoves.ts)
  * 전부 서버 컴포넌트. 새 fetch·Redis 없음 — 호출부가 받은 데이터를 그대로 그린다.
@@ -14,6 +15,8 @@ import { HistoryDots } from "@/components/HistoryDots";
 import { MoreDetails } from "@/components/ui/MoreDetails";
 import { SCORE_RECENT_N, type SignalScoreRow } from "@/lib/signalScore";
 import { SUDDEN_MULT, SUDDEN_FLOOR_PCT, SUDDEN_WINDOW_H, type SuddenResult } from "@/lib/suddenMoves";
+import { kstParts, mdDow } from "@/lib/krxCalendar.mjs";
+import { relativeDay, signalPhase, type SignalPhase } from "@/lib/signalPhase";
 import { SIGNAL_LOG_MIN_N, type SignalLogSummary, type SignalRecord } from "@/lib/signalLog";
 
 // ── 상태 카드 문구: SemiSignal.direction(= SOXL÷3, 임계값 ±0.4 / ±1.5 — lib/semiSignal.ts classify) 그대로 번역.
@@ -34,22 +37,6 @@ export const SIGNAL_COPY: Record<
 export const SIGNAL_METHOD_Q = "조금 더 — 이 신호는 어떻게 만드나요?";
 export const SIGNAL_METHOD_A =
   "SOXL(미국 반도체 3배 ETF) 등락을 3으로 나눠 반도체지수 변화를 추정해요. 추정치가 0.4% 넘게 빠지거나 오르면 약세·강세, 1.5%를 넘으면 강한 신호로 표시해요. 방향을 맞히는 예측이 아니라 밤사이 분위기 요약이에요.";
-
-function kstTime(epochSec: number | null): string | null {
-  if (!epochSec) return null;
-  try {
-    return new Date(epochSec * 1000).toLocaleString("ko-KR", {
-      timeZone: "Asia/Seoul",
-      month: "numeric",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    });
-  } catch {
-    return null;
-  }
-}
 
 const DIR_LABEL: Record<SignalRecord["direction"], string> = {
   strong_up: "▲ 강한 강세",
@@ -116,8 +103,8 @@ function SignalRecordBlock({ s }: { s: SignalLogSummary | null }) {
       </div>
       <p className="ds-meta mt-1">
         {started
-          ? `기록 시작 ${started} · 매 거래일 한국 장 시작 전에 기록하고, 장 마감 후 종가로 채점해요`
-          : "다음 한국 거래일부터 장 시작 전 신호를 기록하고, 장 마감 후 종가로 채점해요"}
+          ? `기록 시작 ${started} · 매 거래일 한국 장 시작 전에 기록하고, 장 마감 뒤 정규장 종가로 채점해요`
+          : "다음 한국 거래일부터 장 시작 전 신호를 기록하고, 장 마감 뒤 정규장 종가로 채점해요"}
       </p>
       <div className="mt-2 space-y-1">
         {s.stocks.map((x) => (
@@ -138,6 +125,8 @@ function SignalRecordBlock({ s }: { s: SignalLogSummary | null }) {
                 ? "채점 대기"
                 : r.status === "no_session"
                   ? "휴장"
+                  : r.status === "void"
+                    ? `자료 오류로 채점 제외${r.note ? ` (${r.note})` : ""}`
                   : r.call === "none"
                     ? "보합 신호라 채점 안 함"
                     : (["samsung", "hynix"] as const)
@@ -154,6 +143,12 @@ function SignalRecordBlock({ s }: { s: SignalLogSummary | null }) {
         </ul>
       )}
       <p className="ds-meta mt-2">
+        등락률은 전 거래일 정규장 종가 대비예요.
+        {s.oldBasisUntil && (
+          <> {mdw(s.oldBasisUntil)}까지는 채점할 때(16:30쯤) 받은 가격이라 정규장 종가와 조금 다를 수 있고, 그 뒤로는 확정된 정규장 종가(15:30)로 채점해요.</>
+        )}
+      </p>
+      <p className="ds-meta mt-1">
         강세 신호에 그날 종가가 전날보다 오르면, 약세 신호에 내리면 맞음 · 틀린 기록도 지우지 않아요 · 매매 권유가 아니에요
       </p>
     </div>
@@ -206,10 +201,180 @@ function SignalScoreboard({ rows }: { rows: SignalScoreRow[] }) {
   );
 }
 
+const NAME = { samsung: "삼성전자", hynix: "SK하이닉스" } as const;
+const SLUGS = ["samsung", "hynix"] as const;
+
+/** "오늘 밤 23:30" / "12/28(월) 23:30" — 모르면 null */
+function nextUsOpen(epochSec: number | null, now: number): string | null {
+  if (!epochSec) return null;
+  const o = kstParts(epochSec * 1000);
+  const hm = `${String(Math.floor(o.hhmm / 100)).padStart(2, "0")}:${String(o.hhmm % 100).padStart(2, "0")}`;
+  const day = relativeDay(o.date, kstParts(now).date);
+  return `${day === "오늘" ? "오늘 밤" : day} ${hm}`;
+}
+
+/** 한국장이 열린 뒤의 신호 카드 — 장중이면 '아침 신호', 마감 뒤면 '결과'. 이미 지난 아침을 "내일 아침"이라 말하지 않기 위함. */
+function MorningSignalCard({
+  semi,
+  sp,
+  now,
+  log,
+  kr,
+  headingLevel,
+  children,
+}: {
+  semi: SemiSignal;
+  sp: SignalPhase;
+  now: number;
+  log: SignalLogSummary | null;
+  kr?: Partial<Record<"samsung" | "hynix", number | null>>;
+  headingLevel: "h1" | "h2";
+  children?: React.ReactNode;
+}) {
+  // 장 시작 전에 실제로 남긴 기록이 우선. 없으면 같은 미국 정규장의 지금 값으로 신호만 보여 주고 맞음·틀림은 말하지 않는다.
+  const rec = log?.recent.find((r) => r.krDate === sp.target && r.status !== "void") ?? null;
+  const voided = log?.recent.some((r) => r.krDate === sp.target && r.status === "void") ?? false;
+  const dir = rec?.direction ?? semi.direction;
+  const soxl = rec?.us.soxlPct ?? semi.soxl?.changePct ?? null;
+  const implied = rec?.impliedSemiPct ?? semi.impliedSemiPct;
+  const label = dir === "unknown" ? "신호 없음" : DIR_LABEL[dir];
+  const tone = SIGNAL_COPY[dir].tone;
+  const live = sp.phase === "kr_live";
+  const graded = !live && rec?.status === "graded" ? rec : null;
+  const hits = graded ? SLUGS.map((k) => ({ k, v: graded.results[k] })).filter((x) => x.v) : [];
+  const nHit = hits.filter((x) => x.v!.hit === true).length;
+  const nMiss = hits.filter((x) => x.v!.hit === false).length;
+
+  let pill: { tone: StatusTone; label: string };
+  let hl: string;
+  if (live) {
+    pill = { tone, label };
+    hl = dir === "flat" ? "보합이었어요" : `${label.replace(/^[▲▼] /, "")}였어요`;
+  } else if (!graded) {
+    pill = { tone: "flat", label: rec?.status === "pending" ? "결과 집계 중" : "채점 없음" };
+    hl = rec?.status === "pending" ? "채점하는 중이에요" : dir === "flat" ? "보합이었어요" : `${label.replace(/^[▲▼] /, "")}였어요`;
+  } else if (nHit + nMiss === 0) {
+    pill = { tone: "flat", label: "채점 안 함" };
+    hl = "보합이었어요";
+  } else {
+    pill = { tone: "flat", label: nMiss === 0 ? "맞음" : nHit === 0 ? "빗나감" : "절반 맞음" };
+    hl = nMiss === 0 ? "맞았어요" : nHit === 0 ? "빗나갔어요" : "절반만 맞았어요";
+  }
+  const day = sp.day === "오늘" ? "오늘" : sp.day;
+  const pcts = (get: (k: "samsung" | "hynix") => number | null | undefined) =>
+    SLUGS.map((k) => ({ k, v: get(k) }))
+      .filter((x): x is { k: "samsung" | "hynix"; v: number } => typeof x.v === "number")
+      .map((x, i) => (
+        <span key={x.k}>
+          {i > 0 && " · "}
+          {NAME[x.k]} <b className={changeTextClass(x.v)}>{formatPct(x.v, 1)}</b>
+        </span>
+      ));
+  const liveRow = live && kr ? pcts((k) => kr[k]) : [];
+  const said = dir === "flat" ? "미국 반도체 변화가 작아 방향을 말하지 않은 날이에요." : null;
+  const next = nextUsOpen(semi.nextOpenAt, now);
+  const s0 = log?.stocks[0];
+  const s1 = log?.stocks[1];
+  return (
+    <StatusCard
+      headingLevel={headingLevel}
+      eyebrow={`${day} 아침 신호 · ${live ? "장중" : "결과"}`}
+      pill={pill}
+      headline={
+        <>
+          {live ? "아침 신호는" : `${day} 아침 신호는`}
+          <br />
+          <span className="ds-hl">{hl}</span>
+        </>
+      }
+      explain={
+        live ? (
+          <>
+            {said}
+            {liveRow.length > 0 && (
+              <>
+                {said && " "}지금은 {liveRow}예요(전날 종가 대비, 장중이라 계속 바뀌어요).
+              </>
+            )}{" "}
+            {dir !== "flat" && "맞았는지는 장이 끝난 뒤 종가로 채점해요."}
+          </>
+        ) : graded ? (
+          <>
+            {said ?? (
+              <>
+                밤사이 미국 반도체를 보고 <b className="text-text">{SIGNAL_COPY[dir].tone === "up" ? "강세" : "약세"}</b> 신호를 냈어요.
+              </>
+            )}{" "}
+            한국장은 전날 종가 대비 {pcts((k) => graded.results[k]?.pct)}
+            {Object.values(graded.results).some((v) => !v?.basis) ? "였어요(채점 시각 기준)." : "로 마감했어요."}
+          </>
+        ) : rec?.status === "pending" ? (
+          <>확정된 종가가 나오면 바로 채점해요. 보통 16:30쯤이고, 늦으면 다음 날 아침이에요.</>
+        ) : voided ? (
+          <>장 시작 전에 받은 미국 시세 자료에 오류가 있어 이날은 채점에서 뺐어요. 위 신호는 바로잡은 값이에요.</>
+        ) : (
+          <>이날은 장 시작 전에 남긴 기록이 없어 맞음·틀림을 매기지 않아요.</>
+        )
+      }
+      more={{ summary: SIGNAL_METHOD_Q, content: SIGNAL_METHOD_A }}
+    >
+      <div className="grid grid-cols-2 gap-3 mt-4">
+        <StatTile
+          label={
+            <>
+              아침 신호 <span className={tone === "up" ? "text-up" : tone === "down" ? "text-down" : ""}>{label}</span>
+            </>
+          }
+          value={formatPct(soxl)}
+          valueClass={changeTextClass(soxl)}
+          sub={
+            <>
+              SOXL(반도체 3배) · 지수 환산 {formatPct(implied)}
+              <br />
+              미국 {sp.usSession} 정규장
+            </>
+          }
+        />
+        {s0 && s0.graded > 0 ? (
+          <StatTile
+            label="지금까지 맞은 기록"
+            value={
+              <>
+                {s0.hits}
+                <span className="text-[15px] font-bold text-text-muted"> / {s0.graded}번</span>
+              </>
+            }
+            sub={
+              <>
+                삼성전자 기준{s1 ? ` · SK하이닉스 ${s1.hits}/${s1.graded}` : ""}
+                {log?.startedAt && (
+                  <>
+                    <br />
+                    {mdw(kstYmd(log.startedAt)).replace(/\(.*/, "")}부터 장 시작 전에 기록
+                  </>
+                )}
+              </>
+            }
+          />
+        ) : (
+          <StatTile label="지금까지 맞은 기록" value="—" sub="기록을 아직 못 받았어요" />
+        )}
+      </div>
+      <p className="mt-3 rounded-tile bg-warn-bg px-3 py-[10px] text-[13px] leading-relaxed text-text">
+        다음 신호 · <b>{next ? `${next} 미국 정규장이 열리면` : "다음 미국 정규장이 열리면"}</b> 새 신호로 바뀌어요
+      </p>
+      {children}
+    </StatusCard>
+  );
+}
+
 export function TomorrowStatusCard({
   semi,
   fxRate,
   fxChange,
+  now,
+  log,
+  kr,
   detail,
   moreHref,
   headingLevel = "h2",
@@ -217,20 +382,56 @@ export function TomorrowStatusCard({
   semi: SemiSignal;
   fxRate: number;
   fxChange: number;
+  /** 시세를 받은 시각 (epoch ms) — 시간대별 문구 기준 */
+  now: number;
+  /** 개장 전 신호 기록 요약 (lib/signalLog.ts) */
+  log: SignalLogSummary | null;
+  /** 정규장 중일 때만 쓰는 지금 등락률 (전날 종가 대비) */
+  kr?: Partial<Record<"samsung" | "hynix", number | null>>;
   /** 있으면 '이 신호의 실제 기록' + 과거 채점표까지 표시 (/signals). 홈은 생략해 카드 높이를 줄인다. */
-  detail?: { score: SignalScoreRow[]; record: SignalLogSummary | null };
+  detail?: { score: SignalScoreRow[] };
   /** 요약 카드(홈)에서 상세 페이지로 가는 링크 */
   moreHref?: string;
   headingLevel?: "h1" | "h2";
 }) {
+  const sp = signalPhase(semi, now);
+  const tail = (
+    <>
+      {detail && (
+        <>
+          <SignalRecordBlock s={log} />
+          <SignalScoreboard rows={detail.score} />
+        </>
+      )}
+      {moreHref && (
+        <Link
+          href={moreHref as any}
+          prefetch={false}
+          className="mt-4 flex items-center justify-between gap-3 min-h-[48px] text-[14px] font-bold text-text-muted hover:text-text border-t border-line"
+        >
+          <span className="truncate">신호 기록 · 과거 사례 · 최근 급변 보기</span>
+          <span className="shrink-0">→</span>
+        </Link>
+      )}
+    </>
+  );
+  if (sp.phase === "kr_live" || sp.phase === "result")
+    return (
+      <MorningSignalCard semi={semi} sp={sp} now={now} log={log} kr={kr} headingLevel={headingLevel}>
+        {tail}
+      </MorningSignalCard>
+    );
+
   const c = SIGNAL_COPY[semi.direction];
-  const when = semi.direction === "unknown" ? "" : semi.isLive ? "지금 " : "밤사이 ";
+  const when = semi.direction === "unknown" ? "" : semi.isLive ? "지금 " : `${sp.night} `;
   const soxlPct = semi.soxl?.changePct ?? null;
-  const asOf = kstTime(semi.asOf);
+  const asOf = semi.asOf ? kstParts(semi.asOf * 1000) : null;
+  const asOfStr = asOf && `${mdDow(asOf.date)} ${String(Math.floor(asOf.hhmm / 100)).padStart(2, "0")}:${String(asOf.hhmm % 100).padStart(2, "0")}`;
+  const day = sp.day || "다음";
   return (
     <StatusCard
       headingLevel={headingLevel}
-      eyebrow="그래서 내일 아침 한국장은?"
+      eyebrow={sp.phase === "unknown" ? "그래서 다음 한국장은?" : `그래서 ${day} 아침 한국장은?`}
       pill={{ tone: c.tone, label: c.pill }}
       headline={
         <>
@@ -243,13 +444,24 @@ export function TomorrowStatusCard({
       explain={
         semi.direction === "unknown" ? (
           <>미국 반도체 ETF 시세를 불러오지 못했어요. 잠시 후 다시 확인해 주세요.</>
-        ) : c.outlook ? (
-          <>
-            반도체 3배 ETF(SOXL)가 {formatPct(soxlPct)} 움직였어요. 삼성전자·SK하이닉스는 내일 아침{" "}
-            <b className="text-text">{c.outlook}</b>이 있어요.
-          </>
         ) : (
-          <>반도체 3배 ETF(SOXL) 변화가 작아요({formatPct(soxlPct)}). 내일 아침 반도체 쪽 큰 방향 신호는 없어요.</>
+          <>
+            {c.outlook ? (
+              <>
+                반도체 3배 ETF(SOXL)가 {formatPct(soxlPct)} 움직였어요. 삼성전자·SK하이닉스는 {day} 아침{" "}
+                <b className="text-text">{c.outlook}</b>이 있어요.
+              </>
+            ) : (
+              <>
+                반도체 3배 ETF(SOXL) 변화가 작아요({formatPct(soxlPct)}). {day} 아침 반도체 쪽 큰 방향 신호는 없어요.
+              </>
+            )}
+            <span className="block ds-meta mt-1">
+              {semi.isLive
+                ? "미국 정규장이 열려 있어 값이 계속 바뀌어요"
+                : `기준: 미국 ${sp.usSession} 정규장 종가 (한국 시각 ${asOfStr} 마감)`}
+            </span>
+          </>
         )
       }
       more={{
@@ -258,12 +470,6 @@ export function TomorrowStatusCard({
           <>
             {SIGNAL_METHOD_A}
             {semi.nvda && <> 참고로 엔비디아는 {formatPct(semi.nvda.changePct)}예요.</>}
-            {asOf && (
-              <>
-                {" "}
-                (미국 시세 기준: {asOf} KST{semi.isLive ? ", 미국 정규장 거래 중" : ""})
-              </>
-            )}
           </>
         ),
       }}
@@ -293,22 +499,7 @@ export function TomorrowStatusCard({
           }
         />
       </div>
-      {detail && (
-        <>
-          <SignalRecordBlock s={detail.record} />
-          <SignalScoreboard rows={detail.score} />
-        </>
-      )}
-      {moreHref && (
-        <Link
-          href={moreHref as any}
-          prefetch={false}
-          className="mt-4 flex items-center justify-between gap-3 min-h-[48px] text-[14px] font-bold text-text-muted hover:text-text border-t border-line"
-        >
-          <span className="truncate">이 신호의 실제 기록 · 과거 사례 · 최근 급변 보기</span>
-          <span className="shrink-0">→</span>
-        </Link>
-      )}
+      {tail}
     </StatusCard>
   );
 }

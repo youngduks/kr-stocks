@@ -12,7 +12,7 @@ import { getHumanIndicators } from "@/lib/humanIndicators";
 import { getHistoryStats } from "@/lib/historyStats";
 import { getSignalScore } from "@/lib/signalScore";
 import { fetchSuddenMoves } from "@/lib/suddenMoves";
-import { getSignalLog, summarizeSignalLog } from "@/lib/signalLog";
+import { getSignalLog, liveKoreaPct, summarizeSignalLog } from "@/lib/signalLog";
 import { getPollHistory } from "@/lib/pollHistory";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -85,7 +85,10 @@ export default async function SignalsPage() {
           semi={semiSignal}
           fxRate={data.fx.krw_per_usdt}
           fxChange={data.fx.change_24h_pct}
-          detail={{ score: getSignalScore(history), record: summarizeSignalLog(signalLog) }}
+          now={data.fetched_at}
+          log={summarizeSignalLog(signalLog)}
+          kr={liveKoreaPct(data.symbols)}
+          detail={{ score: getSignalScore(history) }}
         />
 
         {/* ② 과거 사례 — 같은 구간이었던 날의 다음 한국 거래일 (실데이터, n<15 숨김) */}

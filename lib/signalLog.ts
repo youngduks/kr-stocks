@@ -12,6 +12,8 @@ export type SignalStockResult = {
   pct: number;
   outcome: SignalOutcome;
   hit: boolean | null;
+  /** "krx-regular" = 확정된 정규장 종가(15:30)로 채점. 없으면 예전 방식(채점 시각에 받은 값) */
+  basis?: string;
 };
 export type SignalRecord = {
   krDate: string;
@@ -20,7 +22,9 @@ export type SignalRecord = {
   impliedSemiPct: number;
   direction: "strong_up" | "up" | "flat" | "down" | "strong_down";
   call: "up" | "down" | "none";
-  status: "pending" | "graded" | "no_session";
+  /** void = 원천 자료 오류로 신호 자체가 틀리게 기록된 날 — 지우지 않고 채점에서만 뺀다(note 에 이유) */
+  status: "pending" | "graded" | "no_session" | "void";
+  note?: string;
   results: Partial<Record<"samsung" | "hynix", SignalStockResult>>;
 };
 export type SignalLog = { version: number; startedAt: string | null; records: SignalRecord[] };
@@ -45,6 +49,8 @@ export type SignalLogSummary = {
   /** 종목별 채점 (방향 신호가 있었던 날만) */
   stocks: { slug: "samsung" | "hynix"; name: string; graded: number; hits: number }[];
   recent: SignalRecord[];
+  /** 예전 방식(채점 시각 값)으로 채점한 마지막 날 — 화면 설명용 */
+  oldBasisUntil: string | null;
 };
 
 export function summarizeSignalLog(log: SignalLog | null, recentN = 7): SignalLogSummary | null {
@@ -59,5 +65,17 @@ export function summarizeSignalLog(log: SignalLog | null, recentN = 7): SignalLo
     const graded = recs.filter((r) => r.status === "graded" && r.results[slug]?.hit != null);
     return { slug, name, graded: graded.length, hits: graded.filter((r) => r.results[slug]!.hit === true).length };
   });
-  return { startedAt: log.startedAt, recordedDays: recs.length, stocks, recent: recs.slice(-recentN).reverse() };
+  return {
+    startedAt: log.startedAt, recordedDays: recs.length, stocks, recent: recs.slice(-recentN).reverse(),
+    oldBasisUntil: recs.filter((r) => r.status === "graded" && Object.values(r.results).some((v) => !v?.basis)).at(-1)?.krDate ?? null,
+  };
+}
+
+/** 정규장 중일 때만 삼성전자·SK하이닉스의 지금 등락률(전날 종가 대비) */
+export function liveKoreaPct(symbols: { slug: string; market: { market_phase: string; main_change_pct: number | null } | null }[]) {
+  const get = (slug: string) => {
+    const m = symbols.find((s) => s.slug === slug)?.market;
+    return m?.market_phase === "live" ? m.main_change_pct : null;
+  };
+  return { samsung: get("samsung"), hynix: get("hynix") };
 }

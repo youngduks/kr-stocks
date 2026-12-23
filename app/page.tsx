@@ -6,6 +6,8 @@ import { Footer } from "@/components/Footer";
 import { PollWidget } from "@/components/PollWidget";
 import AffiliateStrip from "@/components/AffiliateStrip";
 import { fetchSemiSignal } from "@/lib/semiSignal";
+import { getSignalLog, liveKoreaPct, summarizeSignalLog } from "@/lib/signalLog";
+import { fetchOfficialClose } from "@/lib/krxOfficialClose";
 import { AdSlot } from "@/components/AdSlot";
 import { fetchSparkCloses } from "@/lib/fetchCandles";
 import { fetchDealsPreview } from "@/lib/dealsPreview";
@@ -76,7 +78,13 @@ const HOME_JSON_LD = [
 ];
 
 export default async function Home() {
-  const [data, semiSignal, deals] = await Promise.all([fetchAllPrices(), fetchSemiSignal(), fetchDealsPreview(5)]);
+  const [data, semiSignal, deals, signalLog, samsungClose] = await Promise.all([
+    fetchAllPrices(),
+    fetchSemiSignal(),
+    fetchDealsPreview(5),
+    getSignalLog(),
+    fetchOfficialClose("005930"),
+  ]);
 
   // is_fx(원화 환율)는 헤더 환율 위젯과 소스가 달라(HL perp vs 업비트) 숫자가 어긋나 보임 → 리스트 제외
   const koreaRows = data.symbols.filter((r) => r.category === "korea" && !r.is_fx);
@@ -96,9 +104,11 @@ export default async function Home() {
           24시간 글로벌 자산 시세 · 한국 정규장 휴장에도 끊기지 않는 실시간 가격 · SpaceX·Anthropic 상장 주식 · OpenAI 비상장 포함
         </h1>
 
-        {/* ① 오늘 한눈에 — 받은 실데이터를 규칙 문장 3줄로 + 다가오는 일정 D-day (새 fetch·Redis 없음) */}
+        {/* ① 오늘 한눈에 — 받은 실데이터를 규칙 문장 3줄로 + 다가오는 일정 D-day (Redis 없음) */}
         <TodayBrief
-          semi={semiSignal}
+          rows={data.symbols}
+          samsungClose={samsungClose}
+          now={data.fetched_at}
           fxRate={data.fx.krw_per_usdt}
           fxChange={data.fx.change_24h_pct}
           events={getUpcomingEvents()}
@@ -109,6 +119,9 @@ export default async function Home() {
           semi={semiSignal}
           fxRate={data.fx.krw_per_usdt}
           fxChange={data.fx.change_24h_pct}
+          now={data.fetched_at}
+          log={summarizeSignalLog(signalLog)}
+          kr={liveKoreaPct(data.symbols)}
           moreHref="/signals"
         />
 

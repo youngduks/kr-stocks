@@ -29,9 +29,11 @@ export type SemiSignal = {
   isLive: boolean;
   /** 마지막 거래 시각 (epoch sec) — "지난밤 종가 기준" 라벨용 */
   asOf: number | null;
+  /** 다음 미국 정규장 시작 (epoch sec) — 아직 열리지 않았을 때만. 모르면 null */
+  nextOpenAt: number | null;
 };
 
-async function fetchYahooQuote(symbol: string): Promise<{ q: SemiQuote; isLive: boolean; asOf: number | null } | null> {
+async function fetchYahooQuote(symbol: string): Promise<{ q: SemiQuote; isLive: boolean; asOf: number | null; nextOpenAt: number | null } | null> {
   try {
     const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(
       symbol
@@ -85,7 +87,7 @@ async function fetchYahooQuote(symbol: string): Promise<{ q: SemiQuote; isLive: 
     const isLive = start != null && end != null ? nowSec >= start && nowSec < end : false;
     const asOf = typeof meta.regularMarketTime === "number" ? meta.regularMarketTime : null;
 
-    return { q: { symbol, price: finalPrice, prevClose, changePct }, isLive, asOf };
+    return { q: { symbol, price: finalPrice, prevClose, changePct }, isLive, asOf, nextOpenAt: start != null && start > nowSec ? start : null };
   } catch {
     return null;
   }
@@ -117,5 +119,6 @@ export async function fetchSemiSignal(): Promise<SemiSignal> {
     direction: classify(impliedSemiPct),
     isLive: soxlRes?.isLive ?? false,
     asOf: soxlRes?.asOf ?? null,
+    nextOpenAt: soxlRes?.nextOpenAt ?? null,
   };
 }

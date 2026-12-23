@@ -49,10 +49,13 @@ export function UsStockLinksZone({
   name,
   news,
   related,
+  chgBasis,
 }: {
   name: string;
   news: UsNewsItem[];
-  related: { href: string; name: string; chg: number }[];
+  related: { href: string; name: string; chg: number | null }[];
+  /** 칩 옆 등락의 기준 — 있으면 칩 위에 한 줄(2026-12-24 새 화면) */
+  chgBasis?: string;
 }) {
   return (
     // krs-zone-symbol-links: QA·실측용 고정 식별자 (애드센스 자동광고는 콘솔 '영역 제외'에서 이 블록 지정 필수)
@@ -64,6 +67,7 @@ export function UsStockLinksZone({
       {related.length > 0 && (
         <div className="mb-2">
           <h3 className="font-semibold text-text mb-2 text-[15px]">24시간 거래대금이 큰 다른 미국 종목</h3>
+          {chgBasis && <p className="ds-meta mb-2">{chgBasis}</p>}
           <ul className="flex flex-wrap gap-2.5">
             {related.map((r) => (
               <li key={r.href}>
@@ -73,10 +77,12 @@ export function UsStockLinksZone({
                   className="inline-flex items-center min-h-[44px] px-3.5 py-2 rounded-lg bg-bg-hover text-[14px] font-semibold hover:underline"
                 >
                   {r.name} 24시간 시세
-                  <span className={`ml-1.5 tabular-nums ${r.chg > 0 ? "text-up" : r.chg < 0 ? "text-down" : "text-text-muted"}`}>
-                    {r.chg > 0 ? "+" : r.chg < 0 ? "−" : ""}
-                    {Math.abs(r.chg).toFixed(2)}%
-                  </span>
+                  {r.chg != null && (
+                    <span className={`ml-1.5 tabular-nums ${r.chg > 0 ? "text-up" : r.chg < 0 ? "text-down" : "text-text-muted"}`}>
+                      {r.chg > 0 ? "+" : r.chg < 0 ? "−" : ""}
+                      {Math.abs(r.chg).toFixed(2)}%
+                    </span>
+                  )}
                 </Link>
               </li>
             ))}
@@ -136,7 +142,7 @@ export function UsStockFacts({
   name: string;
   rows: UsFactRow[];
   news: UsNewsItem[];
-  related: { href: string; name: string; chg: number }[];
+  related: { href: string; name: string; chg: number | null }[];
 }) {
   return (
     <>

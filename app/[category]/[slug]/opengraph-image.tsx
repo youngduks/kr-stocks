@@ -5,6 +5,10 @@
 import { ImageResponse } from "next/og";
 import { bySlug, CATEGORY_LABELS } from "@/lib/universe";
 import { fetchAllPrices } from "@/lib/fetchPrices";
+import { isSymbolV2 } from "@/lib/designGate";
+import { fetchKrxCloses } from "@/lib/krxClose";
+import { fetchCheckedPrevCloses } from "@/lib/regularClose";
+import { symbolHeadline, withOfficialClose, type Market } from "@/lib/symbolHeadline";
 
 export const runtime = "nodejs"; // fetchAllPrices의 Upbit + HL 호출 안전 환경
 export const revalidate = 300; // 5분 캐시 (paste 시 정확도 + 응답성 균형)
@@ -59,13 +63,23 @@ export default async function OGImage({ params }: Props) {
     const row = data.symbols.find((r) => r.slug === params.slug);
     if (row && row.market) {
       const m = row.market;
-      const chg = m.main_change_pct ?? m.change_24h_pct ?? 0;
+      let hideChg = false;
+      let chg = m.main_change_pct ?? m.change_24h_pct ?? 0;
       chgLabel = m.main_change_label ?? "24h";
+      // 새 화면 종목은 공유 그림도 화면 간판과 같은 기준(2026-12-24, lib/designGate.ts)
+      if (isSymbolV2(row.slug, data.fetched_at)) {
+        const closes = row.category === "korea" ? await fetchKrxCloses() : {};
+        const o = withOfficialClose({ ...row, market: m as Market }, closes, data.symbols, data.fetched_at, await fetchCheckedPrevCloses([row.slug]));
+        const h = symbolHeadline(row, o.m, o.officialClose);
+        chg = h.pct ?? 0;
+        hideChg = h.pct == null;
+        chgLabel = h.basisLabel;
+      }
       const isUp = chg > 0;
       const isDn = chg < 0;
       chgArrow = isUp ? "▲" : isDn ? "▼" : "•";
       chgColor = isUp ? "#1FAE6F" : isDn ? "#3182F6" : "#9CA3AF";
-      chgText = `${chgArrow} ${isUp ? "+" : isDn ? "−" : ""}${Math.abs(chg).toFixed(2)}%`;
+      chgText = hideChg ? null : `${chgArrow} ${isUp ? "+" : isDn ? "−" : ""}${Math.abs(chg).toFixed(2)}%`;
 
       // 메인 가격 — 카테고리별
       if (meta.is_index) {

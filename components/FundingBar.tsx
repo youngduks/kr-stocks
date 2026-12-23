@@ -43,9 +43,12 @@ export function FundingBar({
   funding,
   locale = "ko",
   source,
+  plainKo = false,
 }: {
   funding: number | null | undefined;
   locale?: Locale;
+  /** 종목 상세 새 화면(2026-12-24) — 영어가 섞인 제목·출처를 우리말로 */
+  plainKo?: boolean;
   source?: "hl" | "binance";
 }) {
   if (funding == null || isNaN(funding)) return null;
@@ -71,7 +74,7 @@ export function FundingBar({
   return (
     <section className="ds-card mb-4">
       <div className="flex items-center justify-between mb-3 gap-2">
-        <div className="text-xs text-text-dim">{t.title}</div>
+        <div className="text-xs text-text-dim">{plainKo ? "24시간 시장 분위기" : t.title}</div>
         <div className={`text-xs font-semibold ${labelColor}`}>
           {labelText}
         </div>
@@ -100,7 +103,11 @@ export function FundingBar({
       </div>
 
       <p className="mt-3 text-[10px] text-text-dim leading-relaxed">
-        {source === "binance" ? t.sourceBinance : t.source}
+        {plainKo
+          ? `${source === "binance" ? "바이낸스 선물" : "하이퍼리퀴드"} 24시간 거래자 포지션 기준`
+          : source === "binance"
+            ? t.sourceBinance
+            : t.source}
       </p>
     </section>
   );

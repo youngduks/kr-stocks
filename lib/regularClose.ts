@@ -1,7 +1,7 @@
 // 정규장 종가 fetch — Naver (한국) + Yahoo Finance (미국/글로벌)
 // HL 가격 vs 정규장 종가 비교용. 비상장(OpenAI)은 매핑 없음. (SpaceX 2026-06, Anthropic 2026-11-19 상장)
 
-import { closesWithGapFilled, hourlyUrl } from "./yahooGap.mjs";
+import { closesWithGapFilled, hourlyUrl, previousClose } from "./yahooGap.mjs";
 
 type RegularSource =
   | { source: "naver"; code: string }
@@ -117,6 +117,10 @@ export type RegularClose = {
   fluctuationsRatio: number | null;
   /** 마지막 거래 시각 (epoch sec). UI 보조. */
   tradedAt: number | null;
+  /** price(정규장 값)의 시각 — nxt phase 에서도 NXT 시각이 아니라 정규장 쪽 시각 (epoch sec). */
+  regularTradedAt: number | null;
+  /** NXT 등락의 기준 가격(전일 종가) — nxt phase 만. */
+  nxtPrevClose: number | null;
   currency: "USD" | "KRW";
   source: "naver" | "yahoo";
 };
@@ -167,7 +171,13 @@ async function fetchNaver(code: string): Promise<RegularClose | null> {
     } catch {
       tradedAt = null;
     }
-    return { price: p, previousClose, isLive, phase, nxtPrice, fluctuationsRatio, tradedAt, currency: "KRW", source: "naver" };
+    const regMs = Date.parse(String(d?.localTradedAt ?? ""));
+    const nxtDiff = parseFloat(String(omi?.compareToPreviousClosePrice ?? "").replace(/,/g, ""));
+    return {
+      price: p, previousClose, isLive, phase, nxtPrice, fluctuationsRatio, tradedAt, currency: "KRW", source: "naver",
+      regularTradedAt: Number.isFinite(regMs) ? Math.floor(regMs / 1000) : null,
+      nxtPrevClose: phase === "nxt" && nxtPrice != null && Number.isFinite(nxtDiff) && nxtPrice - nxtDiff > 0 ? nxtPrice - nxtDiff : null,
+    };
   } catch {
     return null;
   }
@@ -229,7 +239,11 @@ async function fetchYahoo(symbol: string): Promise<RegularClose | null> {
       phase === "live" && previousClose != null && previousClose > 0
         ? ((p - previousClose) / previousClose) * 100
         : null;
-    return { price: p, previousClose, isLive, phase, nxtPrice: null, fluctuationsRatio, tradedAt, currency, source: "yahoo" };
+    return {
+      price: p, previousClose, isLive, phase, nxtPrice: null, fluctuationsRatio, tradedAt, currency, source: "yahoo",
+      regularTradedAt: tradedAt,
+      nxtPrevClose: null,
+    };
   } catch {
     return null;
   }
@@ -276,7 +290,8 @@ export type RegularStats = {
   volume: number | null; // 정규장 거래량(주)
   tradedAt: number | null; // regularMarketTime (epoch sec)
   firstTradeDate: number | null; // 상장 후 첫 거래일 (epoch sec)
-  closes: { t: number; c: number }[]; // 최근 5거래일 일봉 종가 (epoch sec)
+  closes: { t: number; c: number }[]; // 최근 5거래일 일봉 종가 (epoch sec) — 빈칸은 빠져 있음
+  closeDays: number; // closes 첫 날~끝 날 사이 거래일 수(가운데 빈칸 포함)
 };
 
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null);
@@ -293,9 +308,14 @@ async function fetchYahooStats(symbol: string): Promise<RegularStats | null> {
     const ts: unknown[] = result?.timestamp ?? [];
     const cl: unknown[] = result?.indicators?.quote?.[0]?.close ?? [];
     const closes: { t: number; c: number }[] = [];
+    let first = -1;
+    let last = -1;
     ts.forEach((t, i) => {
       const c = num(cl[i]);
-      if (typeof t === "number" && c != null) closes.push({ t, c });
+      if (typeof t !== "number" || c == null) return;
+      closes.push({ t, c });
+      if (first < 0) first = i;
+      last = i;
     });
     return {
       yahooSymbol: String(meta.symbol ?? symbol),
@@ -309,6 +329,7 @@ async function fetchYahooStats(symbol: string): Promise<RegularStats | null> {
       tradedAt: num(meta.regularMarketTime),
       firstTradeDate: typeof meta.firstTradeDate === "number" ? meta.firstTradeDate : null,
       closes,
+      closeDays: first < 0 ? 0 : last - first + 1,
     };
   } catch {
     return null;
@@ -320,4 +341,49 @@ export async function fetchRegularStats(slug: string): Promise<RegularStats | nu
   const m = MAPPING[slug];
   if (!m || m.source !== "yahoo") return null;
   return (await fetchYahooStats(m.symbol)) ?? (m.fallbackSymbol ? fetchYahooStats(m.fallbackSymbol) : null);
+}
+
+// ── 확인된 전일 종가 (2026-12-24, 종목 상세용) ─────────────────────────────
+// 위 fetchYahoo 의 previousClose 는 일봉 빈칸을 건너뛰어 이틀 전 종가가 될 수 있다(12/22 칸이 모든 미국 종목에서 null).
+// 여기서는 lib/yahooGap 으로 채운 값만 쓰고, 채우지 못하면 null('모름')을 돌려준다.
+async function checkedPrevClose(symbol: string): Promise<{ found: boolean; prev: number | null }> {
+  try {
+    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=5d&interval=1d`;
+    const r = await fetch(url, { headers: { "User-Agent": UA }, next: { revalidate: 60 } });
+    if (!r.ok) return { found: false, prev: null };
+    const d: any = await r.json();
+    const result = d?.chart?.result?.[0];
+    const meta = result?.meta;
+    if (num(meta?.regularMarketPrice) == null) return { found: false, prev: null };
+    // 마지막 봉이 지금 가격과 같은 거래일이어야 '그 앞 칸'이 전일 종가다
+    const ts: unknown[] = result?.timestamp ?? [];
+    const lastTs = ts[ts.length - 1];
+    const off = typeof meta.gmtoffset === "number" ? meta.gmtoffset : -18000;
+    const day = (sec: number) => Math.floor((sec + off) / 86400);
+    if (typeof lastTs !== "number" || typeof meta.regularMarketTime !== "number" || day(lastTs) !== day(meta.regularMarketTime)) {
+      return { found: true, prev: null };
+    }
+    const closes = await closesWithGapFilled(result, async () => {
+      const h = await fetch(hourlyUrl(symbol), { headers: { "User-Agent": UA }, next: { revalidate: 300 } });
+      return h.ok ? h.json() : null;
+    });
+    return { found: true, prev: previousClose(closes) };
+  } catch {
+    return { found: false, prev: null };
+  }
+}
+
+/** 야후 종목들의 확인된 전일 종가(USD·포인트). 확인하지 못한 종목은 null */
+export async function fetchCheckedPrevCloses(slugs: string[]): Promise<Record<string, number | null>> {
+  const out: Record<string, number | null> = {};
+  await Promise.all(
+    [...new Set(slugs)].map(async (slug) => {
+      const m = MAPPING[slug];
+      if (!m || m.source !== "yahoo") return;
+      let v = await checkedPrevClose(m.symbol);
+      if (!v.found && m.fallbackSymbol) v = await checkedPrevClose(m.fallbackSymbol);
+      out[slug] = v.prev;
+    }),
+  );
+  return out;
 }

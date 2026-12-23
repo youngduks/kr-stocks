@@ -10,7 +10,7 @@ import type { Candle } from "@/lib/fetchCandles";
 import type { RegularStats } from "@/lib/regularClose";
 import type { ConsensusData } from "@/lib/consensus";
 import { formatBigKRW, type TradingFlowData } from "@/lib/tradingFlow";
-import { kstMin, type UsFactRow, type UsNewsItem } from "@/lib/usStockExtras";
+import { kstMin, type FactsV2, type UsFactRow, type UsNewsItem } from "@/lib/usStockExtras";
 
 type MarketData = NonNullable<PriceRow["market"]>;
 
@@ -122,6 +122,7 @@ export function buildKoreaFacts(opts: {
   bars4H: Candle[];
   fetchedAt: number;
   isAdr: boolean;
+  v2?: FactsV2;
 }): SymbolExtras {
   const { row, m, consensus, flow, bars1H, bars4H, fetchedAt, isAdr } = opts;
   const name = row.name_ko ?? row.name_en ?? row.slug;
@@ -195,7 +196,7 @@ export function buildKoreaFacts(opts: {
       const fivePct = pctChange(closes[0].c, closes[closes.length - 1].c);
       if (fivePct != null) {
         rows.push({
-          label: `최근 ${closes.length}거래일 종가 변화`,
+          label: `최근 ${stats!.closeDays}거래일 종가 변화`,
           value: signedPct(fivePct),
           note: `야후 파이낸스 일봉 · 뉴욕 ${dayInTz(closes[0].t, "America/New_York")}~${dayInTz(closes[closes.length - 1].t, "America/New_York")}`,
         });
@@ -211,7 +212,9 @@ export function buildKoreaFacts(opts: {
   const mainKrw = m.main_display_krw ?? perpKrw;
   const snap = consensus?.naver_snapshot ?? null;
   const cDate = kstIsoDate(snap?.fetched_at ?? consensus?.updated_at);
-  const { d7, d30 } = candleSummary(bars1H, bars4H);
+  const { d7: d7Old, d30 } = candleSummary(bars1H, bars4H);
+  const d7 = opts.v2 ? opts.v2.d7 : d7Old;
+  const closeLabel = opts.v2?.closeLabel ?? "KRX 정규장 종가";
 
   rows.push({
     label: "24시간 시세 (선물 원화 환산)",
@@ -225,9 +228,9 @@ export function buildKoreaFacts(opts: {
   });
   if (m.regular_close_krw != null) {
     rows.push({
-      label: m.market_phase === "live" ? "KRX 정규장 장중가" : "KRX 정규장 종가",
+      label: m.market_phase === "live" ? "KRX 정규장 장중가" : closeLabel,
       value: won(m.regular_close_krw),
-      note: `네이버 금융${row.krx_code ? ` · KRX ${row.krx_code}` : ""}`,
+      note: opts.v2?.closeNote ?? `네이버 금융${row.krx_code ? ` · KRX ${row.krx_code}` : ""}`,
     });
   }
   if (m.market_phase === "nxt" && m.nxt_price_krw != null) {
@@ -239,9 +242,9 @@ export function buildKoreaFacts(opts: {
   }
   if (m.hl_premium_pct != null && m.market_phase === "closed") {
     rows.push({
-      label: "KRX 종가 대비 24시간 시세",
+      label: opts.v2 ? `${closeLabel} 대비 24시간 시세` : "KRX 종가 대비 24시간 시세",
       value: signedPct(m.hl_premium_pct),
-      note: `바이낸스 선물 원화 환산 vs KRX 종가 · ${t}`,
+      note: opts.v2 ? `바이낸스 선물 원화 환산과 비교 · ${t}` : `바이낸스 선물 원화 환산 vs KRX 종가 · ${t}`,
     });
   }
   if (snap?.high_52w_krw && snap?.low_52w_krw) {
@@ -317,6 +320,7 @@ export function buildGlobalFacts(opts: {
   bars4H: Candle[];
   fetchedAt: number;
   perpDead: boolean;
+  v2?: FactsV2;
 }): SymbolExtras {
   const { row, m, bars1H, bars4H, fetchedAt, perpDead } = opts;
   const name = row.name_ko ?? row.name_en ?? row.slug;
@@ -335,20 +339,21 @@ export function buildGlobalFacts(opts: {
           pct: pctChange(closes[0].c, closes[closes.length - 1].c),
           from: dayInTz(closes[0].t, tz),
           to: dayInTz(closes[closes.length - 1].t, tz),
-          n: closes.length,
+          n: stats!.closeDays,
         }
       : null;
-  const { d7, d30 } = perpDead ? { d7: null, d30: null } : candleSummary(bars1H, bars4H);
+  const { d7: d7Old, d30 } = perpDead ? { d7: null, d30: null } : candleSummary(bars1H, bars4H);
+  const d7 = opts.v2 && !perpDead ? opts.v2.d7 : d7Old;
 
   // 요약 문단 (서버 HTML)
   const head = stats?.longName ? `${name}(${stats.longName} · ${stats.yahooSymbol})` : name;
   let summary: string;
   if (perpDead && regVal != null) {
-    summary = `${t} 기준 ${head} 정규장 마지막 종가는 ${pt(regVal)}포인트(야후 파이낸스${regDay ? `, ${tzLabel} ${regDay} 기준` : ""})`;
+    summary = `${t} 기준 ${head} 정규장 ${live ? "장중 지수" : "마지막 종가"}는 ${pt(regVal)}포인트(야후 파이낸스${regDay ? `, ${tzLabel} ${regDay} 기준` : ""})`;
     summary += m.regular_prev_close_usd != null ? `로 전일 종가 대비 ${signedPct(m.main_change_pct)}예요.` : "예요.";
     summary += ` 하이퍼리퀴드 ${row.ticker} 무기한 선물은 현재 거래가 없어 정규장 기준 값을 표시해요.`;
   } else if (live && regVal != null) {
-    summary = `${t} 기준 ${head} 정규장 장중 지수는 ${pt(regVal)}포인트로 전일 종가 대비 ${signedPct(m.main_change_pct)}예요.`;
+    summary = `${t} 기준 ${head} 정규장 장중 지수는 ${pt(regVal)}포인트${m.regular_prev_close_usd != null ? `로 전일 종가 대비 ${signedPct(m.main_change_pct)}예요.` : "예요."}`;
     summary += ` 하이퍼리퀴드 ${row.ticker} 24시간 선물 지수는 ${pt(m.mark_px_usd)}포인트예요.`;
   } else {
     summary = `${t} 기준 ${head} 24시간 지수(하이퍼리퀴드 ${row.ticker} 무기한 선물)는 ${pt(m.mark_px_usd)}포인트로`;
@@ -477,13 +482,15 @@ export function buildPrivateFacts(opts: {
   bars1H: Candle[];
   bars4H: Candle[];
   fetchedAt: number;
+  v2?: FactsV2;
 }): SymbolExtras {
   const { row, m, bars1H, bars4H, fetchedAt } = opts;
   const name = row.name_ko ?? row.name_en ?? row.slug;
   const t = kstMin(fetchedAt);
   const src = row.source === "binance" ? `바이낸스 ${row.binance_symbol ?? row.ticker}` : `하이퍼리퀴드 ${row.ticker}`;
   const srcShort = row.source === "binance" ? "바이낸스" : "하이퍼리퀴드";
-  const { d7, d30 } = candleSummary(bars1H, bars4H);
+  const { d7: d7Old, d30 } = candleSummary(bars1H, bars4H);
+  const d7 = opts.v2 ? opts.v2.d7 : d7Old;
 
   // name_en 끝 괄호 꼬리("OpenAI (Private)")는 떼고 붙임 — 괄호 중복 방지
   const enClean = (row.name_en ?? row.slug).replace(/\s*\([^)]*\)\s*$/, "").trim() || row.slug;
@@ -567,13 +574,16 @@ export async function fetchKoreaRelatedNews(slug: string, max = 5): Promise<Symb
 }
 
 // ── 상호 내부 링크 빌더 ──
-export function relatedKoreaSymbols(all: PriceRow[], self: string): RelatedSymbolLink[] {
+type ChgOf = (r: PriceRow) => number | null;
+const mainChg: ChgOf = (r) => (r.market ? r.market.main_change_pct : null);
+
+export function relatedKoreaSymbols(all: PriceRow[], self: string, chgOf: ChgOf = mainChg): RelatedSymbolLink[] {
   return all
     .filter((r) => r.category === "korea" && !r.is_fx && r.slug !== self)
     .map((r) => ({
       href: `/korea/${r.slug}`,
       name: r.name_ko ?? r.name_en ?? r.slug,
-      chg: r.market ? r.market.main_change_pct : null,
+      chg: chgOf(r),
     }));
 }
 
@@ -600,13 +610,13 @@ export function relatedKoreaGuides(slug: string): RelatedPageLink[] {
   return links;
 }
 
-export function relatedGlobalSymbols(all: PriceRow[], self: string): RelatedSymbolLink[] {
+export function relatedGlobalSymbols(all: PriceRow[], self: string, chgOf: ChgOf = mainChg): RelatedSymbolLink[] {
   return all
     .filter((r) => r.category === "global" && r.slug !== self)
     .map((r) => ({
       href: `/global/${r.slug}`,
       name: r.name_ko ?? r.name_en ?? r.slug,
-      chg: r.market ? r.market.main_change_pct : null,
+      chg: chgOf(r),
     }));
 }
 
@@ -624,7 +634,7 @@ export function relatedGlobalGuides(slug: string): RelatedPageLink[] {
 
 const AI_PEER_SLUGS = ["anthropic", "nvidia", "microsoft", "spacex", "google", "meta"];
 
-export function relatedPrivateSymbols(all: PriceRow[]): RelatedSymbolLink[] {
+export function relatedPrivateSymbols(all: PriceRow[], chgOf: ChgOf = mainChg): RelatedSymbolLink[] {
   const bySlugMap = new Map(all.map((r) => [r.slug, r]));
   const out: RelatedSymbolLink[] = [];
   for (const s of AI_PEER_SLUGS) {
@@ -633,7 +643,7 @@ export function relatedPrivateSymbols(all: PriceRow[]): RelatedSymbolLink[] {
     out.push({
       href: `/${r.category}/${r.slug}`,
       name: r.name_ko ?? r.name_en ?? r.slug,
-      chg: r.market ? r.market.main_change_pct : null,
+      chg: chgOf(r),
     });
   }
   return out;

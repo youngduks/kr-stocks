@@ -61,8 +61,11 @@ export function SymbolLinksZone({
   tradeGuide,
   allHref,
   allLabel,
+  chgBasis,
 }: {
   name: string;
+  /** 칩 옆 등락의 기준 — 있으면 칩 위에 한 줄(2026-12-24 새 화면) */
+  chgBasis?: string;
   news?: SymbolNewsItem[];
   newsEmptyText?: string;
   relatedSymbols: RelatedSymbolLink[];
@@ -84,6 +87,7 @@ export function SymbolLinksZone({
       {relatedSymbols.length > 0 && (
         <div className="mb-2">
           <h3 className="font-semibold text-text mb-2 text-[15px]">{relatedSymbolsTitle}</h3>
+          {chgBasis && <p className="ds-meta mb-2">{chgBasis}</p>}
           <ul className="flex flex-wrap gap-2.5">
             {relatedSymbols.map((r) => (
               <li key={r.href}>

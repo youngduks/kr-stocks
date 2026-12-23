@@ -70,6 +70,11 @@ export type PriceRow = SymbolMeta & {
     adr_implied_krw: number | null;
     /** 비교 기준이 된 국내 정규장 종가 (KRW). */
     adr_ref_krw: number | null;
+    // ── 종목 상세 새 화면용 (2026-12-24 추가 — 위 값들의 뜻은 그대로) ──
+    /** regular_close 값의 시각 (epoch sec) */
+    regular_traded_at: number | null;
+    /** NXT 등락의 기준 가격(전일 종가, KRW) — nxt phase 만 */
+    nxt_prev_close_krw: number | null;
   } | null;
 };
 
@@ -428,6 +433,8 @@ export async function fetchAllPrices(): Promise<{
             adr_premium_pct: null,
             adr_implied_krw: null,
             adr_ref_krw: null,
+            regular_traded_at: rc && regular_close_usd != null ? rc.regularTradedAt : null,
+            nxt_prev_close_krw: nxt_price_krw != null ? (rc?.nxtPrevClose ?? null) : null,
           };
         })(),
       },
@@ -507,6 +514,8 @@ function buildAdrRow(
       adr_premium_pct: adrPremiumPct != null ? round(adrPremiumPct, 2) : null,
       adr_implied_krw: round(adrImpliedKrw, 2),
       adr_ref_krw: refKrw,
+      regular_traded_at: rc.regularTradedAt,
+      nxt_prev_close_krw: null,
     },
   };
 }

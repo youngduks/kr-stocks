@@ -75,6 +75,17 @@ function hasJong(s: string): boolean {
 }
 const eunNeun = (s: string) => (hasJong(s) ? "은" : "는");
 
+/**
+ * 새 화면(2026-12-24)에서 간판 등락과 말을 맞추기 위한 값. 넘기지 않으면 예전 문구·계산 그대로.
+ *  - d7: 차트·보조 칸과 같은 계산의 7일 변화(기간이 모자라면 null → 줄을 그리지 않음)
+ *  - closeLabel·closeNote: 한국 종목 종가 줄의 이름과 출처
+ */
+export type FactsV2 = {
+  d7: { pct: number; from: number } | null;
+  closeLabel?: string;
+  closeNote?: string;
+};
+
 // ── 계산 ──
 function pctChange(a: number, b: number): number | null {
   return a > 0 && b > 0 ? ((b - a) / a) * 100 : null;
@@ -87,6 +98,7 @@ export function buildUsFacts(opts: {
   bars1H: Candle[];
   bars4H: Candle[];
   fetchedAt: number;
+  v2?: FactsV2;
 }): UsFacts {
   const { row, m, bars1H, bars4H, fetchedAt } = opts;
   const name = row.name_ko ?? row.name_en ?? row.slug;
@@ -112,11 +124,11 @@ export function buildUsFacts(opts: {
   const closes = stats?.closes ?? [];
   const five =
     closes.length >= 2
-      ? { pct: pctChange(closes[0].c, closes[closes.length - 1].c), from: nyDay(closes[0].t), to: nyDay(closes[closes.length - 1].t), n: closes.length }
+      ? { pct: pctChange(closes[0].c, closes[closes.length - 1].c), from: nyDay(closes[0].t), to: nyDay(closes[closes.length - 1].t), n: stats!.closeDays }
       : null;
 
   // 선물 7일(1시간봉)·30일(4시간봉)
-  const d7 = bars1H.length >= 24 ? { pct: pctChange(bars1H[0].open, bars1H[bars1H.length - 1].close), from: bars1H[0].time } : null;
+  const d7 = opts.v2 ? opts.v2.d7 : bars1H.length >= 24 ? { pct: pctChange(bars1H[0].open, bars1H[bars1H.length - 1].close), from: bars1H[0].time } : null;
   const d30 =
     bars4H.length >= 30
       ? {
@@ -132,7 +144,7 @@ export function buildUsFacts(opts: {
     : name;
   let s: string;
   if (live && regUsd != null) {
-    s = `${t} 기준 ${head} 미국 정규장 장중가는 ${usd(regUsd)}(약 ${won(m.regular_close_krw ?? regUsd * (perpKrw / perpUsd))})으로 전일 종가 대비 ${signedPct(m.main_change_pct)}예요.`;
+    s = `${t} 기준 ${head} 미국 정규장 장중가는 ${usd(regUsd)}(약 ${won(m.regular_close_krw ?? regUsd * (perpKrw / perpUsd))})${m.regular_prev_close_usd != null ? `으로 전일 종가 대비 ${signedPct(m.main_change_pct)}예요.` : "이에요."}`;
     s += ` ${src} 무기한 선물 24시간 시세는 ${usd(perpUsd)}(약 ${won(perpKrw)})이에요.`;
   } else {
     s = `${t} 기준 ${head} 24시간 시세(${src} 무기한 선물)는 ${usd(perpUsd)}(약 ${won(perpKrw)})으로`;
@@ -285,10 +297,15 @@ export async function fetchUsRelatedNews(row: PriceRow, yahooSymbol: string | nu
 }
 
 /** 관련 종목 — 같은 미국 종목 중 지금 24시간 거래대금이 큰 순(자기 자신 제외) */
-export function relatedUsSymbols(all: PriceRow[], self: string, n = 6): { href: string; name: string; chg: number }[] {
+export function relatedUsSymbols(
+  all: PriceRow[],
+  self: string,
+  n = 6,
+  chgOf: (r: PriceRow) => number | null = (r) => r.market!.main_change_pct,
+): { href: string; name: string; chg: number | null }[] {
   return all
     .filter((r) => r.category === "us" && r.slug !== self && r.market && r.market.day_volume_usd > 0)
     .sort((a, b) => (b.market!.day_volume_usd ?? 0) - (a.market!.day_volume_usd ?? 0))
     .slice(0, n)
-    .map((r) => ({ href: `/us/${r.slug}`, name: r.name_ko ?? r.name_en ?? r.slug, chg: r.market!.main_change_pct }));
+    .map((r) => ({ href: `/us/${r.slug}`, name: r.name_ko ?? r.name_en ?? r.slug, chg: chgOf(r) }));
 }

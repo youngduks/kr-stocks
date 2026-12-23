@@ -194,11 +194,12 @@ async function fetchYahoo(symbol: string): Promise<RegularClose | null> {
     if (typeof p !== "number" || !Number.isFinite(p) || p <= 0) return null;
     const currency = meta?.currency === "KRW" ? "KRW" : "USD";
 
-    const closes: number[] = (result?.indicators?.quote?.[0]?.close ?? []).filter(
-      (v: any) => typeof v === "number" && v > 0
+    // 바로 앞 봉이 비어 오면(2026-12-24, 12/22 전 종목 null) 이틀 전 종가를 전일 종가로 쓰지 않고 '모름'으로 둔다
+    const closes: (number | null)[] = (result?.indicators?.quote?.[0]?.close ?? []).map((v: any) =>
+      typeof v === "number" && v > 0 ? v : null
     );
     let previousClose: number | null = closes.length >= 2 ? closes[closes.length - 2] : null;
-    if (previousClose == null) {
+    if (closes.length < 2) {
       previousClose =
         typeof meta?.chartPreviousClose === "number" && meta.chartPreviousClose > 0
           ? meta.chartPreviousClose

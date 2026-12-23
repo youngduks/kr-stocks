@@ -1,12 +1,18 @@
-name: Update Poll (인간지표 자동 로테이션)
+name: Update Poll (인간지표 채점)
 
 on:
   schedule:
-    - cron: "45 6 * * 1-5" # 평일 06:45 UTC = 15:45 KST (장 마감 15분 후)
+    # 채점만 한다(새 투표는 lib/pollSchedule.ts 규칙으로 저절로 열림). 늦게 돌거나 한 번 빠져도 다음 실행이 밀린 것부터 처리.
+    - cron: "20 7 * * 1-5" # KST 월~금 16:20 (정규장 종가 자료가 나온 뒤)
+    - cron: "40 22 * * 1-5" # KST 화~토 07:40 (저녁에 확정되지 않은 것 다시)
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-poll
+  cancel-in-progress: false
 
 jobs:
   rotate:
@@ -35,6 +41,9 @@ jobs:
         run: |
           git config user.name "youngduks"
           git config user.email "130581659+youngduks@users.noreply.github.com"
-          git add -A
-          git commit -m "chore(poll): auto-rotate $(TZ=Asia/Seoul date +'%Y-%m-%d') KST"
-          git push
+          git add data/polls/history.json
+          git commit -m "chore(poll): auto-grade $(TZ=Asia/Seoul date +'%Y-%m-%d') KST"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && break
+            sleep 5
+          done

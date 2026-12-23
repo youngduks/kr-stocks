@@ -180,7 +180,7 @@ export default async function KoruPage() {
             </h2>
             {koru.primary && (
               <span className="text-[10px] font-bold text-accent-blue shrink-0">
-                {koru.primary === "binance" ? "Binance" : "Hyperliquid"} 24시간
+                가격 출처 {koru.primary === "binance" ? "Binance" : "Hyperliquid"}
               </span>
             )}
           </div>
@@ -196,7 +196,7 @@ export default async function KoruPage() {
             <div className="text-lg font-semibold text-text-muted">시세를 불러오지 못했어요</div>
           )}
           <p className="ds-explain mt-3">{summary}</p>
-          <AsOf at={koru.fetchedAt} className="mt-2" note="약 1분마다 갱신" autoRefresh />
+          <AsOf at={koru.fetchedAt} plain className="mt-2" note="약 1분마다 갱신" autoRefresh />
         </section>
 
         <section className="ds-card mb-4" aria-labelledby="koru-src">

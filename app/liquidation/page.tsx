@@ -219,7 +219,7 @@ export default async function LiquidationPage() {
       <Header fxRate={data.fx.krw_per_usdt} fxChange={data.fx.change_24h_pct} />
       <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-2 pb-12">
         <PageTitle eyebrow="주식러분들 꿀팁 · 바이낸스 선물 체결 실측" title="청산맵 · 체결강도" backHref="/">
-          {asOfSec && <AsOf at={Math.min(asOfSec * 1000, data.fetched_at)} note="1시간 봉 · 약 1시간마다 갱신" />}
+          {asOfSec && <AsOf at={Math.min(asOfSec * 1000, data.fetched_at)} plain note="1시간 봉 · 약 1시간마다 갱신" />}
         </PageTitle>
 
         <article className="mt-4 space-y-4">

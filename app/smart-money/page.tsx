@@ -280,7 +280,7 @@ export default async function SmartMoneyPage() {
       <Header fxRate={prices.fx.krw_per_usdt} fxChange={prices.fx.change_24h_pct} />
       <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-2 pb-12">
         <PageTitle eyebrow="하이퍼리퀴드 공개 데이터 · 자체 집계" title="고수 지갑 vs 손실 지갑" backHref="/signals" backLabel="신호로">
-          {data && <AsOf at={data.updatedAtMs} note="약 30분마다 갱신" />}
+          {data && <AsOf at={data.updatedAtMs} plain note="약 1시간마다 갱신" />}
         </PageTitle>
 
         {!data ? (

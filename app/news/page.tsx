@@ -14,9 +14,9 @@ export const revalidate = 3600; // 1시간 ISR — GitHub raw fetch, 빌드 없�
 // 2026-12-07 색인 개선: metadata 가 없어 루트(layout) 값을 물려받아 canonical 이 홈(https://kr-stocks.com)을 가리키고
 // title·description 도 홈과 같았음 → 구글이 /news 를 홈의 중복으로 볼 수 있음. 자기 주소 canonical + 고유 문구.
 const NEWS_URL = "https://kr-stocks.com/news";
-const NEWS_TITLE = "뉴스룸 — 삼성전자·SK하이닉스·현대차·국제정세 뉴스 1시간 자동 수집";
+const NEWS_TITLE = "뉴스룸 — 삼성전자·SK하이닉스·현대차·국제정세 뉴스 자동 수집";
 const NEWS_DESC =
-  "삼성전자·SK하이닉스·현대차 관련 기사와 국제정세(미국 금리·관세, 미중 공급망) 뉴스를 한경·머니투데이·연합뉴스 RSS에서 1시간마다 모아 호재·악재와 중요도로 정리해요.";
+  "삼성전자·SK하이닉스·현대차 관련 기사와 국제정세(미국 금리·관세, 미중 공급망) 뉴스를 한경·머니투데이·연합뉴스 RSS에서 하루 여러 번 모아 호재·악재와 중요도로 정리해요.";
 
 export const metadata: Metadata = {
   title: NEWS_TITLE,
@@ -186,9 +186,9 @@ export default async function NewsPage() {
       <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-4 pb-12">
         <PageTitle eyebrow="국제정세 · 삼성전자 · SK하이닉스 · 현대차" title="뉴스룸" backHref="/">
           {latestUpdate ? (
-            <AsOf at={latestUpdate} note="1시간마다 갱신 · 한경·머투·연합 키워드 필터" />
+            <AsOf at={latestUpdate} plain note="하루 여러 번 수집 · 한경·머투·연합" />
           ) : (
-            <div className="ds-meta">한경 / 머투 / 연합뉴스에서 키워드 필터링 (1시간마다 갱신)</div>
+            <div className="ds-meta">한경 / 머투 / 연합뉴스에서 키워드 필터링 (하루 여러 번 새로 모아요)</div>
           )}
         </PageTitle>
 

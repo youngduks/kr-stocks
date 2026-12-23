@@ -114,7 +114,7 @@ export function Header({ fxRate, fxChange, asOf }: { fxRate: number; fxChange: n
           <Link href={(isEn ? "/en" : "/") as any} prefetch={false} className="min-w-0">
             <div className="text-[12px] font-extrabold text-live leading-tight">KR Stocks</div>
             <div className="text-[20px] sm:text-[22px] font-extrabold tracking-tight leading-tight text-text truncate">
-              {isEn ? "24h Korea Market Desk" : "오늘의 주식 관제실"}
+              {isEn ? "24h Korea Market" : "오늘의 주식 관제실"}
             </div>
           </Link>
           <div className="flex items-center gap-2 shrink-0">

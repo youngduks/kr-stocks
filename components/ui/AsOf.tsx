@@ -26,6 +26,22 @@ function fmtKst(iso: string | number, locale: "ko" | "en") {
   }
 }
 
+/** "12/23(수) 22:31" (서울) */
+function fmtKstShort(ms: number): string {
+  const d = new Date(ms + 9 * 3600_000);
+  if (Number.isNaN(d.getTime())) return "";
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getUTCMonth() + 1}/${d.getUTCDate()}(${"일월화수목금토"[d.getUTCDay()]}) ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
+}
+
+/** 411 → "6시간 51분 전" */
+function fmtAge(min: number): string {
+  if (min < 60) return `${min}분 전`;
+  const h = Math.floor(min / 60);
+  if (h >= 48) return `${Math.floor(h / 24)}일 전`;
+  return min % 60 ? `${h}시간 ${min % 60}분 전` : `${h}시간 전`;
+}
+
 // 묵은 화면 자동 갱신 (2026-11-09, 아이폰 사파리 "176분 전 데이터" 사례)
 //   원인: ISR 첫 방문자가 묵은 HTML 을 받거나, 사파리가 탭·뒤로가기(bfcache)로 예전 화면을 그대로 복원.
 //   화면이 열릴 때·다시 보일 때(visibilitychange)·bfcache 복원(pageshow persisted) 때 기준 시각이 5분보다
@@ -106,6 +122,7 @@ export function AsOf({
   note,
   className = "",
   autoRefresh = false,
+  plain = false,
 }: {
   /** ISO 시각 */
   at: string | number;
@@ -115,6 +132,9 @@ export function AsOf({
   className?: string;
   /** 기준 시각이 5분보다 오래되면 화면 열림·복귀 때 router.refresh() (실시간 시세 화면만 켤 것) */
   autoRefresh?: boolean;
+  /** 새 표기(한국어): 날짜 "12/23(수) 22:31", 60분이 넘으면 "6시간 51분 전".
+      머리말(Header)은 광고 시험 중인 종목 화면에도 그려져 2026-12-26 전에는 켜지 않는다 */
+  plain?: boolean;
 }) {
   const router = useRouter();
   const [now, setNow] = useState<number | null>(null);
@@ -184,13 +204,15 @@ export function AsOf({
             : "실시간"
           : locale === "en"
             ? `${ageMin} min ago`
-            : `${ageMin}분 전 데이터`;
+            : plain
+              ? fmtAge(ageMin)
+              : `${ageMin}분 전 데이터`;
   return (
     <div className={`flex items-center gap-2 ds-meta min-w-0 ${className}`}>
       <span className={fresh ? "ds-live-dot" : "ds-idle-dot"} aria-hidden="true" />
       <span className="truncate">
         {status && <span className="font-semibold">{status} · </span>}
-        {fmtKst(at, locale)} {locale === "en" ? "as of" : "기준"}
+        {plain && locale === "ko" ? fmtKstShort(atMs) : fmtKst(at, locale)} {locale === "en" ? "as of" : "기준"}
         {note ? ` · ${note}` : ""}
       </span>
     </div>

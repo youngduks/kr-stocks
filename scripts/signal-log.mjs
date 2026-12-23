@@ -22,6 +22,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
+import { closesWithGapFilled, hourlyUrl } from "../lib/yahooGap.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(__dirname, "../data/signal-log.json");
@@ -99,16 +100,22 @@ async function soxlBars() {
   const nowSec = Math.floor(Date.now() / 1000);
   const live = typeof reg.start === "number" && typeof reg.end === "number" && nowSec >= reg.start && nowSec < reg.end + 20 * 60;
   const todayNy = typeof reg.start === "number" ? new Date((reg.start + off) * 1000).toISOString().slice(0, 10) : null;
-  const closes = r.indicators?.quote?.[0]?.close ?? [];
+  // 직전 거래일 종가가 비어 오면(2026-12-24 실제 발생: 12/22 null → −9.47%로 잘못 계산, 실제 +4.98%) 확인해서 채운다
+  const closes = await closesWithGapFilled(r, () => fetchWithRetry(hourlyUrl("SOXL")));
+  const holes = [];
   const bars = [];
   r.timestamp.forEach((t, i) => {
     const c = closes[i];
-    if (typeof c !== "number" || !(c > 0)) return;
+    if (typeof c !== "number" || !(c > 0)) return void holes.push(new Date((t + off) * 1000).toISOString().slice(0, 10));
     const date = new Date((t + off) * 1000).toISOString().slice(0, 10);
     if (live && date === todayNy) return; // 진행 중 봉
     if (bars.length && bars[bars.length - 1].date === date) bars[bars.length - 1] = { date, close: c };
     else bars.push({ date, close: c });
   });
+  // 마지막 두 봉 사이나 그 뒤에 빈 날이 있으면 이틀치 등락·지난 신호가 되므로 기록하지 않는다
+  const from = bars[bars.length - 2]?.date;
+  const hole = !live && from ? holes.find((d) => d > from) : null;
+  if (hole) throw new Error(`SOXL ${hole} 종가가 비어 있어 신호를 계산할 수 없음 — 기록하지 않음`);
   return { bars, live };
 }
 

@@ -9,6 +9,7 @@
 //   - 하이퍼리퀴드 HIP-3 xyz:EWY (fetchHlDex("xyz") 재사용 → 같은 요청이라 Next fetch 캐시 공유)
 //   - Yahoo Finance EWY 일봉 (미국 정규장 종가 = 등락률 기준점)
 
+import { closesWithGapFilled, hourlyUrl } from "./yahooGap.mjs";
 import { fetchHlDex, withRetry } from "./fetchPrices";
 
 import { binanceAllowed } from "./binanceGuard";
@@ -121,7 +122,11 @@ async function fetchUsClose(cfg: EtfPerpConfig): Promise<EwyUsClose | null> {
     const res = d?.chart?.result?.[0];
     const meta = res?.meta;
     const ts: number[] = res?.timestamp ?? [];
-    const closes: (number | null)[] = res?.indicators?.quote?.[0]?.close ?? [];
+    // 직전 거래일 칸이 비어 오면 확인해서 채움(2026-12-24, "12월 21일 종가"로 하루 밀려 보이던 원인)
+    const closes = await closesWithGapFilled(res, async () => {
+      const h = await fetch(hourlyUrl(cfg.yahooSymbol), { headers: { "User-Agent": UA }, next: { revalidate: 300 } });
+      return h.ok ? h.json() : null;
+    });
     const period = meta?.currentTradingPeriod?.regular;
     const nowSec = Math.floor(Date.now() / 1000);
     const start = typeof period?.start === "number" ? period.start : null;

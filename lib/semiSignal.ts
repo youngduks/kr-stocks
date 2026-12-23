@@ -7,6 +7,8 @@
 // 원리: SOXL 변동 ÷ 3 ≈ 미국 반도체 지수 실제 변동. 이 값이 삼성·하이닉스 내일 압력.
 // 데이터: Yahoo Finance (사이트가 정규장 종가에 이미 사용 중인 소스).
 
+import { closesWithGapFilled, hourlyUrl, previousClose } from "./yahooGap.mjs";
+
 const UA = "Mozilla/5.0 (compatible; kr-stocks/1.0)";
 
 export type SemiQuote = {
@@ -54,12 +56,14 @@ async function fetchYahooQuote(symbol: string): Promise<{ q: SemiQuote; isLive: 
     // 실측 확인됨(2026-07-30: SOXL 5일 종가 배열에 아예 없는 157.5를 반환해 진짜
     // -27%가 아닌 걸 폭락으로 잘못 표시, NVDA도 동일 패턴). close 배열이 신뢰도가
     // 높으므로 이를 1순위로, meta 필드는 배열이 부족할 때만 최후 fallback으로 사용.
-    const closes: number[] = (result?.indicators?.quote?.[0]?.close ?? []).filter(
-      (v: any) => typeof v === "number" && v > 0
-    );
-
-    let prevClose: number | null = closes.length >= 2 ? closes[closes.length - 2] : null;
-    if (prevClose == null) {
+    // 바로 앞 봉이 비어 있으면(2026-12-24 실제 발생) 이틀 전 종가와 비교하지 않도록 채우거나, 못 채우면 '모름'으로 둔다.
+    const closes = await closesWithGapFilled(result, async () => {
+      const h = await fetch(hourlyUrl(symbol), { headers: { "User-Agent": UA }, next: { revalidate: 300 } });
+      return h.ok ? h.json() : null;
+    });
+    let prevClose: number | null = previousClose(closes);
+    if (closes.length < 2) {
+      // 일봉이 아예 부족할 때만 meta 값
       prevClose =
         typeof meta.chartPreviousClose === "number" && meta.chartPreviousClose > 0
           ? meta.chartPreviousClose
@@ -68,7 +72,7 @@ async function fetchYahooQuote(symbol: string): Promise<{ q: SemiQuote; isLive: 
           : null;
     }
 
-    const finalPrice = price ?? (closes.length >= 1 ? closes[closes.length - 1] : null);
+    const finalPrice = price ?? closes[closes.length - 1] ?? null;
     if (finalPrice == null || prevClose == null) return null;
 
     const changePct = ((finalPrice - prevClose) / prevClose) * 100;

@@ -1064,19 +1064,35 @@
     },
     {
       "krDate": "2026-12-24",
-      "recordedAt": "2026-12-23T21:43:38.300Z",
+      "recordedAt": "2026-12-23T21:57:00.599Z",
       "us": {
         "session": "2026-12-23",
-        "prevSession": "2026-12-21",
+        "prevSession": "2026-12-22",
         "soxlClose": 40.04999923706055,
-        "soxlPrevClose": 44.2400016784668,
-        "soxlPct": -9.471
+        "soxlPrevClose": 38.15,
+        "soxlPct": 4.98
       },
-      "impliedSemiPct": -3.157,
-      "direction": "strong_down",
-      "call": "down",
+      "impliedSemiPct": 1.66,
+      "direction": "strong_up",
+      "call": "up",
       "status": "pending",
-      "results": {}
+      "results": {},
+      "correction": {
+        "reason": "야후 12/22 종가가 비어 이틀 전 종가와 비교된 자료 오류. 개장 전에 다시 계산",
+        "original": {
+          "recordedAt": "2026-12-23T21:43:38.300Z",
+          "us": {
+            "session": "2026-12-23",
+            "prevSession": "2026-12-21",
+            "soxlClose": 40.04999923706055,
+            "soxlPrevClose": 44.2400016784668,
+            "soxlPct": -9.471
+          },
+          "impliedSemiPct": -3.157,
+          "direction": "strong_down",
+          "call": "down"
+        }
+      }
     }
   ]
 }

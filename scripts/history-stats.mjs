@@ -4,7 +4,7 @@
 // 데이터:
 //   - 미국: Yahoo chart API ^SOX (필라델피아 반도체지수, 일봉 5년)
 //   - 한국: Yahoo chart API 005930.KS / 000660.KS (일봉 5년, 거래 달력 기준)
-//     + 네이버 fchart(거래소 공식 종가)로 교체·교차검증 — Yahoo KRX 일봉에는 거래량 0으로
+//     + 2026-09-13 까지는 네이버 fchart(거래소 공식 종가)로 교체·교차검증 — Yahoo KRX 일봉에는 거래량 0으로
 //       전일 종가를 복사해 둔 "죽은 행"(2022-01~03), 빈 행(2025-09-19), 아예 빠진 거래일
 //       (2022-01-03, 2022-05-09), 공식 종가와 0.5%+ 다른 종가가 있음(실측). 네이버도 없으면
 //       그 날이 걸린 수익률은 버림.
@@ -142,14 +142,16 @@ async function fetchNaverDaily(code) {
 
 /**
  * KRX 행 검증·보정. valid=false 인 행은 수익률 계산에서 제외.
- * 종가는 네이버(거래소 공식 정규장 종가)를 우선 사용 — Yahoo KRX 종가는 가끔 공식 종가와 다름
- * (2023-01-31, 2024-10-14, 2026-09 여러 날 0.5%+ 차이 실측; NXT 시간외 체결가가 섞인 것으로 추정).
- * 네이버가 없으면 Yahoo 값(거래량 > 0 인 행만) 사용.
+ *  - 2026-09-13 까지: 네이버(거래소 공식 종가) 우선, 없으면 Yahoo(거래량 > 0 인 행만).
+ *  - 2026-09-14 부터: Yahoo 만. 이날부터 네이버 일봉의 '종가'가 시간외(~20:00) 마지막 가격으로 바뀌었다.
+ *    네이버 다음 거래일의 기준가(종가 − 전일대비)·15:30 분봉과 맞춰 보면 Yahoo 쪽이 정규장 종가다
+ *    (2026-12-24 확인, 예: 삼성전자 12/23 정규장 180,800 / 네이버 일봉 182,300). Yahoo 가 비면 그날은 뺀다.
  */
+const NAVER_CLOSE_UNTIL = "2026-09-13";
 function reconcileKr(rows, naver) {
   const q = {
     yahooRows: rows.length,
-    closeSource: naver.size ? "naver(공식 종가) 우선, 없으면 yahoo" : "yahoo (네이버 조회 실패)",
+    closeSource: naver.size ? `${NAVER_CLOSE_UNTIL}까지 naver 우선, 그 뒤는 yahoo` : "yahoo (네이버 조회 실패)",
     fromNaver: 0,
     fromYahoo: 0,
     yahooStaleOrEmpty: 0, // Yahoo 거래량 0(전일 종가 복사)·빈 행
@@ -161,7 +163,7 @@ function reconcileKr(rows, naver) {
     const n = naver.get(r.date);
     const yahooOk = r.close != null && r.close > 0 && r.volume != null && r.volume > 0;
     if (!yahooOk) q.yahooStaleOrEmpty++;
-    if (n && n.volume > 0 && n.close > 0) {
+    if (r.date <= NAVER_CLOSE_UNTIL && n && n.volume > 0 && n.close > 0) {
       if (yahooOk && Math.abs(n.close / r.close - 1) > 0.005) q.yahooCloseDiffOver05pct++;
       q.fromNaver++;
       return { date: r.date, open: n.open, close: n.close, volume: n.volume, valid: true, src: "naver" };
@@ -180,9 +182,11 @@ function reconcileKr(rows, naver) {
     const have = new Set(out.map((r) => r.date));
     for (const [d, n] of naver) {
       if (d >= first && d <= last && !have.has(d) && n.volume > 0) {
-        out.push({ date: d, open: n.open, close: n.close, volume: n.volume, valid: true, src: "naver" });
+        const ok = d <= NAVER_CLOSE_UNTIL; // 그 뒤 날짜는 거래일로만 넣고 값은 쓰지 않는다
+        out.push({ date: d, open: n.open, close: n.close, volume: n.volume, valid: ok, src: ok ? "naver" : "none" });
         q.naverOnlyDates++;
-        q.fromNaver++;
+        if (ok) q.fromNaver++;
+        else q.invalid++;
       }
     }
     out.sort((a, b) => (a.date < b.date ? -1 : 1));
@@ -250,9 +254,10 @@ async function main() {
 
   // 1) 미국
   const us = await fetchYahooDaily(US_SYMBOL.symbol);
-  const usRows = us.rows.filter((r) => r.close != null && r.close > 0).map((r) => ({ ...r, valid: true }));
-  const usRets = dailyReturns(usRows).filter((r) => r.ret != null);
-  const usSanity = usRets.filter((r) => Math.abs(r.ret) > 20);
+  // 종가가 빈 날도 거래일로 남긴다 — 지우면 앞뒤 이틀치 등락이 하루치로 섞인다(2026-12-22 전 종목 빈칸 실측)
+  const usRows = us.rows.map((r) => ({ ...r, valid: r.close != null && r.close > 0 }));
+  const usRets = dailyReturns(usRows);
+  const usSanity = usRets.filter((r) => r.ret != null && Math.abs(r.ret) > 20);
   if (usSanity.length) throw new Error(`^SOX 일간 ±20% 초과 ${usSanity.length}건 — 데이터 이상, 중단`);
 
   const result = {
@@ -266,13 +271,15 @@ async function main() {
         "미국 거래일 D → D 이후 첫 한국 거래일 E. E의 직전 한국 거래일 종가~E 종가 구간에 미국 거래일이 정확히 1개일 때만 사례로 인정",
       hitDefinition: "다음 한국 거래일 종가 > 전 거래일 종가",
       krDataRepair:
-        "한국 종가는 네이버 fchart(거래소 공식 종가) 우선, 없으면 Yahoo(거래량 0·빈 행 제외). Yahoo 달력에 빠진 거래일은 네이버로 보충. 둘 다 없으면 해당 수익률 제외",
+        "한국 종가는 2026-09-13까지 네이버 fchart(거래소 공식 종가) 우선·없으면 Yahoo(거래량 0·빈 행 제외), 2026-09-14부터는 Yahoo 정규장 종가(네이버 일봉 종가에 시간외 가격이 섞임). 값이 없는 날이 걸린 수익률은 제외",
+      usDataRepair: "종가가 비어 온 미국 거래일은 거래일로 세되 그날이 걸린 수익률은 제외",
       buckets: BUCKETS.map(({ id, label }) => ({ id, label })),
     },
     us: {
       symbol: US_SYMBOL.symbol,
       label: US_SYMBOL.label,
       sessions: usRows.length,
+      emptyDates: usRows.filter((r) => !r.valid).map((r) => r.date),
       firstDate: usRows[0]?.date,
       lastDate: usRows[usRows.length - 1]?.date,
     },
@@ -290,7 +297,7 @@ async function main() {
 
     const usDates = usRets.map((r) => r.date); // 오름차순
     const events = [];
-    const skip = { noUsSession: 0, multiUsSessions: 0, invalidKr: 0 };
+    const skip = { noUsSession: 0, multiUsSessions: 0, invalidUs: 0, invalidKr: 0 };
     let j = 0; // usRets 포인터
     for (const k of krRets) {
       // 구간 [k.prevDate, k.date) 에 속하는 미국 거래일
@@ -304,6 +311,10 @@ async function main() {
       }
       if (inWin.length > 1) {
         skip.multiUsSessions++;
+        continue;
+      }
+      if (inWin[0].ret == null) {
+        skip.invalidUs++;
         continue;
       }
       if (k.ret == null) {

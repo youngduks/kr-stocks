@@ -138,6 +138,11 @@ function SignalRecordBlock({ s }: { s: SignalLogSummary | null }) {
                         })
                         .filter(Boolean)
                         .join(" · ")}
+              {r.correction && (
+                <span className="block ds-meta">
+                  개장 전 정정(자료 오류) · 처음 기록은 {DIR_LABEL[r.correction.original.direction]}
+                </span>
+              )}
             </li>
           ))}
         </ul>
@@ -332,6 +337,12 @@ function MorningSignalCard({
               SOXL(반도체 3배) · 지수 환산 {formatPct(implied)}
               <br />
               미국 {sp.usSession} 정규장
+              {rec?.correction && (
+                <>
+                  <br />
+                  개장 전 정정(자료 오류)
+                </>
+              )}
             </>
           }
         />
@@ -547,7 +558,7 @@ export function HistoryCard({ stats, usPct }: { stats: HistoryStats | null; usPc
       <MoreDetails summary="조금 더 — 어떻게 셌나요?">
         <>
           필라델피아 반도체지수(^SOX)의 하루 등락이 {label} 구간이었던 날마다, 그다음 한국 거래일의 종가를 전 거래일
-          종가와 비교했어요. 한국 종가는 거래소 공식 종가(네이버 금융), 미국은 Yahoo Finance 일봉이에요. 미국장이 연달아
+          종가와 비교했어요. 한국 종가는 정규장 종가(2026년 9월 13일까지 네이버 금융, 그 뒤는 Yahoo Finance), 미국은 Yahoo Finance 일봉이에요. 미국장이 연달아
           두 번 열리는 한국 연휴 직후나 미국 휴장일은 어느 날의 영향인지 섞이므로 뺐어요. 위 카드의 신호는 SOXL÷3
           추정치라 실제 지수와 조금 다를 수 있어요.
           <br />

@@ -25,6 +25,8 @@ export type SignalRecord = {
   /** void = 원천 자료 오류로 신호 자체가 틀리게 기록된 날 — 지우지 않고 채점에서만 뺀다(note 에 이유) */
   status: "pending" | "graded" | "no_session" | "void";
   note?: string;
+  /** 개장 전에 원천 자료 오류를 바로잡은 기록 — 처음 값은 original 에 그대로 남긴다 */
+  correction?: { reason: string; original: { us: { soxlPct: number }; direction: SignalRecord["direction"] } };
   results: Partial<Record<"samsung" | "hynix", SignalStockResult>>;
 };
 export type SignalLog = { version: number; startedAt: string | null; records: SignalRecord[] };

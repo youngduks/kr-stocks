@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider, THEME_INIT_SCRIPT } from "@/components/ThemeProvider";
 import { NOADS_INIT_SCRIPT } from "@/lib/noads";
 import { AUTOADS_ENABLED } from "@/lib/adsPolicy";
+import { TapBeacon } from "@/components/TapBeacon";
 import { AutoAds } from "@/components/AutoAds";
 
 export const metadata: Metadata = {
@@ -114,6 +115,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </ThemeProvider>
         {/* 전역 자동광고 로더(기본 꺼짐) + 제외 경로 보호(스크립트가 이미 있는 문서에서 제외 경로로 가면 전체 페이지 이동) */}
         <AutoAds enabled={AUTOADS_ENABLED} />
+        {/* 주요 누름 집계(날짜별 숫자만) — 화면에 그리는 것 없음 */}
+        <TapBeacon />
       </body>
     </html>
   );

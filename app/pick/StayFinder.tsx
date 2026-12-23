@@ -10,6 +10,7 @@
 import { createContext, useContext, useMemo, useRef, useState } from "react";
 import type { Stay } from "@/lib/stays";
 import type { StayPriceView } from "@/lib/stayPrices";
+import { countTap } from "@/lib/tap";
 import { StayRow } from "./StayCard";
 import { shortPlace } from "./StayVisual";
 
@@ -59,6 +60,7 @@ export function StayFinder() {
   const left = rest.length - restCount;
 
   const search = (next: string) => {
+    if (next.trim()) countTap("pick_search"); // 검색어는 보내지 않음
     setQ(next);
     setShownRest(0);
   };

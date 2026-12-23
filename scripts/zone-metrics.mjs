@@ -71,4 +71,17 @@ for (const zone of ["pick", "shopping"]) {
     );
   }
 }
+// 주요 누름(2026-12-24~, lib/tap.ts) — 그날 그 기능을 한 번이라도 쓴 기기 수. 비율의 분모는 위 표의 '기기'
+const TAPS = [
+  ["pick_search", "숙소검색"],
+  ["pick_book", "숙소예약"],
+  ["shop_card", "쇼핑카드"],
+  ["signal_more", "신호더보기"],
+  ["search_open", "검색열기"],
+  ["search_pick", "검색선택"],
+];
+console.log("\n■ 주요 누름 날짜별(KST) — 기기·항목당 하루 1");
+console.log(["날짜      ", ...TAPS.map(([, name]) => name)].join("  "));
+for (const d of m.days) console.log([d.date, ...TAPS.map(([k, name]) => pad(g(d.counts, `tap:${k}`), name.length * 2))].join("  "));
+
 console.log(`\n조회: ${base}/api/zone-stats?days=${days} · 생성 ${m.generatedAt}`);

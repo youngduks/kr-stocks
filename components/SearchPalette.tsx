@@ -9,6 +9,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { SYMBOLS, CATEGORY_LABELS, type SymbolMeta } from "@/lib/universe";
+import { countTap } from "@/lib/tap";
 import { SHORTCUTS, searchPages, type SearchPage } from "@/lib/searchPages";
 
 type Locale = "ko" | "en";
@@ -128,6 +129,7 @@ export function SearchPalette({
   // open 변경 시 input focus + 상태 초기화
   useEffect(() => {
     if (open) {
+      countTap("search_open");
       setQuery("");
       setActive(0);
       setTimeout(() => inputRef.current?.focus(), 50);
@@ -162,6 +164,7 @@ export function SearchPalette({
   }, [shown.length, active]);
 
   function navigateTo(r: Result) {
+    countTap("search_pick");
     setOpen(false);
     router.push(r.href);
   }
@@ -256,7 +259,10 @@ export function SearchPalette({
                     <li key={r.key}>
                       <Link
                         href={r.href as any}
-                        onClick={() => setOpen(false)}
+                        onClick={() => {
+                          countTap("search_pick");
+                          setOpen(false);
+                        }}
                         onMouseEnter={() => setActive(i)}
                         className={`flex items-center justify-between gap-3 px-4 py-2.5 transition ${
                           i === active ? "bg-accent-blue/10" : "hover:bg-bg-hover/50"

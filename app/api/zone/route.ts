@@ -1,11 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import { parseHit, trackZoneHit } from "@/lib/visitMetrics";
+import { isBotRequest } from "@/lib/humanRequest";
+import { parseHit, parseTap, trackTap, trackZoneHit } from "@/lib/visitMetrics";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 // /pick·/shopping 재방문 신호(components/ZoneBeacon.tsx) — 기기당 하루 구역·페이지 묶음마다 1번.
 // 본문은 정해진 값(구역·페이지 묶음·꼬리표 5종·날짜)만 받고 나머지는 버림. 세션 ID·IP 는 쓰지 않음.
+// {t:"<이름>"} 은 주요 누름 집계(lib/tap.ts, 기기·이름당 하루 1번) — 봇은 셈에서 뺌.
 export async function POST(req: NextRequest) {
   let body: unknown = null;
   try {
@@ -14,7 +16,12 @@ export async function POST(req: NextRequest) {
   } catch {
     /* ignore */
   }
-  const hit = parseHit(body);
-  if (hit) await trackZoneHit(hit);
+  const tap = parseTap(body);
+  if (tap) {
+    if (!isBotRequest(req)) await trackTap(tap);
+  } else {
+    const hit = parseHit(body);
+    if (hit) await trackZoneHit(hit);
+  }
   return new NextResponse(null, { status: 204, headers: { "cache-control": "no-store" } });
 }

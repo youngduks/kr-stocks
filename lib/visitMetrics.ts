@@ -14,10 +14,12 @@
 //   <zone>:from:<ch>      그날 꼬리표를 달고 들어온 기기 수(기기·꼬리표당 하루 1)
 //   <page>:dev            페이지 묶음별 기기 수(pick_home=/pick, pick_stay=숙소 상세, pick_hub=지역·테마·질문 페이지)
 //   <zone>:ret7[:<ch>]    ※ 코호트 날짜의 해시에 기록 — 그날 처음 온 기기가 1~7일 안에 다시 온 수(기기당 1번)
+//   tap:<이름>            그날 이 기능을 한 번이라도 쓴 기기 수(기기·이름당 하루 1, 2026-12-24 — lib/tap.ts)
 //   7일 재방문율(코호트 D) = ret7 / new  (D+7일이 지나야 확정)
 //
 // Upstash 명령 수: 신호 1회 = HINCRBY 1~6개(파이프라인 요청 1번) + 그날 첫 기록일 때만 EXPIRE 1개.
 //   기기당 하루 최대 구역 2개 × 페이지 묶음 3개 수준이라 /pick 하루 수백 기기면 월 수만 명령.
+import { TAPS, type Tap } from "./tap";
 import { redis } from "./visitorStats";
 
 export const ZONES = ["pick", "shopping"] as const;
@@ -112,6 +114,22 @@ export async function trackZoneHit(hit: ZoneHit): Promise<void> {
     const res = (await p.exec()) as unknown[];
     // 그날 해시의 첫 필드가 1이면(그날 첫 기록일 가능성) 만료 설정 — 하루 몇 번만 일어남
     if (fields[0][0] === key && Number(res[0]) === 1) await r.expire(key, TTL_SEC);
+  } catch {
+    /* ignore */
+  }
+}
+
+/** 요청 본문 → 누름 이름. 정해진 이름만 받음 */
+export const parseTap = (body: any): Tap | null => oneOf(TAPS, body?.t) ?? null;
+
+/** 주요 누름 1건 — 숫자 하나만 +1. best-effort */
+export async function trackTap(tap: Tap): Promise<void> {
+  const r = redis();
+  if (!r) return;
+  const key = PREFIX + kstDay(Date.now());
+  try {
+    // 그날 첫 기록일 수 있을 때만 만료 설정(이름마다 하루 1번)
+    if ((await r.hincrby(key, `tap:${tap}`, 1)) === 1) await r.expire(key, TTL_SEC);
   } catch {
     /* ignore */
   }

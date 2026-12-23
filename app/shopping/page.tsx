@@ -268,7 +268,7 @@ export default async function ShoppingPage() {
         <script key={d["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(d) }} />
       ))}
       <Header fxRate={data.fx.krw_per_usdt} fxChange={data.fx.change_24h_pct} />
-      <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-4 pb-12">
+      <main className="ds-read max-w-3xl mx-auto px-4 sm:px-5 pt-4 pb-12">
         {/* 카피는 이 사이트 오디언스(주식·코인 트레이더) 맥락 — "오늘 물렸으면, 여기서 쌀먹" 서사 유지 */}
         <PageTitle eyebrow="줍줍쇼핑 · 오늘 물렸으면, 여기서 쌀먹 🛒" title="오늘 싸게 담을 것" backHref="/">
           {asOfSec && <AsOf at={asOfSec * 1000} note="약 30분마다 갱신" />}

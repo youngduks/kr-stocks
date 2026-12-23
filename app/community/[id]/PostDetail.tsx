@@ -214,7 +214,7 @@ export function PostDetail({ post, initialComments }: { post: Post; initialComme
               onChange={(e) => setCNickname(e.target.value)}
               maxLength={20}
               placeholder="닉네임"
-              className="px-2.5 py-1.5 rounded-md bg-bg border border-line text-xs text-text focus:outline-none focus:border-accent-blue"
+              className="w-full min-w-0 px-2.5 py-1.5 rounded-md bg-bg border border-line text-[16px] text-text focus:outline-none focus:border-accent-blue"
             />
             <input
               type="password"
@@ -222,7 +222,7 @@ export function PostDetail({ post, initialComments }: { post: Post; initialComme
               onChange={(e) => setCPassword(e.target.value)}
               maxLength={64}
               placeholder="비밀번호 (4자 이상)"
-              className="px-2.5 py-1.5 rounded-md bg-bg border border-line text-xs text-text focus:outline-none focus:border-accent-blue"
+              className="w-full min-w-0 px-2.5 py-1.5 rounded-md bg-bg border border-line text-[16px] text-text focus:outline-none focus:border-accent-blue"
             />
           </div>
           <textarea
@@ -231,7 +231,7 @@ export function PostDetail({ post, initialComments }: { post: Post; initialComme
             maxLength={1000}
             rows={2}
             placeholder="댓글을 입력하세요"
-            className="w-full px-2.5 py-1.5 rounded-md bg-bg border border-line text-xs text-text focus:outline-none focus:border-accent-blue resize-y"
+            className="w-full px-2.5 py-1.5 rounded-md bg-bg border border-line text-[16px] text-text focus:outline-none focus:border-accent-blue resize-y"
           />
           {cError && <div className="text-[11px] text-red-400">{cError}</div>}
           <button

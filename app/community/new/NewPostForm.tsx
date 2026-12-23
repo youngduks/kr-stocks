@@ -109,7 +109,7 @@ export function NewPostForm() {
             onChange={(e) => setNickname(e.target.value)}
             maxLength={20}
             placeholder="닉네임"
-            className="w-full px-3 py-2 rounded-lg bg-bg-card border border-line text-sm text-text focus:outline-none focus:border-accent-blue"
+            className="w-full px-3 py-2 rounded-lg bg-bg-card border border-line text-[16px] text-text focus:outline-none focus:border-accent-blue"
           />
         </div>
         <div>
@@ -120,7 +120,7 @@ export function NewPostForm() {
             onChange={(e) => setPassword(e.target.value)}
             maxLength={64}
             placeholder="4자 이상"
-            className="w-full px-3 py-2 rounded-lg bg-bg-card border border-line text-sm text-text focus:outline-none focus:border-accent-blue"
+            className="w-full px-3 py-2 rounded-lg bg-bg-card border border-line text-[16px] text-text focus:outline-none focus:border-accent-blue"
           />
         </div>
       </div>
@@ -133,7 +133,7 @@ export function NewPostForm() {
           onChange={(e) => setTitle(e.target.value)}
           maxLength={100}
           placeholder="제목을 입력하세요"
-          className="w-full px-3 py-2 rounded-lg bg-bg-card border border-line text-sm text-text focus:outline-none focus:border-accent-blue"
+          className="w-full px-3 py-2 rounded-lg bg-bg-card border border-line text-[16px] text-text focus:outline-none focus:border-accent-blue"
         />
       </div>
 
@@ -145,7 +145,7 @@ export function NewPostForm() {
           maxLength={5000}
           rows={10}
           placeholder="내용을 입력하세요"
-          className="w-full px-3 py-2 rounded-lg bg-bg-card border border-line text-sm text-text focus:outline-none focus:border-accent-blue resize-y"
+          className="w-full px-3 py-2 rounded-lg bg-bg-card border border-line text-[16px] text-text focus:outline-none focus:border-accent-blue resize-y"
         />
         <div className="text-[10px] text-text-dim mt-1 text-right">{body.length}/5000</div>
       </div>

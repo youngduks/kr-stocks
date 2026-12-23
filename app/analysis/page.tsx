@@ -60,10 +60,10 @@ export default async function AnalysisPage() {
       ))}
       <Header fxRate={data.fx.krw_per_usdt} fxChange={data.fx.change_24h_pct} asOf={data.fetched_at} />
 
-      <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-2 pb-12">
+      <main className="ds-read max-w-3xl mx-auto px-4 sm:px-5 pt-2 pb-12">
         <PageTitle eyebrow="목표가 · 수급 · 뉴스 · 검증형 리서치" title="분석" backHref="/" className="mb-4" />
 
-        {/* ① 한국주식 종합 분석 — 홈에서 옮김 (컴포넌트 그대로) */}
+        {/* ① 한국주식 종합 분석 */}
         <HomeHero rows={data.symbols} locale="ko" />
 
         {/* ② 분석 페이지 입구 */}

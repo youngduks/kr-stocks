@@ -140,6 +140,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline-offs
   .ds-h2 { font-size: 19px; line-height: 1.35; font-weight: 800; letter-spacing: -0.02em; }
   .ds-explain { font-size: 15px; line-height: 1.6; color: rgb(var(--text-muted)); }
   .ds-meta { font-size: 12px; line-height: 1.5; color: rgb(var(--text-dim)); }
+  /* 보조 글씨 13px 화면 — main 에 붙임(2026-12-24: /analysis·/shopping). 전역 .ds-meta(12px)를 바꾸면 모든 화면이 달라져서 화면별로만 올림 */
+  .ds-read .ds-meta, .ds-read .ds-pill { font-size: 13px; }
   .ds-hl { background: linear-gradient(transparent 58%, rgb(var(--hl)) 58%); padding: 0 2px; }
   .ds-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
   .ds-pill-up { background: rgb(var(--up-bg)); color: rgb(var(--up)); }

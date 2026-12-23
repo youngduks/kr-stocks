@@ -1,6 +1,9 @@
-// 홈 페이지 Hero box — 한국주식 3종 미리보기 + 종목 상세 직접 CTA
-// USP 발견율 ↑: user가 카드 grid 보기 전에 "탭하면 더 깊이 있다" 인지
-
+/**
+ * 한국주식 종합 분석 — /analysis·/en 의 3종목 요약 카드.
+ * 2026-12-24 새 카드 틀로 다시 만듦: 예전엔 9~11px 글자 21곳, "₩184,252.32"(원화 소수점)·"₩119만"과 "₩182,300" 섞임,
+ *   '단기 상승여력'(실제로는 정규장 종가와 24시간 시세의 차이)이라는 이름 → 항목 이름을 값의 뜻 그대로, 원화는 정수로 통일.
+ * 자료가 없는 항목은 줄 자체를 그리지 않음.
+ */
 import Link from "next/link";
 import { getAllConsensus } from "@/lib/consensus";
 import { getTradingFlow } from "@/lib/tradingFlow";
@@ -11,374 +14,201 @@ export type Locale = "ko" | "en";
 
 const I18N = {
   ko: {
-    title: "🔥 한국주식 종합 분석",
-    sub: "탭하면 한 화면에 다 있음",
-    upside: "상승여력",
-    upsideShort: "단기",
-    upsideShortRef: "(Binance 24h)",
-    upsideLong: "중장기",
-    upsideLongRef: "(컨센)",
-    avgRef: "(Binance 24h)", // 화살표 우측 = HL 24h KRW 가격
-    sentLong: "상승",
-    sentShort: "하락",
-    fundingLabel: "펀딩",
-    // 형님 5/13 지적: "롱포지션 유리" = 수익 함의 (모순) / "상승 베팅 우세" = 베팅 비율 (정확)
-    // FundingBar(종목 상세) + PriceCard(카드 grid) 와 라벨 통일 — 3-screen 일관성 확보
-    longFavor: "상승 베팅 우세",
-    shortFavor: "하락 베팅 우세",
-    balanced: "균형",
-    current: "현재",
-    avgTarget: "평균목표",
-    foreign: "외인",
-    institutional: "기관",
-    netBuy: "순매수",
-    netSell: "순매도",
-    live: "정규장",
-    nxt: "NXT",
-    hyperliq: "Binance",
-    footer: "각 종목 탭 = Binance 24h + 정규장 + 증권사 분석 + 외인·기관 + 시장 sentiment + 차트 한 화면",
+    title: "한국주식 종합 분석",
+    sub: "종목을 누르면 자세한 화면으로 가요. %는 모두 KRX 가격과 비교한 값이에요.",
+    krxClose: "KRX 종가",
+    krxLive: "KRX 현재가",
+    night: "24시간 선물 시세",
+    target: "증권사 평균 목표가",
+    foreign: "외국인 5일",
+    inst: "기관 5일",
+    bet: "선물 베팅",
+    betUp: "상승 쪽",
+    betDown: "하락 쪽",
+    betEven: "반반",
+    funding: "펀딩비",
+    buy: "순매수",
+    sell: "순매도",
+    phase: { live: "정규장", nxt: "NXT 시간외", closed: "장 마감" },
+    footer: "24시간 선물 시세는 바이낸스 선물 가격을 원화로 바꾼 참고값이에요. 선물 베팅은 펀딩비로 어림한 비율이에요.",
   },
   en: {
-    title: "🔥 Korean Stocks Deep Dive",
-    sub: "Tap any ticker for full analysis",
-    upside: "Upside",
-    upsideShort: "Short-term",
-    upsideShortRef: "(Binance 24h)",
-    upsideLong: "Long-term",
-    upsideLongRef: "(consensus)",
-    avgRef: "(Binance 24h)",
-    sentLong: "Bull",
-    sentShort: "Bear",
-    fundingLabel: "Funding",
-    longFavor: "Bullish bets dominant",
-    shortFavor: "Bearish bets dominant",
-    balanced: "Balanced",
-    current: "Now",
-    avgTarget: "Avg Target",
-    foreign: "Foreign",
-    institutional: "Institution",
-    netBuy: "Net Buy",
-    netSell: "Net Sell",
-    live: "Regular",
-    nxt: "NXT",
-    hyperliq: "Binance",
-    footer: "Each ticker = Binance 24h + Regular close + Broker consensus + Foreign/Institutional flow + Market sentiment + chart on one screen",
+    title: "Korean Stocks Deep Dive",
+    sub: "Tap a stock for the full page. All % are vs. the KRX price.",
+    krxClose: "KRX close",
+    krxLive: "KRX now",
+    night: "24h futures price",
+    target: "Avg broker target",
+    foreign: "Foreign, 5 days",
+    inst: "Institutions, 5 days",
+    bet: "Futures bets",
+    betUp: "Bullish",
+    betDown: "Bearish",
+    betEven: "Even",
+    funding: "funding",
+    buy: "net buy",
+    sell: "net sell",
+    phase: { live: "Market open", nxt: "NXT after-hours", closed: "Closed" },
+    footer: "24h futures price is the Binance futures price converted to KRW, for reference only. Futures bets are estimated from the funding rate.",
   },
 } as const;
 
-// 가격 (목표가/현재가) — 한국어: "X만", 영어: "X.XK" 단위
-function fmtKRW(n: number, locale: Locale = "ko"): string {
-  if (locale === "en") {
-    // 영어 — comma-grouped raw KRW (예: ₩338,462). 자릿수 많아도 retail 친숙
-    if (n >= 1_000_000) return n.toLocaleString("en-US", { maximumFractionDigits: 0 });
-    return n.toLocaleString("en-US");
-  }
-  if (n >= 1_000_000) {
-    return `${(n / 10000).toFixed(0)}만`;
-  }
-  return n.toLocaleString("ko-KR");
-}
+const krw = (n: number, locale: Locale) => `₩${Math.round(n).toLocaleString(locale === "en" ? "en-US" : "ko-KR")}`;
 
-// 외인·기관 매매 누적 — 한국어: 조/억/만, 영어: T/B/M won
-function fmtFlowKRW(won: number, locale: Locale): string {
+/** 수급 누적 — 한국어: 조/억/만, 영어: T/B/M won (절댓값, 방향은 순매수·순매도 글자로) */
+function fmtFlow(won: number, locale: Locale): string {
   const abs = Math.abs(won);
   if (locale === "en") {
-    if (abs >= 1_000_000_000_000) return `${(abs / 1_000_000_000_000).toFixed(1)}T won`;
-    if (abs >= 1_000_000_000) return `${(abs / 1_000_000_000).toFixed(0)}B won`;
-    if (abs >= 1_000_000) return `${(abs / 1_000_000).toFixed(0)}M won`;
-    return `${abs.toLocaleString("en-US")} won`;
+    if (abs >= 1e12) return `₩${(abs / 1e12).toFixed(2)}T`;
+    if (abs >= 1e9) return `₩${(abs / 1e9).toFixed(0)}B`;
+    return `₩${(abs / 1e6).toFixed(0)}M`;
   }
-  const eok = abs / 100_000_000;
-  if (eok >= 10000) return `${(eok / 10000).toFixed(1)}조`;
-  if (eok >= 1) return `${eok.toFixed(0)}억`;
-  return `${(abs / 10000).toFixed(0)}만`;
+  const eok = abs / 1e8;
+  if (eok >= 10000) return `${(eok / 10000).toFixed(2)}조원`;
+  if (eok >= 1) return `${Math.round(eok).toLocaleString("ko-KR")}억원`;
+  return `${Math.round(abs / 10000).toLocaleString("ko-KR")}만원`;
 }
 
 const KOREA_SLUGS = ["samsung", "hynix", "hyundai"] as const;
 
-// HL funding rate → 상승 베팅 % (FundingBar 와 동일 heuristic, 단순 텍스트만 노출)
-// 음수 funding = 숏 우세 / 양수 funding = 롱 우세
+// HL funding rate → 상승 베팅 % (FundingBar 와 동일 heuristic)
 function fundingToLongPct(funding: number): number {
-  const raw = 50 + funding * 10000;
-  return Math.max(5, Math.min(95, raw));
+  return Math.max(5, Math.min(95, 50 + funding * 10000));
 }
 
-export function HomeHero({
-  rows,
-  locale = "ko",
-}: {
-  rows: PriceRow[]; // fetchAllPrices() 결과
-  locale?: Locale;
-}) {
+const tone = (v: number) => (v > 0 ? "text-up" : v < 0 ? "text-down" : "text-text-muted");
+
+function Pct({ v, digits }: { v: number; digits: number }) {
+  return (
+    <span className={`ml-1.5 font-extrabold ${tone(v)}`}>
+      {v > 0 ? "▲" : v < 0 ? "▼" : ""}
+      {Math.abs(v).toFixed(digits)}%
+    </span>
+  );
+}
+
+export function HomeHero({ rows, locale = "ko" }: { rows: PriceRow[]; locale?: Locale }) {
   const t = I18N[locale];
   const allConsensus = getAllConsensus();
 
-  // 한국주식 3종 enrich
-  const items = KOREA_SLUGS.map((slug) => {
+  const items = KOREA_SLUGS.flatMap((slug) => {
     const row = rows.find((r) => r.slug === slug);
-    if (!row || !row.market) return null;
+    const m = row?.market;
+    const krx = m?.regular_close_krw;
+    if (!row || !m || krx == null || krx <= 0) return [];
 
-    const consensus = allConsensus.find((c) => c.slug === slug);
-    const flow = getTradingFlow(slug);
+    const target = allConsensus.find((c) => c.slug === slug)?.consensus.avg_target_krw ?? null;
+    const flow = getTradingFlow(slug)?.cumulative_5d;
+    const funding = m.funding != null && Number.isFinite(m.funding) ? m.funding : null;
+    const flowCell = (won: number | null | undefined) =>
+      won == null || won === 0 ? null : (
+        <span className={tone(won)}>
+          {won > 0 ? "▲" : "▼"} {fmtFlow(won, locale)} {won > 0 ? t.buy : t.sell}
+        </span>
+      );
 
-    // 좌측(화살표 시작) = 정규장 종가
-    const currentKrw =
-      row.market.regular_close_krw ??
-      row.market.per_share_krw ??
-      row.market.main_display_krw ??
-      row.market.krw_price ??
-      null;
-
-    // 우측(화살표 끝) = HL 24h KRW
-    const hlPriceKrw =
-      row.market.krw_price ??
-      row.market.main_display_krw ??
-      null;
-
-    // 단기 상승여력 = HL premium % (HL 24h vs 정규장 종가) — 형님 5/25 (이미지)
-    const upsideShortPct: number | null = row.market.hl_premium_pct ?? null;
-
-    // 중장기 상승여력 = 컨센서스 평균목표 vs 정규장 종가
-    let upsideLongPct: number | null = null;
-    if (consensus && currentKrw && currentKrw > 0) {
-      upsideLongPct =
-        ((consensus.consensus.avg_target_krw - currentKrw) / currentKrw) * 100;
-    }
-
-    // 시장 sentiment — HL funding rate 기반 (코인 metric 일부 노출: 펀딩비 % + 유리 라벨)
-    // 형님 5/13 요청: 펀딩비 + '롱포지션 유리/숏포지션 유리' 라벨 추가
-    const funding = row.market.funding ?? null;
-    const longPct =
-      funding != null && !isNaN(funding) ? fundingToLongPct(funding) : null;
-
-    // 한국주식 Hyperliquid phase 달러 보조 — 형님 5/13 요청: HL로 표현할 때 작게 달러도 표시
-    const currentUsd =
-      row.market.main_display_usd ??
-      row.market.per_share_usd ??
-      row.market.mark_px_usd ??
-      null;
-
-    return {
-      slug,
-      name_ko: row.name_ko ?? slug,
-      name_en: row.name_en ?? slug,
-      currentKrw,
-      currentUsd,
-      avgTargetKrw: hlPriceKrw, // 화살표 우측 = HL 24h KRW (단기 절대 목표가)
-      avgTargetLongKrw: consensus ? consensus.consensus.avg_target_krw : null, // 중장기 절대 목표가 (컨센 평균)
-      upsideShortPct, // 단기 = HL premium %
-      upsideLongPct,  // 중장기 = 컨센 vs 정규장
-      foreignWon: flow?.cumulative_5d.foreign_won ?? null,
-      institutionalWon: flow?.cumulative_5d.institutional_won ?? null,
-      isLive: row.market.is_intraday_live === true,
-      phase: row.market.market_phase ?? "closed",
-      longPct,
-      funding, // raw 펀딩비 (% 표시 + favor 분기용)
-    };
-  }).filter((x): x is NonNullable<typeof x> => x != null);
+    const lines: [string, React.ReactNode][] = [
+      [
+        t.night,
+        m.krw_price != null && m.hl_premium_pct != null ? (
+          <>
+            {krw(m.krw_price, locale)}
+            <Pct v={m.hl_premium_pct} digits={2} />
+          </>
+        ) : null,
+      ],
+      [
+        t.target,
+        target != null ? (
+          <>
+            {krw(target, locale)}
+            <Pct v={((target - krx) / krx) * 100} digits={1} />
+          </>
+        ) : null,
+      ],
+      [t.foreign, flowCell(flow?.foreign_won)],
+      [t.inst, flowCell(flow?.institutional_won)],
+      [
+        t.bet,
+        funding != null ? (
+          <>
+            <span className={tone(funding)}>
+              {funding === 0 ? t.betEven : funding < 0 ? `${t.betDown} ${(100 - fundingToLongPct(funding)).toFixed(1)}%` : `${t.betUp} ${fundingToLongPct(funding).toFixed(1)}%`}
+            </span>
+            <span className="ml-1.5 inline-block whitespace-nowrap font-medium text-text-dim">
+              {t.funding} {funding > 0 ? "+" : funding < 0 ? "−" : ""}
+              {Math.abs(funding * 100).toFixed(4)}%
+            </span>
+          </>
+        ) : null,
+      ],
+    ];
+    const phase = m.is_intraday_live === true ? "live" : m.market_phase === "nxt" ? "nxt" : "closed";
+    return [
+      {
+        slug,
+        name: (locale === "en" ? row.name_en : row.name_ko) ?? slug,
+        krx,
+        phase: phase as keyof typeof t.phase,
+        lines: lines.filter(([, v]) => v != null),
+      },
+    ];
+  });
 
   if (items.length === 0) return null;
 
   return (
-    <section className="ds-card mb-4">
-      <div className="flex items-center justify-between mb-4 gap-2 flex-wrap">
-        <div className="min-w-0 flex-1">
-          <h2 className="text-base sm:text-lg font-bold tracking-tight text-text">
+    <section className="ds-card mb-4" aria-labelledby="hero-h">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h2 id="hero-h" className="ds-h2">
             {t.title}
           </h2>
-          <div className="text-[10px] sm:text-[11px] text-text-dim mt-0.5">{t.sub}</div>
+          <p className="mt-1 text-[13px] leading-relaxed text-text-muted">{t.sub}</p>
         </div>
-        {/* 사이트 자체 공유 버튼 (5/14 형님 지적: 종목 상세에만 있어서 못 찾음) */}
         <ShareButton
           url={locale === "en" ? "https://kr-stocks.com/en" : "https://kr-stocks.com"}
-          title={locale === "en"
-            ? "kr-stocks.com — 24h Korean & Global Stocks"
-            : "kr-stocks.com — 24시간 한국·글로벌 주식 시세"}
-          text={locale === "en"
-            ? "Regular hours + NXT + Hyperliquid 24/7. Korean broker consensus, foreign flow, private big tech."
-            : "정규장 + NXT 시간외 + 야간 24시간. 증권사 컨센 + 외인기관 + 비상장 빅테크."}
+          title={locale === "en" ? "kr-stocks.com — 24h Korean & Global Stocks" : "kr-stocks.com — 24시간 한국·글로벌 주식 시세"}
+          text={
+            locale === "en"
+              ? "Regular hours + NXT + Hyperliquid 24/7. Korean broker consensus, foreign flow, private big tech."
+              : "정규장 + NXT 시간외 + 야간 24시간. 증권사 컨센 + 외인기관 + 비상장 빅테크."
+          }
           locale={locale}
         />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3">
-        {items.map((item) => {
-          const name = locale === "en" ? item.name_en : item.name_ko;
-          // 단기 (HL prem %) 색상
-          const shortIsUp = (item.upsideShortPct ?? 0) > 0;
-          const shortIsDn = (item.upsideShortPct ?? 0) < 0;
-          const shortColor = shortIsUp
-            ? "text-up"
-            : shortIsDn
-            ? "text-down"
-            : "text-text-muted";
-          // 중장기 (컨센 vs 정규장) 색상
-          const longIsUp = (item.upsideLongPct ?? 0) > 0;
-          const longIsDn = (item.upsideLongPct ?? 0) < 0;
-          const longColor = longIsUp
-            ? "text-up"
-            : longIsDn
-            ? "text-down"
-            : "text-text-muted";
-
-          const foreignBuy = (item.foreignWon ?? 0) > 0;
-          const foreignSell = (item.foreignWon ?? 0) < 0;
-          const foreignColor = foreignBuy
-            ? "text-up"
-            : foreignSell
-            ? "text-down"
-            : "text-text-dim";
-          const foreignArrow = foreignBuy ? "▲" : foreignSell ? "▼" : "—";
-
-          return (
-            <Link
-              key={item.slug}
-              href={`/korea/${item.slug}` as any}
-              prefetch={false}
-              className="block group"
-            >
-              <div className="flex sm:flex-col items-center sm:items-stretch justify-between sm:justify-start gap-3 p-3 sm:p-4 rounded-xl bg-bg-card/70 hover:bg-bg-card border border-line/60 hover:border-accent-blue/40 transition-all">
-                {/* 좌측 (모바일) / 상단 (데스크탑): 종목명 + 현재가 → 목표가 */}
-                <div className="flex-1 sm:flex-none min-w-0">
-                  <div className="flex items-center gap-1.5 min-w-0">
-                    <div className="text-sm sm:text-base font-bold text-text truncate group-hover:text-accent-blue transition">
-                      {name}
-                    </div>
-                    {(() => {
-                      // 3-phase pill — LIVE 🟢 / NXT 🟠 / Hyperliq 🔵
-                      const phaseCfg =
-                        item.phase === "live"
-                          ? { text: t.live, color: "text-accent-green", dot: "bg-accent-green", pulse: true, title: locale === "en" ? "KRX market open" : "한국 정규장 거래중" }
-                          : item.phase === "nxt"
-                          ? { text: t.nxt, color: "text-accent-amber", dot: "bg-accent-amber", pulse: true, title: locale === "en" ? "NXT after-hours" : "NXT 시간외 거래중" }
-                          : { text: t.hyperliq, color: "text-accent-blue", dot: "bg-accent-blue", pulse: false, title: locale === "en" ? "Binance 24h" : "Binance 24h 기준" };
-                      return (
-                        <span
-                          className={`inline-flex items-center gap-1 text-[9px] sm:text-[10px] font-bold tabular ${phaseCfg.color} shrink-0`}
-                          title={phaseCfg.title}
-                        >
-                          <span className={`w-1.5 h-1.5 rounded-full ${phaseCfg.dot} ${phaseCfg.pulse ? "animate-pulse-soft" : ""}`} />
-                          {phaseCfg.text}
-                        </span>
-                      );
-                    })()}
-                  </div>
-                  {item.currentKrw != null && item.avgTargetKrw != null && (
-                    <div className="text-[10px] sm:text-[11px] text-text-dim tabular mt-0.5 leading-tight">
-                      ₩{fmtKRW(Math.round(item.currentKrw), locale)}
-                      {/* Hyperliquid phase 일 때 달러 보조 inline — 형님 5/13 요청 */}
-                      {item.phase === "closed" && item.currentUsd != null && (
-                        <span className="text-text-dim/70"> (약 ${item.currentUsd.toFixed(2)})</span>
-                      )}
-                      {" "}→ ₩{fmtKRW(item.avgTargetKrw, locale)}{" "}
-                      <span className="text-text-dim/70">{t.avgRef}</span>
-                    </div>
-                  )}
-                  {item.foreignWon != null && (
-                    <div className={`text-[10px] text-text-dim tabular mt-1 leading-tight`}>
-                      🌐{" "}
-                      <span className={foreignColor}>
-                        {foreignArrow}{" "}
-                        {item.foreignWon > 0 ? "+" : item.foreignWon < 0 ? "−" : ""}₩
-                        {fmtFlowKRW(item.foreignWon, locale)}
-                      </span>{" "}
-                      <span className="text-text-dim/70">
-                        ({foreignBuy ? t.netBuy : foreignSell ? t.netSell : ""})
-                      </span>
-                    </div>
-                  )}
-                  {/* 시장 sentiment — HL 거래자 포지션 기반 (5/13 형님 요청)
-                      줄 1: ↑상승 X% / ↓하락 Y% (베팅 비율)
-                      줄 2: 펀딩 +0.0X% · 롱포지션 유리 / 숏포지션 유리 (펀딩비 + 유리 라벨) */}
-                  {item.longPct != null && item.funding != null && (() => {
-                    const shortPct = 100 - item.longPct;
-                    const isBull = item.funding > 0.00001;
-                    const isBear = item.funding < -0.00001;
-                    const fundingPctText = (item.funding * 100).toFixed(4);
-                    const fundingSign = item.funding > 0 ? "+" : "";
-                    const favorLabel = isBull
-                      ? t.longFavor
-                      : isBear
-                      ? t.shortFavor
-                      : t.balanced;
-                    const favorColor = isBull
-                      ? "text-up"
-                      : isBear
-                      ? "text-down"
-                      : "text-text-muted";
-                    return (
-                      <>
-                        <div className="text-[10px] text-text-dim tabular mt-1 leading-tight">
-                          📊{" "}
-                          <span className={isBull ? "text-up" : "text-text-dim"}>
-                            ↑{t.sentLong} {item.longPct.toFixed(0)}%
-                          </span>
-                          <span className="text-text-dim/60"> / </span>
-                          <span className={isBear ? "text-down" : "text-text-dim"}>
-                            ↓{t.sentShort} {shortPct.toFixed(0)}%
-                          </span>
-                        </div>
-                        <div className="text-[10px] text-text-dim tabular mt-0.5 leading-tight">
-                          {t.fundingLabel} {fundingSign}{fundingPctText}%{" "}
-                          <span className={`font-semibold ${favorColor}`}>
-                            · {favorLabel}
-                          </span>
-                        </div>
-                      </>
-                    );
-                  })()}
+      <ul className="mt-4 space-y-3">
+        {items.map((it) => (
+          <li key={it.slug}>
+            <Link href={`/korea/${it.slug}` as any} prefetch={false} className="group ds-tile block transition hover:opacity-90" style={{ padding: "14px 16px" }}>
+              <div className="flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <h3 className="text-[17px] font-extrabold leading-snug text-text group-hover:underline">{it.name}</h3>
+                  <p className="mt-0.5 flex items-center gap-1.5 text-[13px] text-text-dim">
+                    <span className={it.phase === "closed" ? "ds-idle-dot" : "ds-live-dot"} aria-hidden="true" />
+                    {t.phase[it.phase]}
+                  </p>
                 </div>
-
-                {/* 우측 (모바일) / 하단 (데스크탑): 상승여력 단기(HL) + 중장기(컨센) 동시 표시 */}
-                {(item.upsideShortPct != null || item.upsideLongPct != null) && (
-                  <div className="text-right sm:text-left shrink-0">
-                    {/* 공통 헤더: 상승여력 (형님 5/25 지시: 단어 자체가 빠져있어서 추가) */}
-                    <div className="text-[10px] sm:text-[11px] font-semibold text-text-muted leading-tight mb-1.5">
-                      📈 {t.upside}
-                    </div>
-                    {/* 단기 = HL premium % (정규장 종가 대비 HL 24h) */}
-                    {item.upsideShortPct != null && (
-                      <div className="leading-tight">
-                        <div className="text-[9px] sm:text-[10px] text-text-dim">
-                          {t.upsideShort} <span className="text-text-dim/70">{t.upsideShortRef}</span>
-                        </div>
-                        <div className={`text-base sm:text-xl font-bold tabular ${shortColor}`}>
-                          {shortIsUp ? "▲ +" : shortIsDn ? "▼ " : ""}{Math.abs(item.upsideShortPct).toFixed(2)}%
-                        </div>
-                        {item.avgTargetKrw != null && (
-                          <div className="text-[10px] sm:text-[11px] text-text-dim tabular leading-tight">
-                            ₩{fmtKRW(Math.round(item.avgTargetKrw), locale)}
-                          </div>
-                        )}
-                      </div>
-                    )}
-                    {/* 중장기 = 컨센 평균목표 vs 정규장 종가 */}
-                    {item.upsideLongPct != null && (
-                      <div className="leading-tight mt-1.5">
-                        <div className="text-[9px] sm:text-[10px] text-text-dim">
-                          {t.upsideLong} <span className="text-text-dim/70">{t.upsideLongRef}</span>
-                        </div>
-                        <div className={`text-sm sm:text-lg font-bold tabular ${longColor}`}>
-                          {longIsUp ? "▲ +" : longIsDn ? "▼ " : ""}{Math.abs(item.upsideLongPct).toFixed(1)}%
-                        </div>
-                        {item.avgTargetLongKrw != null && (
-                          <div className="text-[10px] sm:text-[11px] text-text-dim tabular leading-tight">
-                            ₩{fmtKRW(Math.round(item.avgTargetLongKrw), locale)}
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                )}
+                <div className="flex-none text-right">
+                  <div className="num text-[19px] font-extrabold leading-snug">{krw(it.krx, locale)}</div>
+                  <div className="text-[13px] text-text-dim">{it.phase === "live" ? t.krxLive : t.krxClose}</div>
+                </div>
               </div>
+              <dl className="mt-2.5 border-t border-line pt-2 sm:grid sm:grid-cols-2 sm:gap-x-8">
+                {it.lines.map(([label, value]) => (
+                  <div key={label} className="flex items-baseline justify-between gap-3 py-[3px]">
+                    <dt className="flex-none text-[13px] text-text-muted">{label}</dt>
+                    <dd className="num text-right text-[14px] font-bold leading-snug text-text">{value}</dd>
+                  </div>
+                ))}
+              </dl>
             </Link>
-          );
-        })}
-      </div>
+          </li>
+        ))}
+      </ul>
 
-      <p className="mt-4 text-[10px] sm:text-[11px] text-text-dim leading-relaxed">
-        {t.footer}
-      </p>
+      <p className="mt-3 text-[13px] leading-relaxed text-text-dim">{t.footer}</p>
     </section>
   );
 }

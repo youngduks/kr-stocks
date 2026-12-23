@@ -105,7 +105,7 @@ export function ShoppingList({
             return (
               <button key={f} type="button" onClick={() => choose(f, store)} aria-pressed={on} className={CHIP}>
                 {f}
-                <span className={`ml-1 num text-[12px] ${on ? "opacity-70" : "text-text-dim"}`}>{n}</span>
+                <span className={`ml-1 num text-[13px] ${on ? "opacity-70" : "text-text-dim"}`}>{n}</span>
               </button>
             );
           })}
@@ -116,7 +116,7 @@ export function ShoppingList({
             return (
               <button key={s} type="button" onClick={() => choose(filter, on ? null : s)} aria-pressed={on} className={CHIP}>
                 {s}
-                <span className={`ml-1 num text-[12px] ${on ? "opacity-70" : "text-text-dim"}`}>{storeCounts[s] ?? 0}</span>
+                <span className={`ml-1 num text-[13px] ${on ? "opacity-70" : "text-text-dim"}`}>{storeCounts[s] ?? 0}</span>
               </button>
             );
           })}

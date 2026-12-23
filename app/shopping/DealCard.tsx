@@ -106,7 +106,7 @@ export function DealCard({ d }: { d: DealView }) {
           />
         )}
         <div className="flex-1 min-w-0">
-          {d.hist && <div className="text-[12px] font-bold text-text-muted">60일 가격 · 점선 = 평균</div>}
+          {d.hist && <div className="text-[13px] font-bold text-text-muted">60일 가격 · 점선 = 평균</div>}
           <div className="text-[13px] leading-snug num">
             {d.avgDropPct != null ? (
               <>
@@ -152,12 +152,12 @@ export function DealCard({ d }: { d: DealView }) {
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             {d.lowest60 && (
-              <span className="text-[12px] font-extrabold rounded-lg px-2 py-0.5 bg-up text-white">
+              <span className="text-[13px] font-extrabold rounded-lg px-2 py-0.5 bg-up text-white">
                 {d.badge ?? "최근 2개월 최저가"}
               </span>
             )}
             {!d.lowest60 && d.ownLowDays && (
-              <span className="text-[12px] font-extrabold rounded-lg px-2 py-0.5 border border-accent-purple text-accent-purple">
+              <span className="text-[13px] font-extrabold rounded-lg px-2 py-0.5 border border-accent-purple text-accent-purple">
                 우리 기록 {d.ownLowDays}일 중 최저
               </span>
             )}

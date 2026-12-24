@@ -4,7 +4,7 @@
   "method": {
     "signal": "SOXL 마지막 완료 거래일 종가 ÷ 전 거래일 종가 − 1, ÷3 = 반도체지수 환산. ±0.4% 이상 강세/약세, ±1.5% 이상 강한 신호 (lib/semiSignal.ts 와 동일)",
     "recordWindow": "한국 평일 06:30~09:00 KST (정규장 개장 전), 미국 정규장 진행 중이면 기록 안 함. 기존 기록 덮어쓰기 금지",
-    "grading": "그날 KRX 정규장 종가 vs 전 거래일 종가 (네이버 fchart 일봉, 거래소 공식 종가). 강세 신호→상승이면 맞음, 약세 신호→하락이면 맞음, 보합은 틀림. 보합 신호는 채점 안 함",
+    "grading": "그날 KRX 정규장 종가(15:30) vs 전 거래일 정규장 종가. 야후 일봉·네이버 공식 기준가·네이버 15:30 분봉 중 둘 이상이 같을 때만 확정(results.*.basis = krx-regular). basis 가 없는 예전 기록은 16:30쯤 받은 네이버 일봉 값(시간외 가격이 섞일 수 있음). 강세 신호→상승이면 맞음, 약세 신호→하락이면 맞음, 보합은 틀림. 보합 신호는 채점 안 함",
     "noReconstruction": "과거 신호를 재구성해 채우지 않음. 틀린 기록도 지우지 않음"
   },
   "records": [
@@ -1075,8 +1075,27 @@
       "impliedSemiPct": 1.66,
       "direction": "strong_up",
       "call": "up",
-      "status": "pending",
-      "results": {},
+      "status": "graded",
+      "results": {
+        "samsung": {
+          "prevDate": "2026-12-23",
+          "prevClose": 180800,
+          "close": 183700,
+          "pct": 1.604,
+          "outcome": "up",
+          "hit": true,
+          "basis": "krx-regular"
+        },
+        "hynix": {
+          "prevDate": "2026-12-23",
+          "prevClose": 1177000,
+          "close": 1178000,
+          "pct": 0.085,
+          "outcome": "up",
+          "hit": true,
+          "basis": "krx-regular"
+        }
+      },
       "correction": {
         "reason": "야후 12/22 종가가 비어 이틀 전 종가와 비교된 자료 오류. 개장 전에 다시 계산",
         "original": {
@@ -1092,7 +1111,8 @@
           "direction": "strong_down",
           "call": "down"
         }
-      }
+      },
+      "gradedAt": "2026-12-24T07:38:23.738Z"
     }
   ]
 }

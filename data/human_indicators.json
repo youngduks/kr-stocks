@@ -7,10 +7,19 @@
       "channel": "전인구경제연구소",
       "channel_url": "https://www.youtube.com/@moneydo",
       "channel_id": "UCznImSIaxZR7fdLCICLdgaQ",
-      "last_checked_video_id": "7W7Jwx0hXbM",
+      "last_checked_video_id": "2e3PGOXRFwY",
       "tagline": "\"고점 판독기\" — 나무위키에도 등재된 별명. 2023년 이후 증시 전망이 반대로 맞는 걸로 유명",
       "note": "본인 문서(나무위키)에 \"시장 전망 영상 대부분이 틀리는 걸 넘어 반대로 맞히는 예지력\"이라는 비판이 있고, 댓글창에서 \"고점 판독기\"·\"어둠의 고수\"로 불림. 역발상 참고용으로 소개합니다 — 조롱이 목적이 아니라, 실제로 존재하는 밈이라 재미로 트래킹합니다.",
       "opinions": [
+        {
+          "date": "2026-12-23",
+          "title": "개인과 외국인이 엇갈린 코스피, 누가 맞는 걸까?",
+          "summary": "화자는 외국인이 저점 매수를 이어간다면 연말 이후 천천히 상승할 수 있어 분할 매수를 고민할 만하지만 바닥 시점은 예상하기 어렵다고 말했다. 또한 체감 경기 악화, AI·투자 호황 둔화 가능성, 내년 재정 적자를 우려 요인으로 꼽았다.",
+          "summary_short": "신중한 분할매수 고민",
+          "stance": "cautious",
+          "video_url": "https://www.youtube.com/watch?v=p1f3c1Q0YAc",
+          "published_at": "2026-12-23T02:19:11.000Z"
+        },
         {
           "date": "2026-12-21",
           "title": "미국 대표 지수 ETF 이렇게만 모아가세요(ft.김세종 대표 1부)",
@@ -91,61 +100,9 @@
           "stance": "bearish",
           "video_url": "https://www.youtube.com/watch?v=gzDbEetO-DM",
           "published_at": "2026-12-09T01:25:16.000Z"
-        },
-        {
-          "date": "2026-12-08",
-          "title": "7월 삼전, 닉스 하락을 미리 예상했던 이유(ft.성승현 작가 1부)",
-          "summary": "화자는 삼성전자·SK하이닉스 월봉 차트에서 12평(월봉 12개월 이동평균선)이 10월에 깨져 하락 추세이며, 반등하더라도 12평이 저항선이라 내년 2~3월경 쌍바닥 후 12평을 돌파하기 전까지는 회의적이라고 말한다. 나스닥과 필라델피아 반도체 지수는 단기 반등 가능성이 있으나 월봉상 10평 아래라 아직 안심할 수 없다고 본다.",
-          "summary_short": "반도체 하방, 반등엔 신중",
-          "stance": "bearish",
-          "video_url": "https://www.youtube.com/watch?v=1TgVkM_Ch54",
-          "published_at": "2026-12-08T10:42:37.000Z"
         }
       ],
-      "pending": [
-        {
-          "videoId": "p1f3c1Q0YAc",
-          "title": "개인과 외국인이 엇갈린 코스피, 누가 맞는 걸까?",
-          "date": "2026-12-23",
-          "published_at": "2026-12-23T02:19:11.000Z",
-          "attempts": 1
-        },
-        {
-          "videoId": "XK8Fa41W2nY",
-          "title": "3,000만 원으로 4년 동안 5억 모은 전업주부(ft.김찬미 작가 1부)",
-          "date": "2026-12-23",
-          "published_at": "2026-12-23T09:54:14.000Z",
-          "attempts": 1
-        },
-        {
-          "videoId": "C9ZhQinEUuY",
-          "title": "100억 이상 부자들이 가장 많이 하는 세무 상담",
-          "date": "2026-12-23",
-          "published_at": "2026-12-23T09:59:19.000Z",
-          "attempts": 1
-        },
-        {
-          "videoId": "LpVUqaXSgYk",
-          "title": "1부 요즘 부자들은 여기에 투자합니다",
-          "date": "2026-12-23",
-          "published_at": "2026-12-23T09:59:21.000Z",
-          "attempts": 1
-        },
-        {
-          "videoId": "XGOlK9PRgAk",
-          "title": "연금저축, IRP, ISA 어디에 투자해야 될까요?",
-          "date": "2026-12-23",
-          "published_at": "2026-12-23T09:59:24.000Z",
-          "attempts": 1
-        },
-        {
-          "videoId": "7W7Jwx0hXbM",
-          "title": "연말정산 시 가장 많이 놓치는 공제 항목",
-          "date": "2026-12-23",
-          "published_at": "2026-12-23T09:59:27.000Z",
-          "attempts": 1
-        }
-      ]
+      "pending": []
     }
   ]
 }

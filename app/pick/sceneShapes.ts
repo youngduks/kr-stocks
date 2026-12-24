@@ -1,13 +1,13 @@
 /**
  * 숙소 그림 조각 — 2026-12-24 '24시간 하늘띠' 그래픽. 모두 160×120 칸 기준 SVG 글자(외부 이미지 없음).
- *   sky    하루 24칸 하늘 띠(0시~7시 다음 날까지 32칸, 한 칸 20) — 왼쪽으로 밀어 원하는 시각부터 8칸만 보이게 씀
+ *   sky    한 색 하늘(2026-12-25)
  *   p-*    뒤 배경(지역 지형) · t-*  앞 그림(숙소 유형)
  * SceneSprite 가 화면에 한 번만 넣고, 카드마다 <use href="#pk-이름"> 으로 불러 씀(HTML 되풀이 방지).
  * 고르는 규칙은 scene.ts, 색 이름(--pk-*)은 pickCss.ts. 색을 바꿀 땐 pickCss.ts 만 고치면 됨.
  */
 export const SHAPES: Record<string, string> = {
   "sky":
-    '<path fill="var(--pk-h0)" d="M0 0h20.5v120h-20.5z"/><path fill="var(--pk-h1)" d="M20 0h20.5v120h-20.5z"/><path fill="var(--pk-h2)" d="M40 0h20.5v120h-20.5z"/><path fill="var(--pk-h3)" d="M60 0h20.5v120h-20.5z"/><path fill="var(--pk-h4)" d="M80 0h20.5v120h-20.5z"/><path fill="var(--pk-h5)" d="M100 0h20.5v120h-20.5z"/><path fill="var(--pk-h6)" d="M120 0h20.5v120h-20.5z"/><path fill="var(--pk-h7)" d="M140 0h20.5v120h-20.5z"/><path fill="var(--pk-h8)" d="M160 0h20.5v120h-20.5z"/><path fill="var(--pk-h9)" d="M180 0h20.5v120h-20.5z"/><path fill="var(--pk-h10)" d="M200 0h20.5v120h-20.5z"/><path fill="var(--pk-h11)" d="M220 0h20.5v120h-20.5z"/><path fill="var(--pk-h12)" d="M240 0h20.5v120h-20.5z"/><path fill="var(--pk-h13)" d="M260 0h20.5v120h-20.5z"/><path fill="var(--pk-h14)" d="M280 0h20.5v120h-20.5z"/><path fill="var(--pk-h15)" d="M300 0h20.5v120h-20.5z"/><path fill="var(--pk-h16)" d="M320 0h20.5v120h-20.5z"/><path fill="var(--pk-h17)" d="M340 0h20.5v120h-20.5z"/><path fill="var(--pk-h18)" d="M360 0h20.5v120h-20.5z"/><path fill="var(--pk-h19)" d="M380 0h20.5v120h-20.5z"/><path fill="var(--pk-h20)" d="M400 0h20.5v120h-20.5z"/><path fill="var(--pk-h21)" d="M420 0h20.5v120h-20.5z"/><path fill="var(--pk-h22)" d="M440 0h20.5v120h-20.5z"/><path fill="var(--pk-h23)" d="M460 0h20.5v120h-20.5z"/><path fill="var(--pk-h0)" d="M480 0h20.5v120h-20.5z"/><path fill="var(--pk-h1)" d="M500 0h20.5v120h-20.5z"/><path fill="var(--pk-h2)" d="M520 0h20.5v120h-20.5z"/><path fill="var(--pk-h3)" d="M540 0h20.5v120h-20.5z"/><path fill="var(--pk-h4)" d="M560 0h20.5v120h-20.5z"/><path fill="var(--pk-h5)" d="M580 0h20.5v120h-20.5z"/><path fill="var(--pk-h6)" d="M600 0h20.5v120h-20.5z"/><path fill="var(--pk-h7)" d="M620 0h20.5v120h-20.5z"/>',
+    '<path fill="var(--pk-sky)" d="M0 0h640v120H0z"/>',
   "p-mount0":
     '<path fill="var(--pk-pine2)" d="M-10 120 -10 74 20 35 50 79 80 44 110 77 140 38 170 79 170 120z"/><path fill="var(--pk-snow)" d="M20 35 31 51 24 46 17 50 9 49z"/><path fill="var(--pk-snow)" d="M80 44 91 56 84 53 77 57 69 56z"/><path fill="var(--pk-snow)" d="M140 38 151 53 144 49 137 53 129 52z"/>',
   "p-mount1":

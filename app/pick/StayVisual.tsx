@@ -31,7 +31,7 @@ export function SceneSprite() {
 export function SceneArt({ scene }: { scene: Scene }) {
   return (
     <svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <use href="#pk-sky" x={-20 * scene.hour} />
+      <use href="#pk-sky" />
       <circle cx={scene.sun} cy="26" r="9" className={scene.dark ? "pk-moon" : "pk-sun"} />
       <use href={`#pk-${scene.back}`} />
       <use href={`#pk-${scene.front}`} />

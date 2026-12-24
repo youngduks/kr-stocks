@@ -1,30 +1,30 @@
 /**
- * /pick 목록 화면 전용 모양 — 2026-12-24 '24시간 하늘띠'. app/pick/page.tsx 가 <style> 로 화면과 함께 내보냄.
+ * /pick 목록 화면 전용 모양 — 2026-12-24 새 그래픽, 2026-12-25 '맑은 하늘' 색(24색 줄무늬 → 한 색). app/pick/page.tsx 가 <style> 로 화면과 함께 내보냄.
  * 따로 받는 CSS 파일로 두지 않는 이유: 사이트 안에서 이 화면으로 넘어올 때 글이 먼저, 모양이 나중에 와서 깜빡이고 #stay-번호 자리도 어긋났음.
  * 모두 .pk(목록 화면 main) 안에서만 들음 — 전역 토큰(app/globals.css)·다른 화면은 건드리지 않음. 새 색은 --pk- 로 시작.
- *   --pk-h0~23  하루 24칸 하늘 색(0시~23시) · --pk-now 머리 바탕(아침 6시 하늘로 고정)
- *   --pk-m1~4   지도 줄무늬(옅음→짙음) · 나머지는 그림 조각(sceneShapes.ts)이 쓰는 색
+ *   --pk-sky  그림·핫딜 칸의 하늘 색 · --pk-now 머리 바탕(하늘과 같은 색)
+ *   --pk-m1~4   지도 지역 색(옅음→짙음) · 나머지는 그림 조각(sceneShapes.ts)이 쓰는 색
  */
 const CSS = `
 .pk {
-  /* 하늘 24칸 */
-  --pk-h0: #22304A; --pk-h1: #22304A; --pk-h2: #263650; --pk-h3: #2C3D57; --pk-h4: #3A4D66; --pk-h5: #6F7780; --pk-h6: #EDB27C; --pk-h7: #F3CB98; --pk-h8: #F2DFB8; --pk-h9: #DDE6D2; --pk-h10: #CFE2D8; --pk-h11: #C6DFD9; --pk-h12: #C0DCD9; --pk-h13: #C0DCD9; --pk-h14: #C6DFD9; --pk-h15: #D3E3D3; --pk-h16: #E9DDB4; --pk-h17: #F0BC85; --pk-h18: #D98A63; --pk-h19: #8D6A62; --pk-h20: #4B5063; --pk-h21: #303E58; --pk-h22: #263650; --pk-h23: #22304A;
-  --pk-now: #EDB27C; --pk-on: #1A1D1F; --pk-on2: #4B3720;
-  --pk-sf: #FFFFFF; --pk-bg: #EEF1EF; --pk-field: #D7E6E0; --pk-tile: #F3F5F4; --pk-ln: #DFE4E2;
-  --pk-tx: #15181D; --pk-mu: #4A5560; --pk-di: #646D76; --pk-pt: #A4482A; --pk-ink: #15181D; --pk-onink: #FFFFFF;
-  --pk-pine: #1F4A42; --pk-pine2: #5B8A7A; --pk-snow: #FBFCF9; --pk-sea: #3E8A94; --pk-sand: #EBD3A4; --pk-brick: #C4633F;
-  --pk-lit: #F9D777; --pk-bld: #24333F; --pk-bld2: #4A5F6C; --pk-water: #8FD0D3; --pk-cream: #FFF6E4;
-  --pk-m1: #A9C9BE; --pk-m2: #7FAE9F; --pk-m3: #4C8574; --pk-m4: #1F5A4B;
+  /* 맑은 하늘(2026-12-25 대표님 선택 C안) — 하늘은 한 색 */
+  --pk-sky: #CBE6FF;
+  --pk-now: #CBE6FF; --pk-on: #10202E; --pk-on2: #2F4152;
+  --pk-sf: #FFFFFF; --pk-bg: #EAF1F8; --pk-field: #E4F3FF; --pk-tile: #F3F7FB; --pk-ln: #C9DBEA;
+  --pk-tx: #10202E; --pk-mu: #3B4A59; --pk-di: #51606F; --pk-pt: #0B7A45; --pk-ink: #10202E; --pk-onink: #FFFFFF;
+  --pk-pine: #1F9A62; --pk-pine2: #7FCFA6; --pk-snow: #FFFFFF; --pk-sea: #2C8DE6; --pk-sand: #FFE6AE; --pk-brick: #FF6A45;
+  --pk-lit: #FFE27A; --pk-bld: #2A3C55; --pk-bld2: #6A83A6; --pk-water: #7FCDFF; --pk-cream: #FFF3C4;
+  --pk-m1: #8FD3AF; --pk-m2: #8FD3AF; --pk-m3: #5DBB8A; --pk-m4: #2FA36C;
   background: var(--pk-sf); color: var(--pk-tx); font-size: 15px; line-height: 1.5; letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere;
 }
 [data-theme="dark"] .pk {
-  --pk-h0: #18233A; --pk-h1: #18233A; --pk-h2: #1B2740; --pk-h3: #202E49; --pk-h4: #2C3C55; --pk-h5: #4D5562; --pk-h6: #A8703F; --pk-h7: #B58A58; --pk-h8: #A3946C; --pk-h9: #7E9480; --pk-h10: #6D8F86; --pk-h11: #648B86; --pk-h12: #5F8886; --pk-h13: #5F8886; --pk-h14: #648B86; --pk-h15: #77907C; --pk-h16: #9A8A5C; --pk-h17: #A87444; --pk-h18: #94573A; --pk-h19: #6A4740; --pk-h20: #383F52; --pk-h21: #243149; --pk-h22: #1B2740; --pk-h23: #18233A;
-  --pk-now: #3B2B20; --pk-on: #F6EBDD; --pk-on2: #D9C1A6;
-  --pk-sf: #121519; --pk-bg: #0B0D10; --pk-field: #17262A; --pk-tile: #1C2126; --pk-ln: #2A3037;
-  --pk-tx: #E9EBF0; --pk-mu: #ABB3BE; --pk-di: #8E96A2; --pk-pt: #F3C95C; --pk-ink: #E9EBF0; --pk-onink: #111318;
-  --pk-pine: #15352F; --pk-pine2: #3E6458; --pk-snow: #C9D3D2; --pk-sea: #2C6670; --pk-sand: #A98F62; --pk-brick: #A4512F;
-  --pk-lit: #F3C95C; --pk-bld: #17222B; --pk-bld2: #36485A; --pk-water: #4F9298; --pk-cream: #E9DFCB;
-  --pk-m1: #2F4F49; --pk-m2: #3B6A60; --pk-m3: #4F8D7E; --pk-m4: #77BBA8;
+  --pk-sky: #1D3A5C;
+  --pk-now: #1D3A5C; --pk-on: #F0F5F9; --pk-on2: #C6D8EA;
+  --pk-sf: #0F1419; --pk-bg: #070A0D; --pk-field: #132433; --pk-tile: #161D24; --pk-ln: #33475A;
+  --pk-tx: #F0F5F9; --pk-mu: #BFCAD4; --pk-di: #9FACB9; --pk-pt: #4FD08F; --pk-ink: #E9EBF0; --pk-onink: #111318;
+  --pk-pine: #1B7A50; --pk-pine2: #3F9A70; --pk-snow: #E3EDF5; --pk-sea: #1F6FBE; --pk-sand: #C9AE72; --pk-brick: #F0603E;
+  --pk-lit: #FFE27A; --pk-bld: #101C2C; --pk-bld2: #54708F; --pk-water: #5FB4EE; --pk-cream: #FFF3C4;
+  --pk-m1: #2F7A58; --pk-m2: #2F7A58; --pk-m3: #3E9A70; --pk-m4: #58BE8C;
 }
 .pk svg { display: block; }
 
@@ -39,7 +39,7 @@ const CSS = `
 .pk-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .pk-h { font-size: 20px; line-height: 1.35; font-weight: 800; letter-spacing: -.025em; font-feature-settings: "tnum" 0, "ss01" 1; }
 .pk-h3 { font-size: 15px; line-height: 1.45; font-weight: 800; letter-spacing: -.015em; }
-.pk .pk-meta, .pk .ds-meta { font-size: 12.5px; line-height: 1.5; color: var(--pk-di); }
+.pk .pk-meta, .pk .ds-meta { font-size: 13.5px; line-height: 1.5; color: var(--pk-di); }
 .pk-head > .pk-meta { flex: none; }
 .pk .pk-field .pk-meta { color: var(--pk-mu); }
 .pk-p { font-size: 14px; line-height: 1.6; color: var(--pk-mu); }
@@ -69,7 +69,7 @@ details[open] > summary.pk-go::after { transform: rotate(-45deg); }
 .pk-hero p { margin-top: 8px; color: var(--pk-on2); }
 .pk-pano { overflow: hidden; }
 .pk-pano svg { width: 100%; height: clamp(137px, 43.08vw, 232px); overflow: visible; }
-.pk-note { padding-top: 8px; font-size: 13px; line-height: 1.55; color: var(--pk-mu); }
+.pk-note { padding-top: 8px; font-size: 13.5px; line-height: 1.55; color: var(--pk-mu); }
 .pk-note b { color: var(--pk-tx); }
 
 /* ── 숙소 그림 칸 ── */
@@ -80,7 +80,7 @@ details[open] > summary.pk-go::after { transform: rotate(-45deg); }
 .pk-moon { fill: var(--pk-cream); }
 .pk-no { position: absolute; left: 0; bottom: 0; padding: 7px 10px 0 0; background: var(--pk-sf); color: var(--pk-tx); font-size: 26px; font-weight: 800; line-height: 1; letter-spacing: -.04em; font-feature-settings: "tnum" 0; }
 .pk-nm { display: block; font-size: 16px; font-weight: 800; line-height: 1.35; letter-spacing: -.02em; }
-.pk-sub { display: block; font-size: 13px; line-height: 1.45; color: var(--pk-mu); }
+.pk-sub { display: block; font-size: 13.5px; line-height: 1.45; color: var(--pk-mu); }
 .pk-rank { display: block; font-size: 14px; font-weight: 800; line-height: 1.4; color: var(--pk-pt); }
 /* 가로 카드 */
 .pk-tl { width: 164px; }
@@ -97,18 +97,19 @@ details[open] > summary.pk-go::after { transform: rotate(-45deg); }
 .pk-inp button { position: absolute; right: 8px; top: 10px; width: 44px; height: 44px; display: grid; place-items: center; font-size: 22px; color: var(--pk-mu); }
 .pk-rc { display: flex; align-items: center; gap: 9px; padding-right: 8px; text-align: left; }
 .pk-rc .pk-im { flex: none; width: 60px; height: 60px; }
+.pk-rc .pk-sub { font-size: 13px; }
 .pk-rc b { display: block; font-size: 22px; font-weight: 800; line-height: 1.1; letter-spacing: -.03em; font-feature-settings: "tnum" 0; }
 .pk-rc[aria-pressed="true"] { background: var(--pk-ink); color: var(--pk-onink); }
 .pk-rc[aria-pressed="true"] .pk-sub { color: inherit; }
 
 /* ── 지도 ── */
 .pk-map { width: 100%; height: auto; max-width: 440px; margin: 0 auto; }
-.pk-st { stroke-width: 3.6; fill: none; }
+.pk-st { stroke-width: 5.4; fill: none; }
 .pk-pin { fill: var(--pk-brick); stroke: var(--pk-field); stroke-width: 2; }
-.pk-plate { fill: var(--pk-sf); }
+.pk-plate { fill: var(--pk-sf); stroke: var(--pk-ln); stroke-width: 1; }
 .pk-map text { text-anchor: middle; fill: var(--pk-tx); font-weight: 700; }
-.pk-mn { font-size: 13px; }
-.pk-map .pk-mc { font-size: 21px; font-weight: 800; }
+.pk-mn { font-size: 13.5px; }
+.pk-map .pk-mc { font-size: 23px; font-weight: 800; }
 .pk-mc tspan { font-size: 12px; font-weight: 600; }
 .pk-map a { outline: none; }
 .pk-map a:focus-visible .pk-plate { stroke: var(--pk-tx); stroke-width: 3; }
@@ -136,9 +137,8 @@ details[open] > summary.pk-go::after { transform: rotate(-45deg); }
 
 /* ── 핫딜·갈 곳 ── */
 .pk-dl { display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 8px 0; }
-.pk-di { flex: none; width: 52px; height: 52px; display: grid; place-items: center; color: #24333F; }
+.pk-di { flex: none; width: 52px; height: 52px; display: grid; place-items: center; background: var(--pk-sky); color: var(--pk-on); }
 img.pk-di { object-fit: cover; }
-[data-theme="dark"] .pk .pk-di { color: #10181E; }
 .pk-dl b { display: block; font-size: 15px; font-weight: 600; line-height: 1.4; }
 .pk-dl .pk-pr { flex: none; text-align: right; font-size: 16px; font-weight: 800; line-height: 1.35; }
 .pk-gz { display: flex; align-items: center; gap: 14px; padding: 12px 0; font-size: 15px; font-weight: 600; line-height: 1.45; }

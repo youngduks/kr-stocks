@@ -25,13 +25,12 @@ const WORDS: [RegExp, Icon][] = [
   [/과자|칩|스낵|쿠키|초코|치토스|파이|비스킷|젤리|카라멜|빼빼로/, "bag"],
 ];
 const BY_CAT: Record<string, Icon> = { 가전: "plug", 생활: "bottle", 식품: "bowl", 뷰티: "drop", 육아: "milk" };
-const TONE: Record<string, string> = { 가전: "h12", 생활: "h9", 육아: "h10" };
 
 export function DealIcon({ product, catLabel }: { product: string; catLabel: string }) {
   // 가전은 이름 낱말('워터' 등)로 잘못 고르지 않게 분류 그림만
   const icon = (catLabel === "가전" ? undefined : WORDS.find(([re]) => re.test(product))?.[1]) ?? BY_CAT[catLabel] ?? "box";
   return (
-    <span className="pk-di" style={{ background: `var(--pk-${TONE[catLabel] ?? "h7"})` }} aria-hidden="true">
+    <span className="pk-di" aria-hidden="true">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
         <path d={ICONS[icon]} />
       </svg>

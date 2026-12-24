@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * 🔎 영상 번호로 바로 찾기 — 제휴 고지 바로 아래(2026-12-24). 예전엔 검색창이 숙소 리스트 위(7.8화면 아래)에 있었음.
+ * 영상 번호로 바로 찾기 — 제휴 고지 바로 아래(2026-12-24). 예전엔 검색창이 숙소 리스트 위(7.8화면 아래)에 있었음.
  * 유튜브 영상에는 숙소 이름을 쓰지 않아서, 영상에서 온 사람에게는 번호가 유일한 열쇠.
  * 결과는 검색창 바로 아래에 전체 카드 그대로 열림(StayRow inset). 아래 숙소 리스트는 그대로 둠.
  *
@@ -11,7 +11,7 @@ import { createContext, useContext, useMemo, useRef, useState } from "react";
 import type { Stay } from "@/lib/stays";
 import type { StayPriceView } from "@/lib/stayPrices";
 import { countTap } from "@/lib/tap";
-import { StayRow } from "./StayCard";
+import { StayPic, StayRow } from "./StayCard";
 import { shortPlace } from "./StayVisual";
 
 type StayData = { stays: Stay[]; prices: Record<number, StayPriceView> };
@@ -66,18 +66,22 @@ export function StayFinder() {
   };
 
   return (
-    <section id="find" aria-labelledby="pick-find" className="ds-card mt-3 scroll-mt-4" style={{ padding: 16 }}>
-      <h2 id="pick-find" className="text-[17px] font-extrabold tracking-tight">
-        <span aria-hidden="true">🔎</span> 영상 번호로 바로 찾기
+    <section id="find" aria-labelledby="pick-find" className="pk-find pk-w">
+      <h2 id="pick-find" className="pk-h">
+        영상 번호로 바로 찾기
       </h2>
       <form
         role="search"
-        className="relative mt-2.5"
+        className="pk-inp"
         onSubmit={(e) => {
           e.preventDefault();
           inputRef.current?.blur(); // 휴대폰 자판을 내려 결과가 보이게
         }}
       >
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" />
+          <path d="M16 16l4.5 4.5" />
+        </svg>
         <input
           ref={inputRef}
           type="search"
@@ -88,7 +92,6 @@ export function StayFinder() {
           onChange={(e) => search(e.target.value)}
           placeholder="번호나 숙소 이름 (예: 110)"
           aria-label="영상 번호 또는 숙소 이름 검색"
-          className="w-full h-[52px] pl-4 pr-12 rounded-tile border-2 border-ink bg-bg-card text-text text-[16px] placeholder:text-text-dim [&::-webkit-search-cancel-button]:hidden"
         />
         {searching && (
           <button
@@ -98,7 +101,6 @@ export function StayFinder() {
               inputRef.current?.focus();
             }}
             aria-label="검색어 지우기"
-            className="absolute right-1 top-1 h-11 w-11 grid place-items-center text-[20px] text-text-muted"
           >
             <span aria-hidden="true">×</span>
           </button>
@@ -111,7 +113,7 @@ export function StayFinder() {
       {searching &&
         (results.length ? (
           <>
-            <ul className="mt-3 space-y-3">
+            <ul className="mt-3">
               {results.map((s) => (
                 <StayRow key={s.no} stay={s} price={prices[s.no]} inset />
               ))}
@@ -120,38 +122,35 @@ export function StayFinder() {
               <button
                 type="button"
                 onClick={() => setShownRest(restCount + PAGE)}
-                className="mt-3 w-full h-11 rounded-tile bg-bg-hover text-[14px] font-bold text-text-muted"
+                className="pk-chip w-full justify-center"
               >
                 {exact && restCount === 0 ? `‘${normalize(q)}’ 포함 다른 숙소 ${left}곳 보기` : `${left}곳 더 보기`}
               </button>
             )}
           </>
         ) : (
-          <p className="ds-tile mt-3 text-[14px] leading-relaxed text-text-muted" role="note">
+          <p className="pk-p mt-3" role="note">
             ‘{q.trim()}’에 맞는 숙소가 없어요. 지금 가장 최근 영상은 {recent[0]?.no}번이에요. 아래 최근 영상이나 지역으로 찾아보세요.
           </p>
         ))}
 
-      <div className="mt-3 text-[13px] font-semibold text-text-muted" id="pick-recent">
+      <h3 className="pk-h3 mt-4" id="pick-recent">
         최근 영상
-      </div>
-      <ul aria-labelledby="pick-recent" className="-mx-4 px-4 mt-1 py-1 ds-chipnav ds-fade-right flex gap-2 overflow-x-auto">
+      </h3>
+      <ul aria-labelledby="pick-recent" className="pk-hs mt-1.5">
         {recent.map((s) => (
-          <li key={s.no} className="flex-none">
-            <button
-              type="button"
-              onClick={() => search(String(s.no))}
-              aria-pressed={normalize(q) === String(s.no)}
-              aria-label={`${s.no}번 ${s.name}`}
-              className="h-11 px-3.5 rounded-full bg-bg-hover text-text inline-flex items-center gap-1.5 whitespace-nowrap aria-pressed:bg-ink aria-pressed:text-on-ink"
-            >
-              <span className="num text-[15px] font-extrabold">{s.no}</span>
-              <span className="text-[13px] opacity-80">{shortPlace(s.region)}</span>
+          <li key={s.no}>
+            <button type="button" onClick={() => search(String(s.no))} aria-pressed={normalize(q) === String(s.no)} aria-label={`${s.no}번 ${s.name}`} className="pk-rc">
+              <StayPic stay={s} size={60} badge={false} />
+              <span>
+                <b>{s.no}</b>
+                <span className="pk-sub whitespace-nowrap">{shortPlace(s.region)}</span>
+              </span>
             </button>
           </li>
         ))}
-        <li className="flex-none w-4" aria-hidden="true" />
       </ul>
+      <p className="pk-meta mt-2">그림은 숙소 유형을 나타내요.</p>
     </section>
   );
 }

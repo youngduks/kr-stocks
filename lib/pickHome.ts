@@ -54,6 +54,8 @@ export type FamilyDeal = {
   family: boolean;
   discountPct: number | null;
   ago: string;
+  /** 딜 사진(https 만) — 있으면 그림 칸 대신 사진 */
+  img?: string;
   /** ⚠ app/shopping/DealCard.tsx buyHref 와 같은 식 — 제휴 주소(affiliate_url)는 그대로 url= 에만 넣음 */
   buyHref: string;
 };
@@ -114,6 +116,7 @@ export async function fetchFamilyDeals(limit = 4): Promise<FamilyDeal[]> {
             family,
             discountPct: disc,
             ago: agoOf(d.ts, nowSec),
+            ...(typeof d.img === "string" && d.img.startsWith("https://") ? { img: d.img } : {}),
             buyHref: `/shopping/go?url=${encodeURIComponent(d.affiliate_url)}&source=kr-stocks`,
           } as FamilyDeal,
         };

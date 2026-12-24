@@ -12,7 +12,11 @@ import { stayCountry } from "@/lib/stayCategory";
 import { CHANNELS, DISCLOSURE, ORG_ID, PICK_URL, SITE_NAME, dateKo, isDate, jsonLdHtml, pickOrgNode, regionName, stayUrl, uniqueStayNos } from "@/lib/pick";
 import { PICK_TOPICS, topicPath } from "@/lib/pickTopics";
 import { hubPath, liveHubs } from "@/lib/pickHubs";
-import { DisclosureNote } from "./PickParts";
+import { Panorama } from "./Panorama";
+import { StayMap, offMapAreas } from "./StayMap";
+import { SceneArt, SceneSprite } from "./StayVisual";
+import { sceneOf } from "./scene";
+import { PICK_CSS } from "./pickCss";
 
 // 줍줍파파 인스타 프로필 링크 전용 랜딩 — 헤더 메뉴엔 넣지 않음, 광고(AdSlot) 없음.
 // 숙소 데이터: data/stays.json(GitHub raw 런타임 fetch, lib/stays.ts).
@@ -27,6 +31,8 @@ import { DisclosureNote } from "./PickParts";
 //   발행 주체·채널·제휴 고지 상수는 lib/pick.ts 로 옮겨 숙소·주제 페이지와 같이 씀.
 // 2026-12-24: 번호 검색을 제휴 고지 바로 아래로(StayFinder), 최근 번호 칩·지역 링크 한 줄, TOP 20은 1~5위 먼저(6~20위는 HTML에 둔 채 접기),
 //   소개 문단은 '운영자·고르는 기준' 위로 옮김(글은 그대로). "N곳"은 같은 숙소가 두 영상에 나와도 한 번만 셈(uniqueStayNos).
+// 2026-12-24 '24시간 하늘띠'(대표님 승인 시안): 머리 그림(Panorama)·줄무늬 지역 지도(StayMap)·숙소 그림 타일(StayVisual·scene.ts)·핫딜 그림 칸(DealIcon).
+//   모양은 pickCss.ts 의 .pk 안에서만 — 전역 토큰·다른 화면(숙소 페이지 포함)은 그대로. 검색용 글·제목·구조화 데이터·링크 주소는 바꾸지 않음.
 export const dynamic = "force-dynamic";
 
 /** 주간 TOP 20 중 처음부터 보이는 순위 */
@@ -177,8 +183,8 @@ function pickJsonLd(all: Stay[], st: PickStats, title: string, description: stri
 /** 상단 운영자·고르는 기준 — 직접 묵었다는 표현은 쓰지 않음(사실 확인 전) */
 function AboutCurator() {
   return (
-    <section className="mt-3 ds-tile text-[13.5px] leading-relaxed text-text-muted" style={{ padding: "12px 14px" }} aria-labelledby="pick-about">
-      <h2 id="pick-about" className="text-[14px] font-extrabold text-text">
+    <section className="pk-p mt-7" aria-labelledby="pick-about">
+      <h2 id="pick-about" className="pk-h3 text-[color:var(--pk-tx)]">
         운영자·고르는 기준
       </h2>
       <p className="mt-1">아이 키우는 아빠 줍줍파파가 인스타그램 릴스·유튜브 쇼츠에서 소개한 숙소를 영상 번호 그대로 모아 둔 곳이에요.</p>
@@ -217,10 +223,65 @@ function rankWithFallback(ranks: PickRank[], stays: Stay[], n: number): Stay[] {
 
 function SectionTitle({ children, note }: { children: React.ReactNode; note?: string }) {
   return (
-    <div className="mt-8 flex items-baseline justify-between gap-3">
-      <h2 className="ds-h2">{children}</h2>
-      {note && <span className="ds-meta flex-none">{note}</span>}
+    <div className="pk-head">
+      <h2 className="pk-h">{children}</h2>
+      {note && <span className="pk-meta">{note}</span>}
     </div>
+  );
+}
+
+/** 유형 타일 그림 — 테마 허브 slug 별 대표 장면(숙소 하나가 아니라 유형 그림). 새 테마 허브가 생기면 중립 그림 */
+const THEME_SCENES: Record<string, { short?: string; scene: Parameters<typeof sceneOf> }> = {
+  pool: { short: "수영장", scene: [3, "충남", "워터파크"] },
+  onsen: { scene: [4, "마쓰야마", "온천"] },
+  christmas: { scene: [5, "강원 평창", "스키"] },
+};
+
+/** 어느 동네로 갈까요 — 지도(지역 허브)·지도 밖 지역·유형 타일(테마 허브). 숫자는 모두 허브 숙소 수 */
+function AreaMap({ hubs, modified }: { hubs: ReturnType<typeof liveHubs>; modified?: string }) {
+  const themes = hubs.filter((h) => h.hub.kind === "theme");
+  return (
+    <nav className="pk-sec pk-field" aria-labelledby="pick-map">
+      <div className="pk-w">
+        <div className="pk-head">
+          <h2 id="pick-map" className="pk-h">
+            어느 동네로 갈까요
+          </h2>
+          {modified && (
+            <time dateTime={modified} className="pk-meta">
+              {dateKo(modified).replace(/^\d+년 /, "")} 갱신
+            </time>
+          )}
+        </div>
+        <div className="pk-area mt-3.5">
+          <div className="pk-mapbox">
+            <StayMap hubs={hubs} />
+          </div>
+          <div>
+            {offMapAreas(hubs).map(({ hub, stays: list }) => (
+              <Link key={hub.slug} href={hubPath(hub)} prefetch={false} className="pk-go pk-ln mt-3.5">
+                {`${hub.label} ${list.length}곳`}
+              </Link>
+            ))}
+            {themes.length > 0 && (
+              <div className="pk-th">
+                {themes.map(({ hub, stays: list }) => {
+                  const t = THEME_SCENES[hub.slug];
+                  return (
+                    <Link key={hub.slug} href={hubPath(hub)} prefetch={false} className="pk-im" aria-label={`${hub.label} 숙소 ${list.length}곳 보기`}>
+                      <SceneArt scene={sceneOf(...(t?.scene ?? ([1, "", ""] as [number, string, string])))} />
+                      <span>
+                        {t?.short ?? hub.label} <b>{list.length}</b>
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </nav>
   );
 }
 
@@ -245,19 +306,18 @@ export default async function PickPage() {
 
   return (
     <StayDataProvider stays={stays} prices={prices}>
-    <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-5 pb-12">
-      <h1 className="text-[24px] font-extrabold tracking-tight leading-tight">아이랑 숙소 PICK{st.count > 0 && ` ${st.count}곳`}</h1>
-      <p className="mt-1 text-[14.5px] leading-snug text-text-muted">
-        {st.count > 0 ? "영상에 나온 번호 그대로 찾아보세요" : "아이랑 호캉스 가기 좋은 숙소를 모으는 중이에요."}
-        {st.modified && (
-          <>
-            {" · "}
-            <time dateTime={st.modified} className="whitespace-nowrap">
-              {dateKo(st.modified).replace(/^\d+년 /, "")} 갱신
-            </time>
-          </>
-        )}
-      </p>
+    <main className="pk">
+      <style dangerouslySetInnerHTML={{ __html: PICK_CSS }} />
+      <SceneSprite />
+      <header className="pk-hero">
+        <div className="pk-w">
+          <h1>
+            아이랑 숙소 PICK{st.count > 0 && <span> {st.count}곳</span>}
+          </h1>
+          <p>{st.count > 0 ? "줍줍파파 영상에 나온 번호 그대로 찾아보세요" : "아이랑 호캉스 가기 좋은 숙소를 모으는 중이에요."}</p>
+        </div>
+        <Panorama />
+      </header>
       {stays.length > 0 && (
         <script
           type="application/ld+json"
@@ -268,138 +328,147 @@ export default async function PickPage() {
         />
       )}
 
-      {/* 제휴 고지 — 공정위 추천·보증 심사지침: 게시물 첫 부분에 눈에 띄게 */}
-      <DisclosureNote />
+      {/* 제휴 고지 — 공정위 추천·보증 심사지침: 게시물 첫 부분에 눈에 띄게(첫 제휴 링크보다 먼저) */}
+      <p className="pk-note pk-w" role="note">
+        <b>제휴 고지</b> · {DISCLOSURE}
+      </p>
 
       {/* 영상 번호로 바로 찾기 — 영상에서 온 사람의 첫 할 일(2026-12-24, 예전엔 숙소 리스트 위 7.8화면 아래) */}
       {stays.length > 0 && <StayFinder />}
 
-      {/* 지역·테마 링크 한 줄 — 아래 '지역·테마로 찾기'와 같은 주소·같은 숫자 */}
-      {hubs.length > 0 && (
-        <nav aria-label="지역·테마 바로가기" className="-mx-4 px-4 sm:-mx-5 sm:px-5 mt-3 py-1 ds-chipnav ds-fade-right flex gap-2 overflow-x-auto">
-          {hubs.map(({ hub, stays: list }) => (
-            <Link key={`${hub.kind}-${hub.slug}`} href={hubPath(hub)} prefetch={false} className="ds-chip !px-3.5 !text-[14px]">
-              {hub.label}
-              <span className="ml-1 num text-[12.5px] text-text-dim">{list.length}곳</span>
-            </Link>
-          ))}
-          <span className="flex-none w-4" aria-hidden="true" />
-        </nav>
-      )}
+      {/* 지역 지도·유형 타일 — 아래 '지역·테마로 찾기'와 같은 주소·같은 숫자 */}
+      {hubs.length > 0 && <AreaMap hubs={hubs} modified={st.modified} />}
 
-      {/* 오늘의 줍줍 — 매일 바뀌는 첫 화면 허브(2026-12-21 성장안 1단계): 새 숙소·핫딜·아이랑 갈 곳·가격 내린 숙소 + 홈 화면 추가 안내 */}
+      {/* 오늘의 줍줍 — 매일 바뀌는 허브(2026-12-21 성장안 1단계): 새 숙소·핫딜·아이랑 갈 곳·가격 내린 숙소 + 홈 화면 추가 안내 */}
       <TodayHub today={today} newStays={fresh} prices={prices} drops={drops} stays={stays} deals={deals} outings={outings} />
 
-      {/* 질문으로 찾기 — 질문형 주제 페이지(data/pick_topics.json) */}
-      <nav aria-labelledby="pick-topics" className="mt-3">
-        <h2 id="pick-topics" className="text-[14px] font-extrabold text-text">
-          질문으로 찾기
-        </h2>
-        <ul className="mt-1.5 flex flex-wrap gap-2">
-          {PICK_TOPICS.map((t) => (
-            <li key={t.slug}>
-              <Link href={topicPath(t.slug)} prefetch={false} className="ds-chip !h-9 !px-3 !text-[13.5px] underline-offset-2 hover:underline">
-                {t.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <div className="pk-sec">
+        <div className="pk-w">
+          {/* 질문으로 찾기 — 질문형 주제 페이지(data/pick_topics.json) */}
+          <nav aria-labelledby="pick-topics">
+            <h2 id="pick-topics" className="pk-h mb-3">
+              질문으로 찾기
+            </h2>
+            <ul>
+              {PICK_TOPICS.map((t) => (
+                <li key={t.slug} className="pk-ln">
+                  <Link href={topicPath(t.slug)} prefetch={false} className="pk-go">
+                    {t.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-      {/* 지역·테마로 찾기 — 허브 페이지(lib/pickHubs.ts, 숙소 3곳 이상 묶음만) 2026-12-16 */}
-      {hubs.length > 0 && (
-        <nav aria-labelledby="pick-hubs" className="mt-3">
-          <h2 id="pick-hubs" className="text-[14px] font-extrabold text-text">
-            지역·테마로 찾기
-          </h2>
-          <ul className="mt-1.5 flex flex-wrap gap-2">
-            {hubs.map(({ hub, stays: list }) => (
-              <li key={`${hub.kind}-${hub.slug}`}>
-                <Link href={hubPath(hub)} prefetch={false} className="ds-chip !h-9 !px-3 !text-[13.5px] underline-offset-2 hover:underline">
-                  {`${hub.label} ${list.length}곳`}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
+          {/* 지역·테마로 찾기 — 허브 페이지(lib/pickHubs.ts, 숙소 3곳 이상 묶음만) 2026-12-16 */}
+          {hubs.length > 0 && (
+            <nav aria-labelledby="pick-hubs" className="mt-5">
+              <h2 id="pick-hubs" className="pk-h3">
+                지역·테마로 찾기
+              </h2>
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {hubs.map(({ hub, stays: list }) => (
+                  <li key={`${hub.kind}-${hub.slug}`}>
+                    <Link href={hubPath(hub)} prefetch={false} className="pk-chip">
+                      {`${hub.label} ${list.length}곳`}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
 
-      {/* 소개 — 예전 맨 위 부제목·문단을 그대로 옮김(2026-12-24, 글은 지우지 않음) */}
-      {st.count > 0 && (
-        <section className="mt-5" aria-labelledby="pick-intro">
-          <h2 id="pick-intro" className="text-[15px] font-extrabold text-text">
-            {QUESTION_WORDS} — 줍줍스테이·줍줍파파
-          </h2>
-          <p className="ds-explain mt-1" style={{ fontSize: 14 }}>
-            국내 호텔·리조트부터 실내 수영장·온천이 있는 일본 가족 호텔까지, 아이랑 호캉스 가기 좋은 숙소 {st.count}곳({breakdown(st)})을 모았어요.
-            {st.videos > st.count && ` 영상은 ${st.videos}편이에요(두 번 소개한 숙소 포함).`} 영상 번호로 찾아보세요.
-          </p>
-        </section>
-      )}
+          {/* 소개 — 예전 맨 위 부제목·문단을 그대로 옮김(2026-12-24, 글은 지우지 않음) */}
+          {st.count > 0 && (
+            <section className="mt-7" aria-labelledby="pick-intro">
+              <h2 id="pick-intro" className="pk-h3">
+                {QUESTION_WORDS} — 줍줍스테이·줍줍파파
+              </h2>
+              <p className="pk-p mt-1">
+                국내 호텔·리조트부터 실내 수영장·온천이 있는 일본 가족 호텔까지, 아이랑 호캉스 가기 좋은 숙소 {st.count}곳({breakdown(st)})을 모았어요.
+                {st.videos > st.count && ` 영상은 ${st.videos}편이에요(두 번 소개한 숙소 포함).`} 영상 번호로 찾아보세요.
+              </p>
+            </section>
+          )}
 
-      <AboutCurator />
+          <AboutCurator />
+        </div>
+      </div>
 
       {stays.length === 0 ? (
-        <div className="ds-card mt-6 text-center py-10">
-          <div className="text-[40px]" aria-hidden="true">🏡</div>
-          <div className="ds-h2 mt-2">곧 첫 숙소가 올라와요</div>
-          <p className="ds-explain mt-1">아이랑 가기 좋은 숙소를 열심히 고르는 중이에요.</p>
+        <div className="pk-sec pk-w text-center">
+          <div className="pk-h">곧 첫 숙소가 올라와요</div>
+          <p className="pk-p mt-1">아이랑 가기 좋은 숙소를 열심히 고르는 중이에요.</p>
         </div>
       ) : (
         <>
-          <SectionTitle note={ranks.today.length ? "오늘 클릭 기준" : undefined}>🔥 오늘 가장 많이 본 숙소 TOP 7</SectionTitle>
-          <ul className="mt-3 -mx-4 px-4 flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-4 ds-chipnav pb-1">
-            {top7.map((s, i) => (
-              <StayMiniCard key={s.no} stay={s} rank={i + 1} price={prices[s.no]} />
-            ))}
-          </ul>
-
-          <SectionTitle note={ranks.week.length ? "최근 7일 클릭 기준" : undefined}>📅 주간 인기 숙소 TOP 20</SectionTitle>
-          <ul className="mt-3 space-y-3">
-            {top20.slice(0, TOP_FIRST).map((s, i) => (
-              <StayRow key={s.no} stay={s} rank={i + 1} price={prices[s.no]} />
-            ))}
-          </ul>
-          {top20.length > TOP_FIRST && (
-            <details className="ds-more group mt-3 !border-t-0">
-              <summary className="ds-card" style={{ padding: "0 16px" }}>
-                <span>
-                  {TOP_FIRST + 1}~{top20.length}위 <span className="group-open:hidden">펼쳐 보기</span>
-                  <span className="hidden group-open:inline">접기</span>
-                </span>
-              </summary>
-              <ul className="mt-3 space-y-3">
-                {top20.slice(TOP_FIRST).map((s, i) => (
-                  <StayRow key={s.no} stay={s} rank={TOP_FIRST + i + 1} price={prices[s.no]} />
+          <section className="pk-sec">
+            <div className="pk-w">
+              <SectionTitle note={ranks.today.length ? "오늘 클릭 기준" : undefined}>오늘 가장 많이 본 숙소 TOP 7</SectionTitle>
+              <ul className="pk-hs mt-2.5">
+                {top7.map((s, i) => (
+                  <StayMiniCard key={s.no} stay={s} rank={i + 1} price={prices[s.no]} />
                 ))}
               </ul>
-            </details>
-          )}
+            </div>
+          </section>
 
-          <SectionTitle note={st.videos > st.count ? `숙소 ${st.count}곳 · 영상 ${st.videos}편` : `총 ${st.count}곳`}>📚 숙소 리스트</SectionTitle>
-          <StaySearch />
+          <section className="pk-sec !pb-3">
+            <div className="pk-w">
+              <SectionTitle note={ranks.week.length ? "최근 7일 클릭 기준" : undefined}>주간 인기 숙소 TOP 20</SectionTitle>
+              <ul className="pk-two mt-3.5">
+                {top20.slice(0, TOP_FIRST).map((s, i) => (
+                  <StayRow key={s.no} stay={s} rank={i + 1} price={prices[s.no]} />
+                ))}
+              </ul>
+              {top20.length > TOP_FIRST && (
+                <details className="group pk-ln">
+                  <summary className="pk-go">
+                    <span>
+                      {TOP_FIRST + 1}~{top20.length}위 <span className="group-open:hidden">펼쳐 보기</span>
+                      <span className="hidden group-open:inline">접기</span>
+                    </span>
+                  </summary>
+                  <ul className="pk-two">
+                    {top20.slice(TOP_FIRST).map((s, i) => (
+                      <StayRow key={s.no} stay={s} rank={TOP_FIRST + i + 1} price={prices[s.no]} />
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </div>
+          </section>
+
+          <section className="pk-sec">
+            <div className="pk-w">
+              <SectionTitle note={st.videos > st.count ? `숙소 ${st.count}곳 · 영상 ${st.videos}편` : `총 ${st.count}곳`}>숙소 리스트</SectionTitle>
+              <StaySearch />
+            </div>
+          </section>
         </>
       )}
 
-      <footer className="mt-10 pt-4 border-t border-line">
-        <p className="ds-meta">※ {DISCLOSURE} 가격·객실 상황은 수시로 바뀌니 예약 전 꼭 확인하세요.</p>
-        <p className="ds-meta mt-2">
-          ※ 카드의 가격은 쿠팡트래블에서 조회일에 확인한 성인 2명·객실 1개·1박(체크인 날짜 기준, 세금·봉사료 포함 표기) 금액이에요.
-          다른 곳이 더 쌀 수 있고, 지금 가격과 다를 수 있어요.
-        </p>
-        <p className="ds-meta mt-2">
-          ※ 예약 버튼 아래 금액은 주 1회 같은 체크인 날짜·성인 2명·객실 1개·1박 조건으로 쿠팡과 트립닷컴에서 확인일에 본 가장 싼 객실
-          금액이에요. ‘이 날짜 더 저렴’은 두 곳 모두 세금 포함 금액으로 확인됐을 때 그 날짜에만 해당해요.
-        </p>
-        <p className="ds-meta mt-2">
-          <Link href="/" prefetch={false} className="underline">
-            kr-stocks.com
-          </Link>
-          {" · "}
-          <Link href="/privacy" prefetch={false} className="underline">
-            개인정보처리방침
-          </Link>
-        </p>
+      <footer className="pk-sec">
+        <div className="pk-w">
+          <p className="pk-meta">※ {DISCLOSURE} 가격·객실 상황은 수시로 바뀌니 예약 전 꼭 확인하세요.</p>
+          <p className="pk-meta mt-2">
+            ※ 카드의 가격은 쿠팡트래블에서 조회일에 확인한 성인 2명·객실 1개·1박(체크인 날짜 기준, 세금·봉사료 포함 표기) 금액이에요.
+            다른 곳이 더 쌀 수 있고, 지금 가격과 다를 수 있어요.
+          </p>
+          <p className="pk-meta mt-2">
+            ※ 예약 버튼 아래 금액은 주 1회 같은 체크인 날짜·성인 2명·객실 1개·1박 조건으로 쿠팡과 트립닷컴에서 확인일에 본 가장 싼 객실
+            금액이에요. ‘이 날짜 더 저렴’은 두 곳 모두 세금 포함 금액으로 확인됐을 때 그 날짜에만 해당해요.
+          </p>
+          <p className="pk-meta mt-2">
+            <Link href="/" prefetch={false} className="underline">
+              kr-stocks.com
+            </Link>
+            {" · "}
+            <Link href="/privacy" prefetch={false} className="underline">
+              개인정보처리방침
+            </Link>
+          </p>
+        </div>
       </footer>
     </main>
     </StayDataProvider>

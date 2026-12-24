@@ -3,15 +3,11 @@
   "ticker": "005930",
   "name_ko": "삼성전자",
   "name_en": "Samsung Electronics",
-  "updated_at": "2026-12-23T14:40:56.105Z",
+  "updated_at": "2026-12-24T14:40:55.724Z",
   "consensus": {
     "avg_target_krw": 460000
   },
   "history": [
-    {
-      "date": "2026-06-24",
-      "avg_target_krw": 466875
-    },
     {
       "date": "2026-06-26",
       "avg_target_krw": 467708
@@ -247,6 +243,10 @@
     {
       "date": "2026-12-23",
       "avg_target_krw": 460000
+    },
+    {
+      "date": "2026-12-24",
+      "avg_target_krw": 460000
     }
   ],
   "naver_snapshot": {
@@ -254,8 +254,8 @@
     "opinion_label": "매수",
     "avg_target_krw": 460000,
     "high_52w_krw": 380000,
-    "low_52w_krw": 110900,
+    "low_52w_krw": 111600,
     "source": "m.stock.naver.com",
-    "fetched_at": "2026-12-23T14:40:56.105Z"
+    "fetched_at": "2026-12-24T14:40:55.723Z"
   }
 }

@@ -1,8 +1,54 @@
 {
   "category": "hynix",
-  "updated_at": "2026-12-24T07:01:19.934Z",
-  "count": 13,
+  "updated_at": "2026-12-24T15:11:57.657Z",
+  "count": 14,
   "items": [
+    {
+      "title": "44% 추락한 엔비디아에 남은 비장의 카드…400조 자사주 매입 가능",
+      "link": "https://www.hankyung.com/article/202612241570i",
+      "source": "한국경제",
+      "ts": 1798113328000,
+      "pub": "Thu, 24 Dec 2026 20:55:28 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "관세는 휴전, 반도체는 전쟁…美·中 불안한 6개월 휴전",
+      "link": "https://www.hankyung.com/article/202612241514i",
+      "source": "한국경제",
+      "ts": 1798107182000,
+      "pub": "Thu, 24 Dec 2026 19:13:02 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "中외교부 \"美반도체법안, 미중 무역합의 심각 위배…시행말아야\"",
+      "link": "https://www.yna.co.kr/view/AKR20261224144500083",
+      "source": "연합뉴스 국제",
+      "ts": 1798099190000,
+      "pub": "Thu, 24 Dec 2026 16:59:50 +0900",
+      "sentiment": "neutral",
+      "desc": "(베이징=연합뉴스) 정성조 특파원 = 중국 외교부는 미국 의회의 반도체 수출 통제 강화 입법이 미중 양국의 무역 휴전 합의에 어긋나는 것이라며 ...",
+      "image": "https://img.yna.co.kr/photo/cms/2025/01/15/31/PCM20250115000031083_P2.jpg"
+    },
+    {
+      "title": "싱가포르, 엔비디아 칩 밀수 의혹 관련 메가스피드 기소",
+      "link": "https://www.yna.co.kr/view/AKR20261224135800009",
+      "source": "연합뉴스 국제",
+      "ts": 1798096784000,
+      "pub": "Thu, 24 Dec 2026 16:19:44 +0900",
+      "sentiment": "negative",
+      "desc": "(서울=연합뉴스) 박상돈 기자 = 싱가포르 당국이 엔비디아의 인공지능(AI) 반도체 밀수 의혹과 관련해 메가스피드를 기소한다.",
+      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/24/PAF20261224074001009_P2.jpg"
+    },
+    {
+      "title": "[특징주] 삼전·닉스, 트럼프 반도체 수출통제 제동에 상승 마감(종합)",
+      "link": "https://www.yna.co.kr/view/AKR20261224035951008",
+      "source": "연합뉴스 경제",
+      "ts": 1798096617000,
+      "pub": "Thu, 24 Dec 2026 16:16:57 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 황철환 조현영 기자 = 도널드 트럼프 미국 대통령이 대중 반도체 수출통제 강화법안 서명을 유보한 가운데 삼성전자[005930]...",
+      "image": "https://img.yna.co.kr/photo/cms/2026/10/29/28/PCM20261029000028990_P2.jpg"
+    },
     {
       "title": "'빅쇼트' 마이클 버리, 엔비디아 팔고 브로드컴 매수",
       "link": "https://www.yna.co.kr/view/AKR20261224104900009",
@@ -34,14 +80,6 @@
       "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/24/AKR20261224066951054_02_i_P2.jpg"
     },
     {
-      "title": "SK하이닉스, 강남 신사옥 추진…옛 르메르디앙호텔 부지 매입",
-      "link": "https://www.hankyung.com/article/2026122407247",
-      "source": "한국경제",
-      "ts": 1798089290000,
-      "pub": "Thu, 24 Dec 2026 14:14:50 +0900",
-      "sentiment": "neutral"
-    },
-    {
       "title": "호남 반도체 산단 토지거래허가구역 94% 해제 공고",
       "link": "https://www.yna.co.kr/view/AKR20261224066900054",
       "source": "연합뉴스 경제",
@@ -60,26 +98,6 @@
       "sentiment": "neutral",
       "desc": "(상하이=연합뉴스) 차병섭 특파원 = 중국을 겨냥한 미 의회의 '반도체 수출통제 현대화법'과 관련, 중국에서는 '인공지능(AI) 신냉전'이라는 ...",
       "image": "https://img.yna.co.kr/photo/reuters/2026/12/17/PRU20261217131201009_P2.jpg"
-    },
-    {
-      "title": "[특징주] 삼전·닉스, 트럼프 반도체 수출통제 제동에 장초반 강세",
-      "link": "https://www.yna.co.kr/view/AKR20261224035900008",
-      "source": "연합뉴스 경제",
-      "ts": 1798071601000,
-      "pub": "Thu, 24 Dec 2026 09:20:01 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 황철환 기자 = 도널드 트럼프 미국 대통령이 대중 반도체 수출통제 강화법안 서명을 유보한 가운데 삼성전자[005930]와 SK...",
-      "image": "https://img.yna.co.kr/photo/cms/2026/10/29/28/PCM20261029000028990_P2.jpg"
-    },
-    {
-      "title": "서울대, 반도체 계약학과 신설 추진…2028학년도 첫 모집 목표",
-      "link": "https://www.yna.co.kr/view/AKR20261224029200004",
-      "source": "연합뉴스 경제",
-      "ts": 1798070284000,
-      "pub": "Thu, 24 Dec 2026 08:58:04 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 윤민혁 기자 = 서울대학교가 2028학년도 신입생 모집을 목표로 졸업 후 반도체 기업 취업과 연계한 계약학과 신설을 추진한다.",
-      "image": "https://img.yna.co.kr/photo/cms/2025/08/16/15/PCM20250816000015990_P2.jpg"
     },
     {
       "title": "알리바바서 엔비디아 최신칩 사용확증 찾은 청년…\"우연히 발견\"",
@@ -120,16 +138,6 @@
       "sentiment": "neutral",
       "desc": "(서울=연합뉴스) 정주호 기자 = 일론 머스크가 이끄는 스페이스X가 내년 2천500억달러(약 334조5천억원)어치의 엔비디아 칩을 살 것으로 전...",
       "image": "https://img.yna.co.kr/photo/reuters/2026/12/23/PRU20261223132601009_P2.jpg"
-    },
-    {
-      "title": "\"보석·주류업체도 AI칩을?…美반도체 밀거래에 중국군 그림자\"",
-      "link": "https://www.yna.co.kr/view/AKR20261224002800071",
-      "source": "연합뉴스 국제",
-      "ts": 1798048623000,
-      "pub": "Thu, 24 Dec 2026 02:57:03 +0900",
-      "sentiment": "neutral",
-      "desc": "(워싱턴=연합뉴스) 홍정규 특파원 = 중국 홍콩증시에 상장된 치뎬궈펑(奇點國峰)의 주력 사업은 중국 전통주인 농향형 바이주(白酒)다. 최근 AI...",
-      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/24/AKR20261224002800071_01_i_P2.jpg"
     }
   ]
 }

@@ -128,7 +128,18 @@ export async function fetchSparkCloses(
   meta: { source?: string; binance_symbol?: string },
   bars = 24
 ): Promise<number[]> {
+  return sparkCloses(await fetchSparkCandles(meta, bars));
+}
+
+/** 위와 같은 호출(같은 주소 → 같은 캐시)이되 시각이 붙은 봉 그대로 — 홈 하늘띠의 가격선용 */
+export async function fetchSparkCandles(
+  meta: { source?: string; binance_symbol?: string },
+  bars = 24
+): Promise<Candle[]> {
   if (meta.source !== "binance" || !meta.binance_symbol) return [];
-  const candles = await fetchBinanceKlines(meta.binance_symbol, "1h", bars);
+  return fetchBinanceKlines(meta.binance_symbol, "1h", bars);
+}
+
+export function sparkCloses(candles: Candle[]): number[] {
   return candles.map((c) => c.close).filter((v) => Number.isFinite(v) && v > 0);
 }

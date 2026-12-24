@@ -23,12 +23,12 @@ import type { DealPreview } from "@/lib/dealsPreview";
 import type { ScDeal } from "@/lib/scDeals";
 
 /** 쿠팡 CDN 썸네일은 경로에 크기가 들어감 — 56px 표시엔 230이면 충분(app/shopping/DealCard.tsx 와 같은 규칙). */
-function thumbSrc(url: string): string {
+export function thumbSrc(url: string): string {
   return url.replace(/(thumbnail\d*\.coupangcdn\.com\/thumbnails\/remote\/)\d+x\d+ex\//, "$1230x230ex/");
 }
 
 /** 네이버 쇼핑 이미지(shop-phinf)는 ?type=f140 으로 140px 축소본(약 1~2KB)을 받음 — 원본은 1MB 넘는 것도 있음 */
-function scThumbSrc(url: string): string {
+export function scThumbSrc(url: string): string {
   return url.includes("?") ? url : `${url}?type=f140`;
 }
 
@@ -47,7 +47,7 @@ const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
  * 최근 판매가 스파크라인(우리 가격 기록, 기록 있는 날만) — 계단선(그날 값이 다음 기록까지 유지), 세로는 기록 최저~최고 구간.
  * 단일 계열이라 범례 없음, 오늘 점만 강조색. 마우스를 올리면 요약(<title>), 화면 읽기는 aria-label.
  */
-function PriceSpark({ points }: { points: { d: string; v: number }[] }) {
+export function PriceSpark({ points }: { points: { d: string; v: number }[] }) {
   const W = 56;
   const H = 18;
   const vs = points.map((p) => p.v);

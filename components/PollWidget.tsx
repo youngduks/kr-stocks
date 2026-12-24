@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import s from "./home/sky.module.css";
 
 type PollChoice = "yes" | "no";
 type PollResult = {
@@ -51,7 +52,15 @@ const OUTCOME = {
 } as const;
 
 /** 마감된 투표 한 줄 — 높이 고정(44px), 누르는 요소 없음 */
-function LastLine({ last, votes }: { last: LastPollLine; votes: { yes: number; no: number } | null }) {
+function LastLine({
+  last,
+  votes,
+  className = "mt-3 h-[44px] rounded-tile bg-bg-hover px-3 flex items-center justify-between gap-2 text-[13px] text-text-muted",
+}: {
+  last: LastPollLine;
+  votes: { yes: number; no: number } | null;
+  className?: string;
+}) {
   const r = last.result;
   const total = r ? r.total : votes ? votes.yes + votes.no : 0;
   const yesPct = r ? r.yesPct : total > 0 ? Math.round(((votes?.yes ?? 0) / total) * 100) : 0;
@@ -59,7 +68,7 @@ function LastLine({ last, votes }: { last: LastPollLine; votes: { yes: number; n
   const crowd =
     side === null ? "반반" : side ? `오른다 ${yesPct}%` : `내린다 ${100 - yesPct}%`;
   return (
-    <div className="mt-3 h-[44px] rounded-tile bg-bg-hover px-3 flex items-center justify-between gap-2 text-[13px] text-text-muted">
+    <div className={className}>
       <span className="truncate num">
         <b className="text-text">{last.label}</b>{" "}
         {r ? (
@@ -89,6 +98,7 @@ export function PollWidget({
   noLabel = "👎 NO",
   historyHref,
   last = null,
+  variant = "card",
 }: {
   pollId: string;
   title: string;
@@ -97,6 +107,8 @@ export function PollWidget({
   noLabel?: string;
   historyHref?: string;
   last?: LastPollLine | null;
+  /** "sky" = 홈 하늘띠 시안(계단 그림, 카드 없이 화면 폭 구역). 동작·높이 고정 규칙은 같다 */
+  variant?: "card" | "sky";
 }) {
   const [result, setResult] = useState<PollResult | null>(null);
   const [loading, setLoading] = useState(false);
@@ -212,6 +224,78 @@ export function PollWidget({
       </button>
     );
   };
+
+  if (variant === "sky") {
+    const side = (choice: PollChoice) => {
+      const isYes = choice === "yes";
+      const label = isYes ? yesLabel : noLabel;
+      const mine = voted === choice;
+      const pct = isYes ? yesPct : noPct;
+      const cnt = isYes ? result?.yes ?? 0 : result?.no ?? 0;
+      const stairs = (
+        <svg width={96} height={60} viewBox="0 0 96 60" aria-hidden="true">
+          <path fill="currentColor" d={isYes ? "M0 60V48h16V38h16V28h16V18h16V8h16V0h16v60z" : "M0 60V0h16v8h16v10h16v10h16v10h16v10h16v12z"} />
+        </svg>
+      );
+      if (showResults)
+        return (
+          <div className={s.vote} data-v={choice} data-result="1" data-mine={mine ? 1 : undefined} role="img" aria-label={`${label} ${pct}% ${cnt}표${mine ? " (내 투표)" : ""}`}>
+            <span>
+              {label}
+              {mine ? " ✓" : ""}
+            </span>
+            <span className="num">
+              {pct}% <small>{cnt}표</small>
+            </span>
+            {stairs}
+          </div>
+        );
+      return (
+        <button type="button" onClick={() => castVote(choice)} disabled={!canVote} className={s.vote} data-v={choice}>
+          <span>{label}</span>
+          {stairs}
+        </button>
+      );
+    };
+    const [q1, q2] = question.split(/,\s*/, 2);
+    return (
+      // krs-zone-poll: 애드센스 '영역 제외'용 고정 선택자 — 유지할 것(2026-12-04)
+      <section className={`${s.poll} krs-zone-poll`} aria-busy={!loaded}>
+        <div className={s.row}>
+          <p className={s.h3}>{title}</p>
+          <span className={`${s.meta} num shrink-0`}>{loaded ? `${total}명 참여` : "— 명 참여"}</span>
+        </div>
+        {last && <LastLine last={last} votes={lastVotes} className={s.pollLast} />}
+        <h2 className={s.pollQ}>
+          {q1}
+          {q2 && (
+            <>
+              ,<br />
+              {q2}
+            </>
+          )}
+        </h2>
+        <div className={s.votes}>
+          {side("yes")}
+          {side("no")}
+        </div>
+        <div className={s.split} aria-hidden="true">
+          {showResults && total > 0 && (
+            <>
+              <div style={{ width: `${yesPct}%`, background: "var(--sky-up2)" }} />
+              <div style={{ width: `${noPct}%`, background: "var(--sky-dn2)" }} />
+            </>
+          )}
+        </div>
+        <p className={`${s.pollMeta} ${err ? "text-up" : ""}`}>{metaLine}</p>
+        {historyHref && (
+          <Link href={historyHref} prefetch={false} className={s.go}>
+            지난 투표 결과 · 적중률 보기
+          </Link>
+        )}
+      </section>
+    );
+  }
 
   return (
     // krs-zone-poll: 애드센스 화면 '영역 제외(Excluded areas)'용 고정 선택자 — 디자인을 바꿔도 이 class 는 유지(2026-12-04)

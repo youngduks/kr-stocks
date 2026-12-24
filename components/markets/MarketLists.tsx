@@ -13,7 +13,7 @@ import { getTradingFlow, formatBigKRW } from "@/lib/tradingFlow";
 import { changeTextClass } from "@/lib/colors";
 
 /** 카드 머리에 적은 기준과 다른 행만 "등락은 …" 을 붙인다 */
-function otherBasis(row: PriceRow, common: string | null): string | null {
+export function otherBasis(row: PriceRow, common: string | null): string | null {
   if (!row.market) return null;
   const b = basisLabel(row);
   return b === common ? null : `등락은 ${b}`;

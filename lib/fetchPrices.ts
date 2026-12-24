@@ -120,14 +120,19 @@ export async function fetchHlDex(dex: string): Promise<Map<string, HlAssetCtx>> 
   return out;
 }
 
-async function fetchKrwUsdt(): Promise<{ rate: number; change_24h_pct: number }> {
+type FxQuote = { rate: number; change_24h_pct: number; change_signed_pct: number };
+
+async function fetchKrwUsdt(): Promise<FxQuote> {
   const r = await fetch(UPBIT_API, { headers: { "User-Agent": "Mozilla/5.0" }, next: { revalidate: 30 } });
   if (!r.ok) throw new Error(`Upbit ${r.status}`);
   const arr: any[] = await r.json();
   const t = arr?.[0] ?? {};
   return {
     rate: Number(t.trade_price ?? 0),
+    // 업비트 change_rate 는 부호 없는 크기다(내려도 +). 부호 있는 값은 signed 로 따로 넘긴다 —
+    // change_24h_pct 는 광고 시험 중인 종목 화면 머리말도 쓰므로 2026-12-26 전에는 뜻을 바꾸지 않는다.
     change_24h_pct: Number(t.change_rate ?? 0) * 100,
+    change_signed_pct: Number(t.signed_change_rate ?? 0) * 100,
   };
 }
 
@@ -189,7 +194,7 @@ type CtxCache = Map<string, { ctx: HlAssetCtx; at: number }>;
 const cXyz: CtxCache = new Map();
 const cVntl: CtxCache = new Map();
 const cBin: CtxCache = new Map();
-let lgFx: { value: { rate: number; change_24h_pct: number }; at: number } | null = null;
+let lgFx: { value: FxQuote; at: number } | null = null;
 let lgReg: { value: Record<string, RegularClose>; at: number } | null = null;
 
 /** fresh 값으로 심볼별 캐시를 갱신한 뒤, TTL 이내인 심볼만 모아 반환.
@@ -220,7 +225,8 @@ async function safe<T>(fetcher: () => Promise<T>, fallback: T, label: string): P
 
 export async function fetchAllPrices(): Promise<{
   fetched_at: number;
-  fx: { krw_per_usdt: number; change_24h_pct: number };
+  /** change_signed_pct = 부호 있는 등락(업비트 전일 종가 = 오전 9시 대비) */
+  fx: { krw_per_usdt: number; change_24h_pct: number; change_signed_pct: number };
   symbols: PriceRow[];
 }> {
   const binanceSymbols = SYMBOLS.filter((s) => s.source === "binance" && s.binance_symbol).map(
@@ -232,7 +238,7 @@ export async function fetchAllPrices(): Promise<{
   const [xyzFresh, vntlFresh, fxFresh, regFresh, binFresh] = await Promise.all([
     safe(() => withRetry(() => fetchHlDex("xyz")), new Map<string, HlAssetCtx>(), "HL xyz"),
     safe(() => withRetry(() => fetchHlDex("vntl")), new Map<string, HlAssetCtx>(), "HL vntl"),
-    safe(() => withRetry(() => fetchKrwUsdt()), null as { rate: number; change_24h_pct: number } | null, "Upbit FX"),
+    safe(() => withRetry(() => fetchKrwUsdt()), null as FxQuote | null, "Upbit FX"),
     safe(() => fetchAllRegularCloses(), {} as Record<string, RegularClose>, "정규장 종가"),
     // fetchBinanceStocks 내부의 fetchBinanceOne이 이미 종목별 재시도 → 여기선 미중첩.
     safe(() => fetchBinanceStocks(binanceSymbols), new Map<string, HlAssetCtx>(), "Binance 한국주식"),
@@ -250,7 +256,7 @@ export async function fetchAllPrices(): Promise<{
   // 거의 안 변해 다소 오래돼도 ₩0보다 압도적으로 나음). 그마저 없으면(콜드스타트 +
   // 업비트 동시 다운) ₩0을 내보내느니 throw → route의 stale-while-revalidate(60s) /
   // 페이지 ISR이 직전 정상 응답을 서빙하게 유도.
-  let fx: { rate: number; change_24h_pct: number };
+  let fx: FxQuote;
   if (fxFresh && fxFresh.rate > 0) {
     lgFx = { value: fxFresh, at: now };
     fx = fxFresh;
@@ -443,7 +449,7 @@ export async function fetchAllPrices(): Promise<{
 
   return {
     fetched_at: Date.now(),
-    fx: { krw_per_usdt: fx.rate, change_24h_pct: fx.change_24h_pct },
+    fx: { krw_per_usdt: fx.rate, change_24h_pct: fx.change_24h_pct, change_signed_pct: fx.change_signed_pct },
     symbols: rows,
   };
 }

@@ -73,6 +73,15 @@ export function summarizeSignalLog(log: SignalLog | null, recentN = 7): SignalLo
   };
 }
 
+/** 채점된 방향 신호의 맞음/빗나감 — 날짜순(오른쪽이 최신), 최근 limit 번. 홈의 점 그림용 */
+export function signalHits(log: SignalLog | null, slug: "samsung" | "hynix", limit = 26): boolean[] {
+  return (log?.records ?? [])
+    .filter((r) => r.status === "graded" && r.results[slug]?.hit != null)
+    .sort((a, b) => a.krDate.localeCompare(b.krDate))
+    .slice(-limit)
+    .map((r) => r.results[slug]!.hit === true);
+}
+
 /** 정규장 중일 때만 삼성전자·SK하이닉스의 지금 등락률(전날 종가 대비) */
 export function liveKoreaPct(symbols: { slug: string; market: { market_phase: string; main_change_pct: number | null } | null }[]) {
   const get = (slug: string) => {

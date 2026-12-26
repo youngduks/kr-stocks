@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "computedAt": "2026-12-23T22:00:05.321Z",
+  "computedAt": "2026-12-26T03:31:00.136Z",
   "method": {
     "usSeries": "^SOX",
     "krSeries": [
@@ -38,61 +38,53 @@
   "us": {
     "symbol": "^SOX",
     "label": "미국 반도체지수(^SOX)",
-    "sessions": 1254,
-    "emptyDates": [
-      "2026-12-22"
-    ],
+    "sessions": 1255,
+    "emptyDates": [],
     "firstDate": "2021-12-27",
-    "lastDate": "2026-12-23"
+    "lastDate": "2026-12-24"
   },
   "stocks": {
     "samsung": {
       "symbol": "005930.KS",
       "name": "삼성전자",
-      "totalEvents": 1125,
+      "totalEvents": 1127,
       "baseline": {
         "label": "전체 (조건 없음)",
-        "n": 1125,
-        "hits": 548,
+        "n": 1127,
+        "hits": 550,
         "downs": 533,
         "flats": 44,
-        "hitRatePct": 48.7,
+        "hitRatePct": 48.8,
         "meanPct": 0.1,
         "medianPct": 0,
         "open": {
-          "n": 1125,
-          "ups": 584,
+          "n": 1127,
+          "ups": 586,
           "meanPct": 0.16,
           "medianPct": 0.14
         },
         "periodStart": "2021-12-29",
-        "periodEnd": "2026-12-22"
+        "periodEnd": "2026-12-24"
       },
       "buckets": {
         "le_-2": {
           "label": "−2% 이하",
-          "n": 203,
-          "hits": 48,
+          "n": 204,
+          "hits": 49,
           "downs": 153,
           "flats": 2,
-          "hitRatePct": 23.6,
-          "meanPct": -1.54,
-          "medianPct": -1.16,
+          "hitRatePct": 24,
+          "meanPct": -1.52,
+          "medianPct": -1.13,
           "open": {
-            "n": 203,
-            "ups": 22,
-            "meanPct": -1.56,
-            "medianPct": -1.02
+            "n": 204,
+            "ups": 23,
+            "meanPct": -1.55,
+            "medianPct": -1.01
           },
           "periodStart": "2022-01-06",
-          "periodEnd": "2026-12-15",
+          "periodEnd": "2026-12-23",
           "recent": [
-            {
-              "us": "2026-07-24",
-              "kr": "2026-07-27",
-              "usRet": -4.25,
-              "krRet": 1.8
-            },
             {
               "us": "2026-07-27",
               "kr": "2026-07-28",
@@ -266,6 +258,12 @@
               "kr": "2026-12-15",
               "usRet": -3.07,
               "krRet": -2.17
+            },
+            {
+              "us": "2026-12-22",
+              "kr": "2026-12-23",
+              "usRet": -4.57,
+              "krRet": 1.06
             }
           ]
         },
@@ -671,28 +669,22 @@
         },
         "1_2": {
           "label": "+1% ~ +2%",
-          "n": 158,
-          "hits": 91,
+          "n": 159,
+          "hits": 92,
           "downs": 55,
           "flats": 12,
-          "hitRatePct": 57.6,
+          "hitRatePct": 57.9,
           "meanPct": 0.59,
           "medianPct": 0.29,
           "open": {
-            "n": 158,
-            "ups": 114,
-            "meanPct": 0.78,
-            "medianPct": 0.5
+            "n": 159,
+            "ups": 115,
+            "meanPct": 0.79,
+            "medianPct": 0.51
           },
           "periodStart": "2022-01-12",
-          "periodEnd": "2026-10-29",
+          "periodEnd": "2026-12-24",
           "recent": [
-            {
-              "us": "2026-01-15",
-              "kr": "2026-01-16",
-              "usRet": 1.76,
-              "krRet": 3.47
-            },
             {
               "us": "2026-01-16",
               "kr": "2026-01-19",
@@ -866,6 +858,12 @@
               "kr": "2026-10-29",
               "usRet": 1.75,
               "krRet": -4.13
+            },
+            {
+              "us": "2026-12-23",
+              "kr": "2026-12-24",
+              "usRet": 1.75,
+              "krRet": 1.6
             }
           ]
         },
@@ -1071,16 +1069,16 @@
         }
       },
       "skipped": {
-        "noUsSession": 43,
+        "noUsSession": 42,
         "multiUsSessions": 53,
-        "invalidUs": 1,
+        "invalidUs": 0,
         "invalidKr": 0
       },
       "dataQuality": {
         "yahooRows": 1221,
         "closeSource": "2026-09-13까지 naver 우선, 그 뒤는 yahoo",
-        "fromNaver": 1154,
-        "fromYahoo": 69,
+        "fromNaver": 1153,
+        "fromYahoo": 70,
         "yahooStaleOrEmpty": 12,
         "yahooCloseDiffOver05pct": 4,
         "invalid": 0,
@@ -1090,50 +1088,44 @@
     "hynix": {
       "symbol": "000660.KS",
       "name": "SK하이닉스",
-      "totalEvents": 1125,
+      "totalEvents": 1127,
       "baseline": {
         "label": "전체 (조건 없음)",
-        "n": 1125,
-        "hits": 548,
-        "downs": 540,
+        "n": 1127,
+        "hits": 549,
+        "downs": 541,
         "flats": 37,
         "hitRatePct": 48.7,
         "meanPct": 0.21,
         "medianPct": 0,
         "open": {
-          "n": 1125,
-          "ups": 551,
+          "n": 1127,
+          "ups": 553,
           "meanPct": 0.2,
           "medianPct": 0
         },
         "periodStart": "2021-12-29",
-        "periodEnd": "2026-12-22"
+        "periodEnd": "2026-12-24"
       },
       "buckets": {
         "le_-2": {
           "label": "−2% 이하",
-          "n": 203,
+          "n": 204,
           "hits": 47,
-          "downs": 153,
+          "downs": 154,
           "flats": 3,
-          "hitRatePct": 23.2,
-          "meanPct": -2.18,
-          "medianPct": -1.82,
+          "hitRatePct": 23,
+          "meanPct": -2.17,
+          "medianPct": -1.8,
           "open": {
-            "n": 203,
-            "ups": 21,
-            "meanPct": -2.35,
+            "n": 204,
+            "ups": 22,
+            "meanPct": -2.34,
             "medianPct": -1.97
           },
           "periodStart": "2022-01-06",
-          "periodEnd": "2026-12-15",
+          "periodEnd": "2026-12-23",
           "recent": [
-            {
-              "us": "2026-07-24",
-              "kr": "2026-07-27",
-              "usRet": -4.25,
-              "krRet": 3.24
-            },
             {
               "us": "2026-07-27",
               "kr": "2026-07-28",
@@ -1307,6 +1299,12 @@
               "kr": "2026-12-15",
               "usRet": -3.07,
               "krRet": -3.02
+            },
+            {
+              "us": "2026-12-22",
+              "kr": "2026-12-23",
+              "usRet": -4.57,
+              "krRet": -0.42
             }
           ]
         },
@@ -1712,28 +1710,22 @@
         },
         "1_2": {
           "label": "+1% ~ +2%",
-          "n": 158,
-          "hits": 92,
+          "n": 159,
+          "hits": 93,
           "downs": 62,
           "flats": 4,
-          "hitRatePct": 58.2,
-          "meanPct": 1.09,
-          "medianPct": 0.63,
+          "hitRatePct": 58.5,
+          "meanPct": 1.08,
+          "medianPct": 0.62,
           "open": {
-            "n": 158,
-            "ups": 112,
-            "meanPct": 1.14,
+            "n": 159,
+            "ups": 113,
+            "meanPct": 1.15,
             "medianPct": 0.86
           },
           "periodStart": "2022-01-12",
-          "periodEnd": "2026-10-29",
+          "periodEnd": "2026-12-24",
           "recent": [
-            {
-              "us": "2026-01-15",
-              "kr": "2026-01-16",
-              "usRet": 1.76,
-              "krRet": 0.93
-            },
             {
               "us": "2026-01-16",
               "kr": "2026-01-19",
@@ -1907,6 +1899,12 @@
               "kr": "2026-10-29",
               "usRet": 1.75,
               "krRet": 2.62
+            },
+            {
+              "us": "2026-12-23",
+              "kr": "2026-12-24",
+              "usRet": 1.75,
+              "krRet": 0.08
             }
           ]
         },
@@ -2112,16 +2110,16 @@
         }
       },
       "skipped": {
-        "noUsSession": 43,
+        "noUsSession": 42,
         "multiUsSessions": 53,
-        "invalidUs": 1,
+        "invalidUs": 0,
         "invalidKr": 0
       },
       "dataQuality": {
         "yahooRows": 1221,
         "closeSource": "2026-09-13까지 naver 우선, 그 뒤는 yahoo",
-        "fromNaver": 1154,
-        "fromYahoo": 69,
+        "fromNaver": 1153,
+        "fromYahoo": 70,
         "yahooStaleOrEmpty": 15,
         "yahooCloseDiffOver05pct": 8,
         "invalid": 0,

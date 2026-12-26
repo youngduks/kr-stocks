@@ -1,0 +1,69 @@
+{
+  "tabs": [
+    { "id": "clothes", "name": "옷" },
+    { "id": "bagshoes", "name": "가방·신발" },
+    { "id": "digital", "name": "디지털·가전" }
+  ],
+  "items": [
+    {
+      "no": 101,
+      "name": "스파오 소프트얀 레드 가디건",
+      "tab": "clothes",
+      "link": "https://link.coupang.com/a/jLp16CmtpY",
+      "price": null,
+      "priceDate": "",
+      "image": "",
+      "art": "cardigan",
+      "color": "#c8202f",
+      "keywords": "빨간 가디건 니트 상의 spao 빨강"
+    },
+    {
+      "no": 102,
+      "name": "에잇세컨즈 브라운 체크 플리츠 스커트",
+      "tab": "clothes",
+      "link": "https://link.coupang.com/a/jLp18Pa764",
+      "price": null,
+      "priceDate": "",
+      "image": "",
+      "art": "skirt",
+      "color": "#8a5a3c",
+      "keywords": "체크스커트 치마 미니스커트 하의 8seconds 갈색"
+    },
+    {
+      "no": 103,
+      "name": "타니즈 버건디 골지 니트원피스",
+      "tab": "clothes",
+      "link": "",
+      "price": null,
+      "priceDate": "",
+      "image": "",
+      "art": "dress",
+      "color": "#7a1f38",
+      "keywords": "와인 원피스 드레스 이브룩 연말룩"
+    },
+    {
+      "no": 104,
+      "name": "로엣트 반달 숄더백",
+      "tab": "bagshoes",
+      "link": "",
+      "price": null,
+      "priceDate": "",
+      "image": "",
+      "art": "bag",
+      "color": "#5b3a2a",
+      "keywords": "가방 호보백 핸드백"
+    },
+    {
+      "no": 105,
+      "name": "착한구두 조이슨 롱부츠",
+      "tab": "bagshoes",
+      "link": "",
+      "price": null,
+      "priceDate": "",
+      "image": "",
+      "art": "boots",
+      "color": "#2b2628",
+      "keywords": "신발 부츠 겨울 구두"
+    }
+  ]
+}

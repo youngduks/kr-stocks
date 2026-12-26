@@ -1,8 +1,18 @@
 {
   "category": "intl",
-  "updated_at": "2026-12-26T13:52:00.357Z",
-  "count": 29,
+  "updated_at": "2026-12-26T18:30:47.193Z",
+  "count": 30,
   "items": [
+    {
+      "title": "백악관이 조롱했던 '反ICE 시위' 체포 사건, 1년째 공전만 거듭",
+      "link": "https://www.yna.co.kr/view/AKR20261227000700071",
+      "source": "연합뉴스 국제",
+      "ts": 1798299669000,
+      "pub": "Sun, 27 Dec 2026 00:41:09 +0900",
+      "sentiment": "neutral",
+      "desc": "(워싱턴=연합뉴스) 홍정규 특파원 = 도널드 트럼프 미국 행정부가 강경 이민단속에 반발하는 시위대를 대거 체포·기소했던 대표적 사건이 1년 가까...",
+      "image": "https://img.yna.co.kr/photo/ap/2026/01/24/PAP20260124097701009_P2.jpg"
+    },
     {
       "title": "러, 성탄 휴전 끝나자마자 우크라 공격…\"북한산 미사일도 사용\"(종합)",
       "link": "https://www.yna.co.kr/view/AKR20261226009651009",
@@ -22,6 +32,14 @@
       "sentiment": "neutral",
       "desc": "(로마=연합뉴스) 민경락 특파원 = \"그냥 아름다워요. 커다란 별 같아요!\"",
       "image": "https://img.yna.co.kr/photo/reuters/2026/12/26/PRU20261226009301009_P2.jpg"
+    },
+    {
+      "title": "인도 관세당국, 삼성전자 고위 임원 소환…OLED TV 관세 탈루 의혹",
+      "link": "https://www.hankyung.com/article/202612263227i",
+      "source": "한국경제",
+      "ts": 1798279298000,
+      "pub": "Sat, 26 Dec 2026 19:01:38 +0900",
+      "sentiment": "neutral"
     },
     {
       "title": "사냥꾼들 우크라 전쟁에 투입되자…러시아서 곰 습격 급증",
@@ -271,16 +289,6 @@
       "sentiment": "neutral",
       "desc": "(워싱턴=연합뉴스) 홍정규 특파원 = 도널드 트럼프 미국 대통령이 쿠바 공격 작전을 실행에 옮길 경우 그가 받아들 정치·외교적 손익계산서에 관심...",
       "image": "https://img.yna.co.kr/photo/reuters/2026/12/17/PRU20261217278101009_P2.jpg"
-    },
-    {
-      "title": "트럼프 \"칩 수출통제법안에 거부권 행사 안 하고 서명할 것\"",
-      "link": "https://www.yna.co.kr/view/AKR20261225003600071",
-      "source": "연합뉴스 국제",
-      "ts": 1798135606000,
-      "pub": "Fri, 25 Dec 2026 03:06:46 +0900",
-      "sentiment": "neutral",
-      "desc": "(워싱턴=연합뉴스) 박성민 특파원 = 도널드 트럼프 미국 대통령이 24일(현지시간) 미 연방의회를 만장일치로 통과한 대(對)중국 반도체 수출통제...",
-      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/25/AKR20261225003600071_01_i_P2.jpg"
     },
     {
       "title": "[특징주] 삼전·닉스, 트럼프 반도체 수출통제 제동에 상승 마감(종합)",

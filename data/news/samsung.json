@@ -1,22 +1,38 @@
 {
   "category": "samsung",
-  "updated_at": "2026-12-27T09:36:22.279Z",
-  "count": 4,
+  "updated_at": "2026-12-27T16:42:52.948Z",
+  "count": 6,
   "items": [
     {
-      "title": "이재용, 새해 첫 사장단 회의…로봇·공조 등 신사업 논의할듯",
-      "link": "https://www.hankyung.com/article/2026122740891",
+      "title": "졸업하면 삼전닉스 입사라는데…합격하고도 안 가는 이유",
+      "link": "https://www.hankyung.com/article/2026122743647",
       "source": "한국경제",
-      "ts": 1798360170000,
-      "pub": "Sun, 27 Dec 2026 17:29:30 +0900",
+      "ts": 1798372623000,
+      "pub": "Sun, 27 Dec 2026 20:57:03 +0900",
       "sentiment": "neutral"
     },
     {
-      "title": "삼성, HBM 공급 다각화…\"내년 시장 점유율 1위 될 것\"",
-      "link": "https://www.hankyung.com/article/2026122741071",
+      "title": "삼성전자 반도체부문 임직원 개인정보 유출",
+      "link": "https://www.hankyung.com/article/2026122742891",
       "source": "한국경제",
-      "ts": 1798359542000,
-      "pub": "Sun, 27 Dec 2026 17:19:02 +0900",
+      "ts": 1798371333000,
+      "pub": "Sun, 27 Dec 2026 20:35:33 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "삼성전자도 뚫렸다…협력사 해킹에 임직원 개인정보 유출",
+      "link": "https://www.hankyung.com/article/2026122743177",
+      "source": "한국경제",
+      "ts": 1798368153000,
+      "pub": "Sun, 27 Dec 2026 19:42:33 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "\"반도체보다 의대\"…삼전닉스 취업보장에도 60% 등록 포기",
+      "link": "https://www.hankyung.com/article/2026122741801",
+      "source": "한국경제",
+      "ts": 1798361009000,
+      "pub": "Sun, 27 Dec 2026 17:43:29 +0900",
       "sentiment": "neutral"
     },
     {

@@ -1,22 +1,64 @@
 {
   "category": "intl",
-  "updated_at": "2026-12-27T09:36:22.278Z",
-  "count": 26,
+  "updated_at": "2026-12-27T16:42:52.946Z",
+  "count": 28,
   "items": [
+    {
+      "title": "트럼프의 갑작스러운 '미주 방패' 만찬 소집…정상 3명만 참석",
+      "link": "https://www.yna.co.kr/view/AKR20261228000300009",
+      "source": "연합뉴스 국제",
+      "ts": 1798387910000,
+      "pub": "Mon, 28 Dec 2026 01:11:50 +0900",
+      "sentiment": "neutral",
+      "desc": "(부에노스아이레스=연합뉴스) 김선정 통신원 = 도널드 트럼프 미국 대통령이 중남미 국가와의 안보협력체 '미주의 방패' 정상들과 연말 만찬을 계획...",
+      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/28/AKR20261228000300009_01_i_P2.jpg"
+    },
+    {
+      "title": "이스라엘 3주째 새정부 반대 토요시위…폭력 사태 속 100명 체포",
+      "link": "https://www.yna.co.kr/view/AKR20261227064600099",
+      "source": "연합뉴스 국제",
+      "ts": 1798381569000,
+      "pub": "Sun, 27 Dec 2026 23:26:09 +0900",
+      "sentiment": "neutral",
+      "desc": "(요하네스버그=연합뉴스) 나확진 특파원 = 이스라엘에서 베냐민 네타냐후 전 총리가 주도하는 새 정부 반대 토요 시위가 3주 연속 진행돼 폭력 사...",
+      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/27/PAF20261227061301009_P2.jpg"
+    },
+    {
+      "title": "아르헨 취약·빈곤 청년들, 러-우크라 전쟁터로…인신매매 논란",
+      "link": "https://www.yna.co.kr/view/AKR20261227061100009",
+      "source": "연합뉴스 국제",
+      "ts": 1798380715000,
+      "pub": "Sun, 27 Dec 2026 23:11:55 +0900",
+      "sentiment": "neutral",
+      "desc": "(부에노스아이레스=연합뉴스) 김선정 통신원 = 경제난과 취업난에 내몰린 아르헨티나 청년들이 높은 보수를 미끼로 러시아·우크라이나 전쟁에 모집되고...",
+      "image": "https://img.yna.co.kr/photo/ap/2026/01/05/PAP20260105000601009_P2.jpg"
+    },
+    {
+      "title": "젤렌스키 \"우크라산 미사일만으로 러시아 본토 첫 타격\"",
+      "link": "https://www.yna.co.kr/view/AKR20261227063200108",
+      "source": "연합뉴스 국제",
+      "ts": 1798378433000,
+      "pub": "Sun, 27 Dec 2026 22:33:53 +0900",
+      "sentiment": "neutral",
+      "desc": "(이스탄불=연합뉴스) 류미나 특파원 = 우크라이나가 자국산 미사일만으로 처음 러시아 본토의 군수공장을 타격했다고 볼로디미르 젤렌스키 대통령이 2...",
+      "image": "https://img.yna.co.kr/photo/etc/epa/2026/12/22/PEP20261222104601009_P2.jpg"
+    },
+    {
+      "title": "휴전 끝나자 공방 재개…젤렌스키 \"러, 연말 전 대공습 준비\"",
+      "link": "https://www.yna.co.kr/view/AKR20261227060000108",
+      "source": "연합뉴스 국제",
+      "ts": 1798369832000,
+      "pub": "Sun, 27 Dec 2026 20:10:32 +0900",
+      "sentiment": "neutral",
+      "desc": "(이스탄불=연합뉴스) 류미나 특파원 = 러시아와 우크라이나의 첫 성탄 휴전이 끝나자마자 양측의 공방이 다시 불붙고 있다.",
+      "image": "https://img.yna.co.kr/photo/reuters/2026/12/26/PRU20261226051201009_P2.jpg"
+    },
     {
       "title": "트럼프냐, 레이건이냐…쪼개지는 美 공화당",
       "link": "https://www.hankyung.com/article/2026122741511",
       "source": "한국경제",
       "ts": 1798360420000,
       "pub": "Sun, 27 Dec 2026 17:33:40 +0900",
-      "sentiment": "neutral"
-    },
-    {
-      "title": "뉴욕·상하이 증시, FOMC 의사록…내년 1월 금리 올릴까",
-      "link": "https://www.hankyung.com/article/2026122741301",
-      "source": "한국경제",
-      "ts": 1798359701000,
-      "pub": "Sun, 27 Dec 2026 17:21:41 +0900",
       "sentiment": "neutral"
     },
     {
@@ -210,16 +252,6 @@
       "image": "https://img.yna.co.kr/photo/reuters/2026/12/25/PRU20261225074101009_P2.jpg"
     },
     {
-      "title": "우크라 공격에 파손된 크림대교서 차량 통행 일부 재개",
-      "link": "https://www.yna.co.kr/view/AKR20261225050200109",
-      "source": "연합뉴스 국제",
-      "ts": 1798187526000,
-      "pub": "Fri, 25 Dec 2026 17:32:06 +0900",
-      "sentiment": "neutral",
-      "desc": "(로마=연합뉴스) 민경락 특파원 = 우크라이나의 공격으로 파손된 크림대교가 복구돼 차량 통행이 일부 재개됐다고 러시아 당국이 밝혔다.",
-      "image": "https://img.yna.co.kr/photo/ap/2026/12/21/PAP20261221075701009_P2.jpg"
-    },
-    {
       "title": "관세청 여행자 세관신고 웹 해킹…86만명 개인정보 유출 추정",
       "link": "https://www.yna.co.kr/view/AKR20261225038051002",
       "source": "연합뉴스 경제",
@@ -237,16 +269,6 @@
       "sentiment": "neutral",
       "desc": "(",
       "image": "https://img.yna.co.kr/photo/yna/YH/2026/11/25/PYH2026112506670001300_P2.jpg"
-    },
-    {
-      "title": "\"미중 무역휴전 연장, 협상 결렬될 뻔…中 '장기 갱신' 요구\"",
-      "link": "https://www.yna.co.kr/view/AKR20261225031900089",
-      "source": "연합뉴스 국제",
-      "ts": 1798171022000,
-      "pub": "Fri, 25 Dec 2026 12:57:02 +0900",
-      "sentiment": "neutral",
-      "desc": "(상하이=연합뉴스) 차병섭 특파원 = 미국과 중국이 무역 휴전을 6개월 연장하기로 했지만, 이를 둘러싼 협상이 매우 어렵게 진행됐으며 거의 결렬...",
-      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/25/AKR20261225031900089_01_i_P2.jpg"
     },
     {
       "title": "국제유가, 트럼프 대이란 신중론 속 혼조…WTI 0.4%↓",

@@ -40,9 +40,11 @@ const fmtDate = (d) => {
 function card(it, tabs) {
   const ready = LINK.test(it.link || "");
   const color = COLOR.test(it.color || "") ? it.color : "#8c7b74";
+  const art = (style) => `<svg viewBox="0 0 200 200" aria-hidden="true"${style}>${(ART[it.art] || ART.device)(color)}</svg>`;
+  // 사진이 안 뜨면 숨겨 둔 그림으로 바꿔 보여 줌
   const pic = IMAGE.test(it.image || "")
-    ? `<img src="${esc(it.image)}" alt="" loading="lazy" decoding="async">`
-    : `<svg viewBox="0 0 200 200" aria-hidden="true">${(ART[it.art] || ART.device)(color)}</svg>`;
+    ? `<img src="${esc(it.image)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.nextElementSibling.style.display='';this.remove()">${art(' style="display:none"')}`
+    : art("");
   const price = Number.isInteger(it.price) && it.price > 0
     ? `<b>${it.price.toLocaleString("ko-KR")}원</b>${fmtDate(it.priceDate) ? ` <small>${fmtDate(it.priceDate)}</small>` : ""}`
     : ready ? `<small>가격은 쿠팡에서 확인</small>` : "";

@@ -1,25 +1,33 @@
 {
   "category": "samsung",
-  "updated_at": "2026-12-26T22:31:11.856Z",
-  "count": 2,
+  "updated_at": "2026-12-27T02:04:25.143Z",
+  "count": 3,
   "items": [
     {
-      "title": "인도 관세당국, 삼성전자 고위 임원 소환…OLED TV 관세 탈루 의혹",
-      "link": "https://www.hankyung.com/article/202612263227i",
+      "title": "'삼전닉스'보다 의대?…연고대 반도체학과 합격자 60% 등록 포기",
+      "link": "https://www.hankyung.com/article/2026122737037",
       "source": "한국경제",
-      "ts": 1798279298000,
-      "pub": "Sat, 26 Dec 2026 19:01:38 +0900",
+      "ts": 1798334583000,
+      "pub": "Sun, 27 Dec 2026 10:23:03 +0900",
       "sentiment": "neutral"
     },
     {
-      "title": "[특징주] 삼전·닉스, 트럼프 반도체 수출통제 제동에 상승 마감(종합)",
-      "link": "https://www.yna.co.kr/view/AKR20261224035951008",
-      "source": "연합뉴스 경제",
-      "ts": 1798096617000,
-      "pub": "Thu, 24 Dec 2026 16:16:57 +0900",
+      "title": "SK하이닉스, HBM4E 8단 개발 완료…양산 체제 돌입",
+      "link": "https://www.hankyung.com/article/202612273664i",
+      "source": "한국경제",
+      "ts": 1798334453000,
+      "pub": "Sun, 27 Dec 2026 10:20:53 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "SK하이닉스, HBM4E 양산 개시…'삼전닉스' 7세대 경쟁 본격화",
+      "link": "https://www.mt.co.kr/industry/2026/12/27/2026122708473162083",
+      "source": "머니투데이",
+      "ts": 1798330302000,
+      "pub": "Sun, 27 Dec 2026 09:11:42 +0900",
       "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 황철환 조현영 기자 = 도널드 트럼프 미국 대통령이 대중 반도체 수출통제 강화법안 서명을 유보한 가운데 삼성전자[005930]...",
-      "image": "https://img.yna.co.kr/photo/cms/2026/10/29/28/PCM20261029000028990_P2.jpg"
+      "desc": "SK하이닉스가 차세대 AI(인공지능)용 초고성능 D램 신제품인 HBM(고대역폭메모리) 7세대(HBM4E) 개발을 완료하고 양산을 시작한다고 27일 밝혔다. 삼성전자와 함께 시장 주도권을 놓고 2027년도 본격적인 HBM 7세대 경쟁이 시작될 전망이다. SK하이닉스는 적",
+      "image": "https://thumb.mt.co.kr/06/2026/12/2026122708473162083_1.jpg"
     }
   ]
 }

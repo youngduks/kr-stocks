@@ -7,10 +7,19 @@
       "channel": "전인구경제연구소",
       "channel_url": "https://www.youtube.com/@moneydo",
       "channel_id": "UCznImSIaxZR7fdLCICLdgaQ",
-      "last_checked_video_id": "QS09VIU4_X0",
+      "last_checked_video_id": "h465FNELcNU",
       "tagline": "\"고점 판독기\" — 나무위키에도 등재된 별명. 2023년 이후 증시 전망이 반대로 맞는 걸로 유명",
       "note": "본인 문서(나무위키)에 \"시장 전망 영상 대부분이 틀리는 걸 넘어 반대로 맞히는 예지력\"이라는 비판이 있고, 댓글창에서 \"고점 판독기\"·\"어둠의 고수\"로 불림. 역발상 참고용으로 소개합니다 — 조롱이 목적이 아니라, 실제로 존재하는 밈이라 재미로 트래킹합니다.",
       "opinions": [
+        {
+          "date": "2026-12-25",
+          "title": "누가 대한민국 경제를 망쳤는가",
+          "summary": "화자는 내년 증시가 미국 AI 수요에 달려 있다며 수요 지속(플랜 A) 쪽에 조금 더 무게를 두되, 흔들릴 경우에 대비해 반도체에 몰아넣지 말고 포트폴리오를 분산해야 한다고 말했다. 투자 여력이 없을 때가 바닥인 경우가 많다면서도, 이번에는 코스피 자체보다 불황에 강한 기업·정책 수혜·수출 히트 상품 기업 등에 주목하라고 했다.",
+          "summary_short": "AI 리스크 대비 분산",
+          "stance": "cautious",
+          "video_url": "https://www.youtube.com/watch?v=n8UsXd_WaVU",
+          "published_at": "2026-12-25T11:42:03.000Z"
+        },
         {
           "date": "2026-12-23",
           "title": "개인과 외국인이 엇갈린 코스피, 누가 맞는 걸까?",
@@ -91,15 +100,6 @@
           "stance": "cautious",
           "video_url": "https://www.youtube.com/watch?v=LMTd6_V2sko",
           "published_at": "2026-12-10T06:15:40.000Z"
-        },
-        {
-          "date": "2026-12-09",
-          "title": "지금 주식 사도 될까?(ft.성승현 작가 2부)",
-          "summary": "화자는 코스피 월봉 10평선이 한 번에 붕괴된 뒤 '지금부터는 하방'이라고 판단했고, 엔비디아도 주봉·월봉상 이미 끝난 차트라며 당분간 지켜봐야 한다고 말했다. 변동성이 큰 장에서는 크게 당할 수 있다며 마지막에 '반등은 아닙니다, 조심하셔야 될 때'라고 강조했다.",
-          "summary_short": "반등 아님, 하방 경계",
-          "stance": "bearish",
-          "video_url": "https://www.youtube.com/watch?v=gzDbEetO-DM",
-          "published_at": "2026-12-09T01:25:16.000Z"
         }
       ],
       "pending": []

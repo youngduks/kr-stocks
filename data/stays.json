@@ -19,21 +19,17 @@
     ],
     "added": "2026-10-07",
     "price_check": {
-      "date": "2026-11-14",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "prices": {
-        "쿠팡": {
-          "krw": 696749,
-          "tax": "포함"
-        },
         "트립닷컴": {
-          "krw": 726000,
+          "krw": 532400,
           "tax": "포함"
         }
       },
-      "cheaper": "쿠팡"
+      "cheaper": null
     }
   },
   {
@@ -96,17 +92,17 @@
     ],
     "added": "2026-10-08",
     "price_check": {
-      "date": "2026-11-14",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "prices": {
         "쿠팡": {
-          "krw": 396800,
+          "krw": 401580,
           "tax": "포함"
         },
         "트립닷컴": {
-          "krw": 411486,
+          "krw": 439794,
           "tax": "포함"
         }
       },
@@ -133,21 +129,21 @@
     ],
     "added": "2026-10-09",
     "price_check": {
-      "date": "2026-11-14",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "prices": {
         "쿠팡": {
-          "krw": 1458422,
+          "krw": 643720,
           "tax": "포함"
         },
         "트립닷컴": {
-          "krw": 1655604,
+          "krw": 624521,
           "tax": "포함"
         }
       },
-      "cheaper": "쿠팡"
+      "cheaper": "트립닷컴"
     }
   },
   {
@@ -170,21 +166,21 @@
     ],
     "added": "2026-10-09",
     "price_check": {
-      "date": "2026-11-14",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "prices": {
         "쿠팡": {
-          "krw": 1458600,
+          "krw": 1338700,
           "tax": "포함"
         },
         "트립닷컴": {
-          "krw": 1461186,
+          "krw": 1082439,
           "tax": "포함"
         }
       },
-      "cheaper": "쿠팡"
+      "cheaper": "트립닷컴"
     }
   },
   {
@@ -207,21 +203,21 @@
     ],
     "added": "2026-10-09",
     "price_check": {
-      "date": "2026-11-14",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "prices": {
         "쿠팡": {
-          "krw": 1309000,
+          "krw": 990000,
           "tax": "포함"
         },
         "트립닷컴": {
-          "krw": 1265000,
+          "krw": 1056000,
           "tax": "포함"
         }
       },
-      "cheaper": "트립닷컴"
+      "cheaper": "쿠팡"
     }
   },
   {
@@ -244,17 +240,21 @@
     ],
     "added": "2026-10-09",
     "price_check": {
-      "date": "2026-11-14",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "prices": {
         "쿠팡": {
-          "krw": 708910,
+          "krw": 888774,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 875583,
           "tax": "포함"
         }
       },
-      "cheaper": null
+      "cheaper": "트립닷컴"
     }
   },
   {
@@ -277,17 +277,17 @@
     ],
     "added": "2026-10-09",
     "price_check": {
-      "date": "2026-11-14",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "prices": {
         "쿠팡": {
-          "krw": 319680,
+          "krw": 355340,
           "tax": "포함"
         },
         "트립닷컴": {
-          "krw": 203742,
+          "krw": 268086,
           "tax": "포함"
         }
       },
@@ -314,13 +314,13 @@
     ],
     "added": "2026-10-10",
     "price_check": {
-      "date": "2026-11-07",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-11-02",
+      "checked": "2026-12-28",
       "prices": {
         "트립닷컴": {
-          "krw": 405458,
+          "krw": 287880,
           "tax": "포함"
         }
       },
@@ -347,17 +347,17 @@
     ],
     "added": "2026-10-10",
     "price_check": {
-      "date": "2026-11-14",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "prices": {
         "쿠팡": {
-          "krw": 708579,
+          "krw": 643100,
           "tax": "포함"
         },
         "트립닷컴": {
-          "krw": 572064,
+          "krw": 556485,
           "tax": "포함"
         }
       },
@@ -384,17 +384,17 @@
     ],
     "added": "2026-10-11",
     "price_check": {
-      "date": "2026-10-31",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-10-26",
+      "checked": "2026-12-28",
       "prices": {
         "쿠팡": {
-          "krw": 638000,
+          "krw": 671000,
           "tax": "포함"
         },
         "트립닷컴": {
-          "krw": 584401,
+          "krw": 581758,
           "tax": "포함"
         }
       },
@@ -421,17 +421,17 @@
     ],
     "added": "2026-10-11",
     "price_check": {
-      "date": "2026-11-14",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "prices": {
         "쿠팡": {
-          "krw": 1277986,
+          "krw": 872629,
           "tax": "포함"
         },
         "트립닷컴": {
-          "krw": 1331000,
+          "krw": 967758,
           "tax": "포함"
         }
       },
@@ -458,17 +458,17 @@
     ],
     "added": "2026-10-27",
     "price_check": {
-      "date": "2026-11-14",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "prices": {
         "쿠팡": {
-          "krw": 311850,
+          "krw": 297000,
           "tax": "포함"
         },
         "트립닷컴": {
-          "krw": 294030,
+          "krw": 286950,
           "tax": "포함"
         }
       },
@@ -495,17 +495,17 @@
     ],
     "added": "2026-10-18",
     "price_check": {
-      "date": "2026-11-14",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "prices": {
         "쿠팡": {
-          "krw": 288783,
+          "krw": 351493,
           "tax": "포함"
         },
         "트립닷컴": {
-          "krw": 290521,
+          "krw": 359656,
           "tax": "포함"
         }
       },
@@ -532,18 +532,18 @@
     ],
     "added": "2026-10-18",
     "price_check": {
-      "date": "2026-11-14",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "prices": {
         "쿠팡": {
           "kind": "package"
         },
         "트립닷컴": {
-          "krw": 540179,
+          "krw": 645639,
           "tax": "별도",
-          "tax_krw": 84280
+          "tax_krw": 82719
         }
       },
       "cheaper": null
@@ -569,13 +569,13 @@
     ],
     "added": "2026-10-28",
     "price_check": {
-      "date": "2026-11-14",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "prices": {
         "트립닷컴": {
-          "krw": 440000,
+          "krw": 495000,
           "tax": "포함"
         }
       },
@@ -598,13 +598,13 @@
     ],
     "added": "2026-10-28",
     "price_check": {
-      "date": "2026-11-14",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "prices": {
         "트립닷컴": {
-          "krw": 203641,
+          "krw": 267064,
           "tax": "포함"
         }
       },
@@ -660,17 +660,21 @@
     ],
     "added": "2026-11-01",
     "price_check": {
-      "date": "2026-11-14",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "prices": {
+        "쿠팡": {
+          "krw": 396000,
+          "tax": "포함"
+        },
         "트립닷컴": {
-          "krw": 274426,
+          "krw": 354417,
           "tax": "포함"
         }
       },
-      "cheaper": null
+      "cheaper": "트립닷컴"
     }
   },
   {
@@ -693,17 +697,21 @@
     ],
     "added": "2026-11-03",
     "price_check": {
-      "date": "2026-11-14",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "prices": {
+        "쿠팡": {
+          "krw": 165000,
+          "tax": "포함"
+        },
         "트립닷컴": {
-          "krw": 171398,
+          "krw": 158616,
           "tax": "포함"
         }
       },
-      "cheaper": null
+      "cheaper": "트립닷컴"
     }
   },
   {
@@ -726,13 +734,13 @@
     ],
     "added": "2026-11-04",
     "price_check": {
-      "date": "2026-11-14",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "prices": {
         "트립닷컴": {
-          "krw": 627000,
+          "krw": 542025,
           "tax": "포함"
         }
       },
@@ -759,17 +767,21 @@
     ],
     "added": "2026-11-07",
     "price_check": {
-      "date": "2026-11-14",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "prices": {
+        "쿠팡": {
+          "krw": 360000,
+          "tax": "포함"
+        },
         "트립닷컴": {
-          "krw": 187904,
+          "krw": 324001,
           "tax": "포함"
         }
       },
-      "cheaper": null
+      "cheaper": "트립닷컴"
     }
   },
   {
@@ -790,7 +802,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=10554939&Allianceid=11030363&SID=333717644&trip_sub1=pick25&trip_sub3=D20959052"
       }
     ],
-    "added": "2026-11-07"
+    "added": "2026-11-07",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 320000,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 288000,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "트립닷컴"
+    }
   },
   {
     "no": 26,
@@ -812,17 +841,21 @@
     ],
     "added": "2026-11-07",
     "price_check": {
-      "date": "2026-11-14",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "prices": {
+        "쿠팡": {
+          "krw": 331000,
+          "tax": "포함"
+        },
         "트립닷컴": {
-          "krw": 223453,
+          "krw": 308483,
           "tax": "포함"
         }
       },
-      "cheaper": null
+      "cheaper": "트립닷컴"
     }
   },
   {
@@ -845,13 +878,13 @@
     ],
     "added": "2026-11-07",
     "price_check": {
-      "date": "2026-11-14",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-11-09",
+      "checked": "2026-12-28",
       "prices": {
         "트립닷컴": {
-          "krw": 338800,
+          "krw": 361486,
           "tax": "포함"
         }
       },
@@ -872,7 +905,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=703533&Allianceid=11030363&SID=333717644&trip_sub1=pick28&trip_sub3=D20962783"
       }
     ],
-    "added": "2026-11-07"
+    "added": "2026-11-07",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 906631,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 30,
@@ -888,7 +934,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=1861358&Allianceid=11030363&SID=333717644&trip_sub1=pick30&trip_sub3=D20981690"
       }
     ],
-    "added": "2026-11-08"
+    "added": "2026-11-08",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 275895,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 31,
@@ -908,7 +967,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=51809324&Allianceid=11030363&SID=333717644&trip_sub1=pick31&trip_sub3=D20984427"
       }
     ],
-    "added": "2026-11-08"
+    "added": "2026-11-08",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 484998,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 32,
@@ -928,7 +1000,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=8063748&Allianceid=11030363&SID=333717644&trip_sub1=pick32&trip_sub3=D21011048"
       }
     ],
-    "added": "2026-11-10"
+    "added": "2026-11-10",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 425000,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 406602,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "트립닷컴"
+    }
   },
   {
     "no": 34,
@@ -948,7 +1037,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=22890741&Allianceid=11030363&SID=333717644&trip_sub1=pick34&trip_sub3=D21012987"
       }
     ],
-    "added": "2026-11-10"
+    "added": "2026-11-10",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 315000,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 288368,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "트립닷컴"
+    }
   },
   {
     "no": 33,
@@ -964,7 +1070,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=705327&Allianceid=11030363&SID=333717644&trip_sub1=pick33&trip_sub3=D21012511"
       }
     ],
-    "added": "2026-11-10"
+    "added": "2026-11-10",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 141518,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 35,
@@ -984,7 +1103,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=689087&Allianceid=11030363&SID=333717644&trip_sub1=pick35&trip_sub3=D21023004"
       }
     ],
-    "added": "2026-11-10"
+    "added": "2026-11-10",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 338250,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 349014,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "쿠팡"
+    }
   },
   {
     "no": 37,
@@ -1000,7 +1136,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=703900&Allianceid=11030363&SID=333717644&trip_sub1=pick37&trip_sub3=D21045110"
       }
     ],
-    "added": "2026-11-10"
+    "added": "2026-11-10",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 628243,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 36,
@@ -1016,7 +1165,21 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=7628370&Allianceid=11030363&SID=333717644&trip_sub1=pick36&trip_sub3=D21025678"
       }
     ],
-    "added": "2026-11-10"
+    "added": "2026-11-10",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 1031958,
+          "tax": "별도",
+          "tax_krw": 5794
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 38,
@@ -1052,7 +1215,21 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=1652301&Allianceid=11030363&SID=333717644&trip_sub1=pick39&trip_sub3=D21080607"
       }
     ],
-    "added": "2026-11-11"
+    "added": "2026-11-11",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 227624,
+          "tax": "별도",
+          "tax_krw": 2069
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 40,
@@ -1072,7 +1249,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=1015097&Allianceid=11030363&SID=333717644&trip_sub1=pick40&trip_sub3=D21082399"
       }
     ],
-    "added": "2026-11-11"
+    "added": "2026-11-11",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 355340,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 268086,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "트립닷컴"
+    }
   },
   {
     "no": 41,
@@ -1108,7 +1302,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=2254544&Allianceid=11030363&SID=333717644&trip_sub1=pick42&trip_sub3=D21113094"
       }
     ],
-    "added": "2026-11-13"
+    "added": "2026-11-13",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 341023,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 43,
@@ -1128,7 +1335,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=689014&Allianceid=11030363&SID=333717644&trip_sub1=pick43&trip_sub3=D21208056"
       }
     ],
-    "added": "2026-11-17"
+    "added": "2026-11-17",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 529000,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 593107,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "쿠팡"
+    }
   },
   {
     "no": 44,
@@ -1144,7 +1368,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=29772917&Allianceid=11030363&SID=333717644&trip_sub1=pick44&trip_sub3=D21212795"
       }
     ],
-    "added": "2026-11-17"
+    "added": "2026-11-17",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 357894,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 45,
@@ -1164,7 +1401,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=73711899&Allianceid=11030363&SID=333717644&trip_sub1=pick45&trip_sub3=D21250042"
       }
     ],
-    "added": "2026-11-18"
+    "added": "2026-11-18",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 643500,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 643500,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "같음"
+    }
   },
   {
     "no": 47,
@@ -1184,7 +1438,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=988507&Allianceid=11030363&SID=333717644&trip_sub1=pick47&trip_sub3=D21275361"
       }
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 726000,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 689700,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "트립닷컴"
+    }
   },
   {
     "no": 46,
@@ -1216,7 +1487,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=993535&Allianceid=11030363&SID=333717644&trip_sub1=pick48&trip_sub3=D21313952"
       }
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 423690,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 50,
@@ -1232,7 +1516,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=688230&Allianceid=11030363&SID=333717644&trip_sub1=pick50&trip_sub3=D21321603"
       }
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 148807,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 51,
@@ -1252,7 +1549,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=3724949&Allianceid=11030363&SID=333717644&trip_sub1=pick51&trip_sub3=D21316297"
       }
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 405000,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 348940,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "트립닷컴"
+    }
   },
   {
     "no": 52,
@@ -1288,7 +1602,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=96140946&Allianceid=11030363&SID=333717644&trip_sub1=pick49&trip_sub3=D21332187"
       }
     ],
-    "added": "2026-11-19"
+    "added": "2026-11-19",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 412716,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 411639,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "트립닷컴"
+    }
   },
   {
     "no": 53,
@@ -1308,7 +1639,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=4778055&Allianceid=11030363&SID=333717644&trip_sub1=pick53&trip_sub3=D21347566"
       }
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 357000,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 334313,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "트립닷컴"
+    }
   },
   {
     "no": 56,
@@ -1324,7 +1672,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=926340&Allianceid=11030363&SID=333717644&trip_sub1=pick56&trip_sub3=D21368825"
       }
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 349815,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 57,
@@ -1344,7 +1705,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=3688496&Allianceid=11030363&SID=333717644&trip_sub1=pick57&trip_sub3=D21369476"
       }
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 352000,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 308241,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "트립닷컴"
+    }
   },
   {
     "no": 58,
@@ -1364,7 +1742,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=67688375&Allianceid=11030363&SID=333717644&trip_sub1=pick58&trip_sub3=D21370526"
       }
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 582384,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 582450,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "쿠팡"
+    }
   },
   {
     "no": 59,
@@ -1380,7 +1775,21 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=703536&Allianceid=11030363&SID=333717644&trip_sub1=pick59&trip_sub3=D21371779"
       }
     ],
-    "added": "2026-11-20"
+    "added": "2026-11-20",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 187198,
+          "tax": "별도",
+          "tax_krw": 2069
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 61,
@@ -1396,7 +1805,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=1836788&Allianceid=11030363&SID=333717644&trip_sub1=pick61&trip_sub3=D21389146"
       }
     ],
-    "added": "2026-11-22"
+    "added": "2026-11-22",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 958984,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 62,
@@ -1412,7 +1834,21 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=704859&Allianceid=11030363&SID=333717644&trip_sub1=pick62&trip_sub3=D21426876"
       }
     ],
-    "added": "2026-11-22"
+    "added": "2026-11-22",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 370390,
+          "tax": "별도",
+          "tax_krw": 2483
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 63,
@@ -1428,7 +1864,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=688554&Allianceid=11030363&SID=333717644&trip_sub1=pick63&trip_sub3=D21453252"
       }
     ],
-    "added": "2026-11-23"
+    "added": "2026-11-23",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 1186941,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 64,
@@ -1448,7 +1897,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=988379&Allianceid=11030363&SID=333717644&trip_sub1=pick64&trip_sub3=D21454666"
       }
     ],
-    "added": "2026-11-23"
+    "added": "2026-11-23",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 949455,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 65,
@@ -1468,7 +1930,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=13961962&Allianceid=11030363&SID=333717644&trip_sub1=pick65&trip_sub3=D21487993"
       }
     ],
-    "added": "2026-11-24"
+    "added": "2026-11-24",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 242000,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 193600,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "트립닷컴"
+    }
   },
   {
     "no": 66,
@@ -1488,7 +1967,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=3727063&Allianceid=11030363&SID=333717644&trip_sub1=pick66&trip_sub3=D21517596"
       }
     ],
-    "added": "2026-11-25"
+    "added": "2026-11-25",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 517000,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 474603,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "트립닷컴"
+    }
   },
   {
     "no": 67,
@@ -1504,7 +2000,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=976800&Allianceid=11030363&SID=333717644&trip_sub1=pick67&trip_sub3=D21523280"
       }
     ],
-    "added": "2026-11-25"
+    "added": "2026-11-25",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 547499,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 69,
@@ -1520,7 +2029,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=926335&Allianceid=11030363&SID=333717644&trip_sub1=pick69&trip_sub3=D21585062"
       }
     ],
-    "added": "2026-11-26"
+    "added": "2026-11-26",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 519074,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 68,
@@ -1540,7 +2062,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=2080807&Allianceid=11030363&SID=333717644&trip_sub1=pick68&trip_sub3=D21577915"
       }
     ],
-    "added": "2026-11-27"
+    "added": "2026-11-27",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 342001,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 70,
@@ -1560,7 +2095,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=19517030&Allianceid=11030363&SID=333717644&trip_sub1=pick70&trip_sub3=D21597942"
       }
     ],
-    "added": "2026-11-27"
+    "added": "2026-11-27",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 434269,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 421050,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "트립닷컴"
+    }
   },
   {
     "no": 71,
@@ -1576,7 +2128,21 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=704043&Allianceid=11030363&SID=333717644&trip_sub1=pick71&trip_sub3=D21599384"
       }
     ],
-    "added": "2026-11-27"
+    "added": "2026-11-27",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 246687,
+          "tax": "별도",
+          "tax_krw": 1242
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 73,
@@ -1592,7 +2158,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=120293503&Allianceid=11030363&SID=333717644&trip_sub1=pick73&trip_sub3=D21644296"
       }
     ],
-    "added": "2026-11-30"
+    "added": "2026-11-30",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 1260625,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 72,
@@ -1612,7 +2191,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=1460474&Allianceid=11030363&SID=333717644&trip_sub1=pick72&trip_sub3=D21642833"
       }
     ],
-    "added": "2026-11-30"
+    "added": "2026-11-30",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 947111,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 860224,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "트립닷컴"
+    }
   },
   {
     "no": 74,
@@ -1632,7 +2228,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=3692877&Allianceid=11030363&SID=333717644&trip_sub1=pick74&trip_sub3=D21703565"
       }
     ],
-    "added": "2026-12-01"
+    "added": "2026-12-01",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 221984,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 75,
@@ -1648,7 +2257,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=688551&Allianceid=11030363&SID=333717644&trip_sub1=pick75&trip_sub3=D21706001"
       }
     ],
-    "added": "2026-12-01"
+    "added": "2026-12-01",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 2739624,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 76,
@@ -1684,7 +2306,21 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=704857&Allianceid=11030363&SID=333717644&trip_sub1=pick77&trip_sub3=D21710474"
       }
     ],
-    "added": "2026-12-01"
+    "added": "2026-12-01",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 503894,
+          "tax": "별도",
+          "tax_krw": 2483
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 78,
@@ -1704,7 +2340,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=94311150&Allianceid=11030363&SID=333717644&trip_sub1=pick78&trip_sub3=D21733490"
       }
     ],
-    "added": "2026-12-02"
+    "added": "2026-12-02",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 583561,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 79,
@@ -1720,7 +2369,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=2112698&Allianceid=11030363&SID=333717644&trip_sub1=pick79&trip_sub3=D21737921"
       }
     ],
-    "added": "2026-12-02"
+    "added": "2026-12-02",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 687012,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 80,
@@ -1756,7 +2418,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=1779182&Allianceid=11030363&SID=333717644&trip_sub1=pick81&trip_sub3=D21743528"
       }
     ],
-    "added": "2026-12-02"
+    "added": "2026-12-02",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 390155,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 82,
@@ -1776,7 +2451,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=61927965&Allianceid=11030363&SID=333717644&trip_sub1=pick82&trip_sub3=D21761266"
       }
     ],
-    "added": "2026-12-03"
+    "added": "2026-12-03",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 665500,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 665500,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "같음"
+    }
   },
   {
     "no": 83,
@@ -1812,7 +2504,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=1460411&Allianceid=11030363&SID=333717644&trip_sub1=pick84&trip_sub3=D21767356"
       }
     ],
-    "added": "2026-12-03"
+    "added": "2026-12-03",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 312125,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 326261,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "쿠팡"
+    }
   },
   {
     "no": 85,
@@ -1828,7 +2537,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=736881&Allianceid=11030363&SID=333717644&trip_sub1=pick85&trip_sub3=D21768497"
       }
     ],
-    "added": "2026-12-03"
+    "added": "2026-12-03",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 329020,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 86,
@@ -1848,7 +2570,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=64242246&Allianceid=11030363&SID=333717644&trip_sub1=pick86&trip_sub3=D21769050"
       }
     ],
-    "added": "2026-12-03"
+    "added": "2026-12-03",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 544500,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 87,
@@ -1864,7 +2599,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=1779184&Allianceid=11030363&SID=333717644&trip_sub1=pick87&trip_sub3=D21809629"
       }
     ],
-    "added": "2026-12-04"
+    "added": "2026-12-04",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 278570,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 88,
@@ -1886,13 +2634,17 @@
     ],
     "added": "2026-12-04",
     "price_check": {
-      "date": "2026-12-09",
+      "date": "2027-01-02",
       "nights": 1,
       "adults": 2,
-      "checked": "2026-12-04",
+      "checked": "2026-12-28",
       "prices": {
         "쿠팡": {
           "kind": "package"
+        },
+        "트립닷컴": {
+          "krw": 115829,
+          "tax": "포함"
         }
       },
       "cheaper": null
@@ -1912,7 +2664,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=81147016&Allianceid=11030363&SID=333717644&trip_sub1=pick89&trip_sub3=D21812373"
       }
     ],
-    "added": "2026-12-04"
+    "added": "2026-12-04",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 292147,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 92,
@@ -1932,7 +2697,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=127423416&Allianceid=11030363&SID=333717644&trip_sub1=pick92&trip_sub3=D22173167"
       }
     ],
-    "added": "2026-12-14"
+    "added": "2026-12-14",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 451000,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 387472,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "트립닷컴"
+    }
   },
   {
     "no": 95,
@@ -1948,7 +2730,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=1460652&Allianceid=11030363&SID=333717644&trip_sub1=pick95&trip_sub3=D22194874"
       }
     ],
-    "added": "2026-12-15"
+    "added": "2026-12-15",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 321187,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 94,
@@ -1968,7 +2763,25 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=5227006&Allianceid=11030363&SID=333717644&trip_sub1=pick94&trip_sub3=D22216126"
       }
     ],
-    "added": "2026-12-16"
+    "added": "2026-12-16",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 330000,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 177388,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null,
+      "flag": "이상값"
+    }
   },
   {
     "no": 98,
@@ -2004,7 +2817,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=5085169&Allianceid=11030363&SID=333717644&trip_sub1=pick97&trip_sub3=D22220942"
       }
     ],
-    "added": "2026-12-17"
+    "added": "2026-12-17",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 439000,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 406955,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "트립닷컴"
+    }
   },
   {
     "no": 96,
@@ -2020,7 +2850,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=688630&Allianceid=11030363&SID=333717644&trip_sub1=pick96&trip_sub3=D22218268"
       }
     ],
-    "added": "2026-12-17"
+    "added": "2026-12-17",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 506568,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 90,
@@ -2036,7 +2879,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=705248&Allianceid=11030363&SID=333717644&trip_sub1=pick90&trip_sub3=D21969341"
       }
     ],
-    "added": "2026-12-18"
+    "added": "2026-12-18",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 330198,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 91,
@@ -2052,7 +2908,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=704156&Allianceid=11030363&SID=333717644&trip_sub1=pick91&trip_sub3=D21970937"
       }
     ],
-    "added": "2026-12-18"
+    "added": "2026-12-18",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 283646,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 100,
@@ -2068,7 +2937,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=1280987&Allianceid=11030363&SID=333717644&trip_sub1=pick100&trip_sub3=D22318305"
       }
     ],
-    "added": "2026-12-19"
+    "added": "2026-12-19",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 1187330,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 101,
@@ -2104,7 +2986,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=705197&Allianceid=11030363&SID=333717644&trip_sub1=pick102&trip_sub3=D22365611"
       }
     ],
-    "added": "2026-12-19"
+    "added": "2026-12-19",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 514165,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 99,
@@ -2140,7 +3035,21 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=704863&Allianceid=11030363&SID=333717644&trip_sub1=pick103&trip_sub3=D22399323"
       }
     ],
-    "added": "2026-12-20"
+    "added": "2026-12-20",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 336884,
+          "tax": "별도",
+          "tax_krw": 1242
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 104,
@@ -2160,7 +3069,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=14171626&Allianceid=11030363&SID=333717644&trip_sub1=pick104&trip_sub3=D22399904"
       }
     ],
-    "added": "2026-12-20"
+    "added": "2026-12-20",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 142000,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 136368,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "트립닷컴"
+    }
   },
   {
     "no": 105,
@@ -2176,7 +3102,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=1572682&Allianceid=11030363&SID=333717644&trip_sub1=pick105&trip_sub3=D22437809"
       }
     ],
-    "added": "2026-12-21"
+    "added": "2026-12-21",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 374109,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 106,
@@ -2196,7 +3135,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=15677672&Allianceid=11030363&SID=333717644&trip_sub1=pick106&trip_sub3=D22439048"
       }
     ],
-    "added": "2026-12-21"
+    "added": "2026-12-21",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 326700,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 266806,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "트립닷컴"
+    }
   },
   {
     "no": 108,
@@ -2216,7 +3172,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=6475676&Allianceid=11030363&SID=333717644&trip_sub1=pick108&trip_sub3=D22488125"
       }
     ],
-    "added": "2026-12-22"
+    "added": "2026-12-22",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 258399,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 107,
@@ -2232,7 +3201,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=1248288&Allianceid=11030363&SID=333717644&trip_sub1=pick107&trip_sub3=D22490526"
       }
     ],
-    "added": "2026-12-22"
+    "added": "2026-12-22",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 504388,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 109,
@@ -2248,7 +3230,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=1005502&Allianceid=11030363&SID=333717644&trip_sub1=pick109&trip_sub3=D22530797"
       }
     ],
-    "added": "2026-12-23"
+    "added": "2026-12-23",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 178815,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 110,
@@ -2284,7 +3279,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=1561994&Allianceid=11030363&SID=333717644&trip_sub1=pick111&trip_sub3=D22575233"
       }
     ],
-    "added": "2026-12-24"
+    "added": "2026-12-24",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 773482,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 112,
@@ -2304,7 +3312,20 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=113590806&Allianceid=11030363&SID=333717644&trip_sub1=pick112&trip_sub3=D22577221"
       }
     ],
-    "added": "2026-12-24"
+    "added": "2026-12-24",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 983000,
+          "tax": "포함"
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 113,
@@ -2320,7 +3341,21 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=703560&Allianceid=11030363&SID=333717644&trip_sub1=pick113&trip_sub3=D22618885"
       }
     ],
-    "added": "2026-12-25"
+    "added": "2026-12-25",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 120908,
+          "tax": "별도",
+          "tax_krw": 2898
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 114,
@@ -2340,7 +3375,24 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=3695339&Allianceid=11030363&SID=333717644&trip_sub1=pick114&trip_sub3=D22630281"
       }
     ],
-    "added": "2026-12-25"
+    "added": "2026-12-25",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 318000,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 297788,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "트립닷컴"
+    }
   },
   {
     "no": 115,
@@ -2372,7 +3424,21 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=705093&Allianceid=11030363&SID=333717644&trip_sub1=pick117&trip_sub3=D22742351"
       }
     ],
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "트립닷컴": {
+          "krw": 338581,
+          "tax": "별도",
+          "tax_krw": 2483
+        }
+      },
+      "cheaper": null
+    }
   },
   {
     "no": 116,
@@ -2392,6 +3458,23 @@
         "url": "https://kr.trip.com/hotels/detail/?hotelId=128575165&Allianceid=11030363&SID=333717644&trip_sub1=pick116&trip_sub3=D22741805"
       }
     ],
-    "added": "2026-12-27"
+    "added": "2026-12-27",
+    "price_check": {
+      "date": "2027-01-02",
+      "nights": 1,
+      "adults": 2,
+      "checked": "2026-12-28",
+      "prices": {
+        "쿠팡": {
+          "krw": 447000,
+          "tax": "포함"
+        },
+        "트립닷컴": {
+          "krw": 406890,
+          "tax": "포함"
+        }
+      },
+      "cheaper": "트립닷컴"
+    }
   }
 ]

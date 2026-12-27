@@ -1129,6 +1129,22 @@
       "call": "down",
       "status": "pending",
       "results": {}
+    },
+    {
+      "krDate": "2026-12-28",
+      "recordedAt": "2026-12-27T21:42:44.211Z",
+      "us": {
+        "session": "2026-12-24",
+        "prevSession": "2026-12-23",
+        "soxlClose": 38.77000045776367,
+        "soxlPrevClose": 40.04999923706055,
+        "soxlPct": -3.196
+      },
+      "impliedSemiPct": -1.065,
+      "direction": "down",
+      "call": "down",
+      "status": "pending",
+      "results": {}
     }
   ]
 }

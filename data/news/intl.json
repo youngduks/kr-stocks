@@ -1,8 +1,242 @@
 {
   "category": "intl",
-  "updated_at": "2026-12-28T01:47:07.766Z",
-  "count": 32,
+  "updated_at": "2026-12-28T08:58:11.778Z",
+  "count": 42,
   "items": [
+    {
+      "title": "[속보] 트럼프 \"루비오, '정밀타격' 후 쿠바와 대화중\"",
+      "link": "https://www.yna.co.kr/view/AKR20261228149700009",
+      "source": "연합뉴스 국제",
+      "ts": 1798448042000,
+      "pub": "Mon, 28 Dec 2026 17:54:02 +0900",
+      "sentiment": "neutral",
+      "desc": "(",
+      "image": "https://img.yna.co.kr/photo/cms/2023/08/24/52/PCM20230824000052990_P2.jpg"
+    },
+    {
+      "title": "[속보] 트럼프 \"쿠바에 지상군은 투입안해…월요일 기자회견\"",
+      "link": "https://www.yna.co.kr/view/AKR20261228149300009",
+      "source": "연합뉴스 국제",
+      "ts": 1798447904000,
+      "pub": "Mon, 28 Dec 2026 17:51:44 +0900",
+      "sentiment": "neutral",
+      "desc": "(",
+      "image": "https://img.yna.co.kr/photo/cms/2023/08/24/52/PCM20230824000052990_P2.jpg"
+    },
+    {
+      "title": "[속보] 트럼프 \"쿠바 추가 공격은 예상 안해\"…보복시 대응 시사",
+      "link": "https://www.yna.co.kr/view/AKR20261228148800071",
+      "source": "연합뉴스 국제",
+      "ts": 1798447668000,
+      "pub": "Mon, 28 Dec 2026 17:47:48 +0900",
+      "sentiment": "neutral",
+      "desc": "(",
+      "image": "https://img.yna.co.kr/photo/cms/2023/08/24/52/PCM20230824000052990_P2.jpg"
+    },
+    {
+      "title": "[속보]트럼프 \"루비오 국무, 쿠바 정밀타격 후 쿠바측과 협상 중\"",
+      "link": "https://www.hankyung.com/article/2026122866407",
+      "source": "한국경제",
+      "ts": 1798447605000,
+      "pub": "Mon, 28 Dec 2026 17:46:45 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "트럼프 쿠바 공습 소식에 달러강세·가상화폐 가격 하락",
+      "link": "https://www.yna.co.kr/view/AKR20261228147200009",
+      "source": "연합뉴스 국제",
+      "ts": 1798447541000,
+      "pub": "Mon, 28 Dec 2026 17:45:41 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 설원태 기자 = 미국이 28일(현지시간) 새벽 쿠바를 공습했다는 소식이 전해지자 안전자산 수요가 일단 자극을 받았다.",
+      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/28/PAF20261228110401009_P2.jpg"
+    },
+    {
+      "title": "[사설] 트럼프 \"칩 통제법, 中 대만침공 불러\"…요동치는 경제·안보",
+      "link": "https://www.hankyung.com/article/2026122866241",
+      "source": "한국경제",
+      "ts": 1798447399000,
+      "pub": "Mon, 28 Dec 2026 17:43:19 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "對中 칩 통제법 서명 않는 트럼프…발효는 허용",
+      "link": "https://www.hankyung.com/article/2026122865561",
+      "source": "한국경제",
+      "ts": 1798446927000,
+      "pub": "Mon, 28 Dec 2026 17:35:27 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "中 \"美칩통제법, 미중 합의 심각히 위배…시행시 단호히 반격\"",
+      "link": "https://www.yna.co.kr/view/AKR20261228142900083",
+      "source": "연합뉴스 국제",
+      "ts": 1798446714000,
+      "pub": "Mon, 28 Dec 2026 17:31:54 +0900",
+      "sentiment": "neutral",
+      "desc": "(베이징=연합뉴스) 김현정 특파원 = 중국이 미국의 대(對)중국 반도체 수출통제 강화법을 두고 양국 정상 간 합의에 심각하게 위배된다며 시행될 ...",
+      "image": "https://img.yna.co.kr/photo/reuters/2026/12/28/PRU20261228127401009_P2.jpg"
+    },
+    {
+      "title": "\"자제하라\" 경고에도…트럼프, 결국 쿠바 공습 감행",
+      "link": "https://www.mt.co.kr/world/2026/12/28/2026122817024439048",
+      "source": "머니투데이",
+      "ts": 1798446079000,
+      "pub": "Mon, 28 Dec 2026 17:21:19 +0900",
+      "sentiment": "negative",
+      "desc": "트럼프, 쿠바 공격용 드론·미사일 프로그램 '완전' 제거 쿠바 보복 시 \"더 강력하고 가혹한 공격 단행\" 경고 도널드 트럼프 미국 대통령이 카리브해 국가들의 지역 긴장 행위 자제 요청에도 쿠바에 대한 정밀 타격을 단행했다. 카리브해 일대의 후속 군사적 충돌 가능성과 역",
+      "image": "https://thumb.mt.co.kr/06/2026/12/2026122817024439048_1.jpg"
+    },
+    {
+      "title": "미중 AI패권 경쟁에 낀 국민 노후자산…中군사기업 IPO 투자 '반토막'",
+      "link": "https://www.mt.co.kr/stock/2026/12/28/2026122816285749023",
+      "source": "머니투데이",
+      "ts": 1798444676000,
+      "pub": "Mon, 28 Dec 2026 16:57:56 +0900",
+      "sentiment": "neutral",
+      "desc": "국민연금, 중국군사기업 상장 참여…규제 단계 높아지는 가운데 주가 55% 내려 국민연금이 중국군사기업(CMC) 지정에도 투자해 논란이 된 중국 인공지능(AI) 부품업체 중지이노라이트의 주가가 공모가의 절반 아래로 떨어졌다. 미국 정부가 새해부터 CMC에 대한 최첨단 A",
+      "image": "https://thumb.mt.co.kr/06/2026/12/2026122816285749023_1.jpg"
+    },
+    {
+      "title": "트럼프 \"쿠바 정밀 타격…공격용 드론·미사일 제거\"(종합)",
+      "link": "https://www.yna.co.kr/view/AKR20261228127251009",
+      "source": "연합뉴스 국제",
+      "ts": 1798443285000,
+      "pub": "Mon, 28 Dec 2026 16:34:45 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 김아람 기자 = 도널드 트럼프 미국 대통령은 쿠바의 공격용 드론과 미사일 프로그램을 제거하기 위해 미군이 쿠바에 대한 정밀 타...",
+      "image": "https://img.yna.co.kr/photo/reuters/2026/12/25/PRU20261225039301009_P2.jpg"
+    },
+    {
+      "title": "미중 반도체 전운에 코스피 2%↓…美수출통제 강화·中보복 우려(종합)",
+      "link": "https://www.yna.co.kr/view/AKR20261228119651008",
+      "source": "연합뉴스 경제",
+      "ts": 1798442896000,
+      "pub": "Mon, 28 Dec 2026 16:28:16 +0900",
+      "sentiment": "negative",
+      "desc": "(서울=연합뉴스) 조현영 기자 = 미국의 대중국 반도체 수출 통제 강화법이 시행될 가능성이 높아지면서 28일 코스피 지수가 2% 넘게 하락했다.",
+      "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/28/PYH2026122814180001300_P2.jpg"
+    },
+    {
+      "title": "[속보] 트럼프 \"미군, 쿠바 정밀 타격…드론·미사일 제거 목적\"",
+      "link": "https://www.mt.co.kr/world/2026/12/28/2026122816183079261",
+      "source": "머니투데이",
+      "ts": 1798442493000,
+      "pub": "Mon, 28 Dec 2026 16:21:33 +0900",
+      "sentiment": "neutral",
+      "desc": "도널드 트럼프 미국 대통령은 28일(현지시간) 소셜미디어(SNS) 트루스소셜을 통해 미군과 남부사령부가 쿠바의 공격용 드론 및 미사일 프로그램을 제거하기 위해 정밀 타격했다고 밝혔다....",
+      "image": "https://thumb.mt.co.kr/06/2026/12/2026122816183079261_1.jpg"
+    },
+    {
+      "title": "[2보] 트럼프 \"쿠바 정밀 타격…공격용 드론·미사일 제거\"",
+      "link": "https://www.yna.co.kr/view/AKR20261228127200009",
+      "source": "연합뉴스 국제",
+      "ts": 1798442350000,
+      "pub": "Mon, 28 Dec 2026 16:19:10 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 김아람 기자 = 도널드 트럼프 미국 대통령은 쿠바의 공격용 드론과 미사일 프로그램을 제거하기 위해 쿠바에 대한 정밀 타격을 단...",
+      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/27/PAF20261227059301009_P2.jpg"
+    },
+    {
+      "title": "[속보] 트럼프 \"미군·남부사령부, 쿠바 정밀 타격\"",
+      "link": "https://www.yna.co.kr/view/AKR20261228127100009",
+      "source": "연합뉴스 국제",
+      "ts": 1798442206000,
+      "pub": "Mon, 28 Dec 2026 16:16:46 +0900",
+      "sentiment": "neutral",
+      "desc": "(",
+      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/27/PAF20261227059301009_P2.jpg"
+    },
+    {
+      "title": "[속보] 트럼프 \"쿠바, 미국에 공격 가하면 더 강력히 공격\"",
+      "link": "https://www.yna.co.kr/view/AKR20261228126400009",
+      "source": "연합뉴스 국제",
+      "ts": 1798442158000,
+      "pub": "Mon, 28 Dec 2026 16:15:58 +0900",
+      "sentiment": "neutral",
+      "desc": "(",
+      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/27/PAF20261227014901009_P2.jpg"
+    },
+    {
+      "title": "[속보] 트럼프 \"쿠바 군사시설·아바나 군 조선소 파괴\"",
+      "link": "https://www.yna.co.kr/view/AKR20261228126100009",
+      "source": "연합뉴스 국제",
+      "ts": 1798442013000,
+      "pub": "Mon, 28 Dec 2026 16:13:33 +0900",
+      "sentiment": "neutral",
+      "desc": "(",
+      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/27/PAF20261227014801009_P2.jpg"
+    },
+    {
+      "title": "[긴급] 트럼프 \"쿠바 공습, 완전히 성공적\"",
+      "link": "https://www.yna.co.kr/view/AKR20261228125700009",
+      "source": "연합뉴스 국제",
+      "ts": 1798441846000,
+      "pub": "Mon, 28 Dec 2026 16:10:46 +0900",
+      "sentiment": "neutral",
+      "desc": "(",
+      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/27/PAF20261227015001009_P2.jpg"
+    },
+    {
+      "title": "[특징주] 삼전닉스, 미중 반도체 전운에 2∼3%대 급락마감(종합)",
+      "link": "https://www.yna.co.kr/view/AKR20261228034151008",
+      "source": "연합뉴스 경제",
+      "ts": 1798440589000,
+      "pub": "Mon, 28 Dec 2026 15:49:49 +0900",
+      "sentiment": "negative",
+      "desc": "(서울=연합뉴스) 황철환 기자 = 삼성전자[005930]와 SK하이닉스[000660]가 28일 각각 2%와 3%대의 하락률을 기록한 채 정규장 ...",
+      "image": "https://img.yna.co.kr/photo/cms/2026/10/29/29/PCM20261029000029990_P2.jpg"
+    },
+    {
+      "title": "美 반도체 수출통제법 발효 수순, 中반격?…희토류 관련주 강세(종합)",
+      "link": "https://www.yna.co.kr/view/AKR20261228036251008",
+      "source": "연합뉴스 경제",
+      "ts": 1798440212000,
+      "pub": "Mon, 28 Dec 2026 15:43:32 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 곽윤아 기자 = 미국의 대중국 반도체 수출통제 강화법이 조만간 발효될 것으로 보이자 28일 희토류 관련주가 급등했다.",
+      "image": "https://img.yna.co.kr/photo/cms/2019/05/30/88/PCM20190530000188990_P2.jpg"
+    },
+    {
+      "title": "무역 넘어 투자까지…\"트럼프 탓 국가간 경제단절 확산\"",
+      "link": "https://www.yna.co.kr/view/AKR20261228106600009",
+      "source": "연합뉴스 국제",
+      "ts": 1798439782000,
+      "pub": "Mon, 28 Dec 2026 15:36:22 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 주종국 기자 = 도널드 트럼프 미국 대통령의 2기 임기 시작 이후 심화한 보호무역 정책이 국가 간 경제적 균열을 가속하면서 미...",
+      "image": "https://img.yna.co.kr/photo/reuters/2026/12/28/PRU20261228126601009_P2.jpg"
+    },
+    {
+      "title": "美 칩수출통제법 발효 유력…결국 트럼프 손에 효과 완화될 수도",
+      "link": "https://www.yna.co.kr/view/AKR20261228109400009",
+      "source": "연합뉴스 국제",
+      "ts": 1798438105000,
+      "pub": "Mon, 28 Dec 2026 15:08:25 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 장재은 기자 = 미국 의회를 통과한 대중국 반도체 수출통제 강화법안의 발효가 유력해졌지만 실제 효력은 행정부 집행 과정에서 작...",
+      "image": "https://img.yna.co.kr/photo/ap/2026/12/05/PAP20261205073401009_P2.jpg"
+    },
+    {
+      "title": "[영상] 이스라엘, 레바논서 헤즈볼라 군사령관 제거…이틀 연속 공습",
+      "link": "https://www.yna.co.kr/view/AKR20261228080600704",
+      "source": "연합뉴스 국제",
+      "ts": 1798427079000,
+      "pub": "Mon, 28 Dec 2026 12:04:39 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 이스라엘군이 레바논 수도 베이루트 인근을 공습해 친이란 무장정파 헤즈볼라의 군사령관을 제거했다고 로이터통신 등이 27일(현지시...",
+      "image": "https://www.youtube.com/embed/puk3THSmAI4"
+    },
+    {
+      "title": "트럼프 \"쿠바 해방할 기회\" 저울질…감행 여부는 침묵",
+      "link": "https://www.yna.co.kr/view/AKR20261228063200009",
+      "source": "연합뉴스 국제",
+      "ts": 1798423314000,
+      "pub": "Mon, 28 Dec 2026 11:01:54 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 이신영 기자 = 도널드 트럼프 미국 대통령은 27일(현지시간) 대쿠바 군사작전 가능성과 관련해 \"쿠바를 해방할 기회가 있다\"며...",
+      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/27/PAF20261227015101009_P2.jpg"
+    },
     {
       "title": "\"3차대전 벌어질 수도\" 中반발에 칩통제법 서명서 물러선 트럼프",
       "link": "https://www.yna.co.kr/view/AKR20261228036600071",
@@ -12,42 +246,6 @@
       "sentiment": "neutral",
       "desc": "(워싱턴=연합뉴스) 백나리 특파원 = 도널드 트럼프 미국 대통령이 대중 반도체 수출통제법 서명 방침에서 결국 물러섰다.",
       "image": "https://img.yna.co.kr/photo/ap/2026/12/25/PAP20261225059601009_P2.jpg"
-    },
-    {
-      "title": "[특징주] 美 반도체 수출통제법 발효 수순, 中반격?…희토류 관련주 강세",
-      "link": "https://www.yna.co.kr/view/AKR20261228036200008",
-      "source": "연합뉴스 경제",
-      "ts": 1798417602000,
-      "pub": "Mon, 28 Dec 2026 09:26:42 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 곽윤아 기자 = 미국의 대중국 반도체 수출통제 강화법이 조만간 발효될 것으로 보이자 28일 장 초반 희토류 관련주가 급등하고 ...",
-      "image": "https://img.yna.co.kr/photo/cms/2019/05/30/88/PCM20190530000188990_P2.jpg"
-    },
-    {
-      "title": "[특징주] 삼전·닉스, 미중 반도체 전운에 장초반 1%대 약세",
-      "link": "https://www.yna.co.kr/view/AKR20261228034100008",
-      "source": "연합뉴스 경제",
-      "ts": 1798416980000,
-      "pub": "Mon, 28 Dec 2026 09:16:20 +0900",
-      "sentiment": "negative",
-      "desc": "(서울=연합뉴스) 황철환 기자 = 삼성전자[005930]와 SK하이닉스[000660]가 28일 장 초반 나란히 1%대의 하락폭을 보이고 있다.",
-      "image": "https://img.yna.co.kr/photo/cms/2026/10/29/29/PCM20261029000029990_P2.jpg"
-    },
-    {
-      "title": "트럼프 \"對中 AI칩 수출통제법 서명 안 해\"…거부권 대신 '무서명 발효'",
-      "link": "https://www.hankyung.com/article/202612284718i",
-      "source": "한국경제",
-      "ts": 1798413654000,
-      "pub": "Mon, 28 Dec 2026 08:20:54 +0900",
-      "sentiment": "neutral"
-    },
-    {
-      "title": "\"SK하이닉스, 미중 갈등에 메모리 공급 제약 가능성\"-하나",
-      "link": "https://www.hankyung.com/article/2026122846176",
-      "source": "한국경제",
-      "ts": 1798411698000,
-      "pub": "Mon, 28 Dec 2026 07:48:18 +0900",
-      "sentiment": "neutral"
     },
     {
       "title": "말 바꾼 트럼프 \"대중 칩통제법 서명않겠다\"…발효는 허용 방침(종합)",
@@ -70,14 +268,6 @@
       "image": "https://img.yna.co.kr/photo/ap/2026/12/22/PAP20261222036401009_P2.jpg"
     },
     {
-      "title": "[속보] 트럼프 \"대중 반도체 수출통제법 발효는 허용\"…거부권 안쓸듯",
-      "link": "https://www.hankyung.com/article/2026122845357",
-      "source": "한국경제",
-      "ts": 1798407994000,
-      "pub": "Mon, 28 Dec 2026 06:46:34 +0900",
-      "sentiment": "neutral"
-    },
-    {
       "title": "이스라엘 중앙은행 총재 조기 사임…새 정권 출범 한달만",
       "link": "https://www.yna.co.kr/view/AKR20261228006800099",
       "source": "연합뉴스 국제",
@@ -98,14 +288,6 @@
       "image": "https://img.yna.co.kr/photo/reuters/2026/12/25/PRU20261225060101009_P2.jpg"
     },
     {
-      "title": "트럼프 \"대중 반도체 수출통제법 서명 않겠다…미중관계 타격\"",
-      "link": "https://www.hankyung.com/article/2026122845207",
-      "source": "한국경제",
-      "ts": 1798407483000,
-      "pub": "Mon, 28 Dec 2026 06:38:03 +0900",
-      "sentiment": "neutral"
-    },
-    {
       "title": "[속보] 트럼프 \"대중 반도체 수출통제법 서명 않겠다…미중관계 타격\"",
       "link": "https://www.yna.co.kr/view/AKR20261228007700071",
       "source": "연합뉴스 국제",
@@ -114,22 +296,6 @@
       "sentiment": "neutral",
       "desc": "(",
       "image": "https://img.yna.co.kr/photo/reuters/2026/12/27/PRU20261227156001009_P2.jpg"
-    },
-    {
-      "title": "\"中, 대만 공격 불가피\"…트럼프, 美 반도체 수출통제법에 '불만'",
-      "link": "https://www.hankyung.com/article/2026122845027",
-      "source": "한국경제",
-      "ts": 1798406541000,
-      "pub": "Mon, 28 Dec 2026 06:22:21 +0900",
-      "sentiment": "neutral"
-    },
-    {
-      "title": "베네수엘라·이란 다음은 쿠바?…공화당도 트럼프에 반기",
-      "link": "https://www.hankyung.com/article/2026122844967",
-      "source": "한국경제",
-      "ts": 1798406013000,
-      "pub": "Mon, 28 Dec 2026 06:13:33 +0900",
-      "sentiment": "neutral"
     },
     {
       "title": "\"트럼프, 與의원들에 '칩통제법으로 中 대만공격 불가피' 경고\"",
@@ -250,66 +416,6 @@
       "sentiment": "neutral",
       "desc": "(서울=연합뉴스) 미국이 쿠바를 조만간 타격할 수 있다는 관측 속에 미군 병력이 쿠바 주변으로 집결하면서 군사적 긴장감이 고조되고 있습니다.",
       "image": "https://www.youtube.com/embed/JM8JjOFtPjU"
-    },
-    {
-      "title": "[뉴욕증시-주간전망] 안갯속 새해 문턱…산타 뒷심, 연준·칩 법안에 달렸다",
-      "link": "https://www.yna.co.kr/view/AKR20261227006100009",
-      "source": "연합뉴스 국제",
-      "ts": 1798322400000,
-      "pub": "Sun, 27 Dec 2026 07:00:00 +0900",
-      "sentiment": "neutral",
-      "desc": "(뉴욕=연합뉴스) 이재헌 연합인포맥스 특파원 = 이번 주(12월 28일~내년 1월 1일·이하 미 동부시간) 뉴욕증시는 3대 지수가 성탄절 전야까...",
-      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/27/AKR20261227006100009_01_i_P2.jpg"
-    },
-    {
-      "title": "이스라엘, 헤즈볼라 군사조직 고위인사 공습…레바논 긴장 고조",
-      "link": "https://www.yna.co.kr/view/AKR20261227005200009",
-      "source": "연합뉴스 국제",
-      "ts": 1798321640000,
-      "pub": "Sun, 27 Dec 2026 06:47:20 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 고일환 기자 = 이스라엘군이 레바논 수도 베이루트 인근에서 헤즈볼라의 군사조직 고위 인사를 겨냥한 공습을 감행했다고 26일(현...",
-      "image": "https://img.yna.co.kr/photo/ap/2026/12/27/PAP20261227032501009_P2.jpg"
-    },
-    {
-      "title": "美 기업들 가격 인상에 거리낌 없어져…연준 물가잡기 새 복병",
-      "link": "https://www.yna.co.kr/view/AKR20261227002700072",
-      "source": "연합뉴스 국제",
-      "ts": 1798311888000,
-      "pub": "Sun, 27 Dec 2026 04:04:48 +0900",
-      "sentiment": "neutral",
-      "desc": "(뉴욕=연합뉴스) 임수정 특파원 = 미국 기업들이 가격을 올려도 고객 이탈이 크지 않다는 경험을 쌓으면서 추가 가격 인상에 거리낌이 없어졌다는 ...",
-      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/27/AKR20261227002700072_01_i_P2.jpg"
-    },
-    {
-      "title": "백악관이 조롱했던 '反ICE 시위' 체포 사건, 1년째 공전만 거듭",
-      "link": "https://www.yna.co.kr/view/AKR20261227000700071",
-      "source": "연합뉴스 국제",
-      "ts": 1798299669000,
-      "pub": "Sun, 27 Dec 2026 00:41:09 +0900",
-      "sentiment": "neutral",
-      "desc": "(워싱턴=연합뉴스) 홍정규 특파원 = 도널드 트럼프 미국 행정부가 강경 이민단속에 반발하는 시위대를 대거 체포·기소했던 대표적 사건이 1년 가까...",
-      "image": "https://img.yna.co.kr/photo/ap/2026/01/24/PAP20260124097701009_P2.jpg"
-    },
-    {
-      "title": "러, 성탄 휴전 끝나자마자 우크라 공격…\"북한산 미사일도 사용\"(종합)",
-      "link": "https://www.yna.co.kr/view/AKR20261226009651009",
-      "source": "연합뉴스 국제",
-      "ts": 1798291496000,
-      "pub": "Sat, 26 Dec 2026 22:24:56 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울·로마=연합뉴스) 임화섭 기자 민경락 특파원 = 러시아와 우크라이나의 48시간 성탄절 휴전이 종료된 지 약 1시간 만에 우크라이나 수도 키...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/26/PRU20261226073401009_P2.jpg"
-    },
-    {
-      "title": "태어나서 처음 성탄 트리 본 우크라 6살 소년…\"큰 별 같아요\"",
-      "link": "https://www.yna.co.kr/view/AKR20261226047300109",
-      "source": "연합뉴스 국제",
-      "ts": 1798282076000,
-      "pub": "Sat, 26 Dec 2026 19:47:56 +0900",
-      "sentiment": "neutral",
-      "desc": "(로마=연합뉴스) 민경락 특파원 = \"그냥 아름다워요. 커다란 별 같아요!\"",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/26/PRU20261226009301009_P2.jpg"
     }
   ]
 }

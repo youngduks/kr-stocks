@@ -1,6 +1,37 @@
 {
   "polls": [
     {
+      "pollId": "market-updown-2026-12-28",
+      "date": "2026-12-28",
+      "dateLabel": "12/28 (월)",
+      "question": "12/28(월) 한국 증시, 오를까요 내릴까요?",
+      "yesLabel": "📈 상승",
+      "noLabel": "📉 하락",
+      "yes": 5,
+      "no": 5,
+      "outcome": "down",
+      "outcomeDetail": "3종목 평균 −3.73% — 삼성전자 −2.72%, SK하이닉스 −3.74%, 현대차 −4.75%",
+      "closes": {
+        "005930": {
+          "prevDate": "2026-12-24",
+          "prevClose": 183700,
+          "close": 178700
+        },
+        "000660": {
+          "prevDate": "2026-12-24",
+          "prevClose": 1178000,
+          "close": 1134000
+        },
+        "005380": {
+          "prevDate": "2026-12-24",
+          "prevClose": 326500,
+          "close": 311000
+        }
+      },
+      "basis": "krx-regular",
+      "resolvedAt": "2026-12-29T04:24:29.333Z"
+    },
+    {
       "pollId": "market-updown-2026-12-23",
       "date": "2026-12-23",
       "dateLabel": "12/23 (수)",

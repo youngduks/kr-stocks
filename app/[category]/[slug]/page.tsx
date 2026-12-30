@@ -85,12 +85,14 @@ const IS_BUILD = process.env.NEXT_PHASE === "phase-production-build";
 type Props = { params: { category: string; slug: string } };
 
 // 종목별 메타 문구 덮어쓰기 (2026-12-07 색인 개선).
-// ⚠ 삼성전자 title 은 기존 "삼성전자 24시간 시세" 절대 유지(검색 노출 보호) — desc 만 실제 출처(바이낸스 SAMSUNGUSDT)로 정정.
+// 삼성전자 title: "삼성전자 24시간 시세" 만 쓰던 것을 2026-12-30 SK하이닉스·현대차와 같은 틀로 맞춤.
+//   ⚠ 네이버에서 노출되던 문구라 앞부분 "삼성전자 24시간 시세" 는 그대로 둘 것(순위가 떨어지면 이 title 한 줄만 지우면 원래대로).
 // SK하이닉스·현대차: 검색어(24시간·야간·주말·가격)와 실제 출처(바이낸스 선물)에 맞춤.
 //   (현대차 서치 콘솔 Soft 404 는 이 메타 변경만으로 풀린다는 근거 없음 — 배포 뒤 URL 검사로 따로 확인)
 // h1: 화면 제목만 따로 둘 때(없으면 종목 이름).
 const META_OVERRIDE: Record<string, { title?: string; h1?: string; desc: string }> = {
   samsung: {
+    title: "삼성전자 24시간 시세 — 야간·주말 실시간 가격(바이낸스 선물)",
     desc: "삼성전자(005930) 24시간 실시간 가격. KRX 정규장이 닫힌 야간·주말에도 바이낸스 SAMSUNGUSDT 무기한 선물 시세를 원화로 환산해 KRX 종가 대비 등락을 보여줘요. 증권사 평균 목표가·외국인 5일 수급도 함께.",
   },
   hynix: {

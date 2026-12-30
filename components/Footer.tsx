@@ -135,35 +135,14 @@ export function Footer({ locale = "ko" }: { locale?: Locale } = {}) {
         <ul className="space-y-1 mb-6">
           <li>
             • {t.pricesLabel}:{" "}
-            <a
-              href="https://www.binance.com"
-              className="text-accent-blue hover:underline"
-              target="_blank"
-              rel="noopener"
-            >
-              Binance USDT-M perp
-            </a>
+            <span>Binance USDT-M perp</span>
             {" · "}
-            <a
-              href="https://hyperliquid.xyz"
-              className="text-accent-blue hover:underline"
-              target="_blank"
-              rel="noopener"
-            >
-              Hyperliquid HIP-3 (xyz, vntl) DEX perp
-            </a>
+            <span>Hyperliquid HIP-3 (xyz, vntl) DEX perp</span>
           </li>
           <li>• {t.regularLabel}: Naver Finance (KR) · Yahoo Finance (US)</li>
           <li>
             • {t.fxLabel}:{" "}
-            <a
-              href="https://upbit.com"
-              className="text-accent-blue hover:underline"
-              target="_blank"
-              rel="noopener"
-            >
-              Upbit KRW/USDT spot
-            </a>
+            <span>Upbit KRW/USDT spot</span>
           </li>
           <li>• {t.refresh}</li>
         </ul>

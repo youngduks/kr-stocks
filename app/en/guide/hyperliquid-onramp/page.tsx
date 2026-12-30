@@ -7,9 +7,6 @@ import pageModified from "@/data/page_modified.json";
 
 export const revalidate = 3600;
 
-// Operator referral links (no extra cost to user, trade-fee rebate funds site operations)
-const BINANCE_REF = "https://www.binance.com/register?ref=KRSTOCKS";
-const BYBIT_REF = "https://www.bybit.com/invite?ref=OKWEGE";
 const URL = "https://kr-stocks.com/en/guide/hyperliquid-onramp";
 const DESC =
   "Step-by-step onramp for Korean users to trade OpenAI · SpaceX · Anthropic and Korean stock overnight perps via Hyperliquid HIP-3. Binance USDT → HL Bridge → HIP-3 perp.";
@@ -121,28 +118,6 @@ export default async function HyperliquidOnrampGuideEN() {
                   HL is USDT-denominated. Easiest path: KRW or BTC → USDT on Binance or Bybit. Both accept Korean users; KYC takes
                   about 5 minutes. Pick by fee preference or UI.
                 </p>
-                <div className="flex flex-wrap gap-2">
-                  <a
-                    href={BINANCE_REF}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block px-4 py-2 rounded-lg bg-accent-amber/10 text-accent-amber hover:bg-accent-amber/20 text-sm font-semibold transition"
-                  >
-                    Sign up to Binance →
-                  </a>
-                  <a
-                    href={BYBIT_REF}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block px-4 py-2 rounded-lg bg-accent-blue/10 text-accent-blue hover:bg-accent-blue/20 text-sm font-semibold transition"
-                  >
-                    Sign up to Bybit →
-                  </a>
-                </div>
-                <p className="text-[10px] text-text-dim mt-2 leading-relaxed">
-                  ※ Links above are operator referrals. No extra cost to you — a portion of trading fees supports
-                  kr-stocks.com operations.
-                </p>
               </div>
 
               <div className="ds-card">
@@ -159,9 +134,7 @@ export default async function HyperliquidOnrampGuideEN() {
                 <h3 className="font-bold text-base mb-2">Open Hyperliquid &amp; connect wallet</h3>
                 <p className="text-sm text-text-muted leading-relaxed">
                   Open{" "}
-                  <a href="https://app.hyperliquid.xyz" target="_blank" rel="noopener noreferrer" className="text-accent-blue hover:underline">
-                    app.hyperliquid.xyz
-                  </a>
+                  <span className="font-mono text-text">app.hyperliquid.xyz</span>
                   {" "}→ click "Connect Wallet" → pick your EVM wallet. First connection requires one signature (no gas). HL
                   auto-creates your account.
                 </p>

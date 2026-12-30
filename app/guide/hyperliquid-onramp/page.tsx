@@ -7,10 +7,6 @@ import pageModified from "@/data/page_modified.json";
 
 export const revalidate = 3600;
 
-// 운영자 referral link (사용자 가격 부담 없음, 거래 수수료 일부가 사이트 운영비로)
-const BINANCE_REF = "https://www.binance.com/register?ref=KRSTOCKS";
-const BYBIT_REF = "https://www.bybit.com/invite?ref=OKWEGE";
-
 const URL = "https://kr-stocks.com/guide/hyperliquid-onramp";
 const DESC =
   "OpenAI 비상장 빅테크, SpaceX · Anthropic 상장 주식과 한국 주식 야간시세를 한국에서 직접 거래하는 단계별 안내. Binance USDT 충전 → Hyperliquid Bridge → HIP-3 perp 거래.";
@@ -130,28 +126,6 @@ export default async function HyperliquidOnrampGuide() {
                   KRW 또는 BTC → USDT 매수 후 사용. 두 거래소 모두 한국인 가입 가능, KYC 5분 정도.
                   수수료·UI 취향에 따라 선택.
                 </p>
-                <div className="flex flex-wrap gap-2">
-                  <a
-                    href={BINANCE_REF}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block px-4 py-2 rounded-lg bg-accent-amber/10 text-accent-amber hover:bg-accent-amber/20 text-sm font-semibold transition"
-                  >
-                    Binance 가입하기 →
-                  </a>
-                  <a
-                    href={BYBIT_REF}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block px-4 py-2 rounded-lg bg-accent-blue/10 text-accent-blue hover:bg-accent-blue/20 text-sm font-semibold transition"
-                  >
-                    Bybit 가입하기 →
-                  </a>
-                </div>
-                <p className="text-[10px] text-text-dim mt-2 leading-relaxed">
-                  ※ 위 링크는 운영자 referral 입니다. 사용자 가격 부담은 없으며,
-                  거래 수수료의 일부가 kr-stocks.com 운영비로 사용됩니다.
-                </p>
               </div>
 
               <div className="ds-card">
@@ -168,7 +142,7 @@ export default async function HyperliquidOnrampGuide() {
                 <div className="text-xs text-accent-blue font-semibold mb-1 tracking-wider">STEP 3</div>
                 <h3 className="font-bold text-base mb-2">Hyperliquid 접속 + 지갑 연결</h3>
                 <p className="text-sm text-text-muted leading-relaxed">
-                  <a href="https://app.hyperliquid.xyz" target="_blank" rel="noopener noreferrer" className="text-accent-blue hover:underline">app.hyperliquid.xyz</a> 접속
+                  <span className="font-mono text-text">app.hyperliquid.xyz</span> 접속
                   → "Connect Wallet" 클릭 → 본인 EVM 지갑 선택. 첫 접속 시 서명 1회
                   요청 (가스비 X). 자동으로 HL 계정 생성됨.
                 </p>

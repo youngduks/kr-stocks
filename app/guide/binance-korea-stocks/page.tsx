@@ -7,9 +7,6 @@ import pageModified from "@/data/page_modified.json";
 
 export const revalidate = 3600;
 
-// 운영자 referral link (사용자 가격 부담 없음, 거래 수수료 일부가 사이트 운영비로)
-const BINANCE_REF = "https://www.binance.com/register?ref=KRSTOCKS";
-
 const URL = "https://kr-stocks.com/guide/binance-korea-stocks";
 const DESC =
   "삼성전자·SK하이닉스·현대차 한국 주식을 바이낸스 USDT-M 선물(SAMSUNGUSDT·SKHYNIXUSDT·HYUNDAIUSDT)로 24시간 거래하는 단계별 안내(한국 계정 지역 제한 안내 포함).";
@@ -139,18 +136,6 @@ export default async function BinanceKoreaStocksGuide() {
                 <p className="text-sm text-text-muted leading-relaxed mb-3">
                   바이낸스 계정 생성 후 KYC(신분증 인증) 완료. 한국인 가입 가능하고 인증은 5~10분.
                   선물 거래를 처음 켤 때 간단한 적합성 퀴즈를 한 번 풀면 선물 지갑이 활성화됩니다.
-                </p>
-                <a
-                  href={BINANCE_REF}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block px-4 py-2 rounded-lg bg-accent-amber/10 text-accent-amber hover:bg-accent-amber/20 text-sm font-semibold transition"
-                >
-                  바이낸스 가입하기 →
-                </a>
-                <p className="text-[10px] text-text-dim mt-2 leading-relaxed">
-                  ※ 위 링크는 운영자 referral 입니다. 사용자 가격 부담은 없으며,
-                  거래 수수료의 일부가 kr-stocks.com 운영비로 사용됩니다.
                 </p>
                 <p className="text-[10px] text-accent-red mt-1 leading-relaxed">
                   ※ 가입·KYC는 한국 계정도 가능하지만, 이 페이지가 다루는 3개 종목 자체는

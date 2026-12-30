@@ -7,8 +7,6 @@ import pageModified from "@/data/page_modified.json";
 
 export const revalidate = 3600;
 
-// Operator referral link (no extra cost to user, trade-fee rebate funds site operations)
-const BINANCE_REF = "https://www.binance.com/register?ref=KRSTOCKS";
 const URL = "https://kr-stocks.com/en/guide/binance-korea-stocks";
 const DESC =
   "Step-by-step guide to trade Samsung, SK Hynix and Hyundai Korean stocks as Binance USDT-M perps (SAMSUNGUSDT · SKHYNIXUSDT · HYUNDAIUSDT), 24/7 (with Korean-account restriction notice).";
@@ -137,18 +135,6 @@ export default async function BinanceKoreaStocksGuideEN() {
                   Create a Binance account and complete KYC (ID verification). Korean users are accepted; verification
                   takes 5–10 minutes. The first time you enable futures you answer a short suitability quiz, then your
                   futures wallet activates.
-                </p>
-                <a
-                  href={BINANCE_REF}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block px-4 py-2 rounded-lg bg-accent-amber/10 text-accent-amber hover:bg-accent-amber/20 text-sm font-semibold transition"
-                >
-                  Sign up to Binance →
-                </a>
-                <p className="text-[10px] text-text-dim mt-2 leading-relaxed">
-                  ※ Link above is an operator referral. No extra cost to you — a portion of trading fees supports
-                  kr-stocks.com operations.
                 </p>
                 <p className="text-[10px] text-accent-red mt-1 leading-relaxed">
                   ※ Signup and KYC work fine for Korean accounts — but the 3 symbols on this page

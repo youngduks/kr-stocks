@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://kr-stocks.com/privacy" },
 };
 
-const LAST_UPDATED = "2026-07-14";
+const LAST_UPDATED = "2026-12-30";
 
 export default async function PrivacyPage() {
   const data = await fetchAllPrices();
@@ -46,6 +46,12 @@ export default async function PrivacyPage() {
                   위해 브라우저에서 무작위로 생성한 익명 세션 식별자(session ID)만 서버에 전송·집계합니다.
                   이름, 이메일, 전화번호 등 개인을 특정할 수 있는 정보는 수집하지 않으며, IP 주소를 별도로
                   저장하지 않습니다.
+                </p>
+                <p>
+                  <span className="font-semibold text-text">유입 경로 통계</span> — 어떤 경로로 방문했는지 알기 위해
+                  유입처 종류(네이버·구글 등), 처음 연 화면 종류, 첫 방문·재방문 여부만 서버로 보내 날짜별
+                  합계로 저장합니다. 이전 페이지 주소와 검색어는 보내지 않으며, 재방문 여부를 구분하는 방문
+                  날짜는 이용자의 브라우저에만 저장됩니다.
                 </p>
                 <p>
                   <span className="font-semibold text-text">자동 수집 정보</span> — 웹 서버 특성상 접속 로그,

@@ -104,6 +104,9 @@ export function HomeStocks({ rows, bars, restCount }: { rows: PriceRow[]; bars: 
       <Link href="/korea/kospi-night" prefetch={false} className={s.go}>
         코스피 야간선물 대신 보는 한국 ETF(EWY)
       </Link>
+      <Link href="/korea/koru" prefetch={false} className={s.go}>
+        KORU(코루) 한국 3배 레버리지 ETF
+      </Link>
       <Link href="/markets" prefetch={false} className={s.go}>
         미국·비상장·지수 {restCount}종목 전체 시세 보기
       </Link>

@@ -1215,8 +1215,28 @@
       "impliedSemiPct": -2.052,
       "direction": "strong_down",
       "call": "down",
-      "status": "pending",
-      "results": {}
+      "status": "graded",
+      "results": {
+        "samsung": {
+          "prevDate": "2026-12-29",
+          "prevClose": 181100,
+          "close": 176100,
+          "pct": -2.761,
+          "outcome": "down",
+          "hit": true,
+          "basis": "krx-regular"
+        },
+        "hynix": {
+          "prevDate": "2026-12-29",
+          "prevClose": 1157000,
+          "close": 1124000,
+          "pct": -2.852,
+          "outcome": "down",
+          "hit": true,
+          "basis": "krx-regular"
+        }
+      },
+      "gradedAt": "2026-12-30T07:39:42.457Z"
     }
   ]
 }

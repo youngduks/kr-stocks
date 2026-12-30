@@ -1,23 +1,27 @@
 {
   "category": "hynix",
-  "updated_at": "2026-12-30T13:18:39.496Z",
-  "count": 7,
+  "updated_at": "2026-12-30T20:28:37.342Z",
+  "count": 6,
   "items": [
     {
-      "title": "엔비디아 잡으려 칩값까지 빌려준다…브로드컴의 21조원 승부",
-      "link": "https://www.hankyung.com/article/202612302147i",
-      "source": "한국경제",
-      "ts": 1798629716000,
-      "pub": "Wed, 30 Dec 2026 20:21:56 +0900",
-      "sentiment": "neutral"
+      "title": "삼전닉스 '장기 계약' 전략… 내년 D램값 천장 닫는다",
+      "link": "https://www.mt.co.kr/industry/2026/12/31/2026123019274831155",
+      "source": "머니투데이",
+      "ts": 1798657800000,
+      "pub": "Thu, 31 Dec 2026 04:10:00 +0900",
+      "sentiment": "neutral",
+      "desc": "가격조건·수요 증가세 둔화 탓 상승폭 제한… 3~8% 오를 듯 삼성전자와 SK하이닉스 등 메모리반도체(이하 메모리)업체들이 안정적인 수익을 확보하기 위해 늘려온 장기공급계약(LTA)이 내년 1분기 범용 D램값 상승폭을 제한할 것으로 전망된다. 일부 서버용 D램은 시세가",
+      "image": "https://thumb.mt.co.kr/06/2026/12/2026123019274831155_1.jpg"
     },
     {
-      "title": "SK하이닉스, ASML서 9.3조 DUV 장비 산다",
-      "link": "https://www.hankyung.com/article/2026123021061",
-      "source": "한국경제",
-      "ts": 1798626385000,
-      "pub": "Wed, 30 Dec 2026 19:26:25 +0900",
-      "sentiment": "neutral"
+      "title": "오라클, 21조원 대출받아 오픈AI 칩 구매…엔비디아 의존 탈피",
+      "link": "https://www.yna.co.kr/view/AKR20261231003700091",
+      "source": "연합뉴스 국제",
+      "ts": 1798655663000,
+      "pub": "Thu, 31 Dec 2026 03:34:23 +0900",
+      "sentiment": "neutral",
+      "desc": "(샌프란시스코=연합뉴스) 권영전 특파원 = 미국 정보기술(IT) 인프라 기업 오라클이 오픈AI가 자체 설계한 인공지능(AI) 칩 구매를 위해 2...",
+      "image": "https://img.yna.co.kr/photo/cms/2026/12/31/01/PCM20261231000001091_P2.jpg"
     },
     {
       "title": "산은, AI·반도체 등에 4조원 특별자금…지역 성장도 지원",
@@ -58,16 +62,6 @@
       "sentiment": "neutral",
       "desc": "(샌프란시스코=연합뉴스) 권영전 특파원 = 엔비디아에 젠슨 황 최고경영자(CEO)가 복귀했지만 정치권 압박과 시장 판도 변화로 독점적 '인공지능...",
       "image": "https://img.yna.co.kr/photo/reuters/2026/12/30/PRU20261230014801009_P2.jpg"
-    },
-    {
-      "title": "마이크론 7일째 하락…중국발 변수에 기술주 약세",
-      "link": "https://www.yna.co.kr/view/AKR20261230010000009",
-      "source": "연합뉴스 국제",
-      "ts": 1798579361000,
-      "pub": "Wed, 30 Dec 2026 06:22:41 +0900",
-      "sentiment": "negative",
-      "desc": "(서울=연합뉴스) 정주호 기자 = 마이크론 주가가 7거래일 연속 떨어지며 회사가 최근 자사주를 사들인 평균 가격마저 밑돌았다.",
-      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/28/PAF20261228178901009_P2.jpg"
     }
   ]
 }

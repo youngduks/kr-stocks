@@ -88,7 +88,8 @@ type Props = { params: { category: string; slug: string } };
 // ⚠ 삼성전자 title 은 기존 "삼성전자 24시간 시세" 절대 유지(검색 노출 보호) — desc 만 실제 출처(바이낸스 SAMSUNGUSDT)로 정정.
 // SK하이닉스·현대차: 검색어(24시간·야간·주말·가격)와 실제 출처(바이낸스 선물)에 맞춤.
 //   (현대차 서치 콘솔 Soft 404 는 이 메타 변경만으로 풀린다는 근거 없음 — 배포 뒤 URL 검사로 따로 확인)
-const META_OVERRIDE: Record<string, { title?: string; desc: string }> = {
+// h1: 화면 제목만 따로 둘 때(없으면 종목 이름).
+const META_OVERRIDE: Record<string, { title?: string; h1?: string; desc: string }> = {
   samsung: {
     desc: "삼성전자(005930) 24시간 실시간 가격. KRX 정규장이 닫힌 야간·주말에도 바이낸스 SAMSUNGUSDT 무기한 선물 시세를 원화로 환산해 KRX 종가 대비 등락을 보여줘요. 증권사 평균 목표가·외국인 5일 수급도 함께.",
   },
@@ -100,8 +101,12 @@ const META_OVERRIDE: Record<string, { title?: string; desc: string }> = {
     title: "현대차 24시간 시세 — 야간·주말 실시간 가격(바이낸스 선물)",
     desc: "현대차(005380) 24시간 실시간 가격. KRX 정규장이 닫힌 야간·주말에도 바이낸스 HYUNDAIUSDT 무기한 선물 시세를 원화로 환산해 KRX 종가 대비 등락을 보여줘요. 증권사 평균 목표가·외국인 5일 수급·관련 뉴스도 함께.",
   },
+  // 2026-12-30: 네이버 월 검색량 SK하이닉스ADR 324,500 · SK하이닉스ADR주가 117,150 · SKHY 73,220 → 시장 낱말에 맞춤.
+  //   ADR 은 나스닥 정규장에만 거래돼 "24시간 시세"가 사실과도 맞지 않았음
   hynix_adr: {
-    desc: "SK하이닉스 ADR(나스닥 SKHY) 실시간 가격과 국내 KRX 보통주 종가 대비 프리미엄. ADR 10주 = 보통주 1주 환산(SEC 공식 비율), 야후 파이낸스·업비트 KRW/USDT 연동.",
+    title: "SK하이닉스 ADR 주가(SKHY) — 국내 주가와 차이·보통주 환산가",
+    h1: "SK하이닉스 ADR 주가 (SKHY)",
+    desc: "SK하이닉스 ADR 주가(나스닥 SKHY)와 국내 주가와의 차이(프리미엄 %), ADR 10주를 보통주 1주로 바꾼 환산가를 한 화면에서 보여줘요. 10주 = 1주는 SEC 서류의 공식 비율, 가격은 야후 파이낸스, 환율은 업비트 KRW/USDT 기준이에요.",
   },
 };
 
@@ -466,7 +471,7 @@ export default async function SymbolPage({ params }: Props) {
                 {row.is_index && " · 지수"}
               </>
             }
-            title={row.name_ko}
+            title={META_OVERRIDE[row.slug]?.h1 ?? row.name_ko}
           />
           {/* Share 버튼 — viral 마찰 0 (Web Share API + clipboard fallback, 5/14) */}
           <div className="pt-3 shrink-0">
@@ -607,7 +612,21 @@ export default async function SymbolPage({ params }: Props) {
           {titleRow}
 
           {/* ① 가격 — 제목·알약·큰 등락률이 한 가지 기준(lib/symbolHeadline.ts) */}
-          <SymbolHeadCard {...nx.head} headline={h} />
+          <SymbolHeadCard
+            {...nx.head}
+            headline={h}
+            adr={
+              isAdr
+                ? {
+                    ratio: row.adr_ratio ?? 1,
+                    premiumPct: m.adr_premium_pct,
+                    impliedKrw: m.adr_implied_krw,
+                    refKrw: m.adr_ref_krw,
+                    refName: nx.adrRefName,
+                  }
+                : undefined
+            }
+          />
 
           {/* ② 차트 */}
           {showPriceChart && (
@@ -638,15 +657,9 @@ export default async function SymbolPage({ params }: Props) {
 
           {isAdr && m.adr_premium_pct != null && m.adr_implied_krw != null && (
             <section className="ds-card mb-4">
-              <div className="ds-eyebrow">ADR {row.adr_ratio ?? 1}주를 보통주 1주로 바꿔 보면</div>
-              <p className="text-[17px] font-extrabold mt-1">
-                국내 주가보다 <span className="num">{Math.abs(m.adr_premium_pct).toFixed(2)}%</span> {m.adr_premium_pct >= 0 ? "비싸요" : "싸요"}
-              </p>
-              <div className="ds-meta mt-1 num">
-                환산가 ₩{Math.round(m.adr_implied_krw).toLocaleString("ko-KR")}
-                {m.adr_ref_krw != null && ` · ${nx.adrRefName} ₩${Math.round(m.adr_ref_krw).toLocaleString("ko-KR")}`}
-              </div>
-              <p className="ds-meta mt-2">
+              {/* 숫자(차이·환산가)는 맨 위 가격 카드에 있음(2026-12-30) — 여기는 계산 방법만 */}
+              <div className="ds-eyebrow">국내 주가와의 차이는 이렇게 계산해요</div>
+              <p className="ds-explain mt-1">
                 ADR 가격(달러) × {row.adr_ratio ?? 1} × 환율로 계산했어요(SEC 제출 서류의 공식 비율). 환율·시차·거래량 차이로 늘 어느 정도 벌어져 있을 수 있어 참고용이에요.
               </p>
             </section>
@@ -1607,7 +1620,7 @@ function PriceUnavailable({ meta, fxRate = 0, fxChange = 0 }: { meta: SymbolMeta
               {label.emoji} {label.ko} · <span className="num">{meta.krx_code ?? meta.ticker}</span>
             </>
           }
-          title={name}
+          title={META_OVERRIDE[meta.slug]?.h1 ?? name}
         />
         <section className="ds-card mt-4 mb-4">
           <p className="ds-explain">
@@ -1682,7 +1695,7 @@ function buildKoreaSummary(
     const what = m.market_phase === "live" ? "나스닥 장중가는" : "나스닥 마지막 종가는";
     let s = `${t} 기준 ${name}(나스닥 ${tk}) ${what} $${priceUsd.toFixed(2)}(약 ${won(priceKrw)})${m.regular_prev_close_usd != null ? `로 전일 종가 대비 ${signedPct(m.main_change_pct)}예요.` : "예요."}`;
     if (m.adr_premium_pct != null) {
-      s += ` ADR ${row.adr_ratio ?? 1}주를 보통주 1주로 환산하면 국내 KRX 종가 대비 ${signedPct(m.adr_premium_pct)}예요.`;
+      s += ` ADR ${row.adr_ratio ?? 1}주를 보통주 1주로 환산하면 국내 KRX 가격 대비 ${signedPct(m.adr_premium_pct)}예요.`;
     }
     return s;
   }
@@ -1797,7 +1810,12 @@ function buildKoreaFaq(row: PriceRow, consensus: ConsensusData | null, isAdr: bo
       },
       {
         q: `${name} 1주는 ${base} 몇 주인가요?`,
-        a: `ADR ${ratio}주가 ${base} 보통주 1주예요(SEC 제출 서류의 공식 비율). 이 페이지의 프리미엄은 ADR 가격 × ${ratio} × 환율로 환산한 값을 국내 KRX 종가와 비교한 거예요.`,
+        a: `ADR ${ratio}주가 ${base} 보통주 1주예요(SEC 제출 서류의 공식 비율). 이 페이지의 프리미엄은 ADR 가격 × ${ratio} × 환율로 환산한 값을 국내 KRX 가격(장이 닫혀 있으면 종가)과 비교한 거예요.`,
+      },
+      // 근거: 세계일보·The Korea Times 2026-12-27 보도 — 본주→ADR 전환 한도(최초 발행 1억7790만 주)가 공모 때 모두 소진
+      {
+        q: `${name} 가격은 왜 국내 주가와 차이가 나나요?`,
+        a: `거래되는 시장과 시간, 통화가 달라서 두 가격이 똑같이 움직이지 않아요. 여기에 국내 보통주를 ADR로 바꿀 수 있는 한도가 공모 때 모두 찼다고 보도돼(2026년 12월 27일), ADR이 더 비싸도 보통주를 ADR로 바꿔 차이를 줄이기 어려운 점이 이유로 꼽혀요. 차이는 계속 바뀌고, 이 페이지의 값은 업비트 USDT 원화 시세로 계산한 참고값이에요.`,
       },
       {
         q: `주말에도 ${name} 가격이 움직이나요?`,

@@ -13,6 +13,42 @@ function pctText(pct: number, tone: Tone): string {
 
 export type ChangeTile = { label: string; pct: number };
 
+/** 미국 ADR 전용 — 보통주로 바꾼 값과 국내 주가의 차이. 값은 lib/fetchPrices·symbolHeadline 이 계산한 그대로 */
+export type AdrCompare = {
+  ratio: number;
+  premiumPct: number | null;
+  impliedKrw: number | null;
+  refKrw: number | null;
+  /** "국내 KRX 정규장 종가(12/29)" */
+  refName: string;
+};
+
+const wonText = (n: number) => `₩${Math.round(n).toLocaleString("ko-KR")}`;
+
+/** 간판 등락(전일 대비)과 다른 비교라 ▲▼·빨강·파랑 없이 '비싸요/싸요'로만 적는다(PerpGapCard 와 같은 규칙) */
+function AdrCompareTiles({ ratio, premiumPct: p, impliedKrw, refKrw, refName }: AdrCompare) {
+  if (p == null || impliedKrw == null || refKrw == null)
+    return <p className="ds-meta mt-3">지금은 국내 주가와의 차이를 확인하지 못했어요.</p>;
+  return (
+    <div className="grid grid-cols-2 gap-2 mt-3">
+      <div className="ds-tile min-w-0" style={{ padding: "10px 12px" }}>
+        <div className="ds-meta">국내 주가와의 차이</div>
+        <div className="num font-extrabold text-[18px] leading-snug">
+          {Math.abs(p) <= NEAR_ZERO_PCT ? "거의 같아요" : `${Math.abs(p).toFixed(2)}% ${p > 0 ? "비싸요" : "싸요"}`}
+        </div>
+        <div className="ds-meta num break-keep">
+          {refName} {wonText(refKrw)}
+        </div>
+      </div>
+      <div className="ds-tile min-w-0" style={{ padding: "10px 12px" }}>
+        <div className="ds-meta">보통주 1주 환산가</div>
+        <div className="num font-extrabold text-[18px] leading-snug">{wonText(impliedKrw)}</div>
+        <div className="ds-meta break-keep">ADR {ratio}주 = 보통주 1주</div>
+      </div>
+    </div>
+  );
+}
+
 export function SymbolHeadCard({
   eyebrow,
   headline: h,
@@ -24,6 +60,7 @@ export function SymbolHeadCard({
   basisText,
   tiles,
   tilesNote,
+  adr,
 }: {
   eyebrow: string;
   headline: Headline;
@@ -37,6 +74,7 @@ export function SymbolHeadCard({
   basisText: string | null;
   tiles: ChangeTile[];
   tilesNote: string | null;
+  adr?: AdrCompare;
 }) {
   const dot = { live: "bg-live animate-pulse-soft", nxt: "bg-warn animate-pulse-soft", perp: "bg-accent-blue", closed: "bg-text-dim" }[sourceTone];
   const src = { live: "text-live", nxt: "text-warn", perp: "text-accent-blue", closed: "text-text-dim" }[sourceTone];
@@ -66,8 +104,9 @@ export function SymbolHeadCard({
           {t}
         </div>
       ))}
+      {adr && <AdrCompareTiles {...adr} />}
       {h.pct != null && (
-        <div className={`mt-2 text-[22px] leading-tight font-extrabold num ${TEXT[h.tone]}`}>
+        <div className={`${adr ? "mt-3" : "mt-2"} text-[22px] leading-tight font-extrabold num ${TEXT[h.tone]}`}>
           {pctText(h.pct, h.tone)}
           {h.abs && <span className="text-[16px] font-bold ml-2">{h.abs}</span>}
         </div>

@@ -158,9 +158,9 @@ export function buildKoreaFacts(opts: {
     }
     if (m.adr_ref_krw != null && m.adr_premium_pct != null) {
       rows.push({
-        label: "국내 KRX 종가 대비 프리미엄",
+        label: "국내 KRX 가격 대비 프리미엄",
         value: signedPct(m.adr_premium_pct),
-        note: `국내 보통주 종가 ${won(m.adr_ref_krw)} 기준 (SEC 공식 비율)`,
+        note: `국내 보통주 ${won(m.adr_ref_krw)} 기준 (SEC 공식 비율)`,
       });
     }
     if (stats?.dayHigh && stats?.dayLow) {

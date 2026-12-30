@@ -16,6 +16,7 @@ import { AsOf } from "@/components/ui/AsOf";
 import { fetchAllPrices } from "@/lib/fetchPrices";
 import { fetchEwy, type EwySnapshot, type EwyPerp } from "@/lib/ewy";
 import Link from "next/link";
+import { InstallHint } from "@/components/InstallHint";
 import { LongShortCard } from "@/components/LongShortCard";
 import { fetchLongShort } from "@/lib/longShort";
 import type { Metadata } from "next";
@@ -372,6 +373,7 @@ export default async function KospiNightPage() {
           본 페이지는 정보 제공만을 목적으로 하며 투자 권유·자문이 아닙니다. 표시 가격은 무기한 선물 시세로 실제 KRX 코스피200
           야간선물·미국 EWY 가격과 차이가 있을 수 있습니다.
         </p>
+        <InstallHint />
       </main>
 
       <Footer />

@@ -41,6 +41,7 @@ import {
 } from "@/lib/symbolExtras";
 import { SymbolFactsTable, SymbolLinksZone } from "@/components/SymbolFacts";
 import { AdSlot } from "@/components/AdSlot";
+import { InstallHint } from "@/components/InstallHint";
 // 새 화면(2026-12-24): 켜는 시각은 lib/designGate.ts 한 곳에서만 판단
 import { isSymbolV2 } from "@/lib/designGate";
 import { fetchKrxCloses, kstDay } from "@/lib/krxClose";
@@ -111,6 +112,9 @@ const META_OVERRIDE: Record<string, { title?: string; h1?: string; desc: string 
     desc: "SK하이닉스 ADR 주가(나스닥 SKHY)와 국내 주가와의 차이(프리미엄 %), ADR 10주를 보통주 1주로 바꾼 환산가를 한 화면에서 보여줘요. 10주 = 1주는 SEC 서류의 공식 비율, 가격은 야후 파이낸스, 환율은 업비트 KRW/USDT 기준이에요.",
   },
 };
+
+/** 홈 화면 추가 안내를 두는 종목 화면(본문 맨 끝, 코스피 야간 화면은 자기 파일에서) */
+const INSTALL_HINT_SLUGS: ReadonlySet<string> = new Set(["samsung", "hynix", "hynix_adr"]);
 
 /** 종목 메타 설명(meta description · FinancialProduct JSON-LD 공용) — universe_map 실제 출처 기준 */
 function buildSymbolDesc(meta: SymbolMeta): string {
@@ -765,6 +769,7 @@ export default async function SymbolPage({ params }: Props) {
           </section>
 
           {linksZone}
+          {INSTALL_HINT_SLUGS.has(row.slug) && <InstallHint />}
         </main>
 
         <Footer />

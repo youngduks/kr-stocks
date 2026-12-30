@@ -3,6 +3,7 @@ import "./fonts.css";
 import "./globals.css";
 import { ThemeProvider, THEME_INIT_SCRIPT } from "@/components/ThemeProvider";
 import { NOADS_INIT_SCRIPT } from "@/lib/noads";
+import { INSTALL_INIT_SCRIPT } from "@/lib/installPrompt";
 import { AUTOADS_ENABLED } from "@/lib/adsPolicy";
 import { TapBeacon } from "@/components/TapBeacon";
 import { AutoAds } from "@/components/AutoAds";
@@ -34,7 +35,8 @@ export const metadata: Metadata = {
   authors: [{ name: "KR Stocks" }],
   category: "finance",
   applicationName: "KR Stocks",
-  // 홈 화면 추가 시 이름·아이콘(2026-11-08, 설치 안내 배너는 넣지 않음 — 광고 오클릭 위험·첫 화면 공간 때문).
+  // 홈 화면 추가 시 이름·아이콘(2026-11-08). 화면을 가리는 설치 배너는 넣지 않음 — 광고 오클릭 위험·첫 화면 공간 때문.
+  //   2026-12-30: 대신 네 화면의 본문 맨 끝에 한 줄 안내만(components/InstallHint.tsx).
   // 2026-12-21: app/manifest.ts(파일 규칙) → public/manifest.webmanifest + 이 설정으로 옮김(내용 같음).
   //   파일 규칙 manifest 는 하위 layout 의 metadata.manifest 보다 우선이라 /pick 이 자기 manifest(줍줍파파, app/pick/layout.tsx)를 못 썼음.
   manifest: "/manifest.webmanifest",
@@ -99,6 +101,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* 첫 paint 전 theme 적용 — flicker 0 */}
         <script
           dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
+        />
+        {/* 안드로이드 설치 이벤트 받아 두기 — 브라우저가 스스로 띄우는 설치 안내를 막음. lib/installPrompt.ts */}
+        <script
+          dangerouslySetInnerHTML={{ __html: INSTALL_INIT_SCRIPT }}
         />
         {/* Google AdSense 사이트 소유권 확인 전용 meta — 광고 로더(adsbygoogle.js)는 서버 HTML 에 넣지 않음.
             오클릭/무효트래픽 방지(2026-09): 스크립트는 components/AdSlot(수동 슬롯 ID) 또는 components/AutoAds(플래그 켜짐)가

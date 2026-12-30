@@ -23,10 +23,11 @@ import type { Metadata } from "next";
 export const revalidate = 60;
 
 const URL = "https://kr-stocks.com/korea/kospi-night";
-const TITLE = "코스피 야간선물 대신 보는 24시간 한국 ETF(EWY) 시세";
+// 2026-12-30: 검색어 "코스피 야간선물"(네이버 월 178,750)을 앞에. ⚠ 실제 야간선물 시세를 준다고 읽히지 않게 "대용 지표"를 제목·설명에서 빼지 말 것.
+const TITLE = "코스피 야간선물 대용 지표 — 한국 ETF(EWY) 24시간 시세";
 const DESC =
-  "코스피 야간선물(KRX 코스피200 야간선물) 대신 24시간 거래되는 한국 ETF(EWY) 무기한 선물의 등락률을 미국 정규장 종가 대비로 보여줍니다. " +
-  "바이낸스 EWYUSDT·하이퍼리퀴드 xyz:EWY 기준, 실제 야간선물과는 다른 대용 지표입니다.";
+  "코스피 야간선물이 열리는 밤과 새벽, 한국 주식 분위기를 한국 ETF(EWY) 무기한 선물 등락률로 가늠해요. " +
+  "실제 KRX 코스피200 야간선물 시세가 아닌 대용 지표예요. 야간선물 거래시간(평소 오후 6시~다음 날 오전 6시)과 차이점도 정리했어요.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -316,6 +317,13 @@ export default async function KospiNightPage() {
               </tr>
             </tbody>
           </table>
+          <p className="ds-explain mt-3">
+            정규 선물시장 시간과 수능일처럼 시간이 바뀌는 날은{" "}
+            <Link href="/guide/kospi-night-futures-hours" prefetch={false} className="font-semibold text-accent-blue hover:underline">
+              코스피200 야간선물 거래시간
+            </Link>
+            에 정리해 뒀어요.
+          </p>
         </section>
 
         {/* ④ 자주 묻는 질문 — FAQPage JSON-LD 와 같은 배열 */}

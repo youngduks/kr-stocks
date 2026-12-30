@@ -6,6 +6,7 @@ import { NOADS_INIT_SCRIPT } from "@/lib/noads";
 import { INSTALL_INIT_SCRIPT } from "@/lib/installPrompt";
 import { AUTOADS_ENABLED } from "@/lib/adsPolicy";
 import { TapBeacon } from "@/components/TapBeacon";
+import { SiteBeacon } from "@/components/SiteBeacon";
 import { AutoAds } from "@/components/AutoAds";
 
 export const metadata: Metadata = {
@@ -123,6 +124,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AutoAds enabled={AUTOADS_ENABLED} />
         {/* 주요 누름 집계(날짜별 숫자만) — 화면에 그리는 것 없음 */}
         <TapBeacon />
+        {/* 홈·/korea/*·/us/* 유입 경로·재방문 집계(날짜별 숫자만) — 화면에 그리는 것 없음 */}
+        <SiteBeacon />
       </body>
     </html>
   );

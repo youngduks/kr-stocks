@@ -84,4 +84,17 @@ console.log("\n■ 주요 누름 날짜별(KST) — 기기·항목당 하루 1")
 console.log(["날짜      ", ...TAPS.map(([, name]) => name)].join("  "));
 for (const d of m.days) console.log([d.date, ...TAPS.map(([k, name]) => pad(g(d.counts, `tap:${k}`), name.length * 2))].join("  "));
 
+// 홈·/korea/*·/us/* 유입 경로(2026-12-30~, lib/inflow.ts)
+const SRC = [["naver", "네이버"], ["google", "구글"], ["daum", "다음"], ["threads", "쓰레드"], ["ig", "인스타"], ["yt", "유튜브"], ["other", "기타외부"], ["direct", "직접/없음"], ["inner", "사이트안"]];
+console.log("\n■ 홈·/korea·/us 유입 경로 날짜별(KST) — 기기 수, 유입처마다 하루 1");
+console.log(["날짜      ", " 기기", " 신규", "재방문", ...SRC.map(([, name]) => name)].join("  "));
+for (const d of m.site ?? [])
+  console.log([d.date, pad(d.dev, 5), pad(d.isNew, 5), pad(d.ret, 6), ...SRC.map(([k, name]) => pad(d.src[k] ?? 0, name.length * 2))].join("  "));
+const land = { home: "홈", korea: "/korea", us: "/us" };
+for (const [p, name] of Object.entries(land)) {
+  const sum = SRC.map(([k, ko]) => [ko, (m.site ?? []).reduce((a, d) => a + (d.land[p]?.[k] ?? 0), 0)]).filter(([, v]) => v);
+  console.log(`  ${name} 로 들어온 유입처 합계: ${sum.map(([ko, v]) => `${ko} ${v}`).join(" · ") || "아직 없음"}`);
+}
+console.log("  (집계 시작 뒤 처음 보는 기기는 모두 신규 — 시작 뒤 1~2주는 재방문이 적게 나옴. 직접/없음에는 앞 페이지를 안 알려 주는 앱도 들어감)");
+
 console.log(`\n조회: ${base}/api/zone-stats?days=${days} · 생성 ${m.generatedAt}`);

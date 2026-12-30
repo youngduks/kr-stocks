@@ -15,10 +15,12 @@
 //   <page>:dev            페이지 묶음별 기기 수(pick_home=/pick, pick_stay=숙소 상세, pick_hub=지역·테마·질문 페이지)
 //   <zone>:ret7[:<ch>]    ※ 코호트 날짜의 해시에 기록 — 그날 처음 온 기기가 1~7일 안에 다시 온 수(기기당 1번)
 //   tap:<이름>            그날 이 기능을 한 번이라도 쓴 기기 수(기기·이름당 하루 1, 2026-12-24 — lib/tap.ts)
+//   site:<new|ret|more>:<home|korea|us>:<유입처>  홈·/korea/*·/us/* 기기 수(2026-12-30 — 규칙·뜻은 lib/inflow.ts)
 //   7일 재방문율(코호트 D) = ret7 / new  (D+7일이 지나야 확정)
 //
 // Upstash 명령 수: 신호 1회 = HINCRBY 1~6개(파이프라인 요청 1번) + 그날 첫 기록일 때만 EXPIRE 1개.
 //   기기당 하루 최대 구역 2개 × 페이지 묶음 3개 수준이라 /pick 하루 수백 기기면 월 수만 명령.
+import { siteDay, siteField, type SiteDay, type SiteHit } from "./inflow";
 import { TAPS, type Tap } from "./tap";
 import { redis } from "./visitorStats";
 
@@ -122,22 +124,27 @@ export async function trackZoneHit(hit: ZoneHit): Promise<void> {
 /** 요청 본문 → 누름 이름. 정해진 이름만 받음 */
 export const parseTap = (body: any): Tap | null => oneOf(TAPS, body?.t) ?? null;
 
-/** 주요 누름 1건 — 숫자 하나만 +1. best-effort */
-export async function trackTap(tap: Tap): Promise<void> {
+/** 그날 해시의 칸 하나만 +1. best-effort */
+async function bump(field: string): Promise<void> {
   const r = redis();
   if (!r) return;
   const key = PREFIX + kstDay(Date.now());
   try {
-    // 그날 첫 기록일 수 있을 때만 만료 설정(이름마다 하루 1번)
-    if ((await r.hincrby(key, `tap:${tap}`, 1)) === 1) await r.expire(key, TTL_SEC);
+    // 그날 첫 기록일 수 있을 때만 만료 설정(칸마다 하루 1번)
+    if ((await r.hincrby(key, field, 1)) === 1) await r.expire(key, TTL_SEC);
   } catch {
     /* ignore */
   }
 }
 
+/** 주요 누름 1건 */
+export const trackTap = (tap: Tap): Promise<void> => bump(`tap:${tap}`);
+/** 홈·/korea/*·/us/* 방문 1건 — 저장 호출 1번(칸의 그날 첫 기록이면 만료 설정까지 2번) */
+export const trackSite = (hit: SiteHit): Promise<void> => bump(siteField(hit));
+
 export type ZoneDay = { date: string; counts: Record<string, number> };
 export type CohortRow = { zone: Zone; cohort: string; isNew: number; ret7: number; rate: number | null; complete: boolean };
-export type ZoneMetrics = { generatedAt: string; today: string; days: ZoneDay[]; cohorts: CohortRow[] };
+export type ZoneMetrics = { generatedAt: string; today: string; days: ZoneDay[]; cohorts: CohortRow[]; site: SiteDay[] };
 
 const METRICS_CACHE_MS = 5 * 60 * 1000;
 const _cache = new Map<number, { ts: number; m: ZoneMetrics }>();
@@ -150,7 +157,7 @@ export async function getZoneMetrics(days: number): Promise<ZoneMetrics> {
   if (hit && now - hit.ts < METRICS_CACHE_MS) return hit.m;
   const today = kstDay(now);
   const dates = Array.from({ length: n }, (_, i) => kstDay(now - (n - 1 - i) * 86400 * 1000));
-  const empty: ZoneMetrics = { generatedAt: new Date(now).toISOString(), today, days: dates.map((date) => ({ date, counts: {} })), cohorts: [] };
+  const empty: ZoneMetrics = { generatedAt: new Date(now).toISOString(), today, days: dates.map((date) => ({ date, counts: {} })), cohorts: [], site: dates.map((d) => siteDay(d, {})) };
   const r = redis();
   if (!r) return empty;
   try {
@@ -181,7 +188,7 @@ export async function getZoneMetrics(days: number): Promise<ZoneMetrics> {
         });
       }
     }
-    const m: ZoneMetrics = { generatedAt: new Date(now).toISOString(), today, days: out, cohorts };
+    const m: ZoneMetrics = { generatedAt: new Date(now).toISOString(), today, days: out, cohorts, site: out.map((d) => siteDay(d.date, d.counts)) };
     _cache.set(n, { ts: now, m });
     return m;
   } catch {

@@ -1,8 +1,44 @@
 {
   "category": "hynix",
-  "updated_at": "2026-12-30T05:06:04.721Z",
-  "count": 4,
+  "updated_at": "2026-12-30T13:18:39.496Z",
+  "count": 7,
   "items": [
+    {
+      "title": "엔비디아 잡으려 칩값까지 빌려준다…브로드컴의 21조원 승부",
+      "link": "https://www.hankyung.com/article/202612302147i",
+      "source": "한국경제",
+      "ts": 1798629716000,
+      "pub": "Wed, 30 Dec 2026 20:21:56 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "SK하이닉스, ASML서 9.3조 DUV 장비 산다",
+      "link": "https://www.hankyung.com/article/2026123021061",
+      "source": "한국경제",
+      "ts": 1798626385000,
+      "pub": "Wed, 30 Dec 2026 19:26:25 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "산은, AI·반도체 등에 4조원 특별자금…지역 성장도 지원",
+      "link": "https://www.yna.co.kr/view/AKR20261230154500002",
+      "source": "연합뉴스 경제",
+      "ts": 1798618690000,
+      "pub": "Wed, 30 Dec 2026 17:18:10 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 김지연 기자 = 한국산업은행이 인공지능(AI) 산업 육성을 위해 4조원 규모의 특별자금을 마련하고 비수도권 전략산업에 대한 금...",
+      "image": "https://img.yna.co.kr/photo/cms/2025/11/02/09/PCM20251102000009990_P2.jpg"
+    },
+    {
+      "title": "노무라 \"반도체 호황에도 소비 부진…한은 금리 인상 끝났다\"",
+      "link": "https://www.yna.co.kr/view/AKR20261230121400008",
+      "source": "연합뉴스 경제",
+      "ts": 1798610338000,
+      "pub": "Wed, 30 Dec 2026 14:58:58 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 강수지 기자 = 노무라증권은 반도체 생산 증가가 가계 소비로 이어지지 않으면서 한국의 성장률이 예상보다 낮아질 위험이 커졌다고...",
+      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/30/AKR20261230121400008_01_i_P2.jpg"
+    },
     {
       "title": "동부건설, 3천213억 규모 SK하이닉스 용인반도체클러스터 수주",
       "link": "https://www.yna.co.kr/view/AKR20261230089400003",
@@ -12,14 +48,6 @@
       "sentiment": "positive",
       "desc": "(세종=연합뉴스) 오진송 기자 = 동부건설은 SK하이닉스와 3천213억원 규모의 용인 Y2 생산부속시설 및 345kV(킬로볼트)변전소 건설공사 ...",
       "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/30/AKR20261230089400003_01_i_P2.jpg"
-    },
-    {
-      "title": "엔비디아 눈치 보던 큰손들 '돌변'…독주 위협할 적수 등장",
-      "link": "https://www.hankyung.com/article/202612300520i",
-      "source": "한국경제",
-      "ts": 1798595533000,
-      "pub": "Wed, 30 Dec 2026 10:52:13 +0900",
-      "sentiment": "neutral"
     },
     {
       "title": "\"엔비디아 'AI 독점' 균열 조짐…CEO 리스크·공급망 다변화탓\"",

@@ -17,8 +17,8 @@ const SITEMAP_KO: { label: string; links: { href: string; label: string }[] }[] 
           { href: "/guide/vix-index", label: "VIX지수 뜻과 보는 법" },
           { href: "/guide/fear-greed-index", label: "CNN 공포탐욕지수" },
           { href: "/guide/liquidation-map", label: "청산맵 보는 법" },
-          { href: "/guide/binance-korea-stocks", label: "바이낸스에서 한국주식 거래하는 법" },
-          { href: "/guide/hyperliquid-onramp", label: "한국에서 Hyperliquid 거래하는 법" },
+          { href: "/guide/binance-korea-stocks", label: "바이낸스 한국주식 시세 읽는 법" },
+          { href: "/guide/hyperliquid-onramp", label: "하이퍼리퀴드 시세 읽는 법" },
           { href: "/community", label: "커뮤니티" },
         ]
       : c.key === "analysis"
@@ -58,12 +58,12 @@ const I18N = {
     newsDesc: "국제정세 · 삼성전자 · SK하이닉스 · 현대차 — 한경/머투/연합 RSS · 네이버 금융 공시 1시간마다 자동 수집",
     pollTitle: "인간지표 — 개미 투표 vs 실제 결과",
     pollDesc: "내일 상승/하락 집단예측 vs 실제 결과 · 적중률 공개",
-    guideTitle: "한국에서 Hyperliquid 거래하는 법",
-    guideDesc: "비상장 빅테크 + 한국주식 야간 perp 단계별 안내",
-    guideBinanceTitle: "바이낸스에서 한국주식 거래하는 법",
-    guideBinanceDesc: "삼성·SK하이닉스·현대차 24h 선물 — 가입부터 진입까지",
+    guideTitle: "하이퍼리퀴드 시세 읽는 법",
+    guideDesc: "한국주식·미국주식·오픈AI 24시간 가격이 뜻하는 것",
+    guideBinanceTitle: "바이낸스 한국주식 시세 읽는 법",
+    guideBinanceDesc: "삼성·SK하이닉스·현대차 밤 가격이 종가와 다른 이유",
     adTitle: "광고 · 제휴 문의",
-    adAffiliate: "배너 · 네이티브 · 증권사/거래소 affiliate 제휴 환영",
+    adAffiliate: "배너 · 네이티브 · 증권사 제휴 환영",
     adResponse: "응답: 평일 24h 이내",
     disclaimer: "면책 (Disclaimer)",
     disclaimerBody:
@@ -95,14 +95,14 @@ const I18N = {
     newsDesc: "Global politics · Samsung · SK Hynix · Hyundai — auto-aggregated hourly from KR media RSS and Naver Finance disclosures",
     pollTitle: "Sentiment — Crowd Vote vs Reality",
     pollDesc: "Retail up/down crowd prediction vs actual market result · hit-rate",
-    guideTitle: "How to trade Hyperliquid from Korea",
+    guideTitle: "Hyperliquid prices explained",
     guideDesc:
-      "Step-by-step onramp for private big tech + Korean stock overnight perps",
-    guideBinanceTitle: "How to trade Korean stocks on Binance",
+      "What 24-hour prices for Korean stocks, US stocks and OpenAI mean",
+    guideBinanceTitle: "Korean stock prices on Binance, explained",
     guideBinanceDesc:
-      "Samsung · SK Hynix · Hyundai 24h perps — signup to entry",
+      "Why overnight Samsung, SK Hynix and Hyundai prices differ from the close",
     adTitle: "Advertising · Partnerships",
-    adAffiliate: "Banner · native · broker/exchange affiliate welcome",
+    adAffiliate: "Banner · native · broker partnerships welcome",
     adResponse: "Response: within 24h on weekdays",
     disclaimer: "Disclaimer",
     disclaimerBody:

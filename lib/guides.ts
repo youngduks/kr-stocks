@@ -4,7 +4,7 @@ export type GuideItem = {
   href: string;
   title: string;
   desc: string;
-  group: "지표 읽기" | "거래 시간·야간 시세" | "거래 방법";
+  group: "지표 읽기" | "거래 시간·야간 시세";
   /** 영어판 주소 (있을 때만) */
   enHref?: string;
 };
@@ -48,18 +48,18 @@ export const GUIDES: GuideItem[] = [
   },
   {
     href: "/guide/binance-korea-stocks",
-    title: "바이낸스에서 삼성·SK하이닉스·현대차 거래하는 법",
-    desc: "한국 주식 24시간 선물 — 가입부터 진입까지",
-    group: "거래 방법",
+    title: "바이낸스 삼성·SK하이닉스·현대차 시세 읽는 법",
+    desc: "밤과 주말 가격이 정규장 종가와 다른 이유",
+    group: "거래 시간·야간 시세",
     enHref: "/en/guide/binance-korea-stocks",
   },
   {
     href: "/guide/hyperliquid-onramp",
-    title: "한국에서 Hyperliquid 거래하는 법",
-    desc: "비상장 빅테크·한국 주식 야간 perp 단계별 안내",
-    group: "거래 방법",
+    title: "하이퍼리퀴드 시세 읽는 법",
+    desc: "한국 주식·미국 주식·오픈AI 24시간 가격이 뜻하는 것",
+    group: "거래 시간·야간 시세",
     enHref: "/en/guide/hyperliquid-onramp",
   },
 ];
 
-export const GUIDE_GROUPS: GuideItem["group"][] = ["거래 시간·야간 시세", "지표 읽기", "거래 방법"];
+export const GUIDE_GROUPS: GuideItem["group"][] = ["거래 시간·야간 시세", "지표 읽기"];

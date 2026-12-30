@@ -9,34 +9,14 @@ export const revalidate = 3600;
 
 const URL = "https://kr-stocks.com/en/guide/binance-korea-stocks";
 const DESC =
-  "Step-by-step guide to trade Samsung, SK Hynix and Hyundai Korean stocks as Binance USDT-M perps (SAMSUNGUSDT · SKHYNIXUSDT · HYUNDAIUSDT), 24/7 (with Korean-account restriction notice).";
+  "What the 24-hour Binance prices for Samsung, SK Hynix and Hyundai track, and why they differ from the regular-session close in Korea.";
 
 export const metadata: Metadata = {
-  title: "How to Trade Samsung · SK Hynix · Hyundai on Binance — 24h Futures Guide",
+  title: "Samsung, SK Hynix & Hyundai Prices on Binance, Explained",
   description: DESC,
-  keywords: [
-    "Binance Samsung futures",
-    "Binance Korean stocks",
-    "SAMSUNGUSDT",
-    "SKHYNIXUSDT",
-    "HYUNDAIUSDT",
-    "Samsung 24h trading",
-    "SK Hynix perp",
-    "Hyundai perp",
-    "Binance signup Korea",
-    "trade Korean stocks crypto",
-  ],
-  openGraph: {
-    title: "How to Trade Samsung · SK Hynix · Hyundai on Binance",
-    description: "Trade 3 Korean stocks as Binance USDT-M perps 24/7 — step-by-step.",
-    url: URL,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "How to Trade Samsung · SK Hynix · Hyundai on Binance",
-    description: "3 Korean stocks as Binance 24h perps — onramp guide.",
-  },
+  keywords: ["Binance Samsung price", "Binance Korean stocks", "SAMSUNGUSDT", "SKHYNIXUSDT", "HYUNDAIUSDT", "Samsung 24h price", "SK Hynix overnight price", "Hyundai overnight price"],
+  openGraph: { title: "Samsung, SK Hynix & Hyundai Prices on Binance, Explained", description: DESC, url: URL, type: "article" },
+  twitter: { card: "summary_large_image", title: "Samsung, SK Hynix & Hyundai Prices on Binance, Explained", description: DESC },
   alternates: {
     canonical: URL,
     languages: {
@@ -51,7 +31,7 @@ const LD = [
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "How to Trade Samsung · SK Hynix · Hyundai on Binance",
+    headline: "Samsung, SK Hynix & Hyundai Prices on Binance, Explained",
     description: DESC,
     inLanguage: "en-US",
     datePublished: "2026-06-02",
@@ -68,7 +48,7 @@ const LD = [
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "kr-stocks.com", item: "https://kr-stocks.com/en" },
-      { "@type": "ListItem", position: 2, name: "How to Trade Samsung · SK Hynix · Hyundai on Binance", item: URL },
+      { "@type": "ListItem", position: 2, name: "Samsung, SK Hynix & Hyundai prices on Binance, explained", item: URL },
     ],
   },
 ];
@@ -89,188 +69,66 @@ export default async function BinanceKoreaStocksGuideEN() {
 
         <article className="mt-4">
           <header className="mb-8">
-            <div className="ds-eyebrow mb-2">GUIDE · BINANCE</div>
+            <div className="ds-eyebrow mb-2">GUIDE · READING PRICES</div>
             <h1 className="text-[26px] md:text-[30px] font-extrabold tracking-tight leading-tight mb-3">
-              How to Trade Samsung · SK Hynix · Hyundai on Binance
+              Samsung, SK Hynix &amp; Hyundai prices on Binance, explained
             </h1>
-            <p className="ds-explain">
-              On June 2, 2026 Binance listed USDT-M perpetual futures tracking Samsung Electronics, SK Hynix and
-              Hyundai Motor. You can now trade Korean stocks long/short 24/7 — even when the regular session is
-              closed — with no external wallet or blockchain bridge. Just one Binance account. Step-by-step below.
-            </p>
+            <p className="ds-explain">Binance lists futures that track Samsung, SK Hynix and Hyundai shares. Their prices keep moving on nights and weekends when the Korean market is closed, so many people use them as a hint of the next session.</p>
           </header>
 
-          <section className="mb-4 ds-card !bg-warn-bg">
-            <h2 className="text-sm font-bold text-accent-red mb-2">🚫 Blocked for Korean accounts</h2>
-            <p className="text-xs text-text-muted leading-relaxed">
-              Binance blocks order placement on SAMSUNGUSDT · SKHYNIXUSDT · HYUNDAIUSDT for
-              accounts using a Korean IP or Korean-ID KYC (their own policy, in effect since
-              launch). Signup and deposits work fine, but tapping the actual entry button shows a
-              regional-restriction notice and the order never fills. The steps below were written
-              assuming no such restriction and are kept here for reference only if you hold a
-              Korea-resident / Korean-verified account.
-            </p>
-          </section>
-
           <section className="mb-4 ds-card">
-            <h2 className="text-lg font-bold mb-2">What are Binance Korean-stock perps?</h2>
-            <p className="text-sm text-text-muted leading-relaxed">
-              <span className="font-mono text-text">SAMSUNGUSDT</span>,
-              <span className="font-mono text-text"> SKHYNIXUSDT</span> and
-              <span className="font-mono text-text"> HYUNDAIUSDT</span> on Binance USDT-M futures are cash-settled
-              perpetuals that track each stock&apos;s price. No real shares change hands — settlement is in USDT — and
-              they trade 24/7, including nights and weekends when the Korean market is closed. Up to 20× leverage,
-              funding settles every 8 hours.
-            </p>
+            <h2 className="text-lg font-bold mb-2">What do these prices track?</h2>
+            <p className="text-sm text-text-muted leading-relaxed"><span className="font-mono text-text">SAMSUNGUSDT</span>, <span className="font-mono text-text">SKHYNIXUSDT</span> and <span className="font-mono text-text">HYUNDAIUSDT</span> are perpetual futures designed to follow each share price. They launched on June 2, 2026.</p>
+            <p className="text-sm text-text-muted leading-relaxed mt-2">They are not shares: there are no dividends or voting rights. Prices are quoted in USDT, a token linked to the US dollar.</p>
           </section>
-
-          <section className="mb-8">
-            <h2 className="text-xl font-bold mb-4">Step-by-step</h2>
-
-            <div className="space-y-4">
-              <div className="ds-card">
-                <div className="text-xs text-accent-amber font-semibold mb-1 tracking-wider">STEP 1</div>
-                <h3 className="font-bold text-base mb-2">Sign up to Binance + KYC</h3>
-                <p className="text-sm text-text-muted leading-relaxed mb-3">
-                  Create a Binance account and complete KYC (ID verification). Korean users are accepted; verification
-                  takes 5–10 minutes. The first time you enable futures you answer a short suitability quiz, then your
-                  futures wallet activates.
-                </p>
-                <p className="text-[10px] text-accent-red mt-1 leading-relaxed">
-                  ※ Signup and KYC work fine for Korean accounts — but the 3 symbols on this page
-                  are themselves blocked from trading on Korean accounts (see the notice above).
-                </p>
-              </div>
-
-              <div className="ds-card">
-                <div className="text-xs text-accent-amber font-semibold mb-1 tracking-wider">STEP 2</div>
-                <h3 className="font-bold text-base mb-2">Get USDT</h3>
-                <p className="text-sm text-text-muted leading-relaxed">
-                  These perps settle in USDT. Buy USDT directly with your local currency on Binance P2P, or convert
-                  existing BTC/coins to USDT. P2P runs on domestic bank transfers, so you top up without any overseas
-                  wire.
-                </p>
-              </div>
-
-              <div className="ds-card">
-                <div className="text-xs text-accent-amber font-semibold mb-1 tracking-wider">STEP 3</div>
-                <h3 className="font-bold text-base mb-2">Transfer to the USD-M Futures wallet</h3>
-                <p className="text-sm text-text-muted leading-relaxed">
-                  In the Binance app → [Wallet] → [Transfer] → move USDT from Spot to USD-M Futures. It&apos;s an internal
-                  transfer — no fee, no wait. Unlike Hyperliquid, you need no external wallet (MetaMask) and no
-                  Arbitrum bridge at all.
-                </p>
-              </div>
-
-              <div className="ds-card">
-                <div className="text-xs text-accent-amber font-semibold mb-1 tracking-wider">STEP 4</div>
-                <h3 className="font-bold text-base mb-2">Search the symbol + go long/short</h3>
-                <p className="text-sm text-text-muted leading-relaxed">
-                  In the futures trading screen, search the symbol:
-                </p>
-                <ul className="text-sm text-text-muted leading-relaxed mt-2 space-y-1">
-                  <li>• Samsung: <span className="font-mono text-text">SAMSUNGUSDT</span></li>
-                  <li>• SK Hynix: <span className="font-mono text-text">SKHYNIXUSDT</span></li>
-                  <li>• Hyundai: <span className="font-mono text-text">HYUNDAIUSDT</span></li>
-                </ul>
-                <p className="text-sm text-text-muted leading-relaxed mt-2">
-                  Set leverage (1–3× recommended for beginners) → go long if you expect upside, short if you expect
-                  downside.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Binance vs HL comparison */}
           <section className="mb-4 ds-card">
-            <h2 className="text-lg font-bold mb-3">Binance vs Hyperliquid — what&apos;s different</h2>
+            <h2 className="text-lg font-bold mb-2">Why do they differ from the close?</h2>
+            <p className="text-sm text-text-muted leading-relaxed">When the Korea Exchange is closed, the reference share price stands still. News, US chip stocks, exchange rates and one-sided demand show up in the futures price first.</p>
+            <p className="text-sm text-text-muted leading-relaxed mt-2">In quiet hours a small order can move the price a lot, so the overnight price does not always match the next open.</p>
+          </section>
+          <section className="mb-4 ds-card">
+            <h2 className="text-lg font-bold mb-2">How kr-stocks.com shows them</h2>
+            <p className="text-sm text-text-muted leading-relaxed">We convert the dollar price to won and show how far it is above or below the regular-session close.</p>
+          </section>
+          <section className="mb-4 ds-card">
+            <h2 className="text-lg font-bold mb-3">Share price vs. Binance price</h2>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead>
-                  <tr className="text-text-dim text-xs border-b border-line">
-                    <th className="text-left py-2 font-medium"> </th>
-                    <th className="text-left py-2 font-medium">Binance</th>
-                    <th className="text-left py-2 font-medium">Hyperliquid (HL)</th>
-                  </tr>
-                </thead>
+                <thead><tr className="text-text-dim text-xs border-b border-line"><th className="text-left py-2 font-medium"> </th><th className="text-left py-2 font-medium">Regular session</th><th className="text-left py-2 font-medium">Binance</th></tr></thead>
                 <tbody className="text-text-muted">
-                  <tr className="border-b border-line/50">
-                    <td className="py-2 text-text-dim">Onboarding</td>
-                    <td className="py-2">Account + KYC</td>
-                    <td className="py-2">Connect EVM wallet</td>
-                  </tr>
-                  <tr className="border-b border-line/50">
-                    <td className="py-2 text-text-dim">Funding</td>
-                    <td className="py-2">P2P · internal transfer</td>
-                    <td className="py-2">Arbitrum bridge</td>
-                  </tr>
-                  <tr className="border-b border-line/50">
-                    <td className="py-2 text-text-dim">Korean stocks</td>
-                    <td className="py-2 text-accent-red">Samsung · Hynix · Hyundai (blocked for KR accounts)</td>
-                    <td className="py-2 text-accent-green">Samsung · Hynix · Hyundai</td>
-                  </tr>
-                  <tr className="border-b border-line/50">
-                    <td className="py-2 text-text-dim">Private big tech</td>
-                    <td className="py-2 text-accent-green">OpenAI (OPENAIUSDT)</td>
-                    <td className="py-2 text-text-muted">SpaceX · Anthropic (now US-listed)</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2 text-text-dim">Liquidity</td>
-                    <td className="py-2">Deep (stable price)</td>
-                    <td className="py-2">Thin (premium swings)</td>
-                  </tr>
+                  <tr className="border-b border-line/50"><td className="py-2 text-text-dim">Hours (KST)</td><td className="py-2">Weekdays 09:00–15:30</td><td className="py-2">24/7</td></tr>
+                  <tr className="border-b border-line/50"><td className="py-2 text-text-dim">Currency</td><td className="py-2">KRW</td><td className="py-2">USDT</td></tr>
+                  <tr className="border-b border-line/50"><td className="py-2 text-text-dim">Dividends, votes</td><td className="py-2">Yes</td><td className="py-2">No</td></tr>
+                  <tr className="border-b border-line/50"><td className="py-2 text-text-dim">Gap to close</td><td className="py-2">Reference price</td><td className="py-2">Can be above or below</td></tr>
                 </tbody>
               </table>
             </div>
-            <p className="text-xs text-text-dim mt-3 leading-relaxed">
-              But Korean accounts can&apos;t place orders on these three at all on Binance. Binance
-              looks simpler on paper — if you hold a Korea-resident / Korean-verified account, the
-              one that actually fills is{" "}
-              <Link href={"/en/guide/hyperliquid-onramp" as any} className="text-accent-blue hover:underline">
-                Hyperliquid
-              </Link>
-              .
-            </p>
           </section>
-
           <section className="mb-4 ds-card">
-            <h2 className="text-sm font-bold text-accent-amber mb-2">⚠️ Notes</h2>
+            <h2 className="text-sm font-bold text-accent-amber mb-2">⚠️ Good to know</h2>
             <ul className="text-xs text-text-muted space-y-1 leading-relaxed">
-              <li>
-                • <span className="text-accent-red font-semibold">Blocked for Korean-IP / Korean-verified accounts — orders on these 3 symbols won&apos;t fill.</span>
-              </li>
-              <li>• Perp prices can diverge from the KRX regular-session close (premium / discount).</li>
-              <li>• Cash-settled — no real shares, dividends or voting rights (price tracking only).</li>
-              <li>• Leverage carries liquidation risk — beginners should learn at 1×.</li>
-              <li>• Funding settles every 8h — check cost/credit if you hold long-term.</li>
-              <li>• This is information only, not investment advice.</li>
+              <li>• Overnight prices are for reference and do not predict the next session</li>
+              <li>• This site does not recommend or arrange exchange accounts or trades</li>
+              <li>• Overseas exchanges may not be registered in Korea. Check the Korea Financial Intelligence Unit (FIU) for registered operators</li>
+              <li>• Futures can lose more than the amount put in</li>
             </ul>
           </section>
-
           <section className="ds-card">
-            <h2 className="text-sm font-bold text-accent-blue mb-3">📊 Time your entries with live prices</h2>
-            <p className="text-sm text-text-muted leading-relaxed mb-3">
-              After signup &amp; funding, watch the Binance 24h price and the premium vs the regular-session close on
-              kr-stocks.com to time your entries:
-            </p>
+            <h2 className="text-sm font-bold text-accent-blue mb-3">📊 See live prices</h2>
             <div className="flex flex-col gap-1.5">
-              <Link href={"/korea/samsung" as any} className="text-accent-blue hover:underline font-semibold text-sm">
-                → Samsung 24h price (with Binance premium)
+              <Link href={"/korea/samsung" as any} prefetch={false} className="text-accent-blue hover:underline font-semibold text-sm">
+                → Samsung 24h price
               </Link>
-              <Link href={"/korea/hynix" as any} className="text-accent-blue hover:underline font-semibold text-sm">
+              <Link href={"/korea/hynix" as any} prefetch={false} className="text-accent-blue hover:underline font-semibold text-sm">
                 → SK Hynix 24h price
               </Link>
-              <Link href={"/korea/hyundai" as any} className="text-accent-blue hover:underline font-semibold text-sm">
-                → Hyundai 24h price
+              <Link href={"/korea/hyundai" as any} prefetch={false} className="text-accent-blue hover:underline font-semibold text-sm">
+                → Hyundai Motor 24h price
+              </Link>
+              <Link href={"/en/guide/hyperliquid-onramp" as any} prefetch={false} className="text-accent-blue hover:underline font-semibold text-sm">
+                → Hyperliquid prices explained
               </Link>
             </div>
-            <p className="text-sm text-text-muted leading-relaxed mt-4">
-              For private big tech like OpenAI or US-stock overnight trading (incl. SpaceX · Anthropic), see the{" "}
-              <Link href={"/en/guide/hyperliquid-onramp" as any} className="text-accent-blue hover:underline font-semibold">
-                Hyperliquid trading guide
-              </Link>
-              .
-            </p>
           </section>
         </article>
         <p className="mt-6 ds-meta">

@@ -144,15 +144,15 @@ export function SymbolLinksZone({
         <MoreDetails
           summary={
             tradeGuide
-              ? `24시간 거래 방법 · 가이드 · 관련 글 (${guideCount}개)`
+              ? `24시간 시세 읽는 법 · 가이드 · 관련 글 (${guideCount}개)`
               : `관련 가이드 · 분석 (${guideCount}개)`
           }
         >
           {tradeGuide && (
             <div className="pb-3 mb-2 border-b border-line">
-              <div className="font-semibold text-text mb-1 text-[14px]">💱 {tradeGuide.name} 24시간 거래하는 법</div>
+              <div className="font-semibold text-text mb-1 text-[14px]">🌙 {tradeGuide.name} 24시간 시세 읽는 법</div>
               <p className="text-xs text-text-muted leading-relaxed mb-3">
-                KRX 휴장 시간에도 {tradeGuide.name}를 long/short 거래할 수 있습니다. 가입부터 진입까지 단계별 안내:
+                한국 증시가 닫힌 동안 나오는 가격이 무엇을 뜻하는지, 종가와 왜 다른지 설명합니다.
               </p>
               <div className="flex flex-wrap gap-2.5">
                 <Link
@@ -160,14 +160,14 @@ export function SymbolLinksZone({
                   prefetch={false}
                   className="inline-flex items-center min-h-[44px] px-4 py-2 rounded-lg bg-accent-amber/10 text-accent-amber hover:bg-accent-amber/20 text-sm font-semibold transition"
                 >
-                  바이낸스로 거래하는 법 →
+                  바이낸스 시세 →
                 </Link>
                 <Link
                   href="/guide/hyperliquid-onramp"
                   prefetch={false}
                   className="inline-flex items-center min-h-[44px] px-4 py-2 rounded-lg bg-accent-blue/10 text-accent-blue hover:bg-accent-blue/20 text-sm font-semibold transition"
                 >
-                  하이퍼리퀴드로 거래하는 법 →
+                  하이퍼리퀴드 시세 →
                 </Link>
               </div>
             </div>

@@ -52,8 +52,8 @@ const KO: SearchPage[] = [
 const EN: SearchPage[] = [
   { href: "/en", title: "24h Korea Market Desk", desc: "Korean, US, private and index prices", emoji: "📈", kind: "Page", words: ["home", "prices", "kospi", "index"] },
   { href: "/en/consensus", title: "Korean broker consensus", desc: "Average price targets", emoji: "🎯", kind: "Page", words: ["target", "consensus", "upside"] },
-  { href: "/en/guide/binance-korea-stocks", title: "Trading Korean stocks on Binance", desc: "Step-by-step guide", emoji: "📘", kind: "Guide", words: ["binance", "guide"] },
-  { href: "/en/guide/hyperliquid-onramp", title: "Hyperliquid from Korea", desc: "Step-by-step guide", emoji: "📘", kind: "Guide", words: ["hyperliquid", "guide"] },
+  { href: "/en/guide/binance-korea-stocks", title: "Korean stock prices on Binance", desc: "What they mean", emoji: "📘", kind: "Guide", words: ["binance", "guide"] },
+  { href: "/en/guide/hyperliquid-onramp", title: "Hyperliquid prices explained", desc: "What they mean", emoji: "📘", kind: "Guide", words: ["hyperliquid", "guide"] },
 ];
 
 /** 결과가 없을 때 보여 주는 바로가기 */

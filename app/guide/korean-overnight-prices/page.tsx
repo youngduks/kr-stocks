@@ -311,7 +311,7 @@ export default async function GuideKoreanOvernightPrices() {
                 → 코스피200 야간선물 거래시간 정리
               </Link>
               <Link href="/guide/binance-korea-stocks" prefetch={false} className="block font-semibold text-accent-blue hover:underline">
-                → 바이낸스 한국주식 선물 안내 (한국 계정 제한 포함)
+                → 바이낸스 한국주식 시세 읽는 법
               </Link>
             </div>
           </section>

@@ -291,10 +291,10 @@ export default async function GuideNxtAfterHours() {
                 className="block p-3 rounded-xl bg-accent-purple/5 hover:bg-accent-purple/10 border border-accent-purple/20 transition"
               >
                 <div className="text-sm font-semibold text-accent-purple">
-                  → 한국에서 Hyperliquid 거래하는 법
+                  → 하이퍼리퀴드 시세 읽는 법
                 </div>
                 <div className="text-xs text-text-dim mt-0.5">
-                  비상장 빅테크 + 한국주식 야간 perp 단계별 안내
+                  한국 주식·미국 주식 24시간 가격이 뜻하는 것
                 </div>
               </Link>
               <Link

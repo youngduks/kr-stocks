@@ -9,36 +9,14 @@ export const revalidate = 3600;
 
 const URL = "https://kr-stocks.com/guide/binance-korea-stocks";
 const DESC =
-  "삼성전자·SK하이닉스·현대차 한국 주식을 바이낸스 USDT-M 선물(SAMSUNGUSDT·SKHYNIXUSDT·HYUNDAIUSDT)로 24시간 거래하는 단계별 안내(한국 계정 지역 제한 안내 포함).";
+  "밤과 주말에도 움직이는 바이낸스 삼성전자·SK하이닉스·현대차 선물 시세가 무엇을 뜻하는지, 정규장 종가와 왜 차이가 나는지 설명합니다.";
 
 export const metadata: Metadata = {
-  title: "바이낸스에서 삼성·SK하이닉스·현대차 거래하는 법 — 24h 선물 가이드",
+  title: "바이낸스 삼성전자·SK하이닉스·현대차 시세란? 종가와 다른 이유",
   description: DESC,
-  keywords: [
-    "바이낸스 삼성전자 선물",
-    "바이낸스 한국주식",
-    "SAMSUNGUSDT 거래",
-    "SKHYNIXUSDT",
-    "HYUNDAIUSDT",
-    "삼성전자 24시간 거래",
-    "SK하이닉스 야간 거래",
-    "현대차 선물",
-    "바이낸스 가입 한국",
-    "바이낸스 USDT 충전",
-    "한국주식 perp 거래",
-    "삼성전자 코인 거래",
-  ],
-  openGraph: {
-    title: "바이낸스에서 삼성·SK하이닉스·현대차 거래하는 법",
-    description: "한국 주식 3종을 바이낸스 USDT-M 선물로 24시간 거래하는 단계별 가이드",
-    url: URL,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "바이낸스에서 삼성·SK하이닉스·현대차 거래하는 법",
-    description: "한국 주식 3종 바이낸스 24h 선물 거래 가이드",
-  },
+  keywords: ["바이낸스 삼성전자", "바이낸스 하이닉스", "바이낸스 한국주식 시세", "SAMSUNGUSDT", "SKHYNIXUSDT", "HYUNDAIUSDT", "삼성전자 24시간 시세", "SK하이닉스 야간 시세", "현대차 야간 시세", "삼성전자 주말 시세"],
+  openGraph: { title: "바이낸스 삼성전자·SK하이닉스·현대차 시세란? 종가와 다른 이유", description: DESC, url: URL, type: "article" },
+  twitter: { card: "summary_large_image", title: "바이낸스 삼성전자·SK하이닉스·현대차 시세란? 종가와 다른 이유", description: DESC },
   alternates: {
     canonical: URL,
     languages: {
@@ -53,7 +31,7 @@ const LD = [
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "바이낸스에서 삼성·SK하이닉스·현대차 거래하는 법",
+    headline: "바이낸스 삼성전자·SK하이닉스·현대차 시세란? 종가와 다른 이유",
     description: DESC,
     inLanguage: "ko-KR",
     datePublished: "2026-06-02",
@@ -71,7 +49,7 @@ const LD = [
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "kr-stocks.com", item: "https://kr-stocks.com" },
       { "@type": "ListItem", position: 2, name: "가이드", item: "https://kr-stocks.com/guide" },
-      { "@type": "ListItem", position: 3, name: "바이낸스에서 삼성·SK하이닉스·현대차 거래하는 법", item: URL },
+      { "@type": "ListItem", position: 3, name: "바이낸스 삼성전자·SK하이닉스·현대차 시세 읽는 법", item: URL },
     ],
   },
 ];
@@ -92,191 +70,69 @@ export default async function BinanceKoreaStocksGuide() {
 
         <article className="mt-4">
           <header className="mb-8">
-            <div className="ds-eyebrow mb-2">GUIDE · BINANCE</div>
+            <div className="ds-eyebrow mb-2">GUIDE · 시세 읽기</div>
             <h1 className="text-[26px] md:text-[30px] font-extrabold tracking-tight leading-tight mb-3">
-              바이낸스에서 삼성·SK하이닉스·현대차 거래하는 법
+              바이낸스 삼성전자·SK하이닉스·현대차 시세 읽는 법
             </h1>
-            <p className="ds-explain">
-              2026년 6월 2일 바이낸스가 삼성전자·SK하이닉스·현대차 주가를 추종하는
-              USDT-M 무기한 선물을 상장했습니다. 한국 주식을 정규장 휴장 시간에도
-              24시간 long/short 거래할 수 있습니다. 외부 지갑·블록체인 브릿지 없이
-              바이낸스 계정 하나로 끝나는 단계별 안내.
-            </p>
+            <p className="ds-explain">바이낸스에는 삼성전자·SK하이닉스·현대차 주가를 따라가는 선물이 있습니다. 한국 증시가 닫힌 밤과 주말에도 가격이 움직여, 다음 거래일 분위기를 가늠하는 참고 자료로 쓰입니다.</p>
           </header>
 
-          <section className="mb-4 ds-card !bg-warn-bg">
-            <h2 className="text-sm font-bold text-accent-red mb-2">🚫 한국 계정은 실거래 불가</h2>
-            <p className="text-xs text-text-muted leading-relaxed">
-              바이낸스는 한국 IP·한국 신분증 KYC 계정의 SAMSUNGUSDT·SKHYNIXUSDT·HYUNDAIUSDT
-              주문 자체를 차단하고 있습니다(자체 정책, 상장 초기부터 적용). 가입·입금까지는
-              문제없이 되지만 실제 진입 버튼을 누르면 지역 제한 안내가 뜨며 체결되지 않습니다.
-              아래 절차는 이 제한이 없다는 전제로 작성됐던 옛 안내이며, 한국 거주·한국인증
-              계정 기준으로는 참고용으로만 남겨둡니다.
-            </p>
-          </section>
-
           <section className="mb-4 ds-card">
-            <h2 className="text-lg font-bold mb-2">바이낸스 한국주식 선물이란?</h2>
-            <p className="text-sm text-text-muted leading-relaxed">
-              바이낸스 USDT-M 선물에 상장된 <span className="font-mono text-text">SAMSUNGUSDT</span>,
-              <span className="font-mono text-text"> SKHYNIXUSDT</span>,
-              <span className="font-mono text-text"> HYUNDAIUSDT</span>는 각 주식 가격을 추종하는
-              cash-settled(현금 정산) 무기한 선물입니다. 실제 주식을 주고받지 않고 USDT로 정산하며,
-              한국 증시가 닫힌 밤·주말에도 24시간 거래됩니다. 최대 20배 레버리지, 펀딩은 8시간마다 정산.
-            </p>
+            <h2 className="text-lg font-bold mb-2">무엇의 가격인가요?</h2>
+            <p className="text-sm text-text-muted leading-relaxed"><span className="font-mono text-text">SAMSUNGUSDT</span>(삼성전자), <span className="font-mono text-text">SKHYNIXUSDT</span>(SK하이닉스), <span className="font-mono text-text">HYUNDAIUSDT</span>(현대차)는 주가를 따라가도록 만든 무기한 선물입니다. 2026년 6월 2일에 시작됐습니다.</p>
+            <p className="text-sm text-text-muted leading-relaxed mt-2">실제 주식이 아니어서 배당이나 의결권은 없습니다. 가격은 달러에 연동된 USDT로 표시됩니다.</p>
           </section>
-
-          <section className="mb-8">
-            <h2 className="text-xl font-bold mb-4">단계별 거래 방법</h2>
-
-            <div className="space-y-4">
-              <div className="ds-card">
-                <div className="text-xs text-accent-amber font-semibold mb-1 tracking-wider">STEP 1</div>
-                <h3 className="font-bold text-base mb-2">바이낸스 가입 + 본인인증(KYC)</h3>
-                <p className="text-sm text-text-muted leading-relaxed mb-3">
-                  바이낸스 계정 생성 후 KYC(신분증 인증) 완료. 한국인 가입 가능하고 인증은 5~10분.
-                  선물 거래를 처음 켤 때 간단한 적합성 퀴즈를 한 번 풀면 선물 지갑이 활성화됩니다.
-                </p>
-                <p className="text-[10px] text-accent-red mt-1 leading-relaxed">
-                  ※ 가입·KYC는 한국 계정도 가능하지만, 이 페이지가 다루는 3개 종목 자체는
-                  한국 계정에서 거래가 막혀 있습니다 (위 안내 참고).
-                </p>
-              </div>
-
-              <div className="ds-card">
-                <div className="text-xs text-accent-amber font-semibold mb-1 tracking-wider">STEP 2</div>
-                <h3 className="font-bold text-base mb-2">USDT 확보</h3>
-                <p className="text-sm text-text-muted leading-relaxed">
-                  이 선물은 USDT로 정산됩니다. 바이낸스 P2P에서 원화(KRW)로 USDT를 직접 매수하거나,
-                  보유 중인 BTC·코인을 USDT로 환전. P2P는 국내 은행 송금 기반이라 별도 해외송금 없이
-                  바로 충전됩니다.
-                </p>
-              </div>
-
-              <div className="ds-card">
-                <div className="text-xs text-accent-amber font-semibold mb-1 tracking-wider">STEP 3</div>
-                <h3 className="font-bold text-base mb-2">선물(USD-M Futures) 지갑으로 이체</h3>
-                <p className="text-sm text-text-muted leading-relaxed">
-                  바이낸스 앱 → [지갑] → [이체(Transfer)] → 현물(Spot)에서 USD-M 선물로 USDT 이동.
-                  내부 이체라 수수료·대기시간 없음. 하이퍼리퀴드처럼 외부 지갑(MetaMask)이나
-                  Arbitrum 브릿지가 전혀 필요 없습니다.
-                </p>
-              </div>
-
-              <div className="ds-card">
-                <div className="text-xs text-accent-amber font-semibold mb-1 tracking-wider">STEP 4</div>
-                <h3 className="font-bold text-base mb-2">종목 검색 + long/short 진입</h3>
-                <p className="text-sm text-text-muted leading-relaxed">
-                  선물 거래화면 검색창에 심볼 입력:
-                </p>
-                <ul className="text-sm text-text-muted leading-relaxed mt-2 space-y-1">
-                  <li>• 삼성전자: <span className="font-mono text-text">SAMSUNGUSDT</span></li>
-                  <li>• SK하이닉스: <span className="font-mono text-text">SKHYNIXUSDT</span></li>
-                  <li>• 현대차: <span className="font-mono text-text">HYUNDAIUSDT</span></li>
-                </ul>
-                <p className="text-sm text-text-muted leading-relaxed mt-2">
-                  레버리지 설정(초보자는 1~3x 권장) → 상승 예상이면 long(매수),
-                  하락 예상이면 short(매도) 진입.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* 바이낸스 vs HL 비교 */}
           <section className="mb-4 ds-card">
-            <h2 className="text-lg font-bold mb-3">바이낸스 vs 하이퍼리퀴드 — 뭐가 다른가</h2>
+            <h2 className="text-lg font-bold mb-2">정규장 종가와 왜 다른가요?</h2>
+            <p className="text-sm text-text-muted leading-relaxed">밤에는 한국거래소가 닫혀 있어 기준이 되는 주가가 멈춥니다. 그사이 나온 뉴스, 미국 반도체 주가, 환율, 사고파는 쪽의 쏠림이 선물 가격에 먼저 반영됩니다.</p>
+            <p className="text-sm text-text-muted leading-relaxed mt-2">거래가 적은 시간에는 작은 주문에도 가격이 크게 움직일 수 있습니다. 그래서 밤 가격이 다음 날 시가와 꼭 맞지는 않습니다.</p>
+          </section>
+          <section className="mb-4 ds-card">
+            <h2 className="text-lg font-bold mb-2">kr-stocks.com에서는 이렇게 보여 드립니다</h2>
+            <p className="text-sm text-text-muted leading-relaxed">달러 가격을 원화로 바꾼 뒤, 정규장 종가보다 몇 % 높거나 낮은지 함께 표시합니다. 플러스면 종가보다 비싸게, 마이너스면 싸게 거래된다는 뜻입니다.</p>
+          </section>
+          <section className="mb-4 ds-card">
+            <h2 className="text-lg font-bold mb-3">정규장 주가와 무엇이 다른가요?</h2>
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
-                <thead>
-                  <tr className="text-text-dim text-xs border-b border-line">
-                    <th className="text-left py-2 font-medium"> </th>
-                    <th className="text-left py-2 font-medium">바이낸스</th>
-                    <th className="text-left py-2 font-medium">하이퍼리퀴드(HL)</th>
-                  </tr>
-                </thead>
+                <thead><tr className="text-text-dim text-xs border-b border-line"><th className="text-left py-2 font-medium"> </th><th className="text-left py-2 font-medium">정규장 주가</th><th className="text-left py-2 font-medium">바이낸스 시세</th></tr></thead>
                 <tbody className="text-text-muted">
-                  <tr className="border-b border-line/50">
-                    <td className="py-2 text-text-dim">가입 방식</td>
-                    <td className="py-2">계정 + KYC</td>
-                    <td className="py-2">EVM 지갑 연결</td>
-                  </tr>
-                  <tr className="border-b border-line/50">
-                    <td className="py-2 text-text-dim">충전</td>
-                    <td className="py-2">P2P · 내부 이체</td>
-                    <td className="py-2">Arbitrum 브릿지</td>
-                  </tr>
-                  <tr className="border-b border-line/50">
-                    <td className="py-2 text-text-dim">한국주식</td>
-                    <td className="py-2 text-accent-red">삼성·하이닉스·현대차 (한국 계정 차단)</td>
-                    <td className="py-2 text-accent-green">삼성·하이닉스·현대차</td>
-                  </tr>
-                  <tr className="border-b border-line/50">
-                    <td className="py-2 text-text-dim">비상장 빅테크</td>
-                    <td className="py-2 text-accent-green">OpenAI (OPENAIUSDT)</td>
-                    <td className="py-2 text-text-muted">상장된 SpaceX·Anthropic은 미국 주식 선물</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2 text-text-dim">유동성</td>
-                    <td className="py-2">깊음 (가격 안정)</td>
-                    <td className="py-2">얇음 (프리미엄 변동 큼)</td>
-                  </tr>
+                  <tr className="border-b border-line/50"><td className="py-2 text-text-dim">움직이는 시간</td><td className="py-2">평일 09:00~15:30</td><td className="py-2">24시간, 주말 포함</td></tr>
+                  <tr className="border-b border-line/50"><td className="py-2 text-text-dim">표시 통화</td><td className="py-2">원</td><td className="py-2">USDT</td></tr>
+                  <tr className="border-b border-line/50"><td className="py-2 text-text-dim">배당·의결권</td><td className="py-2">있음</td><td className="py-2">없음</td></tr>
+                  <tr className="border-b border-line/50"><td className="py-2 text-text-dim">종가와의 차이</td><td className="py-2">기준 가격</td><td className="py-2">높거나 낮을 수 있음</td></tr>
                 </tbody>
               </table>
             </div>
-            <p className="text-xs text-text-dim mt-3 leading-relaxed">
-              단, 한국 계정은 바이낸스에서 이 세 종목을 아예 주문할 수 없습니다. 절차만 보면
-              바이낸스가 단순하지만, 한국 거주·한국인증 계정이라면 실제로 체결되는 쪽은{" "}
-              <Link href="/guide/hyperliquid-onramp" className="text-accent-blue hover:underline">
-                하이퍼리퀴드
-              </Link>
-              뿐입니다.
-            </p>
           </section>
-
           <section className="mb-4 ds-card">
-            <h2 className="text-sm font-bold text-accent-amber mb-2">⚠️ 주의 사항</h2>
+            <h2 className="text-sm font-bold text-accent-amber mb-2">⚠️ 알아 두세요</h2>
             <ul className="text-xs text-text-muted space-y-1 leading-relaxed">
-              <li>
-                • <span className="text-accent-red font-semibold">한국 IP·한국인증 계정은 이 3종목 주문 자체가 차단됨</span>
-              </li>
-              <li>• 선물 가격은 KRX 정규장 종가와 차이날 수 있음 (premium / discount)</li>
-              <li>• cash-settled라 실제 주식·배당·의결권은 없음 (가격 추종만)</li>
-              <li>• 레버리지 사용 시 청산 위험. 초보자는 1x 로 학습 권고</li>
-              <li>• 펀딩비는 8시간마다 정산 — 장기 보유 시 비용/수취 확인</li>
-              <li>• 본 정보는 참고용이며 투자 권유가 아닙니다</li>
+              <li>• 밤 시세는 참고용이며 다음 날 주가를 보장하지 않습니다</li>
+              <li>• 이 사이트는 거래소 가입이나 거래를 권하거나 중개하지 않습니다</li>
+              <li>• 해외 거래소는 국내에 신고되지 않은 곳일 수 있습니다. 신고 여부는 금융정보분석원(FIU)에서 확인할 수 있습니다</li>
+              <li>• 선물은 원금보다 큰 손실이 날 수 있는 상품입니다</li>
             </ul>
           </section>
-
           <section className="ds-card">
-            <h2 className="text-sm font-bold text-accent-blue mb-3">📊 가격 보면서 타이밍 잡기</h2>
-            <p className="text-sm text-text-muted leading-relaxed mb-3">
-              가입 + 충전 완료 후, kr-stocks.com 카드에서 바이낸스 24h 시세 + 정규장 종가 대비
-              프리미엄을 확인하며 거래 타이밍 잡기:
-            </p>
+            <h2 className="text-sm font-bold text-accent-blue mb-3">📊 지금 시세 보기</h2>
             <div className="flex flex-col gap-1.5">
-              <Link href="/korea/samsung" className="text-accent-blue hover:underline font-semibold text-sm">
-                → 삼성전자 24h 가격 (Binance premium 포함)
+              <Link href="/korea/samsung" prefetch={false} className="text-accent-blue hover:underline font-semibold text-sm">
+                → 삼성전자 24시간 시세
               </Link>
-              <Link href="/korea/hynix" className="text-accent-blue hover:underline font-semibold text-sm">
-                → SK하이닉스 24h 가격
+              <Link href="/korea/hynix" prefetch={false} className="text-accent-blue hover:underline font-semibold text-sm">
+                → SK하이닉스 24시간 시세
               </Link>
-              <Link href="/korea/hyundai" className="text-accent-blue hover:underline font-semibold text-sm">
-                → 현대차 24h 가격
+              <Link href="/korea/hyundai" prefetch={false} className="text-accent-blue hover:underline font-semibold text-sm">
+                → 현대차 24시간 시세
               </Link>
-              <Link href="/research/binance-samsung-overnight-open" className="text-accent-blue hover:underline font-semibold text-sm">
+              <Link href="/research/binance-samsung-overnight-open" prefetch={false} className="text-accent-blue hover:underline font-semibold text-sm">
                 → 리서치: 바이낸스 삼성전자 야간선물 107거래일 시가 검증
               </Link>
-              <Link href="/guide/korean-overnight-prices" className="text-accent-blue hover:underline font-semibold text-sm">
-                → 삼성전자 야간 가격 확인하는 법 가이드
+              <Link href="/guide/korean-overnight-prices" prefetch={false} className="text-accent-blue hover:underline font-semibold text-sm">
+                → 삼성전자 야간 가격 보는 법
               </Link>
             </div>
-            <p className="text-sm text-text-muted leading-relaxed mt-4">
-              OpenAI 같은 비상장 빅테크나 SpaceX·Anthropic 등 미국주식 야간 거래는{" "}
-              <Link href="/guide/hyperliquid-onramp" className="text-accent-blue hover:underline font-semibold">
-                하이퍼리퀴드 거래 가이드
-              </Link>
-              를 참고하세요.
-            </p>
           </section>
         </article>
       </main>

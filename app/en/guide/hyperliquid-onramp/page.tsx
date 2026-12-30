@@ -9,33 +9,14 @@ export const revalidate = 3600;
 
 const URL = "https://kr-stocks.com/en/guide/hyperliquid-onramp";
 const DESC =
-  "Step-by-step onramp for Korean users to trade OpenAI · SpaceX · Anthropic and Korean stock overnight perps via Hyperliquid HIP-3. Binance USDT → HL Bridge → HIP-3 perp.";
+  "What the 24-hour Hyperliquid prices for Samsung, SK Hynix, SpaceX, Anthropic and OpenAI mean, and why they differ from the regular-session close.";
 
 export const metadata: Metadata = {
-  title: "How to Trade Hyperliquid from Korea — 24h Private Big Tech Guide",
+  title: "Hyperliquid Prices Explained: Samsung, OpenAI & US Stocks 24/7",
   description: DESC,
-  keywords: [
-    "Hyperliquid Korea",
-    "Hyperliquid signup",
-    "OpenAI perp trading",
-    "SpaceX perp",
-    "Anthropic perp",
-    "HIP-3 trading",
-    "Binance USDT deposit",
-    "Bybit Korea signup",
-    "Korean stock overnight perp",
-  ],
-  openGraph: {
-    title: "How to Trade Hyperliquid from Korea",
-    description: "Step-by-step guide: Binance USDT → HL Bridge → HIP-3 perp.",
-    url: URL,
-    type: "article",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "How to Trade Hyperliquid from Korea",
-    description: "24h private big tech perp — onramp guide.",
-  },
+  keywords: ["Hyperliquid prices", "Hyperliquid Samsung", "Hyperliquid SK Hynix", "OpenAI price", "SpaceX overnight price", "Anthropic overnight price", "HIP-3"],
+  openGraph: { title: "Hyperliquid Prices Explained: Samsung, OpenAI & US Stocks 24/7", description: DESC, url: URL, type: "article" },
+  twitter: { card: "summary_large_image", title: "Hyperliquid Prices Explained: Samsung, OpenAI & US Stocks 24/7", description: DESC },
   alternates: {
     canonical: URL,
     languages: {
@@ -50,7 +31,7 @@ const LD = [
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "How to Trade Hyperliquid from Korea",
+    headline: "Hyperliquid Prices Explained: Samsung, OpenAI & US Stocks 24/7",
     description: DESC,
     inLanguage: "en-US",
     datePublished: "2026-05-14",
@@ -67,7 +48,7 @@ const LD = [
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "kr-stocks.com", item: "https://kr-stocks.com/en" },
-      { "@type": "ListItem", position: 2, name: "How to Trade Hyperliquid from Korea", item: URL },
+      { "@type": "ListItem", position: 2, name: "Hyperliquid prices explained", item: URL },
     ],
   },
 ];
@@ -88,138 +69,54 @@ export default async function HyperliquidOnrampGuideEN() {
 
         <article className="mt-4">
           <header className="mb-8">
-            <div className="ds-eyebrow mb-2">GUIDE · ONRAMP</div>
+            <div className="ds-eyebrow mb-2">GUIDE · READING PRICES</div>
             <h1 className="text-[26px] md:text-[30px] font-extrabold tracking-tight leading-tight mb-3">
-              How to Trade Hyperliquid from Korea
+              Hyperliquid prices explained
             </h1>
-            <p className="ds-explain">
-              To trade unlisted OpenAI, newly listed SpaceX · Anthropic plus US and Korean stock overnight prices directly from Korea, use the
-              Hyperliquid (HL) decentralized exchange. Step-by-step below.
-            </p>
+            <p className="ds-explain">Hyperliquid is an overseas online exchange where futures that follow share prices trade around the clock. kr-stocks.com reads its public prices and compares them with the regular-session close.</p>
           </header>
 
           <section className="mb-4 ds-card">
-            <h2 className="text-lg font-bold mb-2">What is Hyperliquid (HL)?</h2>
-            <p className="text-sm text-text-muted leading-relaxed">
-              Hyperliquid is an Arbitrum-based decentralized perpetual futures exchange. Its HIP-3 builder dexes (<span className="font-mono">xyz</span>, <span className="font-mono">vntl</span>) list unlisted big tech (OpenAI) implied valuation, newly listed SpaceX ·
-              Anthropic shares 24/7 and Korean stocks like Samsung · SK Hynix as perps — even when regular sessions are
-              closed.
-            </p>
+            <h2 className="text-lg font-bold mb-2">Which names have a price?</h2>
+            <p className="text-sm text-text-muted leading-relaxed">Korean stocks: Samsung (<span className="font-mono text-text">SMSN</span>), SK Hynix (<span className="font-mono text-text">SKHX</span>) and Hyundai (<span className="font-mono text-text">HYUNDAI</span>). US stocks include SpaceX (<span className="font-mono text-text">SPCX</span>) and Anthropic (<span className="font-mono text-text">ANT</span>).</p>
+            <p className="text-sm text-text-muted leading-relaxed mt-2">OpenAI (<span className="font-mono text-text">OPENAI</span>) also has a price although it is not listed. That number reflects what market participants think the company is worth, not a real share price.</p>
           </section>
-
-          <section className="mb-8">
-            <h2 className="text-xl font-bold mb-4">Step-by-step</h2>
-
-            <div className="space-y-4">
-              <div className="ds-card">
-                <div className="text-xs text-accent-blue font-semibold mb-1 tracking-wider">STEP 1</div>
-                <h3 className="font-bold text-base mb-2">Get USDT (Binance or Bybit)</h3>
-                <p className="text-sm text-text-muted leading-relaxed mb-3">
-                  HL is USDT-denominated. Easiest path: KRW or BTC → USDT on Binance or Bybit. Both accept Korean users; KYC takes
-                  about 5 minutes. Pick by fee preference or UI.
-                </p>
-              </div>
-
-              <div className="ds-card">
-                <div className="text-xs text-accent-blue font-semibold mb-1 tracking-wider">STEP 2</div>
-                <h3 className="font-bold text-base mb-2">Install an Arbitrum-compatible wallet</h3>
-                <p className="text-sm text-text-muted leading-relaxed">
-                  Install MetaMask or Rabby (browser extension). HL runs on Arbitrum and the HL Bridge handles gas — you don&apos;t need to
-                  buy ETH/ARB separately.
-                </p>
-              </div>
-
-              <div className="ds-card">
-                <div className="text-xs text-accent-blue font-semibold mb-1 tracking-wider">STEP 3</div>
-                <h3 className="font-bold text-base mb-2">Open Hyperliquid &amp; connect wallet</h3>
-                <p className="text-sm text-text-muted leading-relaxed">
-                  Open{" "}
-                  <span className="font-mono text-text">app.hyperliquid.xyz</span>
-                  {" "}→ click "Connect Wallet" → pick your EVM wallet. First connection requires one signature (no gas). HL
-                  auto-creates your account.
-                </p>
-              </div>
-
-              <div className="ds-card">
-                <div className="text-xs text-accent-blue font-semibold mb-1 tracking-wider">STEP 4</div>
-                <h3 className="font-bold text-base mb-2">Deposit USDT (HL Bridge)</h3>
-                <p className="text-sm text-text-muted leading-relaxed">
-                  Click "Deposit" on HL → copy the Arbitrum address shown → withdraw USDT from Binance / Bybit via{" "}
-                  <span className="font-mono text-text">Arbitrum One</span> network. HL balance reflects in 5–10 min. Minimum 5 USDT
-                  recommended (to amortize fees).
-                </p>
-              </div>
-
-              <div className="ds-card">
-                <div className="text-xs text-accent-blue font-semibold mb-1 tracking-wider">STEP 5</div>
-                <h3 className="font-bold text-base mb-2">Trade private big tech / Korean stock perps</h3>
-                <p className="text-sm text-text-muted leading-relaxed">
-                  In the HL UI, top-left dex selector → choose <span className="font-mono">xyz</span> or{" "}
-                  <span className="font-mono">vntl</span> (HIP-3 builder dexes). Search tickers:
-                </p>
-                <ul className="text-sm text-text-muted leading-relaxed mt-2 space-y-1">
-                  <li>
-                    • Private: <span className="font-mono text-text">OPENAI</span> (vntl dex)
-                  </li>
-                  <li>
-                    • Listed big tech: <span className="font-mono text-text">SPCX</span> (SpaceX),{" "}
-                    <span className="font-mono text-text">ANT</span> (Anthropic) (xyz dex)
-                  </li>
-                  <li>
-                    • Korean stocks: <span className="font-mono text-text">SMSN</span>,{" "}
-                    <span className="font-mono text-text">SKHX</span>, <span className="font-mono text-text">HYUNDAI</span> (xyz dex)
-                  </li>
-                  <li>
-                    • US stocks: <span className="font-mono text-text">TSLA</span>, <span className="font-mono text-text">NVDA</span>,{" "}
-                    <span className="font-mono text-text">AAPL</span>, <span className="font-mono text-text">MSFT</span>, etc. (xyz dex)
-                  </li>
-                </ul>
-                <p className="text-sm text-text-muted leading-relaxed mt-2">
-                  Open a long / short, set leverage (1×–10× recommended).
-                </p>
-              </div>
-            </div>
-          </section>
-
           <section className="mb-4 ds-card">
-            <h2 className="text-sm font-bold text-accent-amber mb-2">⚠️ Notes</h2>
+            <h2 className="text-lg font-bold mb-2">Why do they differ from the close?</h2>
+            <p className="text-sm text-text-muted leading-relaxed">While the stock market is closed there is no moving share price to compare with. News, overseas markets, exchange rates and one-sided demand appear in the futures price first.</p>
+            <p className="text-sm text-text-muted leading-relaxed mt-2">Thinly traded names can jump, and the price can differ from the one on Binance.</p>
+          </section>
+          <section className="mb-4 ds-card">
+            <h2 className="text-sm font-bold text-accent-amber mb-2">⚠️ Good to know</h2>
             <ul className="text-xs text-text-muted space-y-1 leading-relaxed">
-              <li>• HL perp prices can diverge from regular-session close (premium / discount).</li>
-              <li>• Private tickers are implied-valuation estimates (not real per-share quotes).</li>
-              <li>• Leverage carries liquidation risk — beginners should learn at 1×.</li>
-              <li>• This is information only, not investment advice.</li>
-              <li>• Use Binance / HL / Bybit at your own discretion and risk.</li>
+              <li>• Overnight prices are for reference and do not predict the next session</li>
+              <li>• These are not shares: there are no dividends or voting rights</li>
+              <li>• This site does not recommend or arrange exchange accounts or trades</li>
+              <li>• Overseas exchanges may not be registered in Korea. Check the Korea Financial Intelligence Unit (FIU) for registered operators</li>
             </ul>
           </section>
-
           <section className="ds-card">
-            <h2 className="text-sm font-bold text-accent-blue mb-3">📊 Time your entries with live prices</h2>
-            <p className="text-sm text-text-muted leading-relaxed mb-3">
-              After signup &amp; deposit, watch live prices and regular-close premium on kr-stocks.com to time entries:
-            </p>
+            <h2 className="text-sm font-bold text-accent-blue mb-3">📊 See live prices</h2>
             <div className="flex flex-col gap-1.5">
-              <Link href={"/us/anthropic" as any} className="text-accent-blue hover:underline font-semibold text-sm">
-                → Anthropic 24h price
+              <Link href={"/korea/samsung" as any} prefetch={false} className="text-accent-blue hover:underline font-semibold text-sm">
+                → Samsung 24h price
               </Link>
-              <Link href={"/us/spacex" as any} className="text-accent-blue hover:underline font-semibold text-sm">
+              <Link href={"/korea/hynix" as any} prefetch={false} className="text-accent-blue hover:underline font-semibold text-sm">
+                → SK Hynix 24h price
+              </Link>
+              <Link href={"/korea/hyundai" as any} prefetch={false} className="text-accent-blue hover:underline font-semibold text-sm">
+                → Hyundai Motor 24h price
+              </Link>
+              <Link href={"/us/spacex" as any} prefetch={false} className="text-accent-blue hover:underline font-semibold text-sm">
                 → SpaceX 24h price
               </Link>
-              <Link href={"/private/openai" as any} className="text-accent-blue hover:underline font-semibold text-sm">
-                → OpenAI 24h price
+              <Link href={"/us/anthropic" as any} prefetch={false} className="text-accent-blue hover:underline font-semibold text-sm">
+                → Anthropic 24h price
               </Link>
-              <Link href={"/korea/samsung" as any} className="text-accent-blue hover:underline font-semibold text-sm">
-                → Samsung overnight (with regular-close premium)
-              </Link>
-              <Link href={"/korea/hynix" as any} className="text-accent-blue hover:underline font-semibold text-sm">
-                → SK Hynix overnight
-              </Link>
-              <Link href={"/korea/hyundai" as any} className="text-accent-blue hover:underline font-semibold text-sm">
-                → Hyundai Motor overnight
+              <Link href={"/private/openai" as any} prefetch={false} className="text-accent-blue hover:underline font-semibold text-sm">
+                → OpenAI estimated price
               </Link>
             </div>
-            <p className="mt-4 text-[11px] text-text-dim">
-              Ticker detail pages are currently Korean — content stays meaningful (numbers, gap %, regular close).
-            </p>
           </section>
         </article>
         <p className="mt-6 ds-meta">

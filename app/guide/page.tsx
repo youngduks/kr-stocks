@@ -15,7 +15,7 @@ export const revalidate = 3600;
 const URL = "https://kr-stocks.com/guide";
 const TITLE = "가이드 — 야간 시세·지표 읽는 법";
 const DESC =
-  "삼성전자 야간 가격 보는 법, 코스피200 야간선물·NXT 시간외 거래시간, VIX지수·CNN 공포탐욕지수·청산맵 읽는 법, 바이낸스·Hyperliquid 거래 방법까지 kr-stocks.com 가이드 모음.";
+  "삼성전자 야간 가격 보는 법, 코스피200 야간선물·NXT 시간외 거래시간, VIX지수·CNN 공포탐욕지수·청산맵 읽는 법, 바이낸스·하이퍼리퀴드 시세 읽는 법까지 kr-stocks.com 가이드 모음.";
 
 export const metadata: Metadata = {
   title: TITLE,

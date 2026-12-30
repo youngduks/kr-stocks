@@ -651,7 +651,7 @@ export function relatedPrivateSymbols(all: PriceRow[], chgOf: ChgOf = mainChg): 
 
 export function relatedPrivateGuides(): RelatedPageLink[] {
   return [
-    { href: "/guide/hyperliquid-onramp", label: "비상장 빅테크·미국 주식 24시간 거래 가이드" },
+    { href: "/guide/hyperliquid-onramp", label: "비상장 빅테크·미국 주식 24시간 시세 읽는 법" },
     { href: "/signals", label: "미국 반도체 야간 신호 · 시장 급변" },
   ];
 }

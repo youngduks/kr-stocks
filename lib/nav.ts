@@ -60,6 +60,7 @@ export const CATEGORIES: Category[] = [
     tabs: [
       { href: "/signals", label: "신호 모음", match: eq("/signals") },
       { href: "/liquidation", label: "청산맵", match: under("/liquidation") },
+      { href: "/sidecar", label: "사이드카", match: under("/sidecar") },
       { href: "/poll", label: "인간지표", match: under("/poll") },
       { href: "/smart-money", label: "고수 지갑", match: under("/smart-money") },
     ],

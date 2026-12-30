@@ -33,6 +33,7 @@ const SITEMAP_KO: { label: string; links: { href: string; label: string }[] }[] 
           ? [
               { href: "/signals", label: "신호 모음" },
               { href: "/liquidation", label: "청산맵 · 체결강도" },
+              { href: "/sidecar", label: "사이드카 발동 기록" },
               { href: "/poll", label: "인간지표 — 개미 투표 vs 실제 결과" },
               { href: "/smart-money", label: "고수 지갑 vs 손실 지갑" },
             ]

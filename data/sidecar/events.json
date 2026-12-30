@@ -1,0 +1,1236 @@
+{
+"updated": "2026-12-31",
+"source": "KRX KIND 공시(발동 기록), 한국은행 ECOS(지수 종가)",
+"events": [
+{
+"date": "2026-01-26",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:59",
+"dayChangePct": 7.09,
+"nextDayChangePct": 1.71
+},
+{
+"date": "2026-02-02",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "12:31",
+"dayChangePct": -5.26,
+"nextDayChangePct": 6.84
+},
+{
+"date": "2026-02-03",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:26",
+"dayChangePct": 6.84,
+"nextDayChangePct": 1.57
+},
+{
+"date": "2026-02-06",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "09:06",
+"dayChangePct": -1.44,
+"nextDayChangePct": 4.1
+},
+{
+"date": "2026-02-19",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "10:41",
+"dayChangePct": 4.94,
+"nextDayChangePct": -0.58
+},
+{
+"date": "2026-03-03",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "12:05",
+"dayChangePct": -7.24,
+"nextDayChangePct": -12.06
+},
+{
+"date": "2026-03-04",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "09:06",
+"dayChangePct": -12.06,
+"nextDayChangePct": 9.63
+},
+{
+"date": "2026-03-04",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "10:31",
+"dayChangePct": -14.0,
+"nextDayChangePct": 14.1
+},
+{
+"date": "2026-03-04",
+"market": "kosdaq",
+"kind": "circuit_breaker",
+"side": null,
+"level": 1,
+"time": "11:16",
+"dayChangePct": -14.0,
+"nextDayChangePct": 14.1
+},
+{
+"date": "2026-03-04",
+"market": "kospi",
+"kind": "circuit_breaker",
+"side": null,
+"level": 1,
+"time": "11:19",
+"dayChangePct": -12.06,
+"nextDayChangePct": 9.63
+},
+{
+"date": "2026-03-05",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:06",
+"dayChangePct": 14.1,
+"nextDayChangePct": 3.43
+},
+{
+"date": "2026-03-05",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:06",
+"dayChangePct": 9.63,
+"nextDayChangePct": 0.02
+},
+{
+"date": "2026-03-06",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:11",
+"dayChangePct": 3.43,
+"nextDayChangePct": -4.54
+},
+{
+"date": "2026-03-09",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "09:06",
+"dayChangePct": -5.96,
+"nextDayChangePct": 5.35
+},
+{
+"date": "2026-03-09",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "10:31",
+"dayChangePct": -4.54,
+"nextDayChangePct": 3.21
+},
+{
+"date": "2026-03-09",
+"market": "kospi",
+"kind": "circuit_breaker",
+"side": null,
+"level": 1,
+"time": "10:31",
+"dayChangePct": -5.96,
+"nextDayChangePct": 5.35
+},
+{
+"date": "2026-03-10",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:06",
+"dayChangePct": 5.35,
+"nextDayChangePct": 1.4
+},
+{
+"date": "2026-03-18",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "14:34",
+"dayChangePct": 5.04,
+"nextDayChangePct": -2.73
+},
+{
+"date": "2026-03-23",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "09:18",
+"dayChangePct": -6.49,
+"nextDayChangePct": 2.74
+},
+{
+"date": "2026-04-01",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:07",
+"dayChangePct": 8.44,
+"nextDayChangePct": -4.47
+},
+{
+"date": "2026-04-01",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "14:08",
+"dayChangePct": 6.06,
+"nextDayChangePct": -5.36
+},
+{
+"date": "2026-04-02",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "14:34",
+"dayChangePct": -5.36,
+"nextDayChangePct": 0.7
+},
+{
+"date": "2026-04-02",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "14:46",
+"dayChangePct": -4.47,
+"nextDayChangePct": 2.74
+},
+{
+"date": "2026-04-08",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:06",
+"dayChangePct": 6.87,
+"nextDayChangePct": -1.61
+},
+{
+"date": "2026-04-08",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:13",
+"dayChangePct": 5.12,
+"nextDayChangePct": -1.27
+},
+{
+"date": "2026-05-06",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:06",
+"dayChangePct": 6.45,
+"nextDayChangePct": 1.43
+},
+{
+"date": "2026-05-11",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:29",
+"dayChangePct": 4.32,
+"nextDayChangePct": -2.29
+},
+{
+"date": "2026-05-15",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "13:28",
+"dayChangePct": -6.12,
+"nextDayChangePct": 0.31
+},
+{
+"date": "2026-05-18",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "09:19",
+"dayChangePct": 0.31,
+"nextDayChangePct": -3.25
+},
+{
+"date": "2026-05-21",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:24",
+"dayChangePct": 8.42,
+"nextDayChangePct": 0.41
+},
+{
+"date": "2026-05-21",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:27",
+"dayChangePct": 4.73,
+"nextDayChangePct": 4.99
+},
+{
+"date": "2026-05-22",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:33",
+"dayChangePct": 4.99,
+"nextDayChangePct": 0.98
+},
+{
+"date": "2026-05-27",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:06",
+"dayChangePct": 2.25,
+"nextDayChangePct": -0.53
+},
+{
+"date": "2026-06-01",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "11:30",
+"dayChangePct": 3.68,
+"nextDayChangePct": 0.15
+},
+{
+"date": "2026-06-05",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "09:08",
+"dayChangePct": -5.54,
+"nextDayChangePct": -8.29
+},
+{
+"date": "2026-06-08",
+"market": "kospi",
+"kind": "circuit_breaker",
+"side": null,
+"level": 1,
+"time": "09:03",
+"dayChangePct": -8.29,
+"nextDayChangePct": 8.18
+},
+{
+"date": "2026-06-08",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "09:06",
+"dayChangePct": -9.08,
+"nextDayChangePct": 6.19
+},
+{
+"date": "2026-06-08",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "09:34",
+"dayChangePct": -8.29,
+"nextDayChangePct": 8.18
+},
+{
+"date": "2026-06-08",
+"market": "kosdaq",
+"kind": "circuit_breaker",
+"side": null,
+"level": 1,
+"time": "14:36",
+"dayChangePct": -9.08,
+"nextDayChangePct": 6.19
+},
+{
+"date": "2026-06-09",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:12",
+"dayChangePct": 8.18,
+"nextDayChangePct": -4.52
+},
+{
+"date": "2026-06-09",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:28",
+"dayChangePct": 6.19,
+"nextDayChangePct": -1.67
+},
+{
+"date": "2026-06-10",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "13:16",
+"dayChangePct": -4.52,
+"nextDayChangePct": 0.43
+},
+{
+"date": "2026-06-11",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "13:58",
+"dayChangePct": 4.76,
+"nextDayChangePct": 3.22
+},
+{
+"date": "2026-06-12",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:06",
+"dayChangePct": 4.63,
+"nextDayChangePct": 5.2
+},
+{
+"date": "2026-06-15",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:06",
+"dayChangePct": 5.2,
+"nextDayChangePct": 2.11
+},
+{
+"date": "2026-06-23",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "11:37",
+"dayChangePct": -7.94,
+"nextDayChangePct": 2.0
+},
+{
+"date": "2026-06-23",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "11:40",
+"dayChangePct": -9.99,
+"nextDayChangePct": 3.26
+},
+{
+"date": "2026-06-23",
+"market": "kospi",
+"kind": "circuit_breaker",
+"side": null,
+"level": 1,
+"time": "14:33",
+"dayChangePct": -9.99,
+"nextDayChangePct": 3.26
+},
+{
+"date": "2026-06-25",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:07",
+"dayChangePct": 5.42,
+"nextDayChangePct": -5.81
+},
+{
+"date": "2026-06-26",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "11:12",
+"dayChangePct": -5.81,
+"nextDayChangePct": -0.2
+},
+{
+"date": "2026-06-26",
+"market": "kospi",
+"kind": "circuit_breaker",
+"side": null,
+"level": 1,
+"time": "12:10",
+"dayChangePct": -5.81,
+"nextDayChangePct": -0.2
+},
+{
+"date": "2026-06-29",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:28",
+"dayChangePct": 8.13,
+"nextDayChangePct": -0.48
+},
+{
+"date": "2026-07-02",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "09:07",
+"dayChangePct": -7.89,
+"nextDayChangePct": 5.76
+},
+{
+"date": "2026-07-02",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "12:47",
+"dayChangePct": -6.74,
+"nextDayChangePct": 0.19
+},
+{
+"date": "2026-07-03",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "13:47",
+"dayChangePct": 5.76,
+"nextDayChangePct": -0.46
+},
+{
+"date": "2026-07-07",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "10:23",
+"dayChangePct": -4.91,
+"nextDayChangePct": -5.35
+},
+{
+"date": "2026-07-07",
+"market": "kospi",
+"kind": "circuit_breaker",
+"side": null,
+"level": 1,
+"time": "13:51",
+"dayChangePct": -4.91,
+"nextDayChangePct": -5.35
+},
+{
+"date": "2026-07-08",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "13:31",
+"dayChangePct": -5.35,
+"nextDayChangePct": 0.62
+},
+{
+"date": "2026-07-08",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "13:33",
+"dayChangePct": -5.56,
+"nextDayChangePct": 1.15
+},
+{
+"date": "2026-07-10",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "12:54",
+"dayChangePct": 2.52,
+"nextDayChangePct": -8.95
+},
+{
+"date": "2026-07-10",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "13:08",
+"dayChangePct": 5.47,
+"nextDayChangePct": -4.55
+},
+{
+"date": "2026-07-13",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "10:34",
+"dayChangePct": -8.95,
+"nextDayChangePct": 0.73
+},
+{
+"date": "2026-07-13",
+"market": "kospi",
+"kind": "circuit_breaker",
+"side": null,
+"level": 1,
+"time": "13:28",
+"dayChangePct": -8.95,
+"nextDayChangePct": 0.73
+},
+{
+"date": "2026-07-14",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "12:06",
+"dayChangePct": -1.92,
+"nextDayChangePct": 5.8
+},
+{
+"date": "2026-07-15",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:06",
+"dayChangePct": 6.24,
+"nextDayChangePct": -6.37
+},
+{
+"date": "2026-07-15",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:17",
+"dayChangePct": 5.8,
+"nextDayChangePct": -4.53
+},
+{
+"date": "2026-07-16",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "09:10",
+"dayChangePct": -6.37,
+"nextDayChangePct": -4.46
+},
+{
+"date": "2026-07-16",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "10:20",
+"dayChangePct": -4.53,
+"nextDayChangePct": -5.33
+},
+{
+"date": "2026-07-20",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "10:52",
+"dayChangePct": -5.33,
+"nextDayChangePct": 0.49
+},
+{
+"date": "2026-07-20",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "11:21",
+"dayChangePct": -4.46,
+"nextDayChangePct": 3.56
+},
+{
+"date": "2026-07-21",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "12:41",
+"dayChangePct": 3.56,
+"nextDayChangePct": 0.74
+},
+{
+"date": "2026-07-22",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:06",
+"dayChangePct": 0.74,
+"nextDayChangePct": 4.4
+},
+{
+"date": "2026-07-23",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "14:27",
+"dayChangePct": 5.22,
+"nextDayChangePct": -5.32
+},
+{
+"date": "2026-07-24",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "11:23",
+"dayChangePct": -5.72,
+"nextDayChangePct": 0.97
+},
+{
+"date": "2026-07-24",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "11:47",
+"dayChangePct": -5.32,
+"nextDayChangePct": 2.22
+},
+{
+"date": "2026-07-28",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "09:06",
+"dayChangePct": -10.84,
+"nextDayChangePct": -5.98
+},
+{
+"date": "2026-07-28",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "09:14",
+"dayChangePct": -7.72,
+"nextDayChangePct": -6.12
+},
+{
+"date": "2026-07-28",
+"market": "kospi",
+"kind": "circuit_breaker",
+"side": null,
+"level": 1,
+"time": "10:13",
+"dayChangePct": -10.84,
+"nextDayChangePct": -5.98
+},
+{
+"date": "2026-07-28",
+"market": "kosdaq",
+"kind": "circuit_breaker",
+"side": null,
+"level": 1,
+"time": "12:01",
+"dayChangePct": -7.72,
+"nextDayChangePct": -6.12
+},
+{
+"date": "2026-07-29",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "10:55",
+"dayChangePct": -5.98,
+"nextDayChangePct": -1.23
+},
+{
+"date": "2026-07-29",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "10:56",
+"dayChangePct": -6.12,
+"nextDayChangePct": -2.7
+},
+{
+"date": "2026-07-29",
+"market": "kosdaq",
+"kind": "circuit_breaker",
+"side": null,
+"level": 1,
+"time": "12:19",
+"dayChangePct": -6.12,
+"nextDayChangePct": -2.7
+},
+{
+"date": "2026-07-29",
+"market": "kospi",
+"kind": "circuit_breaker",
+"side": null,
+"level": 1,
+"time": "12:32",
+"dayChangePct": -5.98,
+"nextDayChangePct": -1.23
+},
+{
+"date": "2026-07-31",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:06",
+"dayChangePct": 11.63,
+"nextDayChangePct": 2.44
+},
+{
+"date": "2026-07-31",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:06",
+"dayChangePct": 17.91,
+"nextDayChangePct": -5.12
+},
+{
+"date": "2026-08-03",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "10:28",
+"dayChangePct": 2.44,
+"nextDayChangePct": 5.88
+},
+{
+"date": "2026-08-04",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "10:47",
+"dayChangePct": 5.88,
+"nextDayChangePct": 2.42
+},
+{
+"date": "2026-08-05",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:24",
+"dayChangePct": 3.76,
+"nextDayChangePct": -4.58
+},
+{
+"date": "2026-08-06",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "10:18",
+"dayChangePct": -4.58,
+"nextDayChangePct": -0.6
+},
+{
+"date": "2026-08-10",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:50",
+"dayChangePct": 6.97,
+"nextDayChangePct": 0.39
+},
+{
+"date": "2026-08-12",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "11:57",
+"dayChangePct": 3.68,
+"nextDayChangePct": 3.56
+},
+{
+"date": "2026-08-19",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "09:06",
+"dayChangePct": -5.8,
+"nextDayChangePct": 5.89
+},
+{
+"date": "2026-08-20",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:57",
+"dayChangePct": 5.89,
+"nextDayChangePct": 0.88
+},
+{
+"date": "2026-08-21",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "10:05",
+"dayChangePct": -4.63,
+"nextDayChangePct": 1.42
+},
+{
+"date": "2026-10-13",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "09:47",
+"dayChangePct": -5.46,
+"nextDayChangePct": -0.44
+},
+{
+"date": "2026-10-15",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "09:07",
+"dayChangePct": -7.57,
+"nextDayChangePct": 2.05
+},
+{
+"date": "2026-10-15",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "09:12",
+"dayChangePct": -7.65,
+"nextDayChangePct": 4.46
+},
+{
+"date": "2026-10-15",
+"market": "kosdaq",
+"kind": "circuit_breaker",
+"side": null,
+"level": 1,
+"time": "12:23",
+"dayChangePct": -7.65,
+"nextDayChangePct": 4.46
+},
+{
+"date": "2026-10-15",
+"market": "kospi",
+"kind": "circuit_breaker",
+"side": null,
+"level": 1,
+"time": "12:38",
+"dayChangePct": -7.57,
+"nextDayChangePct": 2.05
+},
+{
+"date": "2026-10-16",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "12:55",
+"dayChangePct": 4.46,
+"nextDayChangePct": 1.78
+},
+{
+"date": "2026-10-21",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "10:51",
+"dayChangePct": 3.29,
+"nextDayChangePct": -3.52
+},
+{
+"date": "2026-10-27",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "10:13",
+"dayChangePct": 3.09,
+"nextDayChangePct": 6.63
+},
+{
+"date": "2026-10-28",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:54",
+"dayChangePct": 6.63,
+"nextDayChangePct": -1.24
+},
+{
+"date": "2026-10-30",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "10:04",
+"dayChangePct": -3.48,
+"nextDayChangePct": 2.24
+},
+{
+"date": "2026-11-05",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "10:16",
+"dayChangePct": -5.28,
+"nextDayChangePct": -6.02
+},
+{
+"date": "2026-11-05",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "14:27",
+"dayChangePct": -5.11,
+"nextDayChangePct": -5.03
+},
+{
+"date": "2026-11-06",
+"market": "kospi",
+"kind": "circuit_breaker",
+"side": null,
+"level": 1,
+"time": "09:03",
+"dayChangePct": -6.02,
+"nextDayChangePct": -0.81
+},
+{
+"date": "2026-11-06",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "09:06",
+"dayChangePct": -5.03,
+"nextDayChangePct": -0.82
+},
+{
+"date": "2026-11-06",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "09:34",
+"dayChangePct": -6.02,
+"nextDayChangePct": -0.81
+},
+{
+"date": "2026-11-10",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:06",
+"dayChangePct": 4.39,
+"nextDayChangePct": 2.6
+},
+{
+"date": "2026-11-10",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:10",
+"dayChangePct": 4.48,
+"nextDayChangePct": 5.62
+},
+{
+"date": "2026-11-11",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "11:28",
+"dayChangePct": 5.62,
+"nextDayChangePct": -1.22
+},
+{
+"date": "2026-11-20",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "11:54",
+"dayChangePct": -5.21,
+"nextDayChangePct": -3.31
+},
+{
+"date": "2026-11-20",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "13:28",
+"dayChangePct": -5.71,
+"nextDayChangePct": -1.58
+},
+{
+"date": "2026-11-23",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "11:33",
+"dayChangePct": -3.31,
+"nextDayChangePct": 6.32
+},
+{
+"date": "2026-11-24",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:06",
+"dayChangePct": 6.32,
+"nextDayChangePct": -6.16
+},
+{
+"date": "2026-11-24",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "09:28",
+"dayChangePct": 4.79,
+"nextDayChangePct": -2.29
+},
+{
+"date": "2026-11-25",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "09:08",
+"dayChangePct": -6.16,
+"nextDayChangePct": 0.29
+},
+{
+"date": "2026-11-27",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "10:22",
+"dayChangePct": 8.13,
+"nextDayChangePct": 3.89
+},
+{
+"date": "2026-11-30",
+"market": "kospi",
+"kind": "sidecar",
+"side": "buy",
+"level": null,
+"time": "12:16",
+"dayChangePct": 6.21,
+"nextDayChangePct": 1.21
+},
+{
+"date": "2026-12-04",
+"market": "kosdaq",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "14:13",
+"dayChangePct": -5.92,
+"nextDayChangePct": -0.58
+},
+{
+"date": "2026-12-04",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "14:43",
+"dayChangePct": -5.01,
+"nextDayChangePct": -0.34
+},
+{
+"date": "2026-12-11",
+"market": "kospi",
+"kind": "sidecar",
+"side": "sell",
+"level": null,
+"time": "09:07",
+"dayChangePct": -5.36,
+"nextDayChangePct": 1.32
+}
+]
+}

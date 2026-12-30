@@ -162,6 +162,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 0.92, // 한국 retail mainstream 키워드 (목표주가) — 高 priority
     },
+    { url: `${base}/sidecar`, ...lm(src("/sidecar")), changeFrequency: "daily", priority: 0.8 },
     {
       url: `${base}/liquidation`,
       ...lm(src("/liquidation")),

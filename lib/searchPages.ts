@@ -19,6 +19,7 @@ const PAGES: SearchPage[] = [
   { href: "/korea/koru", title: "KORU", desc: "한국 증시 3배 ETF의 밤 움직임", emoji: "🇰🇷", kind: "화면", words: ["코루", "한국 3배", "레버리지", "etf"] },
   { href: "/markets", title: "전체 시세", desc: "한국·미국·비상장·글로벌 지수 24시간 시세", emoji: "📈", kind: "화면", words: ["시세", "종목", "글로벌 지수", "미국 주식", "비상장"] },
   { href: "/signals", title: "신호 모음", desc: "반도체 야간 신호와 맞고 틀린 기록", emoji: "🚦", kind: "화면", words: ["반도체 신호", "신호", "급변", "내일 전망"] },
+  { href: "/sidecar", title: "사이드카 발동 기록", desc: "언제 걸렸고 올해 몇 번째인지", emoji: "🚨", kind: "화면", words: ["사이드카", "서킷브레이커", "sidecar", "급락", "급등"] },
   { href: "/liquidation", title: "청산맵", desc: "어느 가격에 강제 청산이 몰려 있는지", emoji: "🧨", kind: "화면", words: ["청산", "liquidation", "cvd"] },
   { href: "/poll", title: "인간지표 투표", desc: "오른다·내린다 투표와 지난 결과", emoji: "🗳️", kind: "화면", words: ["투표", "인간지표", "poll"] },
   { href: "/smart-money", title: "고수 지갑", desc: "비트코인·이더리움 등 코인별 롱·숏 비교", emoji: "🧠", kind: "화면", words: ["비트코인", "btc", "이더리움", "eth", "솔라나", "코인", "롱숏", "스마트머니", "smart money", "지갑", "고래"] },

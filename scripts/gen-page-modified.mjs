@@ -50,6 +50,7 @@ const ROUTES = {
   "/guide/nxt-after-hours": ["app/guide/nxt-after-hours"],
   "/consensus": ["app/consensus", "components/ConsensusView.tsx", "components/ConsensusSection.tsx"],
   "/liquidation": ["app/liquidation"],
+  "/sidecar": ["app/sidecar", "data/sidecar"],
   "/smart-money": ["app/smart-money", "lib/smartMoney.ts"],
   "/about": ["app/about"],
   "/privacy": ["app/privacy"],

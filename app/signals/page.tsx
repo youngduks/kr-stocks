@@ -108,6 +108,7 @@ export default async function SignalsPage() {
               다른 신호 보기
             </h2>
           </div>
+          <LinkRow href="/sidecar" title="사이드카 발동 기록" desc="언제 걸렸고 올해 몇 번째인지, 다음 날 지수는 어땠는지" />
           <LinkRow
             href="/liquidation"
             title="청산맵 · 체결강도"

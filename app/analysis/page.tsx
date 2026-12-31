@@ -8,7 +8,7 @@ import { getAllConsensus } from "@/lib/consensus";
 import { RESEARCH } from "@/lib/research";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { AdSlot } from "@/components/AdSlot";
+import { NextScreens } from "@/components/ui/NextScreens";
 import { HomeHero } from "@/components/HomeHero";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { LinkRow } from "@/components/ui/LinkRow";
@@ -101,10 +101,12 @@ export default async function AnalysisPage() {
           <LinkRow href="/research" title="리서치 전체 보기" />
         </section>
 
-        {/* 광고 — 페이지 끝 섹션 경계, 첫 화면 밖, 페이지당 1개(11/18 대표님 결정판 d10). AdSense 는 홈 1자리만 → AdFit 만 */}
-        <AdSlot
-          adfitMobile={{ unit: "DAN-sRrDqAryVxJFyyGr", width: 320, height: 50 }}
-          adfitDesktop={{ unit: "DAN-1gxi6c73rjhTXT18", width: 728, height: 90 }}
+        <NextScreens
+          links={[
+            { href: "/korea/samsung", title: "삼성전자 24시간 시세", desc: "정규장이 닫힌 밤·주말에도 이어지는 가격" },
+            { href: "/signals", title: "시장 신호", desc: "밤사이 미국 반도체 움직임과 최근 급변" },
+            { href: "/sidecar", title: "사이드카 발동 기록", desc: "언제 걸렸고 다음 날 지수는 어땠는지" },
+          ]}
         />
 
         <p className="ds-meta pt-4">정보 제공용이며 투자 권유·자문이 아닙니다. 목표가는 증권사 의견의 평균일 뿐 가격을 보장하지 않습니다.</p>

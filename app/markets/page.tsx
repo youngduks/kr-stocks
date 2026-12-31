@@ -8,6 +8,7 @@ import { fetchSparkCloses } from "@/lib/fetchCandles";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { AdSlot } from "@/components/AdSlot";
+import { NextScreens } from "@/components/ui/NextScreens";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { LinkRow } from "@/components/ui/LinkRow";
 import AffiliateStrip from "@/components/AffiliateStrip";
@@ -65,7 +66,7 @@ export default async function MarketsPage() {
   //   슬롯 ID: 시세 전용(NEXT_PUBLIC_ADSENSE_SLOT_MARKETS) → 종목 공용(…_STOCK) → 홈 슬롯(…_HOME) 순. 전부 없으면 렌더링 안 함.
   //   위치: '비상장' 카드 ↔ '미국 주식' 카드 경계(12/21 운영 실측 모바일 390×844 기준 y≈1,055px, 데스크톱 1280×900 기준 y≈1,033px
   //   → 첫 화면 밖). 미국 카드 앞에 다른 카드가 없으면(비상장 전멸) 핫딜 카드에 바로 붙으므로 칸을 생략한다.
-  //   모바일 페이지당 광고 2개(이 칸 + 맨 아래 AdFit 칸, 둘 사이 약 3,900px) — 더 늘리지 말 것.
+  //   페이지당 광고는 이 칸 1개(맨 아래 AdFit 칸은 광고가 나오지 않아 2026-12-31 삭제) — 더 늘리지 말 것.
   const marketsSlotMid =
     process.env.NEXT_PUBLIC_ADSENSE_SLOT_MARKETS ||
     process.env.NEXT_PUBLIC_ADSENSE_SLOT_STOCK ||
@@ -122,10 +123,13 @@ export default async function MarketsPage() {
 
         <CategoryStockCards groups={groupsAfterAd} />
 
-        {/* 광고 — 페이지 끝 섹션 경계, 첫 화면 밖(11/18 대표님 결정판 d10). AdFit 만. 12/21부터 위 중단 AdSense 칸과 합쳐 페이지당 2개 */}
-        <AdSlot
-          adfitMobile={{ unit: "DAN-sRrDqAryVxJFyyGr", width: 320, height: 50 }}
-          adfitDesktop={{ unit: "DAN-1gxi6c73rjhTXT18", width: 728, height: 90 }}
+        <NextScreens
+          className="mt-4 mb-4"
+          links={[
+            { href: "/signals", title: "시장 신호", desc: "밤사이 미국 반도체 움직임과 최근 급변" },
+            { href: "/consensus", title: "증권사 목표가", desc: "삼성전자·SK하이닉스·현대차 평균 목표가" },
+            { href: "/sidecar", title: "사이드카 발동 기록", desc: "언제 걸렸고 다음 날 지수는 어땠는지" },
+          ]}
         />
 
         <AffiliateStrip />

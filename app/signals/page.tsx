@@ -16,7 +16,7 @@ import { getSignalLog, liveKoreaPct, summarizeSignalLog } from "@/lib/signalLog"
 import { getPollHistory } from "@/lib/pollHistory";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { AdSlot } from "@/components/AdSlot";
+import { NextScreens } from "@/components/ui/NextScreens";
 import { PageTitle } from "@/components/ui/PageTitle";
 import { LinkRow } from "@/components/ui/LinkRow";
 import { PersonCardCompact } from "@/components/PersonCard";
@@ -148,10 +148,12 @@ export default async function SignalsPage() {
           </section>
         )}
 
-        {/* 광고 — 페이지 끝 섹션 경계, 첫 화면 밖, 페이지당 1개(11/18 대표님 결정판 d10). AdSense 는 홈 1자리만 → AdFit 만 */}
-        <AdSlot
-          adfitMobile={{ unit: "DAN-sRrDqAryVxJFyyGr", width: 320, height: 50 }}
-          adfitDesktop={{ unit: "DAN-1gxi6c73rjhTXT18", width: 728, height: 90 }}
+        <NextScreens
+          links={[
+            { href: "/korea/samsung", title: "삼성전자 24시간 시세", desc: "정규장이 닫힌 밤·주말에도 이어지는 가격" },
+            { href: "/korea/hynix", title: "SK하이닉스 24시간 시세", desc: "정규장이 닫힌 밤·주말에도 이어지는 가격" },
+            { href: "/consensus", title: "증권사 목표가", desc: "삼성전자·SK하이닉스·현대차 평균 목표가" },
+          ]}
         />
 
         <p className="ds-meta pt-6">

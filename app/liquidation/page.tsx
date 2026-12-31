@@ -13,6 +13,7 @@ import { PageTitle } from "@/components/ui/PageTitle";
 import { MoreDetails } from "@/components/ui/MoreDetails";
 import { AsOf } from "@/components/ui/AsOf";
 import { AdSlot } from "@/components/AdSlot";
+import { NextScreens } from "@/components/ui/NextScreens";
 import { changeTextClass, formatPct } from "@/lib/colors";
 import type { Metadata } from "next";
 
@@ -285,10 +286,8 @@ export default async function LiquidationPage() {
 
           {/* 광고 — 섹션 경계(레버리지 차트 하단 텍스트 ↔ 설명 제목 사이). 첫 화면 밖, 버튼·링크 그리드와 비인접. 페이지당 1개 */}
           <AdSlot
-            // AdSense 는 홈 1자리만(2026-10-29 재개) — 별도 변수(미설정 = AdFit 유지)
+            // 별도 변수 — 값이 없으면 아무것도 그리지 않음(2026-12-31 AdFit 값 삭제)
             adsenseSlot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_LIQUIDATION}
-            adfitMobile={{ unit: "DAN-sRrDqAryVxJFyyGr", width: 320, height: 50 }}
-            adfitDesktop={{ unit: "DAN-1gxi6c73rjhTXT18", width: 728, height: 90 }}
           />
 
           {/* ⑤ 긴 설명 — 접어서 */}
@@ -379,6 +378,14 @@ export default async function LiquidationPage() {
               에서 제공해요. 참고용 지표이며 투자 조언이 아니에요.
             </p>
           </section>
+
+          <NextScreens
+            links={[
+              { href: "/sidecar", title: "사이드카 발동 기록", desc: "언제 걸렸고 다음 날 지수는 어땠는지" },
+              { href: "/signals", title: "시장 신호", desc: "밤사이 미국 반도체 움직임과 최근 급변" },
+              { href: "/korea/kospi-night", title: "코스피 야간 (EWY)", desc: "한국 증시가 닫힌 동안의 대용 지표" },
+            ]}
+          />
         </article>
       </main>
       <Footer />

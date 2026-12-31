@@ -1,6 +1,7 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { fetchAllPrices } from "@/lib/fetchPrices";
+import { COMMUNITY_CLOSED_MESSAGE, COMMUNITY_WRITES_OPEN } from "@/lib/community";
 import { NewPostForm } from "./NewPostForm";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -20,7 +21,7 @@ export default async function NewPostPage() {
           ← 커뮤니티룸으로
         </Link>
         <h1 className="text-2xl font-bold tracking-tight mt-4 mb-6">✏️ 글쓰기</h1>
-        <NewPostForm />
+        {COMMUNITY_WRITES_OPEN ? <NewPostForm /> : <p className="text-sm text-text-muted">{COMMUNITY_CLOSED_MESSAGE}</p>}
       </main>
       <Footer />
     </>

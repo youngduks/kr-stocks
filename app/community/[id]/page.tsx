@@ -1,7 +1,7 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { fetchAllPrices } from "@/lib/fetchPrices";
-import { getPost, listComments } from "@/lib/community";
+import { COMMUNITY_CLOSED_MESSAGE, COMMUNITY_WRITES_OPEN, getPost, listComments } from "@/lib/community";
 import { PostDetail } from "./PostDetail";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -35,7 +35,7 @@ export default async function CommunityPostPage({ params }: Props) {
         <Link href="/community" className="text-xs text-text-dim hover:text-text-muted">
           ← 커뮤니티룸으로
         </Link>
-        <PostDetail post={post} initialComments={comments} />
+        <PostDetail post={post} initialComments={comments} closedMessage={COMMUNITY_WRITES_OPEN ? null : COMMUNITY_CLOSED_MESSAGE} />
       </main>
       <Footer />
     </>

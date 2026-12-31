@@ -50,7 +50,7 @@ export function CommunityList({
   if (posts.length === 0) {
     return (
       <div className="ds-card text-center ds-explain">
-        아직 글이 없어요. 첫 글을 남겨보세요.
+        아직 글이 없어요.
       </div>
     );
   }

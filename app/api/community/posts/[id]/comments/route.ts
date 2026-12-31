@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { checkRateLimit, createComment, listComments, ValidationError } from "@/lib/community";
+import { checkRateLimit, COMMUNITY_CLOSED_MESSAGE, COMMUNITY_WRITES_OPEN, createComment, listComments, ValidationError } from "@/lib/community";
 import { getClientIp } from "@/lib/requestIp";
 
 export const runtime = "nodejs";
@@ -11,6 +11,7 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
 }
 
 export async function POST(req: NextRequest, { params }: { params: { id: string } }) {
+  if (!COMMUNITY_WRITES_OPEN) return NextResponse.json({ error: COMMUNITY_CLOSED_MESSAGE }, { status: 403 });
   const ip = getClientIp(req);
   const allowed = await checkRateLimit("comment", ip);
   if (!allowed) {

@@ -18,6 +18,10 @@ function redis(): Redis | null {
 
 export class ValidationError extends Error {}
 
+/** 2026-12-31 홍보 글 도배로 새 글·댓글·그림 올리기를 닫음. 다시 열 때는 true로 바꾼다(읽기·삭제·신고는 그대로). */
+export const COMMUNITY_WRITES_OPEN: boolean = false;
+export const COMMUNITY_CLOSED_MESSAGE = "지금은 새 글과 댓글을 받지 않습니다.";
+
 export const NICKNAME_MAX = 20;
 export const TITLE_MAX = 100;
 export const BODY_MAX = 5000;

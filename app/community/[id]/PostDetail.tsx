@@ -24,7 +24,7 @@ function formatDate(ms: number): string {
   return new Date(ms).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" });
 }
 
-export function PostDetail({ post, initialComments }: { post: Post; initialComments: Comment[] }) {
+export function PostDetail({ post, initialComments, closedMessage }: { post: Post; initialComments: Comment[]; closedMessage: string | null }) {
   const router = useRouter();
   const [comments, setComments] = useState(initialComments);
   const [reportMsg, setReportMsg] = useState<string | null>(null);
@@ -206,6 +206,7 @@ export function PostDetail({ post, initialComments }: { post: Post; initialComme
           </div>
         )}
 
+        {closedMessage ? <p className="text-xs text-text-dim">{closedMessage}</p> : (
         <form onSubmit={onSubmitComment} className="rounded-xl border border-line bg-bg-card p-3 space-y-2">
           <div className="grid grid-cols-2 gap-2">
             <input
@@ -242,6 +243,7 @@ export function PostDetail({ post, initialComments }: { post: Post; initialComme
             {cSubmitting ? "등록 중…" : "댓글 등록"}
           </button>
         </form>
+        )}
       </section>
     </article>
   );

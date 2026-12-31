@@ -21,12 +21,12 @@ const SOURCES: { title: string; from: string; cycle: string }[] = [
   {
     title: "한국 주식(삼성전자·SK하이닉스·현대차) 시세",
     from: "정규장·NXT 시간외 거래 중에는 네이버 금융 가격, 그 밖의 시간에는 바이낸스 USDT-M 무기한 선물 가격",
-    cycle: "종목 페이지 약 30초, 홈 약 2분 간격",
+    cycle: "종목 페이지는 켜 두면 약 2분마다, 홈은 열 때마다 최근 2분 안팎의 값",
   },
   {
     title: "미국·비상장·글로벌 종목 시세",
     from: "종목에 따라 바이낸스 USDT-M 또는 Hyperliquid HIP-3(xyz, vntl) 무기한 선물 가격. 정규장 가격이 연결된 일부 미국 종목은 미국 정규장 중 Yahoo Finance 가격을 보여줌",
-    cycle: "종목 페이지 약 30초, 홈 약 2분 간격",
+    cycle: "종목 페이지는 켜 두면 약 2분마다, 홈은 열 때마다 최근 2분 안팎의 값",
   },
   {
     title: "원화 환산 환율",

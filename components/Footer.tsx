@@ -50,7 +50,7 @@ const I18N = {
     pricesLabel: "가격",
     fxLabel: "KRW 환율",
     regularLabel: "정규장 가격",
-    refresh: "갱신: 종목 페이지 약 30초 · 홈 약 2분 간격",
+    refresh: "갱신: 종목 페이지·홈 약 2분 간격",
     analysisGuide: "분석 · 가이드",
     consensusTitle: "증권사 목표주가 분석",
     consensusDesc:
@@ -87,7 +87,7 @@ const I18N = {
     pricesLabel: "Prices",
     fxLabel: "KRW FX",
     regularLabel: "Regular-session prices",
-    refresh: "Refresh: ~30s on symbol pages · ~2 min on home",
+    refresh: "Refresh: ~2 min on symbol pages and home",
     analysisGuide: "Analysis · Guide",
     consensusTitle: "Korean Broker Consensus",
     consensusDesc:

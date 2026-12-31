@@ -1,8 +1,160 @@
 {
   "category": "intl",
-  "updated_at": "2026-12-31T01:24:01.211Z",
-  "count": 33,
+  "updated_at": "2026-12-31T08:43:45.938Z",
+  "count": 38,
   "items": [
+    {
+      "title": "트럼프, '전쟁 베팅 금지법' 서명…입법 완료",
+      "link": "https://www.yna.co.kr/view/AKR20261231143700009",
+      "source": "연합뉴스 국제",
+      "ts": 1798705947000,
+      "pub": "Thu, 31 Dec 2026 17:32:27 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 임화섭 기자 = 미국에서 이른바 '전쟁 베팅 금지법' 법안이 연방의회에서 통과된 데 이어 도널드 트럼프 미국 대통령의 서명을 ...",
+      "image": "https://img.yna.co.kr/photo/reuters/2026/12/22/PRU20261222030701009_P2.jpg"
+    },
+    {
+      "title": "트럼프, 미루던 구리관세 15% 기습인상",
+      "link": "https://www.hankyung.com/article/2026123140751",
+      "source": "한국경제",
+      "ts": 1798704685000,
+      "pub": "Thu, 31 Dec 2026 17:11:25 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "정용진, 트럼프 주최 신년행사 참석",
+      "link": "https://www.hankyung.com/article/2026123140491",
+      "source": "한국경제",
+      "ts": 1798704048000,
+      "pub": "Thu, 31 Dec 2026 17:00:48 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "쿠바 때린 트럼프, 연초부터 이란 공습 저울질",
+      "link": "https://www.hankyung.com/article/2026123140181",
+      "source": "한국경제",
+      "ts": 1798703467000,
+      "pub": "Thu, 31 Dec 2026 16:51:07 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "매파 색 더 드러낸 Fed 의사록…장기채 10거래일째 상승",
+      "link": "https://www.hankyung.com/article/2026123140151",
+      "source": "한국경제",
+      "ts": 1798703410000,
+      "pub": "Thu, 31 Dec 2026 16:50:10 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "'테러단체로 유입된다'…트럼프, 소말리아로 송금 금지",
+      "link": "https://www.yna.co.kr/view/AKR20261231126800009",
+      "source": "연합뉴스 국제",
+      "ts": 1798701567000,
+      "pub": "Thu, 31 Dec 2026 16:19:27 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 현영복 기자 = 미국 정부는 소말리아 이주민들이 본국으로 이체하는 자금이 테러리스트 등에 유입되고 있다는 이유로 자국에서 소말...",
+      "image": "https://img.yna.co.kr/photo/etc/af/2026/12/29/PAF20261229128301009_P2.jpg"
+    },
+    {
+      "title": "트럼프, 중국차 美판매 금지법 서명…정제구리 관세 15% 부과도(종합)",
+      "link": "https://www.yna.co.kr/view/AKR20261231084051009",
+      "source": "연합뉴스 국제",
+      "ts": 1798701524000,
+      "pub": "Thu, 31 Dec 2026 16:18:44 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울·베이징=연합뉴스) 김아람 기자 한종구 특파원 = 도널드 트럼프 미국 대통령이 최소 2042년까지 중국산 자동차의 미국 시장 진입을 금지하...",
+      "image": "https://img.yna.co.kr/photo/reuters/2026/12/30/PRU20261230083901009_P2.jpg"
+    },
+    {
+      "title": "[쇼츠] 백악관 화장실서 트럼프 향해 총격…이란, AI 영상 공개",
+      "link": "https://www.yna.co.kr/view/AKR20261231121400704",
+      "source": "연합뉴스 국제",
+      "ts": 1798699589000,
+      "pub": "Thu, 31 Dec 2026 15:46:29 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 이란 관영매체들이 30일(현지시간) 도널드 트럼프 미국 대통령을 암살하는 장면을 묘사한 동영상을 텔레그램 채널을 통해 내보냈습...",
+      "image": "https://www.youtube.com/embed/91ZIgcuE4tY"
+    },
+    {
+      "title": "[영상] 이란, 트럼프 암살 묘사 영상 공개…美, 대규모 공습 재개 검토",
+      "link": "https://www.yna.co.kr/view/AKR20261231115500704",
+      "source": "연합뉴스 국제",
+      "ts": 1798698780000,
+      "pub": "Thu, 31 Dec 2026 15:33:00 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 이란 국영방송 IRIB가 30일(현지시간) 도널드 트럼프 미국 대통령의 암살 장면을 묘사한 동영상을 텔레그램 채널을 통해 내보...",
+      "image": "https://www.youtube.com/embed/U6TitLV51fI"
+    },
+    {
+      "title": "\"2042년까지 美서 중국차 못 판다\"…트럼프, 무역 휴전에도 中 압박",
+      "link": "https://www.mt.co.kr/world/2026/12/31/2026123114193965230",
+      "source": "머니투데이",
+      "ts": 1798698308000,
+      "pub": "Thu, 31 Dec 2026 15:25:08 +0900",
+      "sentiment": "neutral",
+      "desc": "최소 2042년까지 中 자동차, 美 수입·판매 금지 中 지분 25% 초과 기업 대상, 2030년 20%로 강화 \"중국, 희토류·핵심 광물·배터리 소재로 보복할 수도\" 도널드 트럼프 미국 대통령이 최소 2042년까지 중국산 자동차의 미국 판매를 금지하는 법안에 서명했다.",
+      "image": "https://thumb.mt.co.kr/06/2026/12/2026123114193965230_2.jpg"
+    },
+    {
+      "title": "中, 내일부터 캐나다산 일부 돼지고기·수산물 추가관세 유예",
+      "link": "https://www.yna.co.kr/view/AKR20261231095500083",
+      "source": "연합뉴스 국제",
+      "ts": 1798694747000,
+      "pub": "Thu, 31 Dec 2026 14:25:47 +0900",
+      "sentiment": "neutral",
+      "desc": "(베이징=연합뉴스) 한종구 특파원 = 중국 정부가 2027년부터 캐나다산 일부 돼지고기와 수산물에 대한 추가관세를 부과하지 않고 기존 농수산물 ...",
+      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/31/AKR20261231095500083_01_i_P2.jpg"
+    },
+    {
+      "title": "대만 학자 \"트럼프의 대만 정책 달라져…큰 위기 가능성\"",
+      "link": "https://www.yna.co.kr/view/AKR20261231084300009",
+      "source": "연합뉴스 국제",
+      "ts": 1798693570000,
+      "pub": "Thu, 31 Dec 2026 14:06:10 +0900",
+      "sentiment": "negative",
+      "desc": "(타이베이=연합뉴스) 김철문 통신원 = 도널드 트럼프 미국 대통령이 최근 대만을 중국의 일부로 간주하는 취지의 발언을 하는 등 대만 관련 입장을...",
+      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/31/AKR20261231084300009_01_i_P2.jpg"
+    },
+    {
+      "title": "[영상] 러·우크라 새해 휴전 돌입…직전까지 난타전 \"北미사일 사용\"",
+      "link": "https://www.yna.co.kr/view/AKR20261231086800704",
+      "source": "연합뉴스 국제",
+      "ts": 1798693227000,
+      "pub": "Thu, 31 Dec 2026 14:00:27 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 난타전을 이어온 러시아와 우크라이나가 새해를 앞두고 48시간 휴전에 돌입했습니다.",
+      "image": "https://www.youtube.com/embed/F1gvBYAM4S8"
+    },
+    {
+      "title": "[영상] 쿠바 \"제국 앞에 무릎 꿇지 않아\"…'진퇴양난' 트럼프 또 탄핵론",
+      "link": "https://www.yna.co.kr/view/AKR20261231082100704",
+      "source": "연합뉴스 국제",
+      "ts": 1798689367000,
+      "pub": "Thu, 31 Dec 2026 12:56:07 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 미국의 쿠바 공습 직후 쿠바 국민 수천 명 앞에서 거친 언사를 쏟아내며 \"항복은 없다\"고 천명했던 미겔 디아스카넬 대통령.",
+      "image": "https://www.youtube.com/embed/9jAK2QZw6Mg"
+    },
+    {
+      "title": "\"트럼프, 이란 대규모 공격 재개 검토…오늘 각료회의 소집\"(종합)",
+      "link": "https://www.yna.co.kr/view/AKR20261231011751071",
+      "source": "연합뉴스 국제",
+      "ts": 1798688966000,
+      "pub": "Thu, 31 Dec 2026 12:49:26 +0900",
+      "sentiment": "neutral",
+      "desc": "(워싱턴·서울=연합뉴스) 홍정규 특파원 고현실 기자 = 쿠바 공습을 단행한 도널드 트럼프 미국 대통령이 이란에 대해서도 대규모 공격 재개를 심각...",
+      "image": "https://img.yna.co.kr/photo/etc/gt/2026/12/29/PGT20261229004601009_P2.jpg"
+    },
+    {
+      "title": "트럼프, 중국차 美판매 금지법 서명…정제구리 관세 15% 부과도",
+      "link": "https://www.yna.co.kr/view/AKR20261231084000009",
+      "source": "연합뉴스 국제",
+      "ts": 1798688762000,
+      "pub": "Thu, 31 Dec 2026 12:46:02 +0900",
+      "sentiment": "neutral",
+      "desc": "(서울=연합뉴스) 김아람 기자 = 도널드 트럼프 미국 대통령이 최소 2042년까지 중국산 자동차의 미국 시장 진입을 금지하는 법안에 서명했다고 ...",
+      "image": "https://img.yna.co.kr/photo/reuters/2026/12/30/PRU20261230083901009_P2.jpg"
+    },
     {
       "title": "정용진 회장, 트럼프 신년 행사 참석…美 첨단산업 투자 논의",
       "link": "https://www.yna.co.kr/view/AKR20261231054800030",
@@ -32,16 +184,6 @@
       "sentiment": "neutral",
       "desc": "(워싱턴=연합뉴스) 홍정규 특파원 = 도널드 트럼프 미국 대통령은 30일(현지시간) 한국과 일본 등에서 대만으로의 미국산 무기 이전 절차를 신속...",
       "image": "https://img.yna.co.kr/photo/etc/af/2026/12/29/PAF20261229128301009_P2.jpg"
-    },
-    {
-      "title": "\"연초 코스피, 반도체 실적·미중 갈등이 첫 시험대\"",
-      "link": "https://www.yna.co.kr/view/AKR20261231025000008",
-      "source": "연합뉴스 경제",
-      "ts": 1798673649000,
-      "pub": "Thu, 31 Dec 2026 08:34:09 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 강수지 기자 = 대신증권은 새해 초 코스피의 반등 여부가 반도체 실적 회복에 대한 기대와 미국과 중국의 반도체 갈등의 향방에 ...",
-      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/31/AKR20261231025000008_01_i_P2.jpg"
     },
     {
       "title": "前 주중 美대사 \"트럼프 대만 발언, 美정책에 지각변동급 전환\"",
@@ -94,14 +236,6 @@
       "image": "https://img.yna.co.kr/photo/etc/gt/2026/12/30/PGT20261230052101009_P2.jpg"
     },
     {
-      "title": "전쟁·Fed 변화·AI 사이클…세계 증시 3대 변수 분석 [골드만삭스]",
-      "link": "https://www.hankyung.com/article/202612252290i",
-      "source": "한국경제",
-      "ts": 1798668003000,
-      "pub": "Thu, 31 Dec 2026 07:00:03 +0900",
-      "sentiment": "neutral"
-    },
-    {
       "title": "\"트럼프, 오늘 플로리다 자택서 이란 관련 각료회의 소집\"",
       "link": "https://www.yna.co.kr/view/AKR20261231011700071",
       "source": "연합뉴스 국제",
@@ -110,14 +244,6 @@
       "sentiment": "neutral",
       "desc": "(워싱턴=연합뉴스) 홍정규 특파원 = 도널드 트럼프 미국 대통령이 30일(현지시간) 오후 이란 관련 문제를 논의하기 위해 각료회의를 소집했다고 ...",
       "image": "https://img.yna.co.kr/photo/etc/up/2026/12/23/PUP20261223006801009_P2.jpg"
-    },
-    {
-      "title": "AI 과열 땐 물가 못 잡고, 식으면 경기 타격…Fed의 '딜레마' [Fed 워치]",
-      "link": "https://www.hankyung.com/article/202612312429i",
-      "source": "한국경제",
-      "ts": 1798667178000,
-      "pub": "Thu, 31 Dec 2026 06:46:18 +0900",
-      "sentiment": "neutral"
     },
     {
       "title": "\"김정은, 트럼프와 대화 여지…美 쿠바공격에 핵보유 의지 강화\"",
@@ -248,86 +374,6 @@
       "sentiment": "neutral",
       "desc": "(서울·이스탄불=연합뉴스) 현영복 기자 류미나 특파원 = 러시아가 새해 휴전을 앞두고 우크라이나 곳곳을 공습해 광부 수백명이 정전으로 지하에 고...",
       "image": "https://img.yna.co.kr/photo/ap/2026/12/30/PAP20261230004201009_P2.jpg"
-    },
-    {
-      "title": "젤렌스키 \"러, 쿠바 연대한다며 우크라 공격…위선적\"",
-      "link": "https://www.yna.co.kr/view/AKR20261230168600109",
-      "source": "연합뉴스 국제",
-      "ts": 1798623707000,
-      "pub": "Wed, 30 Dec 2026 18:41:47 +0900",
-      "sentiment": "neutral",
-      "desc": "(로마=연합뉴스) 민경락 특파원 = 볼로디미르 젤렌스키 우크라이나 대통령이 러시아가 미국의 쿠바 공격을 비판하면서 우크라이나에는 미사일을 퍼붓고...",
-      "image": "https://img.yna.co.kr/photo/reuters/2026/12/22/PRU20261222151701009_P2.jpg"
-    },
-    {
-      "title": "중수청·경찰청·관세청 등 범정부 '마약제로 합수본' 출범",
-      "link": "https://www.yna.co.kr/view/AKR20261230144051004",
-      "source": "연합뉴스 경제",
-      "ts": 1798617686000,
-      "pub": "Wed, 30 Dec 2026 17:01:26 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 황재하 기자 = 마약범죄를 근절하기 위해 중대범죄수사청(중수청)과 경찰청, 관세청 등 10여개 기관 인력 210명이 참여하는 ...",
-      "image": "https://img.yna.co.kr/etc/inner/KR/2026/12/30/AKR20261230144051004_03_i_P2.jpg"
-    },
-    {
-      "title": "'미중 북극경쟁 거점' 아이슬란드 총리 1월 방중…시진핑과 회담",
-      "link": "https://www.yna.co.kr/view/AKR20261230149300083",
-      "source": "연합뉴스 국제",
-      "ts": 1798617478000,
-      "pub": "Wed, 30 Dec 2026 16:57:58 +0900",
-      "sentiment": "neutral",
-      "desc": "(베이징=연합뉴스) 정성조 특파원 = 중국이 미중의 '북극 경쟁'으로 중요성이 부각되고 있는 아이슬란드의 총리를 초청했다.",
-      "image": "https://img.yna.co.kr/photo/ap/2026/10/06/PAP20261006216601009_P2.jpg"
-    },
-    {
-      "title": "쿠바 공습 뒤 우군 결집한 트럼프…\"미주대륙서 공산주의 축출\"(종합2보)",
-      "link": "https://www.yna.co.kr/view/AKR20261230062552071",
-      "source": "연합뉴스 국제",
-      "ts": 1798615241000,
-      "pub": "Wed, 30 Dec 2026 16:20:41 +0900",
-      "sentiment": "neutral",
-      "desc": "(워싱턴·서울=연합뉴스) 홍정규 특파원 고현실 오수진 기자 = 도널드 트럼프 미국 대통령이 중남미 정상들 앞에서 쿠바 공격 명분으로 '공산주의 ...",
-      "image": "https://img.yna.co.kr/photo/etc/gt/2026/12/30/PGT20261230016701009_P2.jpg"
-    },
-    {
-      "title": "러시아, 새해 휴전 직전 우크라 공습…광부 223명 지하 고립",
-      "link": "https://www.yna.co.kr/view/AKR20261230128000009",
-      "source": "연합뉴스 국제",
-      "ts": 1798612794000,
-      "pub": "Wed, 30 Dec 2026 15:39:54 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 현영복 기자 = 러시아가 새해 휴전을 앞두고 우크라이나 곳곳을 공습해 광부 수백명이 정전으로 지하에 고립되는 등 피해가 속출했...",
-      "image": "https://img.yna.co.kr/photo/ap/2026/12/30/PAP20261230004201009_P2.jpg"
-    },
-    {
-      "title": "트럼프 측근이 인수 나선 광산업체, 쿠바 내 채굴 재개 타진",
-      "link": "https://www.yna.co.kr/view/AKR20261230121800009",
-      "source": "연합뉴스 국제",
-      "ts": 1798611085000,
-      "pub": "Wed, 30 Dec 2026 15:11:25 +0900",
-      "sentiment": "neutral",
-      "desc": "(서울=연합뉴스) 이성한 기자 = 도널드 트럼프 미국 대통령의 측근이 이끄는 투자사에 경영권을 넘기기로 한 캐나다 광산업체 셰리트 인터내셔널이 ...",
-      "image": "https://img.yna.co.kr/photo/ap/2026/05/21/PAP20260521094901009_P2.jpg"
-    },
-    {
-      "title": "대만 야당, 트럼프 '중국의 일부' 발언에 \"美 공식 입장 밝혀라\"",
-      "link": "https://www.yna.co.kr/view/AKR20261230104400009",
-      "source": "연합뉴스 국제",
-      "ts": 1798607348000,
-      "pub": "Wed, 30 Dec 2026 14:09:08 +0900",
-      "sentiment": "neutral",
-      "desc": "(타이베이=연합뉴스) 김철문 통신원 = 도널드 트럼프 미국 대통령의 '대만은 중국의 일부' 발언에 대해 대만 제2야당 민중당이 미국 정부에 대만...",
-      "image": "https://img.yna.co.kr/photo/cms/2020/10/09/23/PCM20201009000123009_P2.jpg"
-    },
-    {
-      "title": "트럼프 \"쿠바와 좋은 대화중…독재 참는 美 인내에 한계 있다\"(종합)",
-      "link": "https://www.yna.co.kr/view/AKR20261230062551071",
-      "source": "연합뉴스 국제",
-      "ts": 1798601479000,
-      "pub": "Wed, 30 Dec 2026 12:31:19 +0900",
-      "sentiment": "neutral",
-      "desc": "(워싱턴·서울=연합뉴스) 홍정규 특파원 오수진 기자 = 도널드 트럼프 미국 대통령이 쿠바 군사시설을 공격한 후 양국이 대화를 나누고 있다면서도 ...",
-      "image": "https://img.yna.co.kr/photo/etc/gt/2026/12/30/PGT20261230016701009_P2.jpg"
     }
   ]
 }

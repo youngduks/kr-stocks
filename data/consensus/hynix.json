@@ -3,15 +3,11 @@
   "ticker": "000660",
   "name_ko": "SK하이닉스",
   "name_en": "SK Hynix",
-  "updated_at": "2026-12-30T14:54:37.676Z",
+  "updated_at": "2026-12-31T15:06:25.878Z",
   "consensus": {
-    "avg_target_krw": 2920952
+    "avg_target_krw": 2868571
   },
   "history": [
-    {
-      "date": "2026-07-01",
-      "avg_target_krw": 3193750
-    },
     {
       "date": "2026-07-02",
       "avg_target_krw": 3281250
@@ -247,15 +243,19 @@
     {
       "date": "2026-12-30",
       "avg_target_krw": 2920952
+    },
+    {
+      "date": "2026-12-31",
+      "avg_target_krw": 2868571
     }
   ],
   "naver_snapshot": {
     "opinion_score": 4,
     "opinion_label": "매수",
-    "avg_target_krw": 2920952,
+    "avg_target_krw": 2868571,
     "high_52w_krw": 3002000,
     "low_52w_krw": 647000,
     "source": "m.stock.naver.com",
-    "fetched_at": "2026-12-30T14:54:37.676Z"
+    "fetched_at": "2026-12-31T15:06:25.878Z"
   }
 }

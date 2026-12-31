@@ -34,6 +34,7 @@ export const metadata: Metadata = {
       "Korean stocks · US stocks (incl. SpaceX · Anthropic) · Private big tech (OpenAI) — live 24h price feed.",
     url: "https://kr-stocks.com/en",
     type: "website",
+    images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",

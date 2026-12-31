@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   keywords: ["코스피200 야간선물", "코스피 야간선물", "야간선물", "코스피 야간선물 시간", "야간선물 거래시간", "야간선물 몇시까지"],
-  openGraph: { title: TITLE, description: DESC, url: URL, type: "article" },
+  openGraph: { title: TITLE, description: DESC, url: URL, type: "article", images: ["/opengraph-image"] },
   alternates: { canonical: URL },
 };
 

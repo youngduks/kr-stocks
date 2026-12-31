@@ -79,6 +79,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ko_KR",
     siteName: "KR Stocks",
+    images: ["/opengraph-image"],
   },
   // 트위터 카드는 루트(주식 문구)를 상속하므로 같은 제목·설명으로 덮음. 전용 OG 이미지는 아직 없음(현재 og:image 비어 있음).
   twitter: { card: "summary", title: SHOP_TITLE, description: SHOP_DESC },

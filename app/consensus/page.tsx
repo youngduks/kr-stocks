@@ -35,6 +35,7 @@ export const metadata: Metadata = {
       "삼성전자·SK하이닉스·현대차 증권사 평균 목표가 + 상승여력 + 증권사 투자의견 종합.",
     url: "https://kr-stocks.com/consensus",
     type: "website",
+    images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",

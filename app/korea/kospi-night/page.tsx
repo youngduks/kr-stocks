@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     "한국 ETF 24시간",
     "EWYUSDT",
   ],
-  openGraph: { title: TITLE, description: DESC, url: URL, type: "website" },
+  openGraph: { title: TITLE, description: DESC, url: URL, type: "website", images: ["/opengraph-image"] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC },
   alternates: { canonical: URL },
 };

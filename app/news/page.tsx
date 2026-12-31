@@ -28,6 +28,7 @@ export const metadata: Metadata = {
     title: `${NEWS_TITLE} · KR Stocks`,
     description: NEWS_DESC,
     url: NEWS_URL,
+    images: ["/opengraph-image"],
   },
   twitter: { card: "summary_large_image", title: `${NEWS_TITLE} · KR Stocks`, description: NEWS_DESC },
   alternates: { canonical: NEWS_URL },

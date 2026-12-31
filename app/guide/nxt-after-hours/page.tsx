@@ -36,6 +36,7 @@ export const metadata: Metadata = {
       "프리장 08:00~08:50 + 애프터장 15:30~20:00 NXT 거래소 시간외 거래 가이드.",
     url: URL,
     type: "article",
+    images: ["/opengraph-image"],
   },
   alternates: {
     canonical: URL,

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: "Hyperliquid Prices Explained: Samsung, OpenAI & US Stocks 24/7",
   description: DESC,
   keywords: ["Hyperliquid prices", "Hyperliquid Samsung", "Hyperliquid SK Hynix", "OpenAI price", "SpaceX overnight price", "Anthropic overnight price", "HIP-3"],
-  openGraph: { title: "Hyperliquid Prices Explained: Samsung, OpenAI & US Stocks 24/7", description: DESC, url: URL, type: "article" },
+  openGraph: { title: "Hyperliquid Prices Explained: Samsung, OpenAI & US Stocks 24/7", description: DESC, url: URL, type: "article", images: ["/opengraph-image"] },
   twitter: { card: "summary_large_image", title: "Hyperliquid Prices Explained: Samsung, OpenAI & US Stocks 24/7", description: DESC },
   alternates: {
     canonical: URL,

@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     description: "개미들의 집단예측 vs 실제 시장 결과. 지난 투표 적중률 공개.",
     url: "https://kr-stocks.com/poll",
     type: "website",
+    images: ["/opengraph-image"],
   },
 };
 

@@ -37,6 +37,7 @@ export const metadata: Metadata = {
       "KRX 휴장 후에도 삼성전자·SK하이닉스·현대차 가격 24시간 추적 — 정규장 + NXT + 바이낸스 선물 통합 가이드.",
     url: URL,
     type: "article",
+    images: ["/opengraph-image"],
   },
   alternates: {
     canonical: URL,

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: "하이퍼리퀴드 시세란? 삼성전자·오픈AI 24시간 가격 읽는 법",
   description: DESC,
   keywords: ["하이퍼리퀴드 시세", "하이퍼리퀴드 삼성전자", "하이퍼리퀴드 하이닉스", "Hyperliquid 한국주식 시세", "오픈AI 주가", "스페이스X 야간 시세", "앤트로픽 야간 시세", "삼성전자 야간 시세", "HIP-3"],
-  openGraph: { title: "하이퍼리퀴드 시세란? 삼성전자·오픈AI 24시간 가격 읽는 법", description: DESC, url: URL, type: "article" },
+  openGraph: { title: "하이퍼리퀴드 시세란? 삼성전자·오픈AI 24시간 가격 읽는 법", description: DESC, url: URL, type: "article", images: ["/opengraph-image"] },
   twitter: { card: "summary_large_image", title: "하이퍼리퀴드 시세란? 삼성전자·오픈AI 24시간 가격 읽는 법", description: DESC },
   alternates: {
     canonical: URL,

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: "바이낸스 삼성전자·SK하이닉스·현대차 시세란? 종가와 다른 이유",
   description: DESC,
   keywords: ["바이낸스 삼성전자", "바이낸스 하이닉스", "바이낸스 한국주식 시세", "SAMSUNGUSDT", "SKHYNIXUSDT", "HYUNDAIUSDT", "삼성전자 24시간 시세", "SK하이닉스 야간 시세", "현대차 야간 시세", "삼성전자 주말 시세"],
-  openGraph: { title: "바이낸스 삼성전자·SK하이닉스·현대차 시세란? 종가와 다른 이유", description: DESC, url: URL, type: "article" },
+  openGraph: { title: "바이낸스 삼성전자·SK하이닉스·현대차 시세란? 종가와 다른 이유", description: DESC, url: URL, type: "article", images: ["/opengraph-image"] },
   twitter: { card: "summary_large_image", title: "바이낸스 삼성전자·SK하이닉스·현대차 시세란? 종가와 다른 이유", description: DESC },
   alternates: {
     canonical: URL,

@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   title: `${TITLE} — ${S.n}거래일 검증`,
   description: DESC,
   keywords: ["삼성전자 야간선물", "바이낸스 삼성전자", "삼성전자 시가", "삼성전자 야간 시세", "삼성전자 시가 예측", "SK하이닉스 야간"],
-  openGraph: { title: TITLE, description: DESC, url: URL, type: "article" },
+  openGraph: { title: TITLE, description: DESC, url: URL, type: "article", images: ["/opengraph-image"] },
   alternates: { canonical: URL },
 };
 

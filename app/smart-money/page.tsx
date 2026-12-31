@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   description: DESC,
   keywords: ["하이퍼리퀴드", "고래 지갑", "스마트 머니", "롱숏 비율", "비트코인 롱숏", "고수 포지션", "Hyperliquid"],
   alternates: { canonical: URL },
-  openGraph: { title: TITLE, description: DESC, url: URL, type: "website" },
+  openGraph: { title: TITLE, description: DESC, url: URL, type: "website", images: ["/opengraph-image"] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC },
 };
 

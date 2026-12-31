@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   keywords: ["청산맵", "청산 히트맵", "청산히트맵", "청산맵 보는법", "청산가 계산", "청산 지도", "리퀴데이션 히트맵", "liquidation heatmap", "삼성전자 청산맵", "CVD"],
-  openGraph: { title: TITLE, description: DESC, url: URL, type: "article" },
+  openGraph: { title: TITLE, description: DESC, url: URL, type: "article", images: ["/opengraph-image"] },
   alternates: { canonical: URL },
 };
 

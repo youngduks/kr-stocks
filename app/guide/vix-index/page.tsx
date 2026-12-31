@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: `${TITLE} — 공포지수 확인하기`,
   description: DESC,
   keywords: ["VIX지수", "VIX", "빅스지수", "공포지수", "VIX 보는 법", "VIX 뜻", "변동성 지수"],
-  openGraph: { title: TITLE, description: DESC, url: URL, type: "article" },
+  openGraph: { title: TITLE, description: DESC, url: URL, type: "article", images: ["/opengraph-image"] },
   alternates: { canonical: URL },
 };
 

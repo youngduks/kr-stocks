@@ -74,6 +74,7 @@ export const metadata: Metadata = {
     description: "토큰화 주식 청산맵으로 보는 내일의 변곡점. 삼성전자·SK하이닉스·NVIDIA 등.",
     url: "https://kr-stocks.com/liquidation",
     type: "website",
+    images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",

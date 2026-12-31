@@ -27,6 +27,7 @@ export const metadata: Metadata = {
     description: "24,070,000주 자사주 매입 진행률 실시간 추적 — KRX 공시 원본 데이터.",
     url: "https://kr-stocks.com/korea/hynix/buyback",
     type: "website",
+    images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",

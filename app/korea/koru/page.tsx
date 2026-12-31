@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
   keywords: ["KORU", "코루", "KORU 시세", "KORU 주가", "한국 3배 레버리지 ETF", "KORUUSDT", "Direxion KORU"],
-  openGraph: { title: TITLE, description: DESC, url: URL, type: "website" },
+  openGraph: { title: TITLE, description: DESC, url: URL, type: "website", images: ["/opengraph-image"] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESC },
   alternates: { canonical: URL },
 };

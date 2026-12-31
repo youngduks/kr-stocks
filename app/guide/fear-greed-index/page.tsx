@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   title: `${TITLE} — 7가지 지표 정리`,
   description: DESC,
   keywords: ["공포탐욕지수", "CNN 공포탐욕지수", "공포탐욕지수 보는법", "Fear and Greed Index", "공포 탐욕 지수", "공포지수"],
-  openGraph: { title: TITLE, description: DESC, url: URL, type: "article" },
+  openGraph: { title: TITLE, description: DESC, url: URL, type: "article", images: ["/opengraph-image"] },
   alternates: { canonical: URL },
 };
 

@@ -31,6 +31,7 @@ export const metadata: Metadata = {
       "Samsung · SK Hynix · Hyundai average price targets, opinion distribution, and broker-level reports.",
     url: "https://kr-stocks.com/en/consensus",
     type: "website",
+    images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",

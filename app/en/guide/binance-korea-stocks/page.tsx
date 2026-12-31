@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: "Samsung, SK Hynix & Hyundai Prices on Binance, Explained",
   description: DESC,
   keywords: ["Binance Samsung price", "Binance Korean stocks", "SAMSUNGUSDT", "SKHYNIXUSDT", "HYUNDAIUSDT", "Samsung 24h price", "SK Hynix overnight price", "Hyundai overnight price"],
-  openGraph: { title: "Samsung, SK Hynix & Hyundai Prices on Binance, Explained", description: DESC, url: URL, type: "article" },
+  openGraph: { title: "Samsung, SK Hynix & Hyundai Prices on Binance, Explained", description: DESC, url: URL, type: "article", images: ["/opengraph-image"] },
   twitter: { card: "summary_large_image", title: "Samsung, SK Hynix & Hyundai Prices on Binance, Explained", description: DESC },
   alternates: {
     canonical: URL,

@@ -22,6 +22,14 @@ export class ValidationError extends Error {}
 export const COMMUNITY_WRITES_OPEN: boolean = false;
 export const COMMUNITY_CLOSED_MESSAGE = "지금은 새 글과 댓글을 받지 않습니다.";
 
+/** 2026-12-31 정리: CLEANED_UP_TO 번호까지는 아래 글만 보인다(홍보 글은 저장소에 그대로 두고 화면·API에서만 숨김). */
+const CLEANED_UP_TO = 4300;
+const KEPT_POST_IDS = [3, 4, 5, 6, 7, 210, 368, 401, 488, 613, 623, 711, 745, 751, 819, 923, 1085, 1292, 2065, 2099, 2542, 2631, 2710, 2826];
+const keptIds = new Set(KEPT_POST_IDS.map(String));
+function isHiddenByCleanup(id: string): boolean {
+  return Number(id) <= CLEANED_UP_TO && !keptIds.has(String(id));
+}
+
 export const NICKNAME_MAX = 20;
 export const TITLE_MAX = 100;
 export const BODY_MAX = 5000;
@@ -105,6 +113,7 @@ function requireLen(label: string, v: string, min: number, max: number) {
 /** 30초/5초 등 윈도 내 중복 요청 차단 — SET NX+EX 원자적 체크. true = 허용. */
 export async function checkRateLimit(kind: "post" | "comment", ip: string): Promise<boolean> {
   const r = redis();
+  if (!COMMUNITY_WRITES_OPEN) return false; // 닫힌 동안 글·댓글·그림 모두 거절
   if (!r) return true; // Redis 미가용 시 열어둠 (기능 자체를 막지 않음)
   const seconds = kind === "post" ? RATE_LIMIT_POST_SEC : RATE_LIMIT_COMMENT_SEC;
   const ok = await r.set(kRateLimit(kind, ip), "1", { nx: true, ex: seconds });
@@ -116,6 +125,18 @@ export async function listPosts(
 ): Promise<{ posts: PostSummary[]; nextCursor: number | null }> {
   const r = redis();
   if (!r) return { posts: [], nextCursor: null };
+  if (!COMMUNITY_WRITES_OPEN) {
+    // 닫힌 동안은 남긴 글만 한 쪽에 모두 보여 준다(숨긴 글 수천 개를 넘기며 읽지 않도록)
+    if (cursor) return { posts: [], nextCursor: null };
+    const kept = await Promise.all(
+      [...KEPT_POST_IDS].reverse().map(async (n) => {
+        const id = String(n);
+        const [post, commentCount] = await Promise.all([getPost(id), r.llen(kPostComments(id))]);
+        return post ? { id, nickname: post.nickname, title: post.title, createdAt: post.createdAt, commentCount, hasImage: !!post.imageUrl } : null;
+      }),
+    );
+    return { posts: kept.filter((p): p is PostSummary => !!p), nextCursor: null };
+  }
   const max = cursor ?? "+inf";
   // ZRANGE ... REV BYSCORE — cursor 미만(직전 페이지 마지막 점수 제외)부터 최신순
   const ids = await r.zrange<string[]>(kPosts, max, "-inf", {
@@ -144,6 +165,7 @@ export async function listPosts(
     const reportCount = (results[i * 3 + 2] as unknown as number) ?? 0;
     if (!post) continue;
     lastScore = post.createdAt;
+    if (isHiddenByCleanup(post.id)) continue;
     if (reportCount >= REPORT_HIDE_THRESHOLD) continue; // 신고 누적 게시글 목록에서 숨김
     posts.push({
       id: post.id,
@@ -158,6 +180,7 @@ export async function listPosts(
 }
 
 export async function getPost(id: string): Promise<PublicPost | null> {
+  if (isHiddenByCleanup(id)) return null;
   const r = redis();
   if (!r) return null;
   const [post, reportCount] = await Promise.all([
@@ -218,6 +241,7 @@ export async function deletePost(id: string, password: string): Promise<boolean>
 }
 
 export async function listComments(postId: string): Promise<PublicComment[]> {
+  if (isHiddenByCleanup(postId)) return [];
   const r = redis();
   if (!r) return [];
   const ids = await r.lrange<string>(kPostComments(postId), 0, -1);

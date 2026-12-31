@@ -39,6 +39,11 @@ export type AdSlotProps = {
   adfitMobile?: AdFitUnit;
   adfitDesktop?: AdFitUnit;
   className?: string;
+  /**
+   * 이 화면에 칸을 둘지(기본 true). 처음 그릴 때 한 번만 정하고, 데이터 갱신(router.refresh)으로 조건이 바뀌어도 그대로 둔다
+   * → 보고 있는 동안 광고 칸이 생기거나 사라지거나 다시 불리지 않음(2026-12-31).
+   */
+  when?: boolean;
 };
 
 /** 광고 스크립트를 로드해도 되는 환경인가? (클라이언트 전용) */
@@ -73,7 +78,8 @@ function adsenseSlotAllowedHere(adsenseSlot?: string): boolean {
   return !isAutoAdsExcludedPath(window.location.pathname);
 }
 
-export function AdSlot({ adsenseSlot, adfitMobile, adfitDesktop, className }: AdSlotProps) {
+export function AdSlot({ adsenseSlot, adfitMobile, adfitDesktop, className, when = true }: AdSlotProps) {
+  const [placed] = useState(when);
   const wrapRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const loadedRef = useRef(false);
@@ -164,7 +170,7 @@ export function AdSlot({ adsenseSlot, adfitMobile, adfitDesktop, className }: Ad
   }, [active, isDesktop, adsenseSlot, adfitMobile, adfitDesktop]);
 
   // 슬롯(AdSense 또는 AdFit)이 하나도 지정되지 않으면 빈 '광고' 박스를 그리지 않음(2026-12-11)
-  if (!adsenseSlot && !adfitMobile && !adfitDesktop) return null;
+  if (!placed || (!adsenseSlot && !adfitMobile && !adfitDesktop)) return null;
 
   return (
     <aside ref={wrapRef} className={`ds-ad ${className ?? ""}`} aria-label="광고">

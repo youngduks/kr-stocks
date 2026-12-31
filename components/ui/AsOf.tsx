@@ -75,9 +75,64 @@ const auto: {
   atMs: number;
   refresh: (() => void) | null;
   setBusy: ((b: boolean) => void) | null;
-} = { key: "", tries: 0, inflight: false, lastCycleAt: 0, timer: 0, atMs: NaN, refresh: null, setBusy: null };
+  /** 주기 갱신(live) 횟수 — 탭으로 돌아오면 0부터 */
+  rounds: number;
+} = { key: "", tries: 0, inflight: false, lastCycleAt: 0, timer: 0, atMs: NaN, refresh: null, setBusy: null, rounds: 0 };
+
+// 보고 있는 동안의 주기 갱신 (2026-12-31, 종목 화면만 — live)
+//   켜 둔 화면의 가격이 멈춰 있던 문제. 화면이 보일 때만 2분마다 1회(묵은 값이면 1회 더), 손대지 않고 켜 두면 1시간(30회) 뒤 멈춤.
+//   ⚠ router.refresh() 는 새 배포로 빌드가 바뀌었거나 통신이 끊기면 '문서 전체 이동'으로 바뀐다(Next 14 fetchServerResponse).
+//     그러면 광고까지 다시 불리므로, 부르기 직전에 지금 빌드의 정적 파일이 아직 있는지 확인한다.
+//     (정적 파일은 Worker 를 거치지 않아 요청 요금이 없고, 새 배포가 올라가면 404)
+//   ⚠ 최상위 app/loading.tsx 를 두면 첫 갱신 때 화면 전체가 새로 붙어 광고가 다시 불린다 → app/community/loading.tsx 설명 참고.
+export const LIVE_REFRESH_MS = 120_000;
+export const LIVE_MAX_ROUNDS = 30;
+const LIVE_CHECK_MS = 15_000;
+
+/** 이 문서를 연 뒤 새 배포가 올라갔는지 — 한 번 참이면 문서를 새로 열 때까지 참 */
+let newBuild = false;
+
+function loadedBuildId(): string | null {
+  for (const s of Array.from(document.scripts)) {
+    const m = /\\"buildId\\":\\"([\w-]+)/.exec(s.text);
+    if (m) return m[1];
+  }
+  return null;
+}
+
+async function canRefreshInPlace(): Promise<boolean> {
+  if (newBuild || navigator.onLine === false) return false;
+  const id = loadedBuildId();
+  if (!id) return false;
+  try {
+    const r = await fetch(`/_next/static/${id}/_ssgManifest.js`, { method: "HEAD", cache: "no-store" });
+    if (r.status === 404) newBuild = true;
+    return r.ok;
+  } catch {
+    return false;
+  }
+}
+
+function liveTick() {
+  if (document.visibilityState !== "visible" || newBuild || auto.inflight || auto.rounds >= LIVE_MAX_ROUNDS) return;
+  const now = Date.now();
+  if (now - auto.atMs < LIVE_REFRESH_MS || now - auto.lastCycleAt < LIVE_REFRESH_MS) return;
+  auto.lastCycleAt = now;
+  auto.rounds += 1;
+  auto.refresh?.();
+  // ISR 은 첫 요청에 묵은 값을 주고 뒤에서 새로 만든다 → 받은 값이 1분 넘게 묵었으면 4초 뒤 한 번만 더
+  const path = window.location.pathname;
+  window.setTimeout(() => {
+    if (document.visibilityState !== "visible" || window.location.pathname !== path) return;
+    if (Date.now() - auto.atMs >= 60_000) auto.refresh?.();
+  }, AUTO_REFRESH_RETRY_MS);
+}
 
 function autoAttempt() {
+  if (newBuild) {
+    auto.setBusy?.(false);
+    return;
+  }
   const now = Date.now();
   if (!shouldAutoRefresh({ atMs: auto.atMs, nowMs: now, tries: auto.tries, inflight: auto.inflight })) {
     if (auto.tries >= AUTO_REFRESH_MAX_TRIES || now - auto.atMs < FRESH_MS) auto.setBusy?.(false);
@@ -106,6 +161,7 @@ function autoStartCycle() {
     auto.key = key;
     auto.lastCycleAt = 0;
     auto.tries = 0;
+    auto.rounds = 0;
   }
   const now = Date.now();
   if (now - auto.atMs < FRESH_MS) return;
@@ -122,6 +178,7 @@ export function AsOf({
   note,
   className = "",
   autoRefresh = false,
+  live = false,
   plain = false,
 }: {
   /** ISO 시각 */
@@ -132,6 +189,8 @@ export function AsOf({
   className?: string;
   /** 기준 시각이 5분보다 오래되면 화면 열림·복귀 때 router.refresh() (실시간 시세 화면만 켤 것) */
   autoRefresh?: boolean;
+  /** autoRefresh 에 더해, 보고 있는 동안에도 2분마다 데이터만 다시 받음(종목 화면) */
+  live?: boolean;
   /** 새 표기(한국어): 날짜 "12/23(수) 22:31", 60분이 넘으면 "6시간 51분 전".
       머리말(Header)은 광고 시험 중인 종목 화면에도 그려져 2026-12-26 전에는 켜지 않는다 */
   plain?: boolean;
@@ -139,6 +198,7 @@ export function AsOf({
   const router = useRouter();
   const [now, setNow] = useState<number | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [outdated, setOutdated] = useState(false);
   const atMs = new Date(at).getTime();
   if (autoRefresh) auto.atMs = atMs;
 
@@ -161,13 +221,24 @@ export function AsOf({
 
   useEffect(() => {
     if (!autoRefresh) return;
-    auto.refresh = () => router.refresh();
+    auto.refresh = live
+      ? async () => {
+          const path = window.location.pathname;
+          const ok = await canRefreshInPlace();
+          if (ok && window.location.pathname === path) router.refresh();
+          else if (newBuild) {
+            setRefreshing(false);
+            setOutdated(true);
+          }
+        }
+      : () => router.refresh();
     auto.setBusy = setRefreshing;
     // 사이클 도중 다시 마운트된 경우(refresh 응답으로 트리가 바뀜) 표시만 이어받음 — 상태는 모듈 수준이라 초기화 안 됨
     if (auto.tries > 0 && auto.tries < AUTO_REFRESH_MAX_TRIES && Date.now() - auto.atMs >= FRESH_MS) setRefreshing(true);
     const onVis = () => {
       if (document.visibilityState === "visible") {
         setNow(Date.now());
+        auto.rounds = 0;
         autoStartCycle();
       }
     };
@@ -180,13 +251,15 @@ export function AsOf({
     autoStartCycle(); // 화면이 열릴 때 (쿨다운이 같은 주소의 재마운트 중복을 막음)
     document.addEventListener("visibilitychange", onVis);
     window.addEventListener("pageshow", onShow);
+    const liveId = live ? window.setInterval(liveTick, LIVE_CHECK_MS) : 0;
     return () => {
+      window.clearInterval(liveId);
       document.removeEventListener("visibilitychange", onVis);
       window.removeEventListener("pageshow", onShow);
       if (auto.setBusy === setRefreshing) auto.setBusy = null;
       // 재시도 타이머는 지우지 않음 — 다시 마운트된 인스턴스의 refresh 로 이어짐
     };
-  }, [autoRefresh, router]);
+  }, [autoRefresh, live, router]);
 
   const ageMs = now == null ? 0 : now - atMs;
   const fresh = now == null || ageMs < FRESH_MS;
@@ -213,8 +286,14 @@ export function AsOf({
       <span className="truncate">
         {status && <span className="font-semibold">{status} · </span>}
         {plain && locale === "ko" ? fmtKstShort(atMs) : fmtKst(at, locale)} {locale === "en" ? "as of" : "기준"}
-        {note ? ` · ${note}` : ""}
+        {note && !outdated ? ` · ${note}` : ""}
       </span>
+      {/* 새 배포가 올라가 제자리 갱신을 못 하는 화면 — 저절로 새로 열지 않고 보는 사람이 누를 때만 */}
+      {outdated && (
+        <button type="button" onClick={() => window.location.reload()} className="shrink-0 py-2 -my-2 font-semibold underline">
+          {locale === "en" ? "Reload" : "새 시세 받기"}
+        </button>
+      )}
     </div>
   );
 }

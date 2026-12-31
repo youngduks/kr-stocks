@@ -1,4 +1,6 @@
-// 글로벌 loading skeleton — SSR fetch 진행 중 표시
+// loading skeleton — SSR fetch 진행 중 표시. 매번 새로 그리는 화면은 커뮤니티뿐이라 여기에만 둔다(나머지는 ISR, /pick 은 자기 것).
+// ⚠ 최상위 app/loading.tsx 로 되돌리지 말 것(2026-12-31): Next 14.2 의 router.refresh() 가 최상위 로딩 경계를 잃어버려
+//   첫 갱신 때 화면 전체가 새로 붙고, 광고 칸·방문 집계가 다시 불린다(종목 화면 2분 갱신, 홈 등 탭 복귀 갱신).
 // 형님 5/14: retail UX — 빈 화면 대신 친화 skeleton
 
 export default function Loading() {

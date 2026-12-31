@@ -104,7 +104,18 @@ function SubTabs() {
   );
 }
 
-export function Header({ fxRate, fxChange, asOf }: { fxRate: number; fxChange: number; asOf?: string | number }) {
+export function Header({
+  fxRate,
+  fxChange,
+  asOf,
+  live = false,
+}: {
+  fxRate: number;
+  fxChange: number;
+  asOf?: string | number;
+  /** 보고 있는 동안에도 2분마다 데이터만 다시 받기(종목 화면) */
+  live?: boolean;
+}) {
   const { isEn } = useIsEn();
   const fxTone = fxChange > 0 ? "text-up" : fxChange < 0 ? "text-down" : "text-text-muted";
   return (
@@ -124,7 +135,7 @@ export function Header({ fxRate, fxChange, asOf }: { fxRate: number; fxChange: n
           </div>
         </div>
         <div className="mt-2 flex items-center gap-x-3 gap-y-1 flex-wrap ds-meta">
-          {asOf && <AsOf at={asOf} locale={isEn ? "en" : "ko"} note={isEn ? "refreshes ~2 min" : "약 2분마다 갱신"} autoRefresh />}
+          {asOf && <AsOf at={asOf} locale={isEn ? "en" : "ko"} note={isEn ? "refreshes ~2 min" : "약 2분마다 갱신"} autoRefresh live={live} />}
           {fxRate > 0 && (
             <span className="tabular whitespace-nowrap">
               USD/KRW <b className="text-text-muted">₩{fxRate.toLocaleString("ko-KR", { maximumFractionDigits: 2 })}</b>{" "}

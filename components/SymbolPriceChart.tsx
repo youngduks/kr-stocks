@@ -77,6 +77,7 @@ export function SymbolPriceChart(props: SymbolPriceChartProps) {
   const boxRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const seriesRef = useRef<ISeriesApi<"Area"> | null>(null);
+  const fitted = useRef("");
   const [ready, setReady] = useState(0);
   const [failed, setFailed] = useState(false);
 
@@ -175,12 +176,6 @@ export function SymbolPriceChart(props: SymbolPriceChartProps) {
             };
           },
         });
-        if (refLine) {
-          series.createPriceLine({ price: refLine.price, color: P.ref, lineWidth: 1, lineStyle: LineStyle.Dashed, axisLabelVisible: true, title: refLine.tag });
-        }
-        if (targetAsLine && target) {
-          series.createPriceLine({ price: target.price, color: P.target, lineWidth: 1, lineStyle: LineStyle.Dashed, axisLabelVisible: true, title: "평균 목표가" });
-        }
         chartRef.current = chart;
         seriesRef.current = series;
         setReady((n) => n + 1);
@@ -204,9 +199,35 @@ export function SymbolPriceChart(props: SymbolPriceChartProps) {
     const line = down ? P.down : P.up;
     s.applyOptions({ lineColor: line, topColor: down ? P.downFill : P.upFill, bottomColor: line + "00", crosshairMarkerBorderColor: line });
     s.setData(data[range].map((d) => ({ time: d.time as Time, value: d.value })) as AreaData<Time>[]);
-    chartRef.current.timeScale().fitContent();
+    // 데이터만 갱신된 때(2분마다)는 보는 사람이 확대·이동해 둔 구간을 그대로 둠
+    const fitKey = `${ready}|${range}`;
+    if (fitted.current !== fitKey) {
+      fitted.current = fitKey;
+      chartRef.current.timeScale().fitContent();
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, range, data, down]);
+
+  // 기준선·목표가 선 — 데이터가 갱신돼 값이 바뀌면 선도 다시 그림(아래 글자와 어긋나지 않게)
+  const refPrice = refLine?.price ?? null;
+  const refTag = refLine?.tag ?? "";
+  const targetPrice = targetAsLine && target ? target.price : null;
+  useEffect(() => {
+    const s = seriesRef.current;
+    if (!s) return;
+    const P = PALETTE[theme === "light" ? "light" : "dark"];
+    const add = (price: number, color: string, title: string) =>
+      s.createPriceLine({ price, color, lineWidth: 1, lineStyle: 2 /* Dashed */, axisLabelVisible: true, title });
+    const lines = [
+      ...(refPrice != null ? [add(refPrice, P.ref, refTag)] : []),
+      ...(targetPrice != null ? [add(targetPrice, P.target, "평균 목표가")] : []),
+    ];
+    return () => {
+      // 테마가 바뀌어 차트를 새로 만든 뒤에는 예전 선도 함께 사라졌으므로 건너뜀
+      if (seriesRef.current === s) lines.forEach((l) => s.removePriceLine(l));
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, refPrice, refTag, targetPrice]);
 
   const candle = range === "1M" ? "4시간봉" : "1시간봉";
   const asOf = liveAt ? `${liveAt} 기준` : meta ? `${mdText(meta.last)} ${hmText(meta.last)} 봉까지` : "";

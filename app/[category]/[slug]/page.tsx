@@ -186,7 +186,7 @@ export default async function SymbolPage({ params }: Props) {
   } catch (e) {
     if (!IS_BUILD) throw e;
     console.error(`[symbol page] 빌드 중 시세 실패 → 안내 페이지 (${params.slug}):`, e);
-    return <PriceUnavailable meta={meta} />;
+    return <PriceUnavailable meta={meta} asOf={Date.now()} />;
   }
   const found = data.symbols.find((r) => r.slug === params.slug);
   // 거래가 없는 선물(VIX·DXY)의 고정가(예: 20.00)만 남고 정규장 값을 못 받았으면 시세 없음과 같게 — 틀린 값을 새로 그리지 않음
@@ -196,7 +196,7 @@ export default async function SymbolPage({ params }: Props) {
     fm.open_interest === 0 && fm.day_volume_usd === 0 && fm.regular_close_usd == null;
   if (!found || !found.market || frozenOnly) {
     if (!IS_BUILD) throw new Error(`시세 없음: ${params.slug} — 직전 정상 페이지 유지`);
-    return <PriceUnavailable meta={meta} fxRate={data.fx.krw_per_usdt} fxChange={data.fx.change_24h_pct} />;
+    return <PriceUnavailable meta={meta} fxRate={data.fx.krw_per_usdt} fxChange={data.fx.change_24h_pct} asOf={data.fetched_at} />;
   }
   const row = found as PriceRow & { market: MarketData };
   // 큰손 롱·숏 비율 — 바이낸스 한국 종목(삼성·하이닉스·현대차)만 (2026-11-09 실측 제공 확인)
@@ -612,7 +612,7 @@ export default async function SymbolPage({ params }: Props) {
     return (
       <>
         {ldScripts}
-        <Header fxRate={fxRate} fxChange={data.fx.change_24h_pct} />
+        <Header fxRate={fxRate} fxChange={data.fx.change_24h_pct} asOf={data.fetched_at} live />
 
         <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-4 pb-12">
           {titleRow}
@@ -657,7 +657,7 @@ export default async function SymbolPage({ params }: Props) {
 
           {/* 상단 수동 광고 자리(시험) — 위: 2×2 카드(누르는 것 없음) / 아래: 선물 비교·수급 카드(누르는 것 없음).
               ⚠ 위아래 이웃을 바꾸면 가장 가까운 누르는 요소까지 거리를 다시 잴 것(2026-12-24 기준 위 458px·아래 493px 이상 유지) */}
-          {symbolSlotTop && flow && quad && <AdSlot adsenseSlot={symbolSlotTop} className="my-10" />}
+          {symbolSlotTop && <AdSlot when={!!(flow && quad)} adsenseSlot={symbolSlotTop} className="my-10" />}
 
           {nx.gap && <PerpGapCard {...nx.gap} />}
 
@@ -744,7 +744,7 @@ export default async function SymbolPage({ params }: Props) {
           )}
 
           {/* ① 안전 수동 광고 자리(중단) — 조건·이웃(위: 수치 칸 / 아래: 주요 수치 표)은 예전 화면과 같음 */}
-          {symbolSlotMid && showPriceChart && <AdSlot adsenseSlot={symbolSlotMid} className="my-10" />}
+          {symbolSlotMid && <AdSlot when={showPriceChart} adsenseSlot={symbolSlotMid} className="my-10" />}
 
           {factsAndFaq}
 
@@ -781,7 +781,7 @@ export default async function SymbolPage({ params }: Props) {
   return (
     <>
       {ldScripts}
-      <Header fxRate={data.fx.krw_per_usdt} fxChange={data.fx.change_24h_pct} />
+      <Header fxRate={data.fx.krw_per_usdt} fxChange={data.fx.change_24h_pct} asOf={data.fetched_at} live />
 
       <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-4 pb-12">
         {titleRow}
@@ -1612,12 +1612,12 @@ function buildQuad(flow: TradingFlowData, bars: Candle[], srcLabel: string) {
 }
 
 /** 시세를 못 받았을 때(빌드 prerender 중 외부 API 실패 등) 안내 페이지 — 다음 ISR 재생성에서 정상 페이지로 교체됨 */
-function PriceUnavailable({ meta, fxRate = 0, fxChange = 0 }: { meta: SymbolMeta; fxRate?: number; fxChange?: number }) {
+function PriceUnavailable({ meta, asOf, fxRate = 0, fxChange = 0 }: { meta: SymbolMeta; asOf: number; fxRate?: number; fxChange?: number }) {
   const name = meta.name_ko || meta.name_en || meta.slug;
   const label = CATEGORY_LABELS[meta.category];
   return (
     <>
-      <Header fxRate={fxRate} fxChange={fxChange} />
+      <Header fxRate={fxRate} fxChange={fxChange} asOf={asOf} live />
       <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-4 pb-12">
         <PageTitle
           backHref="/markets"

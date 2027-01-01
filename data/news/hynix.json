@@ -1,8 +1,26 @@
 {
   "category": "hynix",
-  "updated_at": "2027-01-01T03:22:33.260Z",
-  "count": 14,
+  "updated_at": "2027-01-01T11:56:45.398Z",
+  "count": 13,
   "items": [
+    {
+      "title": "반도체 호황에 세금 100조 더 걷히자…李, 5년 만에 꺼낸 카드",
+      "link": "https://www.hankyung.com/article/2027010152551",
+      "source": "한국경제",
+      "ts": 1798794246000,
+      "pub": "Fri, 01 Jan 2027 18:04:06 +0900",
+      "sentiment": "neutral"
+    },
+    {
+      "title": "소니·히타치 등 日기업들, 반도체 설계 인재 공동 육성",
+      "link": "https://www.yna.co.kr/view/AKR20270101045700073",
+      "source": "연합뉴스 국제",
+      "ts": 1798780745000,
+      "pub": "Fri, 1 Jan 2027 14:19:05 +0900",
+      "sentiment": "neutral",
+      "desc": "(도쿄=연합뉴스) 조성미 특파원 = 반도체 설계 분야가 취약한 것으로 지적되는 일본에서 기업들이 관련 인재 육성에 힘을 모으기로 했다고 니혼게이...",
+      "image": "https://img.yna.co.kr/photo/cms/2023/12/14/49/PCM20231214000249990_P2.jpg"
+    },
     {
       "title": "반도체가 쏘아올린 수출 1조2천억달러…새해에도 이어지나",
       "link": "https://www.yna.co.kr/view/AKR20270101032500003",
@@ -14,14 +32,6 @@
       "image": "https://img.yna.co.kr/photo/yna/YH/2026/12/31/PYH2026123111780001300_P2.jpg"
     },
     {
-      "title": "'-30%' 엔비디아 곡소리 나는데…\"그래도 사라\"는 까닭",
-      "link": "https://www.hankyung.com/article/2027010148677",
-      "source": "한국경제",
-      "ts": 1798769417000,
-      "pub": "Fri, 01 Jan 2027 11:10:17 +0900",
-      "sentiment": "neutral"
-    },
-    {
       "title": "월가, 올해 엔비디아 전망 '낙관'…\"자사주 확대 등 반전 조치\"",
       "link": "https://www.yna.co.kr/view/AKR20270101033200009",
       "source": "연합뉴스 국제",
@@ -30,22 +40,6 @@
       "sentiment": "positive",
       "desc": "(서울=연합뉴스) 박상돈 기자 = 엔비디아 주가가 지난해 30% 가까이 내리며 2022년 이후 최악의 연간 성적을 냈지만, 미 월가에서는 올해 ...",
       "image": "https://img.yna.co.kr/photo/etc/af/2026/12/23/PAF20261223033101009_P2.jpg"
-    },
-    {
-      "title": "[속보] 12월 반도체 수출 745억달러…월간 첫 700달러 돌파",
-      "link": "https://www.hankyung.com/article/2027010147367",
-      "source": "한국경제",
-      "ts": 1798762001000,
-      "pub": "Fri, 01 Jan 2027 09:06:41 +0900",
-      "sentiment": "positive"
-    },
-    {
-      "title": "[속보] 작년 반도체 수출 5342억달러로 208%↑…역대 최대",
-      "link": "https://www.hankyung.com/article/2027010147347",
-      "source": "한국경제",
-      "ts": 1798761959000,
-      "pub": "Fri, 01 Jan 2027 09:05:59 +0900",
-      "sentiment": "positive"
     },
     {
       "title": "[속보] 12월 반도체 수출 745억달러…월간 첫 700억달러 돌파",

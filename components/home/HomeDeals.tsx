@@ -1,5 +1,6 @@
 /**
- * 홈 '오늘의 핫딜' (2026-12-24 하늘띠 시안) — 상품·순서·링크·고지 문구·최저가 근거 규칙은
+ * 홈 '오늘의 핫딜' 2줄 (2027-01-02, 예전 8줄) — 쿠팡 1 + 네이버쇼핑 1, 한쪽이 비면 나머지로 2줄. 최저가 근거가 있는 것을 먼저.
+ * 상품·순서·링크·고지 문구·최저가 근거 규칙은
  * components/home/DealsPreviewCard.tsx(시세·신호·분석 화면)와 같고 그림만 다르다. 규칙 설명은 그 파일 머리글 참고.
  * - 사진이 있으면 사진, 없으면 상품 이름·분류로 고른 그림 칸(이모지 대신).
  * - 할인율은 상승 빨강과 헷갈리지 않게 벽돌색.
@@ -53,8 +54,11 @@ function Pic({ img, name, cat }: { img: string | null; name: string; cat: string
   );
 }
 
-export function HomeDeals({ deals, scDeals, scDisclosure }: { deals: DealPreview[]; scDeals: ScDeal[]; scDisclosure: string }) {
-  const sc = scDisclosure ? scDeals : [];
+export function HomeDeals({ deals: allDeals, scDeals, scDisclosure }: { deals: DealPreview[]; scDeals: ScDeal[]; scDisclosure: string }) {
+  const scOk = scDisclosure ? scDeals : [];
+  const byLow = [...allDeals].sort((a, b) => Number(!!(b.lowest60 || b.ownLowDays)) - Number(!!(a.lowest60 || a.ownLowDays)));
+  const deals = byLow.slice(0, scOk.length > 0 ? 1 : 2);
+  const sc = scOk.slice(0, 2 - deals.length);
   if (deals.length === 0 && sc.length === 0) return null;
   return (
     // krs-zone-deals: 애드센스 '영역 제외'용 고정 선택자(제휴 링크 옆 광고 방지) — 유지할 것(2026-12-04)
@@ -93,11 +97,6 @@ export function HomeDeals({ deals, scDeals, scDisclosure }: { deals: DealPreview
           </span>
         </a>
       ))}
-      {sc.length > 0 && (
-        <p className={s.h3} style={{ margin: "18px 0 10px" }}>
-          네이버쇼핑 특가
-        </p>
-      )}
       {sc.map((d) => (
         <a key={`sc-${d.id}`} href={d.href} target="_blank" rel="noopener sponsored nofollow" data-sc-slot={d.slot} className={s.deal}>
           <Pic img={d.img && scThumbSrc(d.img)} name={d.product} cat={d.cat} />

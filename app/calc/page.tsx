@@ -58,9 +58,20 @@ export default async function CalcPage() {
       <Header fxRate={fx.rate} fxChange={fx.change} asOf={fetchedAt ?? undefined} live />
       <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-2 pb-12">
         <PageTitle title="물타기·평단가 계산기" backHref="/markets" backLabel="시세 목록으로" />
-        <a href="#my" className="inline-flex items-center min-h-[44px] text-[14px] font-semibold text-link underline">
-          삼성전자·SK하이닉스 내 손익 보기 ↓
-        </a>
+        {/* '물타기 계산기'로 검색해 온 분이 내 주식 칸을 지나지 않고 바로 가게 */}
+        <nav aria-label="이 화면 바로 가기" className="grid grid-cols-2 gap-2 mt-2">
+          {[
+            ["#calc", "물타기 계산기"],
+            ["#my", "내 주식 손익"],
+          ].map(([href, label]) => (
+            <a key={href} href={href} className="flex items-center justify-center gap-1.5 min-h-[48px] rounded-tile border border-line bg-bg-card text-[15px] font-bold text-text">
+              {label}
+              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                <path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" />
+              </svg>
+            </a>
+          ))}
+        </nav>
 
         <CalcApp quotes={quotes} fetchedAt={fetchedAt} />
 

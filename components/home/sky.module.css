@@ -11,7 +11,6 @@
   --sky-tx: #15181D; --sky-mu: #4A5560; --sky-di: #646D76; --sky-ink: #15181D; --sky-onink: #FFFFFF;
   --sky-up: #CC2F2B; --sky-dn: #2C67D0; --sky-up2: #B32521; --sky-dn2: #1F56BA; --sky-upbg: #FCE4E1; --sky-dnbg: #DCE7FB;
   --sky-off: #A4482A; --sky-brick: #B4552F; --sky-cream: #FFF6E4; --sky-icon: #24333F;
-  --sky-nxt: #4A5F6C; --sky-us: #263650; --sky-onbar: #FBFCF9;
   max-width: 48rem; margin: 0 auto; background: var(--sky-sf); color: var(--sky-tx);
   display: flex; flex-direction: column; word-break: keep-all; overflow-wrap: anywhere;
 }
@@ -28,7 +27,6 @@
   --sky-tx: #E9EBF0; --sky-mu: #ABB3BE; --sky-di: #929AA6; --sky-ink: #E9EBF0; --sky-onink: #111318;
   --sky-up: #FF6F69; --sky-dn: #76A3F6; --sky-up2: #FF6F69; --sky-dn2: #76A3F6; --sky-upbg: #3A1D1D; --sky-dnbg: #1A2947;
   --sky-off: #F3C95C; --sky-brick: #A4512F; --sky-cream: #FFF6E4; --sky-icon: #15202A;
-  --sky-nxt: #36485A; --sky-us: #26375A; --sky-onbar: #E3E8EA;
 }
 /* 검색용 설명(h1)은 문서 맨 앞에 두고 눈에는 맨 아래에 보이게 한다 */
 .lead { order: 2; margin: 0 16px; padding: 16px 0 28px; border-top: 1px solid var(--sky-ln); font-size: 12.5px; line-height: 1.55; color: var(--sky-di); }
@@ -40,51 +38,73 @@
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .row > .h2 { flex-shrink: 0; }
 .sec { padding: 28px 16px 14px; }
-.gap { height: 8px; background: var(--sky-bg); }
 .up { color: var(--sky-up); }
 .dn { color: var(--sky-dn); }
 .go { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; font-size: 15px; font-weight: 700; border-top: 1px solid var(--sky-ln); }
 .go::after { content: ""; flex: none; width: 8px; height: 8px; margin-right: 4px; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); }
-.go:hover, .stock:hover, .deal:hover, .entry:hover { background: var(--sky-tile); }
+.go:hover, .deal:hover { background: var(--sky-tile); }
 
 /* ── 머리말 + 하늘띠 ── */
-.hero { padding: 16px 16px 18px; background: var(--sky-now); color: #1A1D1F; }
+.hero { padding: 14px 16px; background: var(--sky-now); color: #1A1D1F; }
 .hero[data-tone="cream"] { color: var(--sky-cream); }
 :global([data-theme="dark"]) .hero { background: var(--sky-now-dark); color: var(--sky-cream); }
 .heroTop { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; font-size: 14px; font-weight: 700; }
 .heroTop span { font-size: 12.5px; font-weight: 500; }
-.headline { margin-top: 8px; font-size: clamp(23px, 7.18vw, 28px); line-height: 1.28; font-weight: 800; letter-spacing: -.035em; }
-.price { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 12px; min-height: 45px; }
-.price b { display: block; font-size: 21px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
-.price small { display: block; font-size: 12.5px; line-height: 1.45; font-weight: 500; }
-.badge { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 3px 12px 4px; background: var(--sky-sf); font-size: 30px; line-height: 38px; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; color: var(--sky-mu); }
-.badge[data-dir="up"] { color: var(--sky-up); }
-.badge[data-dir="down"] { color: var(--sky-dn); }
-
-.strip { position: relative; height: 196px; overflow: hidden; }
+.headline { margin-top: 6px; font-size: clamp(22px, 6.41vw, 26px); line-height: 1.28; font-weight: 800; letter-spacing: -.035em; }
+/* 높이는 lib/skyHorizon.ts SKY_H 와 같아야 점·선이 맞는다 */
+.strip { position: relative; height: 128px; overflow: hidden; }
 .strip > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sun, .moon, .star, .dot { position: absolute; border-radius: 50%; }
-.sun { width: 22px; height: 22px; margin-left: -11px; top: 14px; background: var(--sky-cream); }
-.moon { width: 22px; height: 22px; margin-left: -11px; top: 15px; box-shadow: inset 7px -3px 0 0 var(--sky-cream); transform: rotate(-28deg); }
+.sun { width: 18px; height: 18px; margin-left: -9px; top: 8px; background: var(--sky-cream); }
+.moon { width: 18px; height: 18px; margin-left: -9px; top: 7px; box-shadow: inset 6px -2px 0 0 var(--sky-cream); transform: rotate(-28deg); }
 .star { width: 2.5px; height: 2.5px; background: var(--sky-cream); }
 .dot { width: 17px; height: 17px; margin: -8.5px 0 0 -8.5px; border: 3px solid var(--sky-sf); }
-.closeLabel { position: absolute; left: 16px; bottom: 8px; display: flex; align-items: center; gap: 6px; font-size: 12.5px; line-height: 18px; font-weight: 700; color: var(--sky-mu); }
+.closeLabel { position: absolute; left: 16px; bottom: 5px; display: flex; align-items: center; gap: 6px; font-size: 12.5px; line-height: 18px; font-weight: 700; color: var(--sky-mu); }
 .closeLabel::before { content: ""; width: 18px; border-top: 2px dotted currentColor; }
 
-.track { position: relative; height: 92px; overflow: hidden; }
-.tick { position: absolute; top: 8px; font-size: 12px; line-height: 16px; color: var(--sky-di); white-space: nowrap; transform: translateX(-50%); }
+.track { position: relative; height: 26px; overflow: hidden; }
+.tick { position: absolute; top: 5px; font-size: 12px; line-height: 16px; color: var(--sky-di); white-space: nowrap; transform: translateX(-50%); }
 .tickFirst { left: 16px; transform: none; }
 .tickNow { font-size: 12.5px; font-weight: 800; color: var(--sky-tx); }
-.bar { position: absolute; height: 22px; display: grid; place-items: center; overflow: hidden; font-size: 12px; line-height: 1; font-weight: 700; white-space: nowrap; box-sizing: border-box; border-right: 1px solid var(--sky-sf); }
-.bar[data-k="krx"] { --c: var(--sky-ink); --t: var(--sky-onink); }
-.bar[data-k="nxt"] { --c: var(--sky-nxt); --t: var(--sky-onbar); }
-.bar[data-k="us"] { --c: var(--sky-us); --t: var(--sky-onbar); }
-.bar { background: var(--c); color: var(--t); }
-.bar[data-future="1"] { background: transparent; color: var(--sky-tx); border: 1.5px solid var(--c); }
-:global([data-theme="dark"]) .bar[data-future="1"][data-k="nxt"], :global([data-theme="dark"]) .bar[data-future="1"][data-k="us"] { border-color: #6B8096; }
-.rowNote { position: absolute; left: 16px; font-size: 12px; line-height: 22px; color: var(--sky-di); }
-.nowLine { position: absolute; top: 26px; bottom: 6px; width: 2px; margin-left: -1px; background: var(--sky-up); }
-.next { padding: 4px 16px 0; font-size: 14px; line-height: 1.55; color: var(--sky-mu); }
+/* ── 세 종목 지금 가격 + 내 손익 (HomeSnap · HomeMy) ── */
+.quotes { padding: 2px 16px 0; }
+.quote { display: flex; align-items: center; gap: 12px; min-height: 66px; padding: 6px 0; border-top: 1px solid var(--sky-ln); }
+.quote:first-of-type { border-top: 0; }
+.quote:hover { background: var(--sky-tile); }
+.qName { flex: 1; min-width: 0; }
+.qName > b { display: block; font-size: 17px; line-height: 1.35; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+.qName i { margin-left: 5px; font-style: normal; font-size: 11.5px; font-weight: 700; letter-spacing: 0; color: var(--sky-di); }
+.qName > span { display: block; font-size: 12.5px; line-height: 1.45; color: var(--sky-di); }
+.qSpark { flex: none; width: 72px; height: 32px; }
+.qPrice { flex: none; min-width: 126px; text-align: right; }
+.qPrice > b { display: block; font-size: 23px; line-height: 1.2; font-weight: 800; letter-spacing: -.03em; }
+.qPrice em { margin-left: 1px; font-style: normal; font-size: 14px; font-weight: 700; letter-spacing: 0; }
+.qPrice > span { display: block; font-size: 13.5px; line-height: 1.45; font-weight: 700; white-space: nowrap; }
+.qPrice > .qNone { font-size: 17px; color: var(--sky-di); }
+.qFoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; min-height: 48px; border-top: 1px solid var(--sky-ln); font-size: 12.5px; line-height: 1.45; color: var(--sky-di); }
+.qFoot > span:first-child { flex: 1; min-width: 0; }
+/* 보이는 높이 32px, 누르는 높이 48px */
+.qSave { position: relative; flex: none; height: 32px; padding: 0 10px; font-size: 13px; font-weight: 700; color: var(--sky-tx); border: 1px solid var(--sky-ln); }
+.qSave::after { content: ""; position: absolute; inset: -8px 0; }
+.qSave:disabled { opacity: .6; }
+.qMsg { flex-basis: 100%; text-align: right; }
+.qMsg:not(:empty) { padding-bottom: 8px; }
+.my { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 68px; padding: 0 14px; background: var(--sky-tile); }
+.my:hover { background: var(--sky-ln); }
+.myL { flex: 1; min-width: 0; }
+.myL > b, .myL > span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.myL > b { font-size: 16px; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; }
+.myL i { margin-left: 3px; padding: 1px 6px; font-style: normal; font-size: 11.5px; font-weight: 700; letter-spacing: 0; color: var(--sky-di); border: 1px solid currentColor; }
+.myL > span { font-size: 12.5px; line-height: 1.45; color: var(--sky-di); }
+.myL > .myParts { display: flex; flex-wrap: wrap; height: 18px; }
+.myParts > span { white-space: pre; }
+.myR { flex: none; text-align: right; }
+.myR > b { display: block; font-size: 21px; line-height: 1.2; font-weight: 800; letter-spacing: -.03em; }
+.myR > span { display: block; font-size: 13px; line-height: 1.45; font-weight: 700; }
+.myBtn { flex: none; display: grid; place-items: center; height: 44px; padding: 0 18px; font-size: 15px; font-weight: 800; background: var(--sky-ink); color: var(--sky-onink); }
+.qGo { border-top: 0; }
+
+.next { padding: 12px 16px 0; font-size: 14px; line-height: 1.55; color: var(--sky-mu); }
 .next b { color: var(--sky-tx); }
 
 .brief { padding: 18px 16px 0; }
@@ -143,17 +163,6 @@
 .more[open] summary::after { content: "−"; }
 .more > div { padding-bottom: 14px; font-size: 15px; line-height: 1.6; color: var(--sky-mu); }
 
-/* ── 한국 주식 ── */
-.stock { display: flex; align-items: center; gap: 10px; min-height: 76px; padding: 8px 0; border-top: 1px solid var(--sky-ln); }
-.stName { flex: 1; min-width: 0; }
-.stName > b { display: block; font-size: 16.5px; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; }
-.stSub { display: block; font-size: 12.5px; line-height: 1.45; color: var(--sky-di); }
-.stSub b { font-weight: 700; }
-.flow { display: block; width: 100%; max-width: 120px; height: 8px; margin: 5px 0 4px; }
-.spark { flex: none; width: clamp(64px, calc(57vw - 118px), 104px); height: 40px; }
-.stPrice { flex: none; min-width: 92px; text-align: right; font-size: 15.5px; line-height: 1.4; font-weight: 700; letter-spacing: -.02em; }
-.stPrice span { display: block; }
-
 /* ── 핫딜 ── */
 .deal { display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 10px 0; border-top: 1px solid var(--sky-ln); }
 .pic { flex: none; width: 56px; height: 56px; display: grid; place-items: center; overflow: hidden; background: var(--sky-h7); color: var(--sky-icon); }
@@ -189,37 +198,41 @@
 .pollMeta { height: 20px; margin-top: 8px; font-size: 13px; line-height: 20px; color: var(--sky-di); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .poll .go { margin-top: 6px; }
 
-/* ── 더 자세히 보기 · 전체 종목 ── */
-.entry { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 8px 0; border-top: 1px solid var(--sky-ln); }
-.entry svg { flex: none; }
-.entry b { font-weight: 800; }
-.entryName { font-size: 16px; line-height: 1.5; }
-.entryName i { margin-left: 2px; font-style: normal; font-size: 13px; color: var(--sky-di); }
-.entryLine { font-size: 14px; line-height: 1.5; color: var(--sky-mu); }
+/* ── 전체 종목 ── */
 .all { display: grid; grid-template-columns: 96px minmax(0, 1fr); padding: 4px 0; border-top: 1px solid var(--sky-ln); }
 .allName { font-size: 14px; line-height: 44px; font-weight: 700; }
 .allName i { margin-left: 4px; font-style: normal; font-weight: 500; color: var(--sky-di); }
 .allList { display: flex; flex-wrap: wrap; }
 .allList a { display: inline-flex; align-items: center; min-height: 44px; padding-right: 16px; font-size: 14.5px; color: var(--sky-mu); }
 .allList a:hover { text-decoration: underline; }
-.fold { border-top: 1px solid var(--sky-ln); padding: 4px 0; }
-.fold summary { display: grid; grid-template-columns: 96px minmax(0, 1fr); min-height: 44px; cursor: pointer; list-style: none; }
-.fold summary::-webkit-details-marker { display: none; }
-.fold summary > span:last-child { font-size: 14.5px; line-height: 44px; font-weight: 600; color: var(--sky-mu); }
-.fold[open] .whenShut, .fold:not([open]) .whenOpen { display: none; }
+.allFold > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; cursor: pointer; list-style: none; }
+.allFold > summary::-webkit-details-marker { display: none; }
+.allFold > summary > span { font-size: 13px; font-weight: 700; color: var(--sky-mu); }
+.allFold[open] .whenShut, .allFold:not([open]) .whenOpen { display: none; }
+.adGap { height: 40px; }
 
 /* 광고·추천 자리 — 칸 자체(components/AdSlot.tsx)는 그대로, 예전 main 의 좌우 여백만 준다 */
 .plain { padding: 0 16px; }
 
 /* 좁은 화면(360·320px)에서 계단 그림이 "내린다" 글자를 덮지 않게 */
 @media (max-width: 379px) {
+  .quote { gap: 8px; }
+  .qSpark { width: 52px; }
+  .qPrice { min-width: 118px; }
+  .qPrice > b { font-size: 21px; }
+  .qPrice > span { font-size: 13px; }
+  .my { padding: 0 12px; gap: 8px; }
+  .myR > b { font-size: 19px; }
   .vote svg { width: 68px; height: 42px; }
+}
+@media (max-width: 345px) {
+  .qSpark { display: none; }
 }
 @media (min-width: 640px) {
   .sec, .field, .poll { padding-left: 20px; padding-right: 20px; }
-  .hero, .brief, .next { padding-left: 20px; padding-right: 20px; }
+  .hero, .quotes, .brief, .next { padding-left: 20px; padding-right: 20px; }
   .lead { margin: 0 20px; }
   .plain { padding: 0 20px; }
-  .closeLabel, .rowNote, .tickFirst { left: 20px; }
+  .closeLabel, .tickFirst { left: 20px; }
   .evList { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

@@ -36,12 +36,13 @@
 
 ### 4-1. 정보 구조 (2026-11-16 재정비)
 
-카테고리 6개 — 정의는 `lib/nav.ts` 한 곳 (헤더 칩·하위 탭·푸터 사이트 맵·홈 입구 카드가 함께 씀). 모바일 하단 탭은 없앰(2026-11-16) — 상단 6칸 메뉴가 화면 위에 붙어 따라다님.
+헤더 메뉴 6칸(2027-01-02: 홈·시세·내 주식·신호·분석·핫딜) — 정의는 `lib/nav.ts` 한 곳 (헤더 칩·하위 탭·푸터 사이트 맵이 함께 씀). 가이드는 푸터와 영어 메뉴에만. 모바일 하단 탭은 없앰(2026-11-16) — 상단 6칸 메뉴가 화면 위에 붙어 따라다님.
 
 | 카테고리 | 허브 | 하위 페이지 |
 |---|---|---|
-| 오늘 | `/` | 오늘 한눈에 · 반도체 신호 요약 · 한국 주식 · 투표 · 오늘의 핫딜 · 카테고리 입구 · 전체 종목 링크 |
+| 홈 | `/` | 오늘 한눈에(하늘띠 → 세 종목 지금 가격 · 내 손익 → 환율·외국인·일정) · 반도체 신호 요약 · 오늘의 핫딜 2줄 · 투표 · 전체 종목 링크(접힘) |
 | 시세 | `/markets` | 종목 상세 `/[category]/[slug]` · `/korea/kospi-night` · `/korea/koru` |
+| 내 주식 | `/calc` | 내 주식 손익 · 물타기 계산기 (평단·수량은 기기에만, `lib/calcStore.ts`) |
 | 신호 | `/signals` | `/liquidation` · `/poll` |
 | 분석 | `/analysis` | `/consensus` · `/news` · `/korea/hynix/buyback` · `/research/*` |
 | 핫딜 | `/shopping` | (단독 — 다른 것과 묶지 않음) |
@@ -49,9 +50,9 @@
 
 - 홈에서 옮긴 섹션: 최근 급변·신호 실제 기록·채점표·과거 사례·인물 지표 → `/signals`, 한국주식 종합 분석 → `/analysis`, 비상장·미국·글로벌 종목 목록 → `/markets`.
 - ⚠ 홈 아래 '전체 종목'(`components/markets/AllStocksIndex.tsx`)은 검색 유입 보호용 — 홈에서 전 종목 상세로 가는 일반 링크. `data/universe_map.json` 정적 목록이라 종목을 추가하면 자동 반영. 지우거나 클라이언트 렌더링으로 바꾸지 말 것.
-- 홈 '오늘의 핫딜'(`components/home/HomeDeals.tsx`, /signals·/analysis 는 `DealsPreviewCard.tsx`)은 따로 둔다 — 입구 카드에 묶지 않음.
+- 홈 '오늘의 핫딜'(`components/home/HomeDeals.tsx`, /signals·/analysis 는 `DealsPreviewCard.tsx`)은 따로 둔다.
 - 홈 그림 '24시간 하늘띠'(2026-12-24): 색·모양은 `components/home/sky.module.css`(홈 전용 `--sky-*`), 머리 문장 규칙 `lib/homeHeadline.ts`, 가격선 좌표 `lib/skyHorizon.ts`, 장 시간·휴장 `lib/marketHours.ts` ← `data/events.json`. 시각은 전부 서버가 시세를 받은 시각 기준(브라우저 시계 안 씀 — 깜빡임 방지).
-- ⚠ `data/events.json`의 `krxCalendarThrough`(2027-03-31)·`usCalendarThrough`(2027-12-31) 뒤 날짜는 장 시간 띠가 비어 나온다 — 거래소 공고를 보고 휴장일과 함께 늘릴 것.
+- ⚠ `data/events.json`의 `krxCalendarThrough`(2027-03-31)·`usCalendarThrough`(2027-12-31) 뒤 날짜는 홈의 "다음 장" 안내가 비어 나온다 — 거래소 공고를 보고 휴장일과 함께 늘릴 것.
 - 짧은 주소 리디렉트(`next.config.mjs`): `/samsung`·`/hynix`·`/hyundai` → 종목 상세, `/private`·`/korea`·`/us`·`/global` → `/markets#…`.
 - ⚠ 투표 위젯(`PollWidget`)은 `app/page.tsx`와 `app/poll/page.tsx` 두 곳에만 둔다 — `scripts/update-poll.mjs`가 이 두 파일만 고친다. 다른 페이지에 위젯을 추가하면 스크립트에도 그 파일을 추가할 것.
 - `/pick`은 인스타 프로필 전용 랜딩이라 메뉴에 넣지 않는다.

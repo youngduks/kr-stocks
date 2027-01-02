@@ -101,6 +101,18 @@ export function profitAt(pos: { avg: number; qty: number }, price: number): Prof
   };
 }
 
+/** 여러 종목의 손익 합계. 비었거나 값을 모르는 종목이 하나라도 있으면 null(빠진 합계를 보여 주지 않는다) */
+export function sumProfit(items: readonly { lot: Lot; price: number | null }[]): { diff: number; pct: number } | null {
+  let cost = 0;
+  let value = 0;
+  for (const { lot, price } of items) {
+    if (price == null) return null;
+    cost += lot.price * lot.qty;
+    value += price * lot.qty;
+  }
+  return cost > 0 ? { diff: value - cost, pct: (value / cost - 1) * 100 } : null;
+}
+
 const num = (n: number, d: number) => n.toLocaleString("ko-KR", { maximumFractionDigits: d });
 
 /** 1,000원 이상은 원 단위, 그보다 작으면 소수 둘째 자리까지 */

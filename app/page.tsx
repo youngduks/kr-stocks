@@ -11,17 +11,14 @@ import { AdSlot } from "@/components/AdSlot";
 import { fetchSparkCandles } from "@/lib/fetchCandles";
 import { fetchDealsPreview } from "@/lib/dealsPreview";
 import { TodayBrief } from "@/components/home/TodayBrief";
-import { HomeEntries } from "@/components/home/HomeEntries";
 import { HomeDeals } from "@/components/home/HomeDeals";
 import { HomeSignal } from "@/components/home/HomeSignal";
-import { HomeStocks } from "@/components/home/HomeStocks";
 import { getScDeals, SC_DISCLOSURE } from "@/lib/scDeals";
-import { AllStocksIndex } from "@/components/markets/AllStocksIndex";
+import { ALL_STOCKS_TOTAL, AllStocksIndex } from "@/components/markets/AllStocksIndex";
 import { getUpcomingEvents } from "@/lib/events";
 import { openPoll } from "@/lib/pollSchedule";
 import { lastPollLine } from "@/lib/pollHistory";
 import { SIGNAL_METHOD_A } from "@/components/signals/SignalCards";
-import { groupRest } from "@/components/markets/MarketLists";
 import { HomeSnap } from "@/components/home/HomeSnap";
 import { fetchKrQuotes } from "@/lib/krQuotes";
 import { buildSnap } from "@/lib/snap";
@@ -52,7 +49,10 @@ export const metadata: Metadata = {
 //
 // ── 2026-12-24 '24시간 하늘띠' 그래픽 (대표님 승인 시안) ──
 // 구역 순서·자료·링크는 그대로 두고 그림만 바꿈. 색·모양은 components/home/sky.module.css (홈 전용, 전역 토큰과 분리).
-// 헤더는 종목 화면과 함께 쓰므로 이번에는 그대로(광고 칸 시험 뒤 종목 화면과 함께).
+//
+// ── 2027-01-02 개선안 C (대표님 승인) ──
+// 같은 가격이 세 번 나오고 길던 화면을 정리: 한국 주식 목록(외국인 5일은 오늘 한눈에에 있음)과 '더 자세히 보기' 네 줄(메뉴와 중복)을 빼고,
+// 핫딜 2줄, 전체 종목은 접음(링크는 서버 HTML에 그대로). ADR·코스피 야간·KORU 는 /markets·푸터·전체 종목에서 이어진다.
 
 // 홈 구조화 데이터 — WebSite·Organization + 화면에 실제로 있는 문답 1건(FAQPage). 정적 값만.
 const HOME_JSON_LD = [
@@ -96,10 +96,8 @@ export default async function Home() {
     fetchKrQuotes(), // 위 fetchAllPrices 와 같은 캐시 — 새 바깥 호출 없음
   ]);
 
-  // is_fx(원화 환율)는 헤더 환율 위젯과 소스가 달라(HL perp vs 업비트) 숫자가 어긋나 보임 → 리스트 제외
-  const koreaRows = data.symbols.filter((r) => r.category === "korea" && !r.is_fx);
-  const bars = await Promise.all(koreaRows.map((r) => fetchSparkCandles(r)));
-  const restRows = groupRest(data.symbols).flatMap((g) => g.rows);
+  // 세 종목의 24시간 봉(예전 '한국 주식' 목록과 같은 호출·캐시)
+  const bars = Object.fromEntries(await Promise.all(quotes.rows.map(async (q) => [q.slug, q.row ? await fetchSparkCandles(q.row) : []] as const)));
   const poll = openPoll();
 
   return (
@@ -115,19 +113,19 @@ export default async function Home() {
         </h1>
 
         <div className={sky.body}>
-          {/* ⓪ 삼전닉스 지금 가격 — 보러 오는 값을 첫 화면 맨 위에(2027-01-02 대표님 "너무 숨어있다") */}
-          <HomeSnap snap={buildSnap(quotes.rows, quotes.fetchedAt)} />
-
-          {/* ① 오늘 한눈에 — 머리 문장 + 24시간 하늘띠 + 장 시간 + 환율·외국인 + 다가오는 일정 D-day (Redis 없음) */}
+          {/* ① 오늘 한눈에 — 머리 문장 + 24시간 하늘띠 → 세 종목 지금 가격·내 손익(HomeSnap) → 다음 장·환율·외국인·일정 (Redis 없음)
+              2027-01-02 개선안 C: 검은 캡처 카드는 첫 화면에서 빼고 '이미지로 저장' 그림과 /korea/samjeonnix 에만 남김 */}
           <TodayBrief
             rows={data.symbols}
             samsungClose={samsungClose}
-            samsungBars={bars[koreaRows.findIndex((r) => r.slug === "samsung")] ?? []}
+            samsungBars={bars.samsung ?? []}
             now={data.fetched_at}
             fxRate={data.fx.krw_per_usdt}
             fxChange={data.fx.change_signed_pct}
             events={getUpcomingEvents()}
-          />
+          >
+            <HomeSnap quotes={quotes.rows} snap={buildSnap(quotes.rows, quotes.fetchedAt)} bars={bars} rate={data.fx.krw_per_usdt} total={ALL_STOCKS_TOTAL} />
+          </TodayBrief>
 
           {/* 광고(2027-01-02) — 위: 오늘 한눈에의 설명 글 / 아래: 신호 머리글. 양쪽 모두 누르는 것이 없는 경계 */}
           <div className={sky.plain}>
@@ -144,13 +142,8 @@ export default async function Home() {
             moreHref="/signals"
           />
 
-          {/* ③ 한국 주식 — 1줄 = 1종목. 나머지 종목은 /markets */}
-          <HomeStocks rows={koreaRows} bars={bars} restCount={restRows.length} />
-          <div className={sky.gap} />
-
-          {/* ③-2 오늘의 핫딜 — 5줄(사진·할인율·실제 최저가 배지), 줄을 누르면 /shopping 구매 버튼과 같은 구매 링크.
-              2026-12-10 핫딜 클릭률 1주 시험으로 3줄→5줄, 투표 아래 → 한국 주식 바로 아래로 올림(지시서 krs_hotdeal_ctr_1210) */}
-          {/* 12/11 네이버 쇼핑커넥트 시험 줄(최대 3, 쿠팡 5줄 아래 덧붙임 · 가격 확인 3일 지나면 자동 제외) — lib/scDeals.ts */}
+          {/* ③ 오늘의 핫딜 — 쿠팡 1 + 네이버 쇼핑커넥트 1(가격 확인 3일 지나면 자동 제외, lib/scDeals.ts).
+              줄을 누르면 /shopping 구매 버튼과 같은 구매 링크. 2027-01-02 8줄 → 2줄 */}
           <HomeDeals deals={deals} scDeals={getScDeals(3)} scDisclosure={SC_DISCLOSURE} />
 
           {/* ④ 인간지표 — 내일 상승/하락 투표 (NXT 프리장 오픈 전 마감). 지난 결과 → /poll
@@ -166,15 +159,11 @@ export default async function Home() {
             historyHref="/poll"
           />
 
-          {/* ⑥ 카테고리 입구 — 홈에서 빠진 섹션이 있는 곳으로 안내 (이미 받은 데이터로 한 줄 요약, 새 fetch 없음) */}
-          <HomeEntries rows={data.symbols} restRows={restRows} semi={semiSignal} />
-          <div className={sky.gap} />
-
-          {/* ⑦ 전체 종목 — 전 종목 상세로 가는 이름 링크(가격 없음, 정적 목록 → 서버 HTML에 항상 포함). 검색 유입 보호 */}
+          {/* ⑤ 전체 종목(접힘) — 전 종목 상세로 가는 이름 링크(가격 없음, 정적 목록 → 서버 HTML에 항상 포함). 검색 유입 보호 */}
           <AllStocksIndex />
+          <div className={sky.adGap} />
 
-          {/* ⑧ 광고 — 페이지 끝 섹션 경계, 첫 화면 밖(위치는 그대로). 투표 버튼과는 핫딜·입구·전체 종목 블록만큼 떨어져 있음.
-              모바일 페이지당 1개. AdFit 유닛 ID 유지 */}
+          {/* ⑥ 광고 — 페이지 끝 섹션 경계. 위쪽 '전체 종목 펼치기' 줄과 100px 이상 떨어지게 여백(sky.adGap)을 둔다. AdFit 유닛 ID 유지 */}
           <div className={sky.plain}>
             <AdSlot
               adsenseSlot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME}

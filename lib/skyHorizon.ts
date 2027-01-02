@@ -3,11 +3,11 @@
 import type { Candle } from "./fetchCandles";
 
 export const SKY_COLS = 27;
-export const SKY_H = 196;
+export const SKY_H = 128;
 const HOUR = 3600_000;
 /** 가격선이 움직이는 세로 구간(px) — 위는 해·달, 아래는 종가 글자 자리 */
-const TOP = 46;
-const BOTTOM = 156;
+const TOP = 32;
+const BOTTOM = 102;
 /** 움직임이 작은 날 작은 흔들림이 큰 산처럼 보이지 않게 하는 최소 세로 폭(가격의 1.5%) */
 const MIN_SPAN = 0.015;
 

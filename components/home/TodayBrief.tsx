@@ -1,7 +1,8 @@
 /**
  * 홈 최상단 "오늘 한눈에" — 24시간 하늘띠(2026-12-24 대표님 승인 시안).
- * 머리 문장·등락 배지 → 하늘띠와 삼성전자 가격선 → 장 열린 시간 → 환율 → 외국인 5일 → 다가오는 일정.
- * 이미 받은 실데이터만 쓰는 서버 컴포넌트. 새 외부 호출·Redis 없음. 링크·버튼 없음(광고 오클릭 위험 0).
+ * 머리 문장 → 하늘띠와 삼성전자 가격선 → 세 종목 줄·내 손익(children, HomeSnap) → 다음 장 → 환율 → 외국인 5일 → 다가오는 일정.
+ * 가격과 등락률은 세 종목 줄에만 적는다(2027-01-02, 같은 값이 여러 번 나오던 것 정리).
+ * 이미 받은 실데이터만 쓰는 서버 컴포넌트. 새 외부 호출·Redis 없음. children 아래로는 링크·버튼 없음(뒤따르는 광고 칸 오클릭 방지).
  * 머리 문장의 상태별 규칙은 lib/homeHeadline.ts, 좌표는 lib/skyHorizon.ts, 장 시간은 lib/marketHours.ts.
  */
 import type { PriceRow } from "@/lib/fetchPrices";
@@ -14,7 +15,7 @@ import { hm } from "@/lib/marketHours";
 import { getTradingFlow, formatBigKRW } from "@/lib/tradingFlow";
 import { direction, formatPct } from "@/lib/colors";
 import type { UpcomingEvent } from "@/lib/events";
-import { MarketTrack, SkyStrip } from "./SkyStrip";
+import { MarketNext, SkyStrip, SkyTicks } from "./SkyStrip";
 import s from "./sky.module.css";
 
 const won = (n: number) => `₩${n.toLocaleString("ko-KR", { maximumFractionDigits: 0 })}`;
@@ -148,6 +149,7 @@ export function TodayBrief({
   fxRate,
   fxChange,
   events,
+  children,
 }: {
   rows: PriceRow[];
   /** 삼성전자 마지막 정규장 종가 */
@@ -160,6 +162,8 @@ export function TodayBrief({
   /** 부호 있는 환율 등락(%) */
   fxChange: number;
   events: UpcomingEvent[];
+  /** 하늘띠 바로 아래에 넣을 세 종목 줄 */
+  children?: React.ReactNode;
 }) {
   const h = homeHeadline(rows, samsungClose, now);
   const { date, hhmm } = kstParts(now);
@@ -173,9 +177,6 @@ export function TodayBrief({
     now,
   });
   const dir = direction(h.pct);
-  // 정규장 중에는 SK하이닉스 등락도 함께(전날 종가 대비)
-  const hynix = rows.find((r) => r.slug === "hynix")?.market;
-  const hynixPct = h.state === "live" && h.pct != null && hynix?.market_phase === "live" ? hynix.main_change_pct : null;
   const closeLabel = samsungClose ? `${closeDayWord(samsungClose.date, date)} 종가 ${won(samsungClose.close)}` : null;
   return (
     <section aria-labelledby="brief-h">
@@ -195,48 +196,21 @@ export function TodayBrief({
           <br />
           {h.lines[1]}
         </h2>
-        <div className={s.price}>
-          {h.price != null && (
-            <p>
-              <b className="num">{won(h.price)}</b>
-              <small>
-                {h.priceKind}
-                {hynixPct != null && (
-                  <>
-                    <br />
-                    SK하이닉스 {formatPct(hynixPct)} (전날 종가 대비)
-                  </>
-                )}
-              </small>
-            </p>
-          )}
-          {h.pct != null && (
-            <span className={s.badge} data-dir={dir}>
-              <span className="sr-only">
-                삼성전자 {h.basis} 대비 {formatPct(h.pct)}
-              </span>
-              {dir !== "flat" && (
-                <svg width={26} height={21} viewBox="0 0 26 21" aria-hidden="true">
-                  <path d={dir === "up" ? "M13 0L26 21H0z" : "M13 21L0 0H26z"} fill="currentColor" />
-                </svg>
-              )}
-              <span aria-hidden="true">{Math.abs(h.pct).toFixed(2)}%</span>
-            </span>
-          )}
-        </div>
       </div>
       <SkyStrip
         now={now}
         line={line}
         tone={dir}
-        closeLabel={closeLabel}
+        closeLabel={closeLabel && `삼성전자 · ${closeLabel}`}
         label={
           line
             ? `삼성전자 최근 24시간 가격선. 지금 ${won(h.price!)}${closeLabel ? `, 점선은 ${closeLabel}` : ""}`
             : "한국 시각 24시간 하늘띠. 가격 자료가 없어 선은 그리지 않았어요"
         }
       />
-      <MarketTrack now={now} />
+      <SkyTicks now={now} />
+      {children}
+      <MarketNext now={now} />
 
       <div className={s.brief}>
         <FxLine rate={fxRate} change={fxChange} />

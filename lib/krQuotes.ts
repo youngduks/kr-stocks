@@ -78,5 +78,5 @@ export async function fetchKrQuotes({ hl = false }: { hl?: boolean } = {}): Prom
       };
     }),
   );
-  return { fetchedAt: data?.fetched_at ?? null, fx: { rate, change: data?.fx.change_24h_pct ?? 0 }, rows };
+  return { fetchedAt: data?.fetched_at ?? null, fx: { rate, change: data?.fx.change_signed_pct ?? 0 }, rows };
 }

@@ -26,15 +26,19 @@ const SID_KEY = "kr-stocks-sid";
 
 function getSessionId(): string {
   if (typeof window === "undefined") return "";
-  let sid = window.localStorage.getItem(SID_KEY);
-  if (!sid || sid.length < 8) {
-    sid =
-      Math.random().toString(36).slice(2) +
-      Date.now().toString(36) +
-      Math.random().toString(36).slice(2);
-    window.localStorage.setItem(SID_KEY, sid);
+  try {
+    let sid = window.localStorage.getItem(SID_KEY);
+    if (!sid || sid.length < 8) {
+      sid =
+        Math.random().toString(36).slice(2) +
+        Date.now().toString(36) +
+        Math.random().toString(36).slice(2);
+      window.localStorage.setItem(SID_KEY, sid);
+    }
+    return sid;
+  } catch {
+    return ""; // 저장이 막힌 브라우저 — 여기서 오류가 나면 첫 화면 전체가 오류 화면이 된다(2027-01-02)
   }
-  return sid;
 }
 
 /** "12/28(월) 08:00" (KST) */

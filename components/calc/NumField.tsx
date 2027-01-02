@@ -57,7 +57,7 @@ export function NumField({
             tail.current = e.target.value.slice(at).replace(/[^\d.]/g, "").length;
             onChange(formatTyping(e.target.value));
           }}
-          className="w-full min-w-0 bg-transparent outline-none focus-visible:!outline-none text-[18px] font-bold num text-text placeholder:text-text-dim placeholder:font-medium placeholder:text-[16px]"
+          className="w-full min-w-0 bg-transparent outline-none focus-visible:!outline-none text-[18px] max-[345px]:text-[16px] max-[345px]:tracking-tight font-bold num text-text placeholder:text-text-dim placeholder:font-medium placeholder:text-[16px]"
         />
         <span className="shrink-0 pl-1 text-[14px] text-text-dim" aria-hidden="true">{unit}</span>
       </span>

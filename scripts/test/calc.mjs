@@ -1,6 +1,6 @@
 // 물타기 계산·저장·캡처 카드 규칙 시험 — 외부 호출·저장 없음. 실행: node scripts/test/calc.mjs (Node 22.18 이상: .ts 를 바로 읽음)
 import assert from "node:assert/strict";
-import { formatTyping, parseAmount, planBuys, positionOf, profitAt, sharesForTarget, signedPctText, signedWon, wonText } from "../../lib/avgCost.ts";
+import { formatTyping, parseAmount, planBuys, positionOf, profitAt, sharesForTarget, signedPctText, signedWon, sumProfit, wonText } from "../../lib/avgCost.ts";
 import { CALC_KEY, decode, emptySaved, load, openStore, save } from "../../lib/calcStore.ts";
 import { closeIsFresh } from "../../lib/closeFresh.ts";
 import { buildSnap, diffText, nowOf, pctText } from "../../lib/snap.ts";
@@ -114,6 +114,16 @@ ok("망가진 저장값·모르는 종목·이상한 글자는 버림", () => {
   for (const t of ["{", "null", "3", '"x"', "[]", '{"base":5,"adds":"x","hold":[1]}']) assert.deepEqual(decode(t, SLUGS), emptySaved(), t);
   const d = decode(JSON.stringify({ base: { p: "<b>", q: "1" }, adds: Array(50).fill({ p: "1", q: "1" }), hold: { samsung: { p: "1", q: "2" }, evil: { p: "1", q: "1" } } }), SLUGS);
   assert.deepEqual([d.base, d.adds.length, Object.keys(d.hold)], [{ p: "", q: "1" }, 10, ["samsung"]]);
+});
+
+ok("내 손익 합계: 한 종목이라도 값을 모르면 합계를 내지 않음", () => {
+  const r = sumProfit([{ lot: lot(185000, 50), price: 170718 }]);
+  assert.equal(signedWon(r.diff), "−714,100원");
+  near(r.pct, -7.72, 0.01);
+  const two = sumProfit([{ lot: lot(100, 1), price: 150 }, { lot: lot(300, 1), price: 250 }]);
+  assert.deepEqual([two.diff, two.pct], [0, 0]);
+  assert.equal(sumProfit([{ lot: lot(100, 1), price: 150 }, { lot: lot(300, 1), price: null }]), null);
+  assert.equal(sumProfit([]), null);
 });
 
 const CAL = { holidays: ["2026-12-31", "2027-01-01"], through: "2027-03-31" };

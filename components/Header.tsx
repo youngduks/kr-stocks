@@ -1,8 +1,9 @@
 "use client";
 
 // 2026-09 리디자인 Phase A — 헤더:
-//  ① 브랜드 + 아이콘 버튼(검색·테마·언어, 44px 탭 타깃)
-//  ② 메타 한 줄: 기준시각(선택) · USD/KRW · 접속자(StatsBar — /api/visit 기록 담당이라 항상 마운트)
+//  ① 이름(22px) + 아이콘 버튼(검색·테마·언어, 44px 탭 타깃)
+//  ② 이름 아래 한 줄: 상태·시각 · 환율 (2027-01-02). 접속자 수는 넓은 화면에서만 보이지만
+//     StatsBar 가 /api/visit 기록 담당이라 항상 마운트
 //  ③ sticky 카테고리 내비 — 6칸 고정 한 줄, 가로 스크롤 없음 (2026-11-16 정보 구조 재정비, lib/nav.ts)
 //  ④ 하위 탭 — 같은 카테고리 안 페이지 이동 (sticky 아님)
 
@@ -14,7 +15,7 @@ import { StatsBar } from "./StatsBar";
 import { useTheme } from "./ThemeProvider";
 import { SearchPalette } from "./SearchPalette";
 import { AsOf } from "./ui/AsOf";
-import { CATEGORIES, categoryOf } from "@/lib/nav";
+import { CATEGORIES, categoryOf, menuOf } from "@/lib/nav";
 
 function useIsEn() {
   const pathname = usePathname() || "/";
@@ -68,7 +69,7 @@ function CategoryNav() {
   const current = categoryOf(pathname);
   return (
     <nav aria-label={isEn ? "Main" : "주요 메뉴"} className={`ds-catnav py-2.5 ${isEn ? "ds-catnav-en" : ""}`}>
-      {CATEGORIES.map((c) => (
+      {menuOf(isEn).map((c) => (
         <Link
           key={c.key}
           href={(isEn ? c.enHref : c.href) as any}
@@ -131,32 +132,34 @@ export function Header({
   const fxTone = fxChange > 0 ? "text-up" : fxChange < 0 ? "text-down" : "text-text-muted";
   return (
     <>
-      <header className="max-w-3xl mx-auto px-4 sm:px-5 pt-3">
-        <div className="flex items-center justify-between gap-3">
-          <Link href={(isEn ? "/en" : "/") as any} prefetch={false} className="min-w-0">
-            <div className="text-[12px] font-extrabold text-live leading-tight">{isEn ? SITE_NAME_EN : SITE_NAME}</div>
-            <div className="text-[20px] sm:text-[22px] font-extrabold tracking-tight leading-tight text-text truncate">
-              {isEn ? "24h Korea Market" : "오늘의 주식 관제실"}
-            </div>
-          </Link>
-          <div className="flex items-center gap-2 shrink-0">
-            <SearchPalette variant="icon" locale={isEn ? "en" : "ko"} fxRate={fxRate} />
-            <ThemeToggle />
-            <LangToggle />
-          </div>
+      {/* 388px 부터 상태 줄이 이름 바로 아래(단추 왼쪽)에 들어가고, 더 좁으면 단추 아래 한 줄을 통째로 쓴다 */}
+      <header className="max-w-3xl mx-auto px-4 sm:px-5 pt-3 pb-0.5 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2.5">
+        <Link href={(isEn ? "/en" : "/") as any} prefetch={false} className="justify-self-start py-1 -my-1 text-[22px] leading-[1.15] font-extrabold tracking-[-0.04em] text-text whitespace-nowrap">
+          {isEn ? SITE_NAME_EN : <>{SITE_NAME.replace("24", "")}<span className="text-live">24</span></>}
+        </Link>
+        <div className="flex items-center gap-1.5 min-[388px]:row-span-2">
+          <SearchPalette variant="icon" locale={isEn ? "en" : "ko"} fxRate={fxRate} />
+          <ThemeToggle />
+          <LangToggle />
         </div>
-        <div className="mt-2 flex items-center gap-x-3 gap-y-1 flex-wrap ds-meta">
-          {asOf && <AsOf at={asOf} locale={isEn ? "en" : "ko"} note={isEn ? "refreshes ~2 min" : "약 2분마다 갱신"} autoRefresh live={live} />}
+        <div className="col-span-2 min-[388px]:col-span-1 min-[388px]:mt-1 min-h-[18px] flex items-center ds-meta whitespace-nowrap overflow-hidden">
+          {asOf && <AsOf at={asOf} locale={isEn ? "en" : "ko"} compact autoRefresh live={live} className="pl-[3px]" />}
           {fxRate > 0 && (
-            <span className="tabular whitespace-nowrap">
-              USD/KRW <b className="text-text-muted">₩{fxRate.toLocaleString("ko-KR", { maximumFractionDigits: 2 })}</b>{" "}
+            <span className="tabular truncate">
+              {asOf && <span aria-hidden="true">&nbsp;· </span>}
+              {isEn ? "USD/KRW" : "환율"} <b className="text-text-muted">{Math.round(fxRate).toLocaleString("ko-KR")}</b>{" "}
               <span className={`font-bold ${fxTone}`}>
                 {fxChange > 0 ? "+" : fxChange < 0 ? "−" : ""}
                 {Math.abs(fxChange).toFixed(2)}%
               </span>
             </span>
           )}
-          <StatsBar compact />
+          <span className="hidden sm:inline">
+            {asOf && <>&nbsp;· {isEn ? "refreshes ~2 min" : "약 2분마다 갱신"}</>}
+            <span className="ml-3">
+              <StatsBar compact />
+            </span>
+          </span>
         </div>
       </header>
       <div className="sticky top-0 z-30 bg-bg/90 backdrop-blur-md border-b border-line/60">

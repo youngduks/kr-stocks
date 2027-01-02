@@ -180,6 +180,7 @@ export function AsOf({
   autoRefresh = false,
   live = false,
   plain = false,
+  compact = false,
 }: {
   /** ISO 시각 */
   at: string | number;
@@ -194,6 +195,8 @@ export function AsOf({
   /** 새 표기(한국어): 날짜 "12/23(수) 22:31", 60분이 넘으면 "6시간 51분 전".
       머리말(Header)은 광고 시험 중인 종목 화면에도 그려져 2026-12-26 전에는 켜지 않는다 */
   plain?: boolean;
+  /** 머리말용 짧은 표기: "실시간 18:04" · "23분 전" (2027-01-02) */
+  compact?: boolean;
 }) {
   const router = useRouter();
   const [now, setNow] = useState<number | null>(null);
@@ -280,6 +283,24 @@ export function AsOf({
             : plain
               ? fmtAge(ageMin)
               : `${ageMin}분 전 데이터`;
+  if (compact) {
+    const hm = new Date(atMs + 9 * 3600_000).toISOString().slice(11, 16);
+    const en = locale === "en";
+    return (
+      <span className={`inline-flex items-center gap-[7px] shrink-0 ${className}`}>
+        <span className={fresh ? "ds-live-dot" : "ds-idle-dot"} aria-hidden="true" />
+        {outdated ? (
+          <button type="button" onClick={() => window.location.reload()} className="py-2 -my-2 font-semibold underline">
+            {en ? "Reload" : "새 시세 받기"}
+          </button>
+        ) : (
+          <span className="tabular" title={`${fmtKst(at, locale)}${en ? "" : " 기준"}`}>
+            {now == null ? `${hm}${en ? " KST" : " 기준"}` : refreshing && !fresh ? (en ? "Updating…" : "새 시세 받는 중") : fresh ? `${en ? "Live" : "실시간"} ${hm}` : en ? `${ageMin} min ago` : fmtAge(ageMin)}
+          </span>
+        )}
+      </span>
+    );
+  }
   return (
     <div className={`flex items-center gap-2 ds-meta min-w-0 ${className}`}>
       <span className={fresh ? "ds-live-dot" : "ds-idle-dot"} aria-hidden="true" />

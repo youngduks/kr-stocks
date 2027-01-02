@@ -81,11 +81,3 @@ export function whenLabel(ms: number, now: number): string {
   if (day === today) return hm(ms);
   return `${day === addDays(today, 1) ? "내일" : mdDow(day)} ${hm(ms)}`;
 }
-
-/** 띠가 빈 줄에 적을 말 — 그 시간대에 장이 하나도 없을 때. 달력을 모르는 날이면 휴장이라고 말하지 않는다 */
-export function emptyRowNote(kind: "kr" | "us", now: number): string {
-  const { date } = kstParts(now);
-  const known = kind === "kr" ? krKnown(date) : usKnown(date);
-  const name = kind === "kr" ? "한국장" : "미국장";
-  return known ? `${name} 쉬는 시간대` : `${name} 휴장일 자료 없음`;
-}

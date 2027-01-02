@@ -1,12 +1,12 @@
 "use client";
 
 /**
- * 물타기·목표 평단·수익률 계산과 내 주식 손익 (2027-01-02, /calc).
+ * 내 주식 손익(맨 위)과 물타기·목표 평단·수익률 계산 (2027-01-02, /calc).
  * 넣은 값은 이 기기에만 남는다(lib/calcStore.ts 의 약속). 이 화면에서 바깥으로 보내는 요청을 만들지 말 것.
  */
 import { useEffect, useRef, useState } from "react";
 import {
-  parseAmount, planBuys, profitAt, qtyText, sharesForTarget, signedPctText, signedWon, wonText,
+  parseAmount, planBuys, profitAt, qtyText, sharesForTarget, signedPctText, signedWon, sumProfit, wonText,
   type Lot, type Parsed, type Position, type TargetResult,
 } from "@/lib/avgCost";
 import { MAX_ADDS, emptyPair, emptySaved, hasCalcInput, hasHolding, load, openStore, save, type CalcSaved, type Pair } from "@/lib/calcStore";
@@ -80,17 +80,20 @@ function ProfitLine({ label, pos, price }: { label: string; pos: Position; price
   );
 }
 
-/** 한 기준(종가 또는 24시간 시세)의 손익 칸 */
-function ProfitTile({ title, price, sub, lot }: { title: string; price: number | null; sub: string; lot: Lot | null }) {
-  const r = price != null && lot ? profitAt({ avg: lot.price, qty: lot.qty }, price) : null;
+/** 한 기준(종가 또는 24시간 시세)의 손익 칸. 평단을 넣기 전에도 같은 높이 → 저장된 값이 나타날 때 화면이 밀리지 않는다 */
+function ProfitTile({ title, price, profit }: { title: string; /** undefined = 적지 않음(합계) */ price?: number | null; profit: { diff: number; pct: number } | null }) {
   return (
-    <div className="ds-tile min-w-0" style={{ padding: 12 }}>
-      <div className="text-[13px] font-semibold text-text-muted break-keep">{title}</div>
-      <div className="text-[15px] font-bold num mt-0.5">{price == null ? "값 없음" : wonText(Math.round(price))}</div>
-      <div className="text-[12px] text-text-dim break-keep">{sub}</div>
-      <div className={`mt-2 num font-extrabold text-[17px] leading-snug [overflow-wrap:anywhere] ${r ? toneOf(r.pct) : "text-text-dim"}`}>
-        {r ? signedWon(r.diff) : "손익 —"}
-        <span className="block text-[14px]">{r ? signedPctText(r.pct) : " "}</span>
+    <div className="ds-tile min-w-0" style={{ padding: "9px 10px" }}>
+      <div className="text-[12.5px] leading-[1.45] text-text-muted num whitespace-nowrap tracking-tight">
+        {title}
+        {price !== undefined && (
+          // 좁은 화면은 늘 두 줄, 넓은 화면은 늘 한 줄 — 칸마다 높이가 달라지지 않게
+          <b className="block min-[385px]:inline min-[385px]:ml-1">{price == null ? "값 없음" : Math.round(price).toLocaleString("ko-KR")}</b>
+        )}
+      </div>
+      <div className={`num font-extrabold text-[13px] min-[345px]:text-[14px] min-[385px]:text-[16px] leading-[1.45] tracking-tight [overflow-wrap:anywhere] ${profit ? toneOf(profit.pct) : "text-text-dim"}`}>
+        {profit ? signedWon(profit.diff) : "손익 —"}
+        <span className="block text-[13px]">{profit ? signedPctText(profit.pct) : "\u00a0"}</span>
       </div>
     </div>
   );
@@ -131,6 +134,21 @@ export function CalcApp({ quotes, fetchedAt }: { quotes: KrQuote[]; fetchedAt: n
     };
   }, [s, ready]);
 
+  // 메뉴로 다른 화면에 갈 때는 pagehide 가 없다 — 방금 친 값까지 저장하고 떠난다
+  const readyRef = useRef(false);
+  readyRef.current = ready;
+  useEffect(
+    () => () => {
+      if (readyRef.current) save(store.current, latest.current);
+    },
+    [],
+  );
+
+  // '#calc' 로 들어왔는데 위쪽 내 주식 칸이 저장된 값으로 늘어나면 계산기가 밀려나므로 다시 맞춘다
+  useEffect(() => {
+    if (ready && window.location.hash === "#calc") document.getElementById("calc")?.scrollIntoView();
+  }, [ready]);
+
   const patch = (p: Partial<CalcSaved>) => setS((v) => ({ ...v, ...p }));
   const setAdd = (i: number, x: Partial<Pair>) => setS((v) => ({ ...v, adds: v.adds.map((a, j) => (j === i ? { ...a, ...x } : a)) }));
   const setHold = (slug: string, x: Partial<Pair>) => setS((v) => ({ ...v, hold: { ...v.hold, [slug]: { ...(v.hold[slug] ?? emptyPair()), ...x } } }));
@@ -162,26 +180,61 @@ export function CalcApp({ quotes, fetchedAt }: { quotes: KrQuote[]; fetchedAt: n
     return { q, x, r: readPair(x), perp: stale ? null : q.perpKrw };
   });
   const owned = holds.filter((h) => h.r.lot);
-  const sum = (pick: (h: (typeof holds)[number]) => number | null) => {
-    let cost = 0;
-    let value = 0;
-    for (const h of owned) {
-      const p = pick(h);
-      if (p == null) return null;
-      cost += h.r.lot!.price * h.r.lot!.qty;
-      value += p * h.r.lot!.qty;
-    }
-    return { diff: value - cost, pct: (value / cost - 1) * 100 };
-  };
-  const totals = owned.length > 1 ? { reg: sum((h) => h.q.regular?.price ?? null), perp: sum((h) => h.perp) } : null;
+  const live = quotes[0]?.regular?.kind === "live";
+  const regLabel = live ? "정규장 지금 가격" : "정규장 종가";
+  const totalReg = sumProfit(owned.map((h) => ({ lot: h.r.lot!, price: h.q.regular?.price ?? null })));
+  const totalPerp = sumProfit(owned.map((h) => ({ lot: h.r.lot!, price: h.perp })));
+  const profitOf = (lot: Lot | null, price: number | null) => (lot && price != null ? profitAt({ avg: lot.price, qty: lot.qty }, price) : null);
 
   return (
     <>
-      <section className="ds-card mt-3" aria-labelledby="calc-h">
+      <section id="my" className="ds-card mt-3 scroll-mt-20" aria-labelledby="my-h">
+        <div className="flex items-center justify-between gap-3">
+          <h2 id="my-h" className="text-[19px] font-extrabold">내 주식 손익</h2>
+          {hasHolding(s) && <ClearButton label="지우기" onClick={() => patch({ hold: {} })} />}
+        </div>
+        <p className="text-[13px] text-text-muted mt-1 break-keep">
+          {canSave
+            ? "평단과 수량은 이 기기에만 저장돼요. 서버로 보내지 않고 주소창에도 남지 않아요."
+            : "이 브라우저는 저장이 막혀 있어 화면을 닫으면 값이 사라져요. 계산은 그대로 돼요. 서버로 보내지도 않아요."}
+        </p>
+
+        <div className="border-t border-line mt-3 pt-3" aria-live="polite">
+          <div className="flex items-baseline justify-between gap-3 mb-1.5">
+            <h3 className="text-[16px] font-extrabold">{owned.length > 1 ? `${owned.length}종목 합계` : owned.length === 1 ? `${owned[0].q.name} 손익` : "합계"}</h3>
+            <span className="text-[12.5px] text-text-dim num">{stale ? "24시간 시세가 오래돼 숨겼어요" : `${snapTime(fetchedAt!)} 기준`}</span>
+          </div>
+          <div className="grid grid-cols-2 gap-2.5">
+            <ProfitTile title={`${regLabel} 기준`} profit={totalReg} />
+            <ProfitTile title="24시간 시세 기준" profit={totalPerp} />
+          </div>
+        </div>
+
+        {holds.map(({ q, x, r, perp }) => (
+          <div key={q.slug} className="border-t border-line mt-3.5 pt-3.5">
+            <h3 className="text-[16px] font-extrabold mb-1.5">{q.name}</h3>
+            <div className="grid grid-cols-2 gap-2.5">
+              <NumField label="내 평단" unit="원" value={x.p} error={r.pErr} onChange={(p) => setHold(q.slug, { p })} />
+              <NumField label="수량" unit="주" value={x.q} error={r.qErr} onChange={(v) => setHold(q.slug, { q: v })} />
+            </div>
+            <div className="grid grid-cols-2 gap-2.5 mt-2.5">
+              <ProfitTile title={q.regular?.kind === "live" ? "정규장" : q.regular?.kind === "close" ? `${mdOf(q.regular.date)} 종가` : "종가"} price={q.regular?.price ?? null} profit={profitOf(r.lot, q.regular?.price ?? null)} />
+              <ProfitTile title="24시간" price={perp} profit={profitOf(r.lot, perp)} />
+            </div>
+          </div>
+        ))}
+
+        <p className="text-[12px] leading-relaxed text-text-dim mt-4 break-keep">
+          24시간 시세는 KRX 정규 시세가 아니라 바이낸스 무기한 선물 가격을 업비트 USDT 환율로 바꾼 값이라 실제로 사고팔리는 가격과 다를 수 있어요. 정규장 종가는 야후 파이낸스, 장중 가격은 네이버 금융에서 받아요. 수수료와 세금은 넣지 않았어요.
+        </p>
+      </section>
+
+      <section id="calc" className="ds-card mt-4 scroll-mt-20" aria-labelledby="calc-h">
         <div className="flex items-center justify-between gap-3 mb-2">
-          <h2 id="calc-h" className="text-[17px] font-extrabold">지금 가진 주식</h2>
+          <h2 id="calc-h" className="text-[19px] font-extrabold">물타기 계산기</h2>
           {hasCalcInput(s) && <ClearButton label="지우기" onClick={() => setS((v) => ({ ...emptySaved(), hold: v.hold }))} />}
         </div>
+        <h3 className="text-[17px] font-extrabold mb-2">지금 가진 주식</h3>
         <div className="grid grid-cols-2 gap-2.5">
           <NumField label="지금 평단" unit="원" value={s.base.p} placeholder="예) 80,000" error={base.pErr} onChange={(p) => patch({ base: { ...s.base, p } })} />
           <NumField label="수량" unit="주" value={s.base.q} placeholder="예) 100" error={base.qErr} onChange={(q) => patch({ base: { ...s.base, q } })} />
@@ -246,7 +299,7 @@ export function CalcApp({ quotes, fetchedAt }: { quotes: KrQuote[]; fetchedAt: n
 
       <section className="ds-card mt-4" aria-labelledby="calc-target-h">
         <h2 id="calc-target-h" className="text-[17px] font-extrabold">평단을 낮추려면 몇 주 필요할까요?</h2>
-        <p className="text-[13px] text-text-muted mt-1 mb-3 break-keep">위에 넣은 지금 평단과 수량을 그대로 써요.</p>
+        <p className="text-[13px] text-text-muted mt-1 mb-3 break-keep">물타기 계산기에 넣은 지금 평단과 수량을 그대로 써요.</p>
         <div className="grid grid-cols-2 gap-2.5">
           <NumField label="목표 평단" unit="원" value={s.target} placeholder="예) 70,000" error={why(target)} onChange={(v) => patch({ target: v })} />
           <NumField label="살 가격" unit="원" value={s.buyAt} placeholder="예) 60,000" error={why(buyAt)} onChange={(v) => patch({ buyAt: v })} />
@@ -264,7 +317,7 @@ export function CalcApp({ quotes, fetchedAt }: { quotes: KrQuote[]; fetchedAt: n
               {t && base.lot && buyAt.state === "ok"
                 ? targetText(t, buyAt.value, base.lot.price)
                 : !base.lot && (buyAt.state === "ok" || target.state === "ok")
-                  ? "맨 위에 지금 평단과 수량을 먼저 넣어 주세요."
+                  ? "물타기 계산기에 지금 평단과 수량을 먼저 넣어 주세요."
                   : "목표 평단과 살 가격을 넣으면 필요한 수량이 나와요."}
             </p>
           )}
@@ -285,80 +338,10 @@ export function CalcApp({ quotes, fetchedAt }: { quotes: KrQuote[]; fetchedAt: n
             </>
           ) : (
             <p className="text-[15px] text-text-muted break-keep">
-              {nowPrice.state === "ok" ? "맨 위에 평단과 수량을 먼저 넣어 주세요." : "지금 주가를 넣으면 손익과 수익률이 나와요."}
+              {nowPrice.state === "ok" ? "물타기 계산기에 지금 평단과 수량을 먼저 넣어 주세요." : "지금 주가를 넣으면 손익과 수익률이 나와요."}
             </p>
           )}
         </dl>
-      </section>
-
-      <section id="my" className="ds-card mt-4 scroll-mt-20" aria-labelledby="my-h">
-        <div className="flex items-center justify-between gap-3">
-          <h2 id="my-h" className="text-[19px] font-extrabold">내 주식 손익</h2>
-          {hasHolding(s) && <ClearButton label="지우기" onClick={() => patch({ hold: {} })} />}
-        </div>
-        <p className="text-[13px] text-text-muted mt-1 break-keep">
-          {canSave
-            ? "평단과 수량은 이 기기에만 저장돼요. 서버로 보내지 않고 주소창에도 남지 않아요."
-            : "이 브라우저는 저장이 막혀 있어 화면을 닫으면 값이 사라져요. 계산은 그대로 돼요. 서버로 보내지도 않아요."}
-        </p>
-
-        {holds.map(({ q, x, r, perp }) => (
-          <div key={q.slug} className="border-t border-line mt-4 pt-4">
-            <h3 className="text-[16px] font-extrabold mb-2">{q.name}</h3>
-            <div className="grid grid-cols-2 gap-2.5">
-              <NumField label="내 평단" unit="원" value={x.p} error={r.pErr} onChange={(p) => setHold(q.slug, { p })} />
-              <NumField label="수량" unit="주" value={x.q} error={r.qErr} onChange={(v) => setHold(q.slug, { q: v })} />
-            </div>
-            <div className="grid grid-cols-2 gap-2.5 mt-2.5">
-              <ProfitTile
-                title={q.regular?.kind === "live" ? "정규장 지금 가격 기준" : "정규장 종가 기준"}
-                price={q.regular?.price ?? null}
-                sub={
-                  q.regular == null
-                    ? "확인된 종가가 없어요"
-                    : q.regular.kind === "close"
-                      ? `${mdOf(q.regular.date)} 종가`
-                      : q.regular.at
-                        ? `${snapTime(q.regular.at * 1000)} 장중`
-                        : "장중"
-                }
-                lot={r.lot}
-              />
-              <ProfitTile
-                title="지금 24시간 시세 기준"
-                price={perp}
-                sub={perp != null && fetchedAt ? `${snapTime(fetchedAt)} 기준` : stale && q.perpKrw != null ? "받은 지 오래된 값이라 숨겼어요" : "지금 받지 못했어요"}
-                lot={r.lot}
-              />
-            </div>
-          </div>
-        ))}
-
-        {totals && (
-          <dl className="border-t border-line mt-4 pt-3">
-            <div className="text-[16px] font-extrabold mb-1">{owned.length}종목 합계</div>
-            {(
-              [
-                [holds[0]?.q.regular?.kind === "live" ? "정규장 지금 가격 기준" : "정규장 종가 기준", totals.reg],
-                ["24시간 시세 기준", totals.perp],
-              ] as const
-            ).map(([label, v]) => (
-              <Line key={label} label={label}>
-                {v ? (
-                  <span className={toneOf(v.pct)}>
-                    {signedWon(v.diff)} ({signedPctText(v.pct)})
-                  </span>
-                ) : (
-                  "값 없음"
-                )}
-              </Line>
-            ))}
-          </dl>
-        )}
-
-        <p className="text-[12px] leading-relaxed text-text-dim mt-4 break-keep">
-          24시간 시세는 KRX 정규 시세가 아니라 바이낸스 무기한 선물 가격을 업비트 USDT 환율로 바꾼 값이라 실제로 사고팔리는 가격과 다를 수 있어요. 정규장 종가는 야후 파이낸스, 장중 가격은 네이버 금융에서 받아요. 수수료와 세금은 넣지 않았어요.
-        </p>
       </section>
     </>
   );

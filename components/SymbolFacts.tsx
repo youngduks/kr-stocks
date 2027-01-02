@@ -20,17 +20,17 @@ export function SymbolFactsTable({
   name,
   rows,
   footnote,
+  bare = false,
 }: {
   name: string;
   rows: SymbolFactRow[];
   footnote: string;
+  /** 카드와 제목 없이 표만 — 제목이 접이식 이름에 있을 때 */
+  bare?: boolean;
 }) {
   if (rows.length === 0) return null;
-  return (
-    <section className="ds-card mb-4" aria-labelledby="sym-facts">
-      <h2 id="sym-facts" className="text-[17px] font-extrabold mb-3">
-        {name} 주요 수치
-      </h2>
+  const table = (
+    <>
       <table className="w-full text-[14px]">
         <tbody>
           {rows.map((r) => (
@@ -47,6 +47,15 @@ export function SymbolFactsTable({
         </tbody>
       </table>
       <p className="ds-meta mt-2">{footnote}</p>
+    </>
+  );
+  if (bare) return table;
+  return (
+    <section className="ds-card mb-4" aria-labelledby="sym-facts">
+      <h2 id="sym-facts" className="text-[17px] font-extrabold mb-3">
+        {name} 주요 수치
+      </h2>
+      {table}
     </section>
   );
 }

@@ -49,6 +49,12 @@ import { fmtUnit, legacyChipChange, symbolHeadline, unitOf, withOfficialClose } 
 import { periodChange, withLivePrice } from "@/lib/chartBars";
 import { PerpGapCard, SymbolHeadCard, type ChangeTile } from "@/components/SymbolHeadCard";
 import { SymbolPriceChart } from "@/components/SymbolPriceChart";
+// 한국 3종목 화면(2027-01-02 개선안 C)
+import { KR_SLUGS } from "@/lib/krQuotes";
+import { SymbolSwitch } from "@/components/symbol/SymbolSwitch";
+import { SkyHead } from "@/components/symbol/SkyHead";
+import { MyProfitCard } from "@/components/symbol/MyProfitCard";
+import { FoldItem, MoreFold } from "@/components/symbol/MoreFold";
 
 // lightweight-charts는 window 의존 → SSR 비활성 + 클라이언트만 렌더
 // 모바일 390px 기준 최종 차트 높이(417px, 데스크톱 505px)를 로딩 자리표시와 래퍼에 예약해
@@ -116,8 +122,8 @@ const META_OVERRIDE: Record<string, { title?: string; h1?: string; desc: string 
 /** 홈 화면 추가 안내를 두는 종목 화면(본문 맨 끝, 코스피 야간 화면은 자기 파일에서) */
 const INSTALL_HINT_SLUGS: ReadonlySet<string> = new Set(["samsung", "hynix", "hynix_adr"]);
 
-/** '내 평단 넣고 손익 보기' 글자 링크를 두는 종목 */
-const CALC_LINK_SLUGS: ReadonlySet<string> = new Set(["samsung", "hynix"]);
+/** 종목 바꾸기·하늘 머리·내 손익·접기가 있는 화면을 쓰는 종목 */
+const KR3: ReadonlySet<string> = new Set(KR_SLUGS);
 
 /** 종목 메타 설명(meta description · FinancialProduct JSON-LD 공용) — universe_map 실제 출처 기준 */
 function buildSymbolDesc(meta: SymbolMeta): string {
@@ -357,13 +363,14 @@ export default async function SymbolPage({ params }: Props) {
   const nx = v2 ? buildV2({ row, m, official: official!, candles, perpDead, fetchedAt: data.fetched_at }) : null;
   const bars = nx?.bars ?? candles;
   const factsV2 = nx?.facts;
-  /** 관련 종목 칩 등락도 각 종목 화면의 간판과 같은 기준으로 */
+  /** 다른 종목의 등락(관련 종목 칩·종목 바꾸기)도 그 종목 화면의 간판과 같은 기준으로 */
+  const headlineOf = (r: PriceRow) => {
+    if (!r.market) return null;
+    const o = withOfficialClose(r as PriceRow & { market: MarketData }, krxCloses, data.symbols, data.fetched_at, prevs);
+    return symbolHeadline(r, o.m, o.officialClose);
+  };
   const chipChg = nx
-    ? (r: PriceRow) => {
-        if (!r.market) return null;
-        const o = withOfficialClose(r as PriceRow & { market: MarketData }, krxCloses, data.symbols, data.fetched_at, prevs);
-        return symbolHeadline(r, o.m, o.officialClose).pct;
-      }
+    ? (r: PriceRow) => headlineOf(r)?.pct ?? null
     : (r: PriceRow) => legacyChipChange(r, prevs);
   const chipBasis = nx ? "등락은 정규장이 닫혀 있으면 종가 대비, 열려 있으면 전일 종가 대비예요." : undefined;
 
@@ -499,6 +506,21 @@ export default async function SymbolPage({ params }: Props) {
           </div>
         </div>
   );
+  const koreaFootnote = isAdr
+    ? "ADR 가격은 야후 파이낸스, 환산 원화는 업비트 USDT 환율 기준이에요. 국내 보통주와 환율·시차 차이로 괴리가 생길 수 있어요."
+    : nx?.officialClose
+      ? "정규장 종가는 야후 파이낸스의 KRX 일봉, NXT·52주·목표가·수급은 네이버 금융, 야간·주말 24시간 시세는 바이낸스 무기한 선물 기준이에요. 참고용이며 매매 권유가 아니에요."
+      : "정규장·NXT·52주·목표가·수급은 네이버 금융, 야간·주말 24시간 시세는 바이낸스 무기한 선물 기준이에요. 참고용이며 매매 권유가 아니에요.";
+  const faqList = (
+            <div className="space-y-4">
+              {faqItems.map((f) => (
+                <div key={f.q}>
+                  <h3 className="font-semibold text-text mb-1 text-[15px]">Q. {f.q}</h3>
+                  <p className="ds-explain">{f.a}</p>
+                </div>
+              ))}
+            </div>
+  );
   const factsAndFaq = (
     <>
         {/* 주요 수치 표 (순수 데이터 표, 링크 0 — 2026-12-11 링크 밀집 구역과 분리) */}
@@ -507,13 +529,7 @@ export default async function SymbolPage({ params }: Props) {
           <SymbolFactsTable
             name={displayName}
             rows={koreaFacts.rows}
-            footnote={
-              isAdr
-                ? "ADR 가격은 야후 파이낸스, 환산 원화는 업비트 USDT 환율 기준이에요. 국내 보통주와 환율·시차 차이로 괴리가 생길 수 있어요."
-                : nx?.officialClose
-                  ? "정규장 종가는 야후 파이낸스의 KRX 일봉, NXT·52주·목표가·수급은 네이버 금융, 야간·주말 24시간 시세는 바이낸스 무기한 선물 기준이에요. 참고용이며 매매 권유가 아니에요."
-                : "정규장·NXT·52주·목표가·수급은 네이버 금융, 야간·주말 24시간 시세는 바이낸스 무기한 선물 기준이에요. 참고용이며 매매 권유가 아니에요."
-            }
+            footnote={koreaFootnote}
           />
         )}
         {globalFacts && (
@@ -542,14 +558,7 @@ export default async function SymbolPage({ params }: Props) {
             <h2 id="stock-faq" className="text-[17px] font-extrabold mb-3">
               자주 묻는 질문
             </h2>
-            <div className="space-y-4">
-              {faqItems.map((f) => (
-                <div key={f.q}>
-                  <h3 className="font-semibold text-text mb-1 text-[15px]">Q. {f.q}</h3>
-                  <p className="ds-explain">{f.a}</p>
-                </div>
-              ))}
-            </div>
+            {faqList}
           </section>
         )}
     </>
@@ -612,6 +621,222 @@ export default async function SymbolPage({ params }: Props) {
     const nowKrw = m.main_display_krw ?? m.regular_close_krw ?? m.per_share_krw ?? m.krw_price;
     const h = nx.headline;
     const fxRate = data.fx.krw_per_usdt;
+    // ── 두 배치(한국 3종목 / 그 밖)가 같이 쓰는 덩어리 ──
+    const priceChart = showPriceChart && (
+      <SymbolPriceChart
+        name={displayName}
+        bars1H={bars.bars1H}
+        bars4H={bars.bars4H}
+        unit={nx.unit}
+        scale={nx.unit === "krw" ? fxRate * (row.share_ratio ?? 1) : 1}
+        source={`${nx.srcKo} 24시간 시세`}
+        liveAt={nx.liveAt}
+        change24h={nx.liveAt ? m.change_24h_pct : null}
+        refLine={nx.refLine}
+        refChange={h.basis === "close" && h.pct != null && nx.closeIsRegular ? signedPct(h.pct) : null}
+        refTone={h.tone}
+        target={consensusAvg != null && nowKrw > 0 ? { price: consensusAvg, pct: (consensusAvg / nowKrw - 1) * 100 } : null}
+      />
+    );
+    const flowBlock = flow && (
+      <>
+        <TradingFlowCard data={flow} locale="ko" />
+        <p className="ds-explain mb-4 px-1 break-keep">
+          최근 {flow.daily.length}거래일({fmtMD(flow.daily[0]?.date)}~{fmtMD(flow.daily[flow.daily.length - 1]?.date)}) 외국인은{" "}
+          {bigKRW(flow.cumulative_5d.foreign_won)} {flow.cumulative_5d.foreign_won >= 0 ? "순매수" : "순매도"}, 기관은{" "}
+          {bigKRW(flow.cumulative_5d.institutional_won)} {flow.cumulative_5d.institutional_won >= 0 ? "순매수" : "순매도"}했어요. 네이버 금융
+          외국인·기관 순매매량 × 종가로 추정한 금액(±5%)이고, 개인 = −(외국인+기관)으로 계산했어요.
+        </p>
+      </>
+    );
+    const targetCard = consensusRaw && (
+      <div className="mb-4">
+        <TargetRangeCard
+          data={enrichWithCurrentPrice(consensusRaw, nowKrw)}
+          locale="ko"
+          showName={false}
+          footer={
+            <Link
+              href="/consensus"
+              prefetch={false}
+              className="inline-flex items-center min-h-[44px] text-[13px] font-semibold text-text-muted hover:text-text underline"
+            >
+              증권사 목표가 전체 보기 →
+            </Link>
+          }
+        />
+      </div>
+    );
+    const buybackCard = buyback && (
+      <section className="ds-card mb-4 flex items-center justify-between gap-3" aria-label="자사주 매입 진행 현황">
+        <div>
+          <div className="ds-eyebrow mb-0.5">자사주 매입 진행률</div>
+          <div className="text-lg font-bold tabular text-text">{buyback.progress.progress_pct.toFixed(1)}%</div>
+        </div>
+        <Link
+          href={`/korea/${row.slug}/buyback`}
+          prefetch={false}
+          className="inline-flex items-center min-h-[44px] px-3 rounded-lg bg-bg-hover text-[13px] font-semibold text-text-muted hover:text-text transition shrink-0"
+        >
+          바이백 현황 자세히 →
+        </Link>
+      </section>
+    );
+    const noteCard = row.note && (
+      <section className="ds-card mb-4 text-xs text-text-muted leading-6">
+        <span className="font-semibold text-text-dim mr-2">📝 메모:</span>
+        {row.note}
+      </section>
+    );
+    const sourceCard = (
+      <section className="ds-card text-sm text-text-muted">
+        <div className="font-semibold text-text mb-1">📊 데이터 출처</div>
+        {row.source === "adr"
+          ? `가격: 야후 파이낸스 나스닥 ADR (${row.ticker}) · 환율: 업비트 KRW/USDT · 업데이트 30초`
+          : row.is_index
+            ? perpDead
+              ? `가격: 야후 파이낸스 정규장 지수 (하이퍼리퀴드 ${row.ticker} 선물은 현재 거래 없음) · 업데이트 30초`
+              : `가격: 야후 파이낸스 정규장 지수 · 하이퍼리퀴드 24시간 선물 (${row.ticker}) · 업데이트 30초`
+            : `가격: ${nx.srcKo} 24시간 시세 (${row.ticker})${
+                row.category === "korea"
+                  ? " · 장중·NXT: 네이버 금융 · 정규장 종가: 야후 파이낸스"
+                  : m.regular_source === "yahoo"
+                    ? " · 정규장: 야후 파이낸스"
+                    : ""
+              } · 환율: 업비트 KRW/USDT · 업데이트 30초`}
+      </section>
+    );
+
+    if (KR3.has(row.slug)) {
+      const main = m.main_display_krw ?? m.per_share_krw ?? m.krw_price;
+      const hm = kstHm(data.fetched_at);
+      const perp = nx.head.sourceTone === "perp";
+      const stats = nx.stats(fxRate);
+      return (
+        <>
+          {ldScripts}
+          <Header fxRate={fxRate} fxChange={data.fx.change_24h_pct} asOf={data.fetched_at} live />
+
+          <main className="max-w-3xl mx-auto px-4 sm:px-5 pt-3 pb-12">
+            <SymbolSwitch
+              current={row.slug}
+              basisLabel={h.basisLabel}
+              items={KR_SLUGS.map((slug) => {
+                const r = data.symbols.find((x) => x.slug === slug);
+                return { slug, name: r?.name_ko ?? slug, headline: slug === row.slug ? h : r ? headlineOf(r) : null };
+              })}
+            />
+
+            {/* ① 가격 — 문장·배지·기준 종가가 한 가지 기준(lib/symbolHeadline.ts) */}
+            <SkyHead
+              name={displayName}
+              code={row.krx_code ?? row.ticker}
+              subject={nx.head.eyebrow}
+              headline={h}
+              priceKind={
+                perp
+                  ? `해외 선물 기준 참고가 · ${nx.head.source.replace(" · ", " ")}`
+                  : nx.head.sourceTone === "closed"
+                    ? nx.head.priceLabel
+                    : `${nx.head.priceLabel} · ${hm}`
+              }
+              price={main}
+              bars={nx.bars.bars1H}
+              toKrw={fxRate * (row.share_ratio ?? 1)}
+              now={data.fetched_at}
+              tiles={nx.head.tiles}
+              tilesNote={nx.head.tilesNote}
+              footText={perp ? [nx.head.priceLabel, ...nx.head.subPrices].join(" ").replace("≈ ", "≈\u00a0") : "약 2분마다 새 가격으로 바뀌어요"}
+              share={
+                <ShareButton
+                  url={pageUrl}
+                  title={`${row.name_ko} 24시간 시세 — kr-stocks.com`}
+                  text={`${row.name_ko} 24시간 가격 추적 — 정규장 + NXT + 바이낸스 선물`}
+                  locale="ko"
+                  variant="soft"
+                />
+              }
+            />
+
+            {/* ② 내 손익 — 이 기기에 저장된 평단으로 브라우저에서만 계산. 높이 고정 */}
+            <MyProfitCard slug={row.slug} name={displayName} price={Math.round(main)} fetchedAt={data.fetched_at} />
+
+            {/* ③ 차트 */}
+            {priceChart}
+
+            {/* ④ 가격 × 외국인 2×2 (링크 0) */}
+            {flow && quad && <QuadGrid className="mb-4" {...quad} />}
+
+            {/* 광고 세 칸의 자리 규칙(2027-01-02) — 이웃이나 순서를 바꾸면 거리를 다시 잴 것
+                · 칸 바로 위아래에는 누르는 것이 없는 글·카드만 둔다(가장 가까운 누르는 곳까지 100px 이상)
+                · 접이식 카드(더 알아보기·같이 보기) 바로 옆에는 두지 않는다
+                · 두 칸 사이는 한 화면 높이보다 멀게 */}
+            {symbolSlotTop && <AdSlot when={!!(flow && quad)} adsenseSlot={symbolSlotTop} size="rect" className="my-10 md:mb-[72px]" />}
+
+            {nx.gap && <PerpGapCard {...nx.gap} />}
+
+            {/* ⑤ 증권사 목표가 · 자사주 */}
+            {targetCard}
+            {buybackCard}
+
+            {/* ⑥ 외국인·기관 수급 (누르는 것 없음) */}
+            {flowBlock}
+
+            {symbolSlotMid && <AdSlot when={showPriceChart} adsenseSlot={symbolSlotMid} size="rect" className="my-10 md:mt-[72px]" />}
+
+            {/* ⑦ 요약 문장(서버 HTML) — 위 광고 칸과 아래 접이식 사이를 띄우는 글이기도 하다 */}
+            {summaryText && <p className="ds-explain mb-4 px-1 break-keep">{summaryText}</p>}
+            {noteCard}
+
+            {/* ⑧ 더 알아보기 */}
+            <MoreFold>
+              {!perpDead && m.funding != null && (
+                <FoldItem title="24시간 시장 분위기">
+                  <FundingBar funding={m.funding} locale="ko" source={isBn ? "binance" : "hl"} plainKo hideTitle />
+                </FoldItem>
+              )}
+              {longShort && (
+                <FoldItem title="큰손 롱·숏 비율">
+                  <LongShortCard data={longShort} symbol={row.binance_symbol ?? row.ticker} />
+                </FoldItem>
+              )}
+              {stats.length > 0 && (
+                <FoldItem title="거래대금·미결제 약정">
+                  <dl>
+                    {stats.map((x) => (
+                      <div key={x.label} className="flex items-baseline justify-between gap-3 py-2 border-b border-line last:border-b-0 text-[14px]">
+                        <dt className="text-text-muted">{x.label}</dt>
+                        <dd className="font-bold tabular text-right">{x.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </FoldItem>
+              )}
+              {koreaFacts && koreaFacts.rows.length > 0 && (
+                <FoldItem title={`${displayName} 주요 수치`} headingId="sym-facts">
+                  <SymbolFactsTable name={displayName} rows={koreaFacts.rows} footnote={koreaFootnote} bare />
+                </FoldItem>
+              )}
+              {faqItems.length > 0 && (
+                <FoldItem title="자주 묻는 질문" count={`${faqItems.length}개`} headingId="stock-faq">
+                  {faqList}
+                </FoldItem>
+              )}
+            </MoreFold>
+
+            {linksZone}
+            {INSTALL_HINT_SLUGS.has(row.slug) && <InstallHint />}
+
+            {/* ⑨ 출처(누르는 것 없음) — 위 링크 묶음·설치 안내와 아래 광고 칸 사이를 띄운다 */}
+            <div className={INSTALL_HINT_SLUGS.has(row.slug) ? "mt-14" : "mt-4"}>{sourceCard}</div>
+            {symbolSlotBottom && <AdSlot adsenseSlot={symbolSlotBottom} size="rect" className="my-10" />}
+          </main>
+
+          <Footer />
+        </>
+      );
+    }
+
     return (
       <>
         {ldScripts}
@@ -637,35 +862,8 @@ export default async function SymbolPage({ params }: Props) {
             }
           />
 
-          {/* 내 손익 계산 링크(2027-01-02) — 가격 카드와 차트 사이. 아래 광고 칸까지는 차트·2×2 가 사이에 있다 */}
-          {CALC_LINK_SLUGS.has(row.slug) && (
-            <Link href="/calc#my" prefetch={false} className="inline-flex items-center min-h-[44px] -mt-2 mb-2 px-1 text-[15px] font-semibold text-link underline">
-              내 평단 넣고 손익 보기
-            </Link>
-          )}
-          {CALC_LINK_SLUGS.has(row.slug) && (
-            <Link href="/korea/samjeonnix" prefetch={false} className="inline-flex items-center min-h-[44px] -mt-2 mb-2 ml-3 px-1 text-[15px] font-semibold text-link underline">
-              삼전닉스 한눈에
-            </Link>
-          )}
-
           {/* ② 차트 */}
-          {showPriceChart && (
-            <SymbolPriceChart
-              name={displayName}
-              bars1H={bars.bars1H}
-              bars4H={bars.bars4H}
-              unit={nx.unit}
-              scale={nx.unit === "krw" ? fxRate * (row.share_ratio ?? 1) : 1}
-              source={`${nx.srcKo} 24시간 시세`}
-              liveAt={nx.liveAt}
-              change24h={nx.liveAt ? m.change_24h_pct : null}
-              refLine={nx.refLine}
-              refChange={h.basis === "close" && h.pct != null && nx.closeIsRegular ? signedPct(h.pct) : null}
-              refTone={h.tone}
-              target={consensusAvg != null && nowKrw > 0 ? { price: consensusAvg, pct: (consensusAvg / nowKrw - 1) * 100 } : null}
-            />
-          )}
+          {priceChart}
 
           {/* ③ 가격 × 외국인 2×2 (링크 0) */}
           {flow && quad && <QuadGrid className="mb-4" {...quad} />}
@@ -687,52 +885,11 @@ export default async function SymbolPage({ params }: Props) {
           )}
 
           {/* ④ 외국인·기관 수급 */}
-          {flow && (
-            <>
-              <TradingFlowCard data={flow} locale="ko" />
-              <p className="ds-explain mb-4 px-1">
-                최근 {flow.daily.length}거래일({fmtMD(flow.daily[0]?.date)}~{fmtMD(flow.daily[flow.daily.length - 1]?.date)}) 외국인은{" "}
-                {bigKRW(flow.cumulative_5d.foreign_won)} {flow.cumulative_5d.foreign_won >= 0 ? "순매수" : "순매도"}, 기관은{" "}
-                {bigKRW(flow.cumulative_5d.institutional_won)} {flow.cumulative_5d.institutional_won >= 0 ? "순매수" : "순매도"}했어요. 네이버 금융
-                외국인·기관 순매매량 × 종가로 추정한 금액(±5%)이고, 개인 = −(외국인+기관)으로 계산했어요.
-              </p>
-            </>
-          )}
+          {flowBlock}
 
           {/* ⑤ 증권사 목표가 */}
-          {consensusRaw && (
-            <div className="mb-4">
-              <TargetRangeCard
-                data={enrichWithCurrentPrice(consensusRaw, nowKrw)}
-                locale="ko"
-                showName={false}
-                footer={
-                  <Link
-                    href="/consensus"
-                    prefetch={false}
-                    className="inline-flex items-center min-h-[44px] text-[13px] font-semibold text-text-muted hover:text-text underline"
-                  >
-                    증권사 목표가 전체 보기 →
-                  </Link>
-                }
-              />
-            </div>
-          )}
-          {buyback && (
-            <section className="ds-card mb-4 flex items-center justify-between gap-3" aria-label="자사주 매입 진행 현황">
-              <div>
-                <div className="ds-eyebrow mb-0.5">자사주 매입 진행률</div>
-                <div className="text-lg font-bold tabular text-text">{buyback.progress.progress_pct.toFixed(1)}%</div>
-              </div>
-              <Link
-                href={`/korea/${row.slug}/buyback`}
-                prefetch={false}
-                className="inline-flex items-center min-h-[44px] px-3 rounded-lg bg-bg-hover text-[13px] font-semibold text-text-muted hover:text-text transition shrink-0"
-              >
-                바이백 현황 자세히 →
-              </Link>
-            </section>
-          )}
+          {targetCard}
+          {buybackCard}
 
           {/* ⑥ 요약 문장(서버 HTML) — 예전에는 가격 위에 있던 글을 그대로 옮김 */}
           {summaryText && <p className="ds-explain mb-4 px-1">{summaryText}</p>}
@@ -751,12 +908,7 @@ export default async function SymbolPage({ params }: Props) {
             </section>
           )}
 
-          {row.note && (
-            <section className="ds-card mb-4 text-xs text-text-muted leading-6">
-              <span className="font-semibold text-text-dim mr-2">📝 메모:</span>
-              {row.note}
-            </section>
-          )}
+          {noteCard}
 
           {/* ① 안전 수동 광고 자리(중단) — 조건·이웃(위: 수치 칸 / 아래: 주요 수치 표)은 예전 화면과 같음 */}
           {symbolSlotMid && <AdSlot when={showPriceChart} adsenseSlot={symbolSlotMid} size="rect" className="my-10" />}
@@ -766,22 +918,7 @@ export default async function SymbolPage({ params }: Props) {
           {/* ② 안전 수동 광고 자리(하단) — 예전 화면과 같음 */}
           {symbolSlotBottom && <AdSlot adsenseSlot={symbolSlotBottom} size="rect" className="my-10" />}
 
-          <section className="ds-card text-sm text-text-muted">
-            <div className="font-semibold text-text mb-1">📊 데이터 출처</div>
-            {row.source === "adr"
-              ? `가격: 야후 파이낸스 나스닥 ADR (${row.ticker}) · 환율: 업비트 KRW/USDT · 업데이트 30초`
-              : row.is_index
-                ? perpDead
-                  ? `가격: 야후 파이낸스 정규장 지수 (하이퍼리퀴드 ${row.ticker} 선물은 현재 거래 없음) · 업데이트 30초`
-                  : `가격: 야후 파이낸스 정규장 지수 · 하이퍼리퀴드 24시간 선물 (${row.ticker}) · 업데이트 30초`
-                : `가격: ${nx.srcKo} 24시간 시세 (${row.ticker})${
-                    row.category === "korea"
-                      ? " · 장중·NXT: 네이버 금융 · 정규장 종가: 야후 파이낸스"
-                      : m.regular_source === "yahoo"
-                        ? " · 정규장: 야후 파이낸스"
-                        : ""
-                  } · 환율: 업비트 KRW/USDT · 업데이트 30초`}
-          </section>
+          {sourceCard}
 
           {linksZone}
           {INSTALL_HINT_SLUGS.has(row.slug) && <InstallHint />}

@@ -1,0 +1,119 @@
+/* 한국 3종목 화면 (2027-01-02 개선안 C). 하늘색 값은 components/home/sky.module.css 와 같은 값이다(그쪽은 .home 안에서만 쓸 수 있어 옮겨 적음).
+   --sky-h0~h23 = 한국 시각별 하늘색(6~18시 먹색 글자, 그 밖 크림색 글자와 대비 4.5:1 이상), --sky-n0~n23 = 어두운 화면의 머리 바탕.
+   땅·글자·등락 색은 이 화면의 카드와 이어지도록 전역 색(app/globals.css)을 쓴다. */
+.sky {
+  --sky-h0: #22304A; --sky-h1: #22304A; --sky-h2: #263650; --sky-h3: #2C3D57; --sky-h4: #3A4D66; --sky-h5: #676F77; --sky-h6: #EDB27C; --sky-h7: #F3CB98;
+  --sky-h8: #F2DFB8; --sky-h9: #DDE6D2; --sky-h10: #CFE2D8; --sky-h11: #C6DFD9; --sky-h12: #C0DCD9; --sky-h13: #C0DCD9; --sky-h14: #C6DFD9; --sky-h15: #D3E3D3;
+  --sky-h16: #E9DDB4; --sky-h17: #F0BC85; --sky-h18: #D98A63; --sky-h19: #88665F; --sky-h20: #4B5063; --sky-h21: #303E58; --sky-h22: #263650; --sky-h23: #22304A;
+  --sky-cream: #FFF6E4; --sky-night-ink: #1A1D1F;
+}
+:global([data-theme="dark"]) .sky {
+  --sky-h0: #18233A; --sky-h1: #18233A; --sky-h2: #1B2740; --sky-h3: #202E49; --sky-h4: #2C3C55; --sky-h5: #4D5562; --sky-h6: #B77A45; --sky-h7: #B58A58;
+  --sky-h8: #A3946C; --sky-h9: #7E9480; --sky-h10: #6D8F86; --sky-h11: #678F89; --sky-h12: #648F8D; --sky-h13: #648F8D; --sky-h14: #678F89; --sky-h15: #77907C;
+  --sky-h16: #9A8A5C; --sky-h17: #B47C49; --sky-h18: #94573A; --sky-h19: #6A4740; --sky-h20: #383F52; --sky-h21: #243149; --sky-h22: #1B2740; --sky-h23: #18233A;
+  --sky-n0: #141923; --sky-n1: #141923; --sky-n2: #151A25; --sky-n3: #161C27; --sky-n4: #1A212B; --sky-n5: #24282F; --sky-n6: #443326; --sky-n7: #43382C;
+  --sky-n8: #3E3B32; --sky-n9: #323B38; --sky-n10: #2D3A3A; --sky-n11: #2C3A3B; --sky-n12: #2B3A3C; --sky-n13: #2B3A3C; --sky-n14: #2C3A3B; --sky-n15: #303A37;
+  --sky-n16: #3B382D; --sky-n17: #433427; --sky-n18: #392923; --sky-n19: #2C2425; --sky-n20: #1D222A; --sky-n21: #171D27; --sky-n22: #151A25; --sky-n23: #141923;
+}
+
+/* ── 종목 바꾸기 ── */
+.switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; margin-bottom: 12px; padding: 4px; border-radius: 18px; background: rgb(var(--flat-bg)); }
+.switch a { display: block; min-width: 0; min-height: 52px; padding: 7px 12px 8px; border-radius: 14px; color: rgb(var(--text-muted)); }
+.switch a:hover { color: rgb(var(--text)); }
+.switch a[aria-current] { background: rgb(var(--bg-card)); box-shadow: var(--shadow); color: rgb(var(--text)); }
+:global([data-theme="dark"]) .switch a[aria-current] { background: rgb(var(--line)); }
+.switch b { display: block; font-size: 14.5px; line-height: 1.35; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+.switch a[aria-current] b { font-weight: 800; }
+.switch span { display: block; font-size: 13px; line-height: 1.35; font-weight: 700; white-space: nowrap; }
+
+/* ── 가격 카드 ── */
+.card { margin-bottom: 12px; padding: 0; overflow: hidden; }
+.hero { padding: 12px 20px 14px; background: var(--sky-now); color: var(--sky-night-ink); }
+.hero[data-tone="cream"] { color: var(--sky-cream); }
+:global([data-theme="dark"]) .hero { background: var(--sky-now-dark); color: var(--sky-cream); }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 10px; font-size: 12.5px; line-height: 20px; font-weight: 500; }
+.top > div { display: flex; align-items: baseline; gap: 4px; }
+.top h1 { font-size: 14px; font-weight: 800; letter-spacing: -.02em; }
+.headline { margin-top: 6px; font-size: 21px; line-height: 1.3; font-weight: 800; letter-spacing: -.035em; word-break: keep-all; }
+.price { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; min-height: 42px; }
+.price p { font-size: 38px; line-height: 1.1; font-weight: 800; letter-spacing: -.035em; white-space: nowrap; font-feature-settings: "tnum" 0, "ss01" 1; }
+.price p small { margin-left: 2px; font-size: .5em; font-weight: 700; letter-spacing: 0; }
+.badge { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 3px; background: rgb(var(--bg-card)); font-size: 24px; line-height: 34px; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; color: rgb(var(--flat)); }
+.badge[data-dir="up"] { color: rgb(var(--up)); }
+.badge[data-dir="down"] { color: rgb(var(--down)); }
+/* 백만 원이 넘는 가격(SK하이닉스)은 등락 배지와 한 줄에 들어가게 한 단계 작게 */
+.price[data-long="1"] p { font-size: 34px; }
+.price[data-long="1"] .badge { font-size: 21px; }
+.basis { margin-top: 6px; font-size: 12.5px; line-height: 1.45; font-weight: 500; word-break: keep-all; }
+
+.strip { position: relative; height: 88px; overflow: hidden; }
+.strip > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sun, .moon, .star, .dot { position: absolute; border-radius: 50%; }
+.sun { top: 8px; width: 18px; height: 18px; margin-left: -9px; background: var(--sky-cream); }
+.moon { top: 7px; width: 18px; height: 18px; margin-left: -9px; box-shadow: inset 6px -2px 0 0 var(--sky-cream); transform: rotate(-28deg); }
+.star { width: 2.5px; height: 2.5px; background: var(--sky-cream); }
+.dot { width: 17px; height: 17px; margin: -8.5px 0 0 -8.5px; border: 3px solid rgb(var(--bg-card)); }
+.ticks { position: relative; height: 26px; overflow: hidden; }
+.tick { position: absolute; top: 5px; font-size: 12px; line-height: 16px; color: rgb(var(--text-dim)); white-space: nowrap; transform: translateX(-50%); }
+.tickFirst { left: 20px; transform: none; }
+.tickNow { font-size: 12.5px; font-weight: 800; color: rgb(var(--text)); }
+
+.body { padding: 6px 20px 12px; }
+.tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+.tile { min-width: 0; padding: 8px 2px; border-radius: 12px; background: rgb(var(--bg-hover)); text-align: center; white-space: nowrap; }
+.tile > span { display: block; font-size: 12px; line-height: 1.5; letter-spacing: -.03em; color: rgb(var(--text-dim)); }
+.tile b { display: block; font-size: 14.5px; line-height: 1.45; font-weight: 800; }
+.note { margin-top: 8px; font-size: 12px; line-height: 1.5; letter-spacing: -.02em; color: rgb(var(--text-dim)); word-break: keep-all; text-wrap: balance; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
+.foot p { min-width: 0; font-size: 13px; line-height: 1.5; color: rgb(var(--text-muted)); word-break: keep-all; }
+
+/* ── 내 손익 ── 저장된 값을 읽은 뒤에도 높이가 그대로이게 윗부분 높이를 잡아 둔다 */
+.mine { position: relative; margin-bottom: 16px; padding-bottom: 6px; }
+.mineTop { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 20px; }
+.mineTop p { white-space: nowrap; }
+.mineBody { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 76px; margin-top: 4px; }
+.mineBody > div { min-width: 0; }
+.mineBig { display: flex; align-items: baseline; gap: 8px; font-size: 26px; line-height: 1.25; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; }
+.mineBig[data-long="1"] { font-size: 19px; }
+.mineBig small { font-size: 16px; font-weight: 800; }
+.mineBig[data-long="1"] small { font-size: 13px; }
+.mineAsk { font-size: 18px; line-height: 1.4; font-weight: 800; letter-spacing: -.025em; word-break: keep-all; }
+.mineSub { font-size: 13px; line-height: 1.55; color: rgb(var(--text-dim)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mineAsk + .mineSub { white-space: normal; word-break: keep-all; }
+.mineBtn { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: rgb(var(--bg-hover)); color: rgb(var(--text)); font-size: 14px; font-weight: 700; }
+.mineBtn[data-main="1"] { padding: 0 20px; background: rgb(var(--ink)); color: rgb(var(--on-ink)); font-size: 15px; font-weight: 800; }
+.mineGo { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin-top: 10px; border-top: 1px solid rgb(var(--line)); font-size: 15px; font-weight: 700; }
+.mineGo::after { content: ""; flex: none; width: 8px; height: 8px; margin-right: 4px; border: solid rgb(var(--text-dim)); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+
+/* ── 더 알아보기 ── */
+.fold { margin-bottom: 16px; padding-bottom: 8px; }
+.fold :global(details.ds-more) { margin-top: 0; }
+.fold :global(details.ds-more:first-of-type) { margin-top: 14px; }
+.fold summary h2 { font-size: inherit; font-weight: inherit; }
+.foldBody { padding: 2px 0 18px; }
+.foldBody :global(.ds-card) { margin: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+
+@media (max-width: 374px) {
+  .hero { padding-left: 16px; padding-right: 16px; }
+  .body { padding-left: 16px; padding-right: 16px; }
+  .tickFirst { left: 16px; }
+  .price p { font-size: 34px; }
+  .price[data-long="1"] p { font-size: 30px; }
+  .price[data-long="1"] .badge, .badge { font-size: 20px; line-height: 32px; padding: 2px 8px 3px; }
+  .wide { display: none; }
+  /* 좁은 화면: '고치기'를 오른쪽 위로 올려 손익·평단 글이 카드 폭을 다 쓰게 */
+  .mineTop p[data-held="1"] { display: none; }
+  .mineBtn:not([data-main]) { position: absolute; top: 8px; right: 10px; padding: 0 10px; background: none; text-decoration: underline; text-underline-offset: 3px; }
+}
+@media (max-width: 349px) {
+  .switch a { padding-left: 8px; padding-right: 4px; }
+  .switch b { font-size: 13.5px; }
+  .headline { font-size: 19px; }
+  .price p { font-size: 30px; }
+  .price[data-long="1"] p { font-size: 25px; }
+  .price[data-long="1"] .badge, .badge { font-size: 17px; line-height: 28px; gap: 4px; }
+  .tile b { font-size: 12.5px; letter-spacing: -.04em; }
+  .mineBig { font-size: 21px; }
+  .mineBig[data-long="1"] { font-size: 17px; }
+  .mineBig small, .mineBig[data-long="1"] small { font-size: 13px; }
+}

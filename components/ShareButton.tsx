@@ -34,7 +34,7 @@ type Props = {
   /** Native share dialog text — 한 줄 설명 */
   text?: string;
   /** UI variant */
-  variant?: "button" | "compact";
+  variant?: "button" | "compact" | "soft";
   locale?: Locale;
 };
 
@@ -109,6 +109,21 @@ export function ShareButton({
       >
         <ShareIcon />
         <span>{copied ? t.copied : t.label}</span>
+      </button>
+    );
+  }
+
+  // 카드 안 알약(2027-01-02 한국 3종목 화면) — 이 화면의 다른 단추와 같은 모양
+  if (variant === "soft") {
+    return (
+      <button
+        type="button"
+        onClick={handleClick}
+        aria-label={t.label}
+        className="inline-flex items-center gap-1.5 px-4 min-h-[44px] rounded-full bg-bg-hover text-[14px] font-bold text-text hover:bg-line transition shrink-0 whitespace-nowrap"
+      >
+        <ShareIcon />
+        <span>{copied ? (locale === "ko" ? "복사됨" : "Copied") : t.label}</span>
       </button>
     );
   }

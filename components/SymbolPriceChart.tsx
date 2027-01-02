@@ -3,8 +3,8 @@
 // 종목 상세 새 화면 — 가격 차트 (2026-12-24). 예전 화면은 components/PriceChart.tsx 그대로.
 //
 // 예전 차트와 다른 점
-//  1) 세로축은 가격이 움직인 범위에 맞춘다. 목표가는 지금 가격의 ±20% 안일 때만 선으로 그리고(그때만 축에 포함), 밖이면 위 한 줄로 적는다.
-//  2) 머리·범례·목표가 줄은 서버 HTML 에 들어가고 라이브러리(canvas)만 브라우저에서 불러온다.
+//  1) 세로축은 가격이 움직인 범위에 맞춘다. 목표가는 지금 가격의 ±20% 안일 때만 선으로 그리고(그때만 축에 포함), 밖이면 적지 않는다(아래 목표가 카드에 있음, 2027-01-02).
+//  2) 머리·범례는 서버 HTML 에 들어가고 라이브러리(canvas)만 브라우저에서 불러온다.
 //     canvas 자리는 고정 높이라 불러오기 전후 화면이 밀리지 않는다.
 //  3) 시간축 눈금은 한국 시각 자정 기준 "12/17", 무엇을 언제까지 그렸는지("1시간봉 · 06:48 기준")를 적는다.
 //  4) TradingView 표기(사용 조건)는 그대로 두고, 선이 닿지 않게 아래 여백만 둔다.
@@ -264,16 +264,6 @@ export function SymbolPriceChart(props: SymbolPriceChartProps) {
       <div className="ds-meta num mt-1">
         {source} · {candle} · {asOf}
       </div>
-
-      {target && !targetAsLine && (
-        <div className="mt-3 rounded-xl bg-accent-purple/10 px-3 py-2 flex items-center justify-between gap-2 text-[13px] font-bold text-accent-purple num">
-          <span>증권사 평균 목표가 {fmt(target.price, "krw")}</span>
-          <span className="shrink-0">
-            지금보다 {target.pct > 0 ? "+" : "−"}
-            {Math.abs(target.pct).toFixed(0)}%
-          </span>
-        </div>
-      )}
 
       <div className="relative w-full h-[260px] md:h-[340px] mt-3">
         <div ref={boxRef} className="absolute inset-0" />

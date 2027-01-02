@@ -193,7 +193,7 @@ footer p{margin:0 0 6px}footer p:first-child{color:var(--ink);font-size:14px}
 </style>
 </head>
 <body>
-<p class="ad"><b>광고</b> 이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 일정액의 수수료를 제공받을 수 있습니다. <span>결제·배송·환불은 이동한 쿠팡에서 진행돼요.</span></p>
+<p class="ad"><b>광고</b> 이 페이지의 링크는 쿠팡 파트너스 활동의 일환으로, 일정액의 수수료를 제공받습니다. <span>결제·배송·환불은 이동한 쿠팡에서 진행돼요.</span></p>
 <header>
 <div class="who"><b>유니 마켓</b><span>@yoony.daily</span></div>
 <h1>몇 번 찾으세요?</h1>

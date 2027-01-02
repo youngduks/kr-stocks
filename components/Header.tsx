@@ -2,8 +2,8 @@
 
 // 2026-09 리디자인 Phase A — 헤더:
 //  ① 이름(22px) + 아이콘 버튼(검색·테마·언어, 44px 탭 타깃)
-//  ② 이름 아래 한 줄: 상태·시각 · 환율 (2027-01-02). 접속자 수는 넓은 화면에서만 보이지만
-//     StatsBar 가 /api/visit 기록 담당이라 항상 마운트
+//  ② 이름 아래 한 줄: 상태·시각 · 환율 (2027-01-02). 그 아래 접속자 수 한 줄은 모든 폭에서 표시
+//     (StatsBar 가 /api/visit 기록 담당이라 한 번만, 항상 마운트)
 //  ③ sticky 카테고리 내비 — 6칸 고정 한 줄, 가로 스크롤 없음 (2026-11-16 정보 구조 재정비, lib/nav.ts)
 //  ④ 하위 탭 — 같은 카테고리 안 페이지 이동 (sticky 아님)
 
@@ -156,10 +156,12 @@ export function Header({
           )}
           <span className="hidden sm:inline">
             {asOf && <>&nbsp;· {isEn ? "refreshes ~2 min" : "약 2분마다 갱신"}</>}
-            <span className="ml-3">
-              <StatsBar compact />
-            </span>
           </span>
+        </div>
+        {/* 접속자 수 — 휴대폰에서도 항상 보이게 한 줄 (2027-01-02 대표님 "지금 몇명 접속인지 안보여") */}
+        <div className="col-span-2 mt-0.5 min-h-[18px] flex items-center gap-1.5 pl-[3px] ds-meta whitespace-nowrap">
+          <span aria-hidden="true" className="inline-block w-1.5 h-1.5 rounded-full bg-accent-green" />
+          <StatsBar compact />
         </div>
       </header>
       <div className="sticky top-0 z-30 bg-bg/90 backdrop-blur-md border-b border-line/60">

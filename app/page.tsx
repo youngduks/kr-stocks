@@ -105,7 +105,7 @@ export default async function Home() {
       {HOME_JSON_LD.map((ld) => (
         <script key={ld["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       ))}
-      <Header fxRate={data.fx.krw_per_usdt} fxChange={data.fx.change_signed_pct} asOf={data.fetched_at} />
+      <Header fxRate={data.fx.krw_per_usdt} fxChange={data.fx.change_signed_pct} asOf={data.fetched_at} live />
 
       <main className={sky.home}>
         <h1 className={sky.lead}>

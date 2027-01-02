@@ -672,7 +672,7 @@ export default async function SymbolPage({ params }: Props) {
 
           {/* 상단 수동 광고 자리(시험) — 위: 2×2 카드(누르는 것 없음) / 아래: 선물 비교·수급 카드(누르는 것 없음).
               ⚠ 위아래 이웃을 바꾸면 가장 가까운 누르는 요소까지 거리를 다시 잴 것(2026-12-24 기준 위 458px·아래 493px 이상 유지) */}
-          {symbolSlotTop && <AdSlot when={!!(flow && quad)} adsenseSlot={symbolSlotTop} className="my-10" />}
+          {symbolSlotTop && <AdSlot when={!!(flow && quad)} adsenseSlot={symbolSlotTop} size="rect" className="my-10" />}
 
           {nx.gap && <PerpGapCard {...nx.gap} />}
 
@@ -759,12 +759,12 @@ export default async function SymbolPage({ params }: Props) {
           )}
 
           {/* ① 안전 수동 광고 자리(중단) — 조건·이웃(위: 수치 칸 / 아래: 주요 수치 표)은 예전 화면과 같음 */}
-          {symbolSlotMid && <AdSlot when={showPriceChart} adsenseSlot={symbolSlotMid} className="my-10" />}
+          {symbolSlotMid && <AdSlot when={showPriceChart} adsenseSlot={symbolSlotMid} size="rect" className="my-10" />}
 
           {factsAndFaq}
 
           {/* ② 안전 수동 광고 자리(하단) — 예전 화면과 같음 */}
-          {symbolSlotBottom && <AdSlot adsenseSlot={symbolSlotBottom} className="my-10" />}
+          {symbolSlotBottom && <AdSlot adsenseSlot={symbolSlotBottom} size="rect" className="my-10" />}
 
           <section className="ds-card text-sm text-text-muted">
             <div className="font-semibold text-text mb-1">📊 데이터 출처</div>
@@ -1060,7 +1060,7 @@ export default async function SymbolPage({ params }: Props) {
         {flow && quad && <QuadGrid className="mb-4" {...quad} />}
 
         {/* 상단 수동 광고 자리(3일 시험) — 위: 2×2 카드(링크 0) / 아래: 프리미엄 카드(링크 0). 2×2 가 없으면 첫 화면에 걸릴 수 있어 생략 */}
-        {symbolSlotTop && flow && quad && <AdSlot adsenseSlot={symbolSlotTop} className="my-10" />}
+        {symbolSlotTop && flow && quad && <AdSlot adsenseSlot={symbolSlotTop} size="rect" className="my-10" />}
 
         {isAdr && m.adr_premium_pct != null && (() => {
           const ratio = row.adr_ratio ?? 1;
@@ -1338,12 +1338,12 @@ export default async function SymbolPage({ params }: Props) {
 
         {/* ① 안전 수동 광고 자리(중단) — 위: Stat 그리드(링크 0, ~288px) / 아래: 주요 수치 표(링크 0, ~925px).
             슬롯 ID 미설정 시 렌더링 안 함(AdSlot 가드 + 조건부 렌더). 차트 없는 종목은 첫 화면 방지로 생략(showPriceChart). */}
-        {symbolSlotMid && showPriceChart && <AdSlot adsenseSlot={symbolSlotMid} className="my-10" />}
+        {symbolSlotMid && showPriceChart && <AdSlot adsenseSlot={symbolSlotMid} size="rect" className="my-10" />}
 
         {factsAndFaq}
 
         {/* ② 안전 수동 광고 자리(하단) — 위: FAQ(링크 0, ~1,250px) / 아래: 데이터 출처(링크 0, ~124px) + mt-10 여백 = 200px+ 완충 */}
-        {symbolSlotBottom && <AdSlot adsenseSlot={symbolSlotBottom} className="my-10" />}
+        {symbolSlotBottom && <AdSlot adsenseSlot={symbolSlotBottom} size="rect" className="my-10" />}
 
         {/* 데이터 출처 — 링크 0. 본문/광고 구역과 최하단 링크 밀집 구역 사이의 자연 완충 지대 역할 */}
         <section className="ds-card text-sm text-text-muted">

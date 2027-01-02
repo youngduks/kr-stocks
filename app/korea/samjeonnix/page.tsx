@@ -1,6 +1,7 @@
 // 삼전닉스 한 화면 (2027-01-02 대표님 승인) — 삼성전자·SK하이닉스(와 현대차)의 지금 값을 캡처하기 좋은 카드 하나로.
 //   검색어: 삼전닉스 실시간 · 삼전닉스 주가 · 삼성전자 하이닉스 주가
 //   ⚠ 제목에 '24시간 시세'를 쓰지 말 것 — /korea/samsung 과 같은 검색어에서 서로 밀어낸다.
+import { AdSlot } from "@/components/AdSlot";
 import { SITE_NAME } from "@/lib/site";
 import type { Metadata } from "next";
 import { fetchKrQuotes, type KrQuotes } from "@/lib/krQuotes";
@@ -195,6 +196,9 @@ export default async function SamjeonnixPage() {
           <NextOpen sessions={sessions} serverNow={now} />
         </section>
 
+        {/* 광고(2027-01-02) — 위: 다음 개장 카드 / 아래: 질문·답. 캡처 카드와 '이미지로 저장' 단추에서 멀리 */}
+        <AdSlot adsenseSlot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME} size="rect" className="my-10" />
+
         <section className="ds-card mb-4" aria-labelledby="faq-h">
           <h2 id="faq-h" className="text-[17px] font-extrabold mb-3">자주 묻는 질문</h2>
           <div className="space-y-4">
@@ -214,6 +218,7 @@ export default async function SamjeonnixPage() {
           <LinkRow href="/research" title="리서치" desc="밤 가격과 다음 날 시작 가격을 비교한 기록" />
         </section>
         <p className="text-[12px] text-text-dim mt-4 px-1">정보 제공용이며 매수·매도 권유가 아니에요.</p>
+        <AdSlot adsenseSlot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME} size="rect" className="mt-10" />
       </main>
       <Footer />
     </>

@@ -129,6 +129,11 @@ export default async function Home() {
             events={getUpcomingEvents()}
           />
 
+          {/* 광고(2027-01-02) — 위: 오늘 한눈에의 설명 글 / 아래: 신호 머리글. 양쪽 모두 누르는 것이 없는 경계 */}
+          <div className={sky.plain}>
+            <AdSlot adsenseSlot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME} size="rect" />
+          </div>
+
           {/* ② 미장 반도체 야간 신호(요약) — 눈금자 + 지난 신호 점. 실제 기록·채점표·과거 사례·최근 급변은 /signals */}
           <HomeSignal
             semi={semiSignal}
@@ -173,6 +178,7 @@ export default async function Home() {
           <div className={sky.plain}>
             <AdSlot
               adsenseSlot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME}
+              size="rect"
               adfitMobile={{ unit: "DAN-sRrDqAryVxJFyyGr", width: 320, height: 50 }}
               adfitDesktop={{ unit: "DAN-1gxi6c73rjhTXT18", width: 728, height: 90 }}
             />

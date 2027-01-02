@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "computedAt": "2026-12-26T03:31:00.136Z",
+  "computedAt": "2027-01-02T03:49:02.562Z",
   "method": {
     "usSeries": "^SOX",
     "krSeries": [
@@ -38,10 +38,10 @@
   "us": {
     "symbol": "^SOX",
     "label": "미국 반도체지수(^SOX)",
-    "sessions": 1255,
+    "sessions": 1254,
     "emptyDates": [],
-    "firstDate": "2021-12-27",
-    "lastDate": "2026-12-24"
+    "firstDate": "2022-01-03",
+    "lastDate": "2026-12-31"
   },
   "stocks": {
     "samsung": {
@@ -59,12 +59,12 @@
         "medianPct": 0,
         "open": {
           "n": 1127,
-          "ups": 586,
+          "ups": 585,
           "meanPct": 0.16,
           "medianPct": 0.14
         },
-        "periodStart": "2021-12-29",
-        "periodEnd": "2026-12-24"
+        "periodStart": "2022-01-05",
+        "periodEnd": "2026-12-30"
       },
       "buckets": {
         "le_-2": {
@@ -274,23 +274,17 @@
           "downs": 74,
           "flats": 2,
           "hitRatePct": 38.2,
-          "meanPct": -0.54,
+          "meanPct": -0.55,
           "medianPct": -0.49,
           "open": {
             "n": 123,
             "ups": 37,
-            "meanPct": -0.49,
-            "medianPct": -0.55
+            "meanPct": -0.51,
+            "medianPct": -0.57
           },
-          "periodStart": "2021-12-29",
-          "periodEnd": "2026-10-30",
+          "periodStart": "2022-01-24",
+          "periodEnd": "2026-12-30",
           "recent": [
-            {
-              "us": "2024-12-17",
-              "kr": "2024-12-18",
-              "usRet": -1.64,
-              "krRet": 1.29
-            },
             {
               "us": "2024-12-19",
               "kr": "2024-12-20",
@@ -464,39 +458,33 @@
               "kr": "2026-10-30",
               "usRet": -1.42,
               "krRet": -3.02
+            },
+            {
+              "us": "2026-12-29",
+              "kr": "2026-12-30",
+              "usRet": -1.94,
+              "krRet": -2.76
             }
           ]
         },
         "-1_1": {
           "label": "−1% ~ +1%",
-          "n": 421,
-          "hits": 214,
+          "n": 422,
+          "hits": 215,
           "downs": 187,
           "flats": 20,
-          "hitRatePct": 50.8,
-          "meanPct": 0.3,
+          "hitRatePct": 50.9,
+          "meanPct": 0.29,
           "medianPct": 0.14,
           "open": {
-            "n": 421,
+            "n": 422,
             "ups": 224,
             "meanPct": 0.18,
             "medianPct": 0.14
           },
-          "periodStart": "2021-12-30",
-          "periodEnd": "2026-12-22",
+          "periodStart": "2022-01-05",
+          "periodEnd": "2026-12-29",
           "recent": [
-            {
-              "us": "2026-07-22",
-              "kr": "2026-07-23",
-              "usRet": 0.44,
-              "krRet": 3.65
-            },
-            {
-              "us": "2026-07-23",
-              "kr": "2026-07-24",
-              "usRet": -0.54,
-              "krRet": -7.59
-            },
             {
               "us": "2026-07-31",
               "kr": "2026-08-03",
@@ -664,6 +652,18 @@
               "kr": "2026-12-22",
               "usRet": -0.67,
               "krRet": -3.61
+            },
+            {
+              "us": "2026-12-24",
+              "kr": "2026-12-28",
+              "usRet": -0.9,
+              "krRet": -2.72
+            },
+            {
+              "us": "2026-12-28",
+              "kr": "2026-12-29",
+              "usRet": 0.84,
+              "krRet": 1.34
             }
           ]
         },
@@ -869,20 +869,20 @@
         },
         "ge_2": {
           "label": "+2% 이상",
-          "n": 220,
-          "hits": 148,
+          "n": 219,
+          "hits": 147,
           "downs": 64,
           "flats": 8,
-          "hitRatePct": 67.3,
-          "meanPct": 1.23,
-          "medianPct": 0.92,
+          "hitRatePct": 67.1,
+          "meanPct": 1.24,
+          "medianPct": 0.94,
           "open": {
-            "n": 220,
-            "ups": 187,
-            "meanPct": 1.62,
-            "medianPct": 1.08
+            "n": 219,
+            "ups": 186,
+            "meanPct": 1.63,
+            "medianPct": 1.09
           },
-          "periodStart": "2022-01-04",
+          "periodStart": "2022-01-17",
           "periodEnd": "2026-12-18",
           "recent": [
             {
@@ -1070,15 +1070,15 @@
       },
       "skipped": {
         "noUsSession": 42,
-        "multiUsSessions": 53,
+        "multiUsSessions": 52,
         "invalidUs": 0,
         "invalidKr": 0
       },
       "dataQuality": {
-        "yahooRows": 1221,
+        "yahooRows": 1220,
         "closeSource": "2026-09-13까지 naver 우선, 그 뒤는 yahoo",
-        "fromNaver": 1153,
-        "fromYahoo": 70,
+        "fromNaver": 1149,
+        "fromYahoo": 73,
         "yahooStaleOrEmpty": 12,
         "yahooCloseDiffOver05pct": 4,
         "invalid": 0,
@@ -1093,19 +1093,19 @@
         "label": "전체 (조건 없음)",
         "n": 1127,
         "hits": 549,
-        "downs": 541,
-        "flats": 37,
+        "downs": 542,
+        "flats": 36,
         "hitRatePct": 48.7,
-        "meanPct": 0.21,
+        "meanPct": 0.2,
         "medianPct": 0,
         "open": {
           "n": 1127,
-          "ups": 553,
+          "ups": 552,
           "meanPct": 0.2,
           "medianPct": 0
         },
-        "periodStart": "2021-12-29",
-        "periodEnd": "2026-12-24"
+        "periodStart": "2022-01-05",
+        "periodEnd": "2026-12-30"
       },
       "buckets": {
         "le_-2": {
@@ -1315,23 +1315,17 @@
           "downs": 85,
           "flats": 6,
           "hitRatePct": 26,
-          "meanPct": -1.02,
-          "medianPct": -0.87,
+          "meanPct": -1.04,
+          "medianPct": -0.89,
           "open": {
             "n": 123,
             "ups": 19,
-            "meanPct": -0.94,
-            "medianPct": -0.89
+            "meanPct": -0.97,
+            "medianPct": -0.93
           },
-          "periodStart": "2021-12-29",
-          "periodEnd": "2026-10-30",
+          "periodStart": "2022-01-24",
+          "periodEnd": "2026-12-30",
           "recent": [
-            {
-              "us": "2024-12-17",
-              "kr": "2024-12-18",
-              "usRet": -1.64,
-              "krRet": -0.27
-            },
             {
               "us": "2024-12-19",
               "kr": "2024-12-20",
@@ -1505,39 +1499,33 @@
               "kr": "2026-10-30",
               "usRet": -1.42,
               "krRet": -7.08
+            },
+            {
+              "us": "2026-12-29",
+              "kr": "2026-12-30",
+              "usRet": -1.94,
+              "krRet": -2.85
             }
           ]
         },
         "-1_1": {
           "label": "−1% ~ +1%",
-          "n": 421,
+          "n": 422,
           "hits": 222,
-          "downs": 183,
+          "downs": 184,
           "flats": 16,
-          "hitRatePct": 52.7,
-          "meanPct": 0.46,
+          "hitRatePct": 52.6,
+          "meanPct": 0.45,
           "medianPct": 0.19,
           "open": {
-            "n": 421,
+            "n": 422,
             "ups": 205,
-            "meanPct": 0.18,
+            "meanPct": 0.17,
             "medianPct": 0
           },
-          "periodStart": "2021-12-30",
-          "periodEnd": "2026-12-22",
+          "periodStart": "2022-01-05",
+          "periodEnd": "2026-12-29",
           "recent": [
-            {
-              "us": "2026-07-22",
-              "kr": "2026-07-23",
-              "usRet": 0.44,
-              "krRet": 4.86
-            },
-            {
-              "us": "2026-07-23",
-              "kr": "2026-07-24",
-              "usRet": -0.54,
-              "krRet": -8.34
-            },
             {
               "us": "2026-07-31",
               "kr": "2026-08-03",
@@ -1705,6 +1693,18 @@
               "kr": "2026-12-22",
               "usRet": -0.67,
               "krRet": -5.21
+            },
+            {
+              "us": "2026-12-24",
+              "kr": "2026-12-28",
+              "usRet": -0.9,
+              "krRet": -3.74
+            },
+            {
+              "us": "2026-12-28",
+              "kr": "2026-12-29",
+              "usRet": 0.84,
+              "krRet": 2.03
             }
           ]
         },
@@ -1910,20 +1910,20 @@
         },
         "ge_2": {
           "label": "+2% 이상",
-          "n": 220,
+          "n": 219,
           "hits": 155,
           "downs": 57,
-          "flats": 8,
-          "hitRatePct": 70.5,
-          "meanPct": 1.99,
-          "medianPct": 1.53,
+          "flats": 7,
+          "hitRatePct": 70.8,
+          "meanPct": 2,
+          "medianPct": 1.54,
           "open": {
-            "n": 220,
-            "ups": 194,
-            "meanPct": 2.56,
+            "n": 219,
+            "ups": 193,
+            "meanPct": 2.57,
             "medianPct": 1.97
           },
-          "periodStart": "2022-01-04",
+          "periodStart": "2022-01-17",
           "periodEnd": "2026-12-18",
           "recent": [
             {
@@ -2111,15 +2111,15 @@
       },
       "skipped": {
         "noUsSession": 42,
-        "multiUsSessions": 53,
+        "multiUsSessions": 52,
         "invalidUs": 0,
         "invalidKr": 0
       },
       "dataQuality": {
-        "yahooRows": 1221,
+        "yahooRows": 1220,
         "closeSource": "2026-09-13까지 naver 우선, 그 뒤는 yahoo",
-        "fromNaver": 1153,
-        "fromYahoo": 70,
+        "fromNaver": 1149,
+        "fromYahoo": 73,
         "yahooStaleOrEmpty": 15,
         "yahooCloseDiffOver05pct": 8,
         "invalid": 0,

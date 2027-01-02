@@ -1,51 +1,55 @@
 {
   "tabs": [
-    { "id": "clothes", "name": "옷" },
-    { "id": "bagshoes", "name": "가방·신발" },
     { "id": "beauty", "name": "뷰티" },
-    { "id": "digital", "name": "디지털·가전" }
+    { "id": "fashion", "name": "패션·잡화" },
+    { "id": "office", "name": "출근·사무실" },
+    { "id": "living", "name": "리빙·자취" }
   ],
   "items": [
     {
       "no": 101,
       "name": "스파오 소프트얀 레드 가디건",
-      "tab": "clothes",
+      "why": "겨울옷에 색을 더하는 빨간 니트 가디건",
+      "tab": "fashion",
       "link": "https://link.coupang.com/a/jLp16CmtpY",
       "price": null,
       "priceDate": "",
       "image": "https://ads-partners.coupang.com/image1/RjGKxfBhiygP_ZYbRkqarR-jiP4kNyCL2TVqNzbwts-qXCD3acyLy_kIULpSruGtyDbtawUc45z2r6wxPrUFn_xb7SId8lHJh2oKx3SGsMWiQOPwVzzy_WgnummzsIgcXpO9XHY_UUL9ITRXRCLe70aNcRWDQ0AyNCPT0huqi62crtciWByNl7ku5EezaltOYKbpxKUu3w-LLnOcFpziQTW0NypEuzEHk_ByogTGakSiAIEG6o4-hHgRZcSE6FLye9hoa-T81JHox2u_3STPEdMzHcConn3IS9cij0_pIuVoohuYmE_U01ukLwBXSDPPf_-Jx-X2hQhzQJPMif1iM6Ag76aBm2632y_7ExWX1B8S-wsBFWaZ8D96L6bD11q29azZWn2cP-Q5zstKkwk5PZeBF3XdXrlGzENhDO-MdJji1mT6wEA-aeWoRG8-mmIx7Ywjx49y1nNVgcTi38levuWL7qwBx8aoKXhqTrByPCG7_agdF2lXebAbasjbO3kRbEe0E5aXuwZX-asXt0Obs6WKAQ_IJg6kQU8Mj45775YEIHCbCS5AkwLzj6QgLBOIrD3ECm8cJTIcHucdKr8mF9j1XQ==",
       "art": "cardigan",
       "color": "#c8202f",
-      "keywords": "빨간 가디건 니트 상의 spao 빨강"
+      "keywords": "옷 빨간 가디건 니트 상의 spao 빨강"
     },
     {
       "no": 102,
       "name": "에잇세컨즈 브라운 체크 플리츠 스커트",
-      "tab": "clothes",
+      "why": "갈색 체크에 주름을 잡은 플리츠 스커트",
+      "tab": "fashion",
       "link": "https://link.coupang.com/a/jLp18Pa764",
       "price": null,
       "priceDate": "",
       "image": "https://ads-partners.coupang.com/image1/Gl3VJCeHlrKkzBTeGmtBu3ahMfRws4CmUpxIChWdIp1Bfxqq7rCh8n-CWnZZyoCPs5yNkVEW9hRlV1-gqxTc4B71dXuSUcry3XYedpGY_jeWoh99RWiegunYMOoEqwpeGioKw2UZ1aW6kRFz3t9De6R298hHqHpMyHvAjrmz-UXmnyKRomuJvLMi6Fn3oA3U1vaB9cOKFQ4ytBxCnTtXjqymeGlpmBU3S4OcKA12dnqHyMFd9CnUvzVMLDG8momuhx_FR9vGPvYhiD4G9TP1a8zIoDYQANIeL3lscaV3vsyiYLynGlhAkZNxXptCyMC95YgZKF6rBEDZ3edvp_ZQSrvSP5AuNDTNVpiC-A2KU6HQ03ZgxDbyBmbe2JwCMZcHXhSKtTKZquYGicibHpwd7U2et8Gy3uhLkLxVBuQzTIeJGl_xVT4YFes_xebnnKzhp35oPrrcUvcj9eX0cgukvMHD0-FGESLr7TmZXe9kFV0Bz4O3dsqzGKqgzxEDNFcTSL9-YYXfOqlfsqukdsR4W2_9SQIX6an3Y7bCZoZ39Qc0dcXgJmDeDY0NAZHVUmlfhEHMcqqboWVx4g4_awOsIA==",
       "art": "skirt",
       "color": "#8a5a3c",
-      "keywords": "체크스커트 치마 미니스커트 하의 8seconds 갈색"
+      "keywords": "옷 체크스커트 치마 미니스커트 하의 8seconds 갈색"
     },
     {
       "no": 103,
       "name": "타니즈 버건디 골지 니트원피스",
-      "tab": "clothes",
+      "why": "버건디색 골지 니트, 한 벌로 끝나는 원피스",
+      "tab": "fashion",
       "link": "https://link.coupang.com/a/jJXbt3RhM4",
       "price": 21510,
       "priceDate": "2026-12-27",
       "image": "https://ads-partners.coupang.com/image1/a7WwGnOT8e9m30jMa9nDxiJQBqvrzfjdWwYiJDJuqZoAcxBt48_upUGacAiZ3l9xO1MoECYZyJHg6jm839rbK9UYRle_5tXDGvd406LU1WcPgBv3HVR-zWreEjcpr4U2VNzhav2pb35xlJcPlfXk-keuzR5u_EFUXaCUny1bLRZpEu9-V_ck-uOx_E0rfzygA0euap31aznDA0o3t0zeTtr40BIRVMDJZGYVzxxhRr8gvKQLv49GcvZCOi00TETb6iLB7iovMkyNA9nsFta282sxFC7f3m14hNxh2R6-v6iIeLBjeiO6G3wwAI15NAWkzQa0b7wsV0zureePjkdeuI1lhCYoijd6dy2bfEvtlFcQv1eEkkwHdfz9xvHixYLvd1pd-vrKVNzTf1gKbqqsmKVG6rOkK9r2SQVaM46p3o99DUGl-CWijEzhaCkq192yYxx_8q7D5WEw4hrsUHQcym_E3BekQAmz_XJTeicFrLyyNyAdh73KD-XypZ1oBJfxnZ5d3RlANFr_NNZTk6cWmW7nzD65aSb5-ka1wtB0IBZ-YFm5AVt3KKSGJB13CB51rDk5",
       "art": "dress",
       "color": "#7a1f38",
-      "keywords": "와인 원피스 드레스 이브룩 연말룩"
+      "keywords": "옷 와인 원피스 드레스 이브룩 연말룩"
     },
     {
       "no": 104,
       "name": "로엣트 반달 숄더백",
-      "tab": "bagshoes",
+      "why": "어깨에 메는 반달 모양, 1만 원대 가방",
+      "tab": "fashion",
       "link": "https://link.coupang.com/a/jJXcJUU3PM",
       "price": 19500,
       "priceDate": "2026-12-27",
@@ -57,7 +61,8 @@
     {
       "no": 105,
       "name": "착한구두 조이슨 롱부츠",
-      "tab": "bagshoes",
+      "why": "겨울 치마나 원피스에 맞춰 신는 롱부츠",
+      "tab": "fashion",
       "link": "https://link.coupang.com/a/jJXbvEpTpJ",
       "price": 50900,
       "priceDate": "2026-12-27",
@@ -69,19 +74,21 @@
     {
       "no": 107,
       "name": "스파오 베이직 푸퍼",
-      "tab": "clothes",
+      "why": "이름처럼 기본형으로 나온 겨울 푸퍼",
+      "tab": "fashion",
       "link": "https://link.coupang.com/a/jTie9ymkbA",
       "price": null,
       "priceDate": "",
       "image": "https://ads-partners.coupang.com/image1/Ogmt2NeXpt0Zjs8NOtFP5P0pz6_N0Yw60rn71nPHYhI_f-ukD8HKfwMH-e1xIfPyWQ8xc8RLnEAQdy5WGmkO02-sRORkJIP6_Yni3L5sYFkI-Iwgr2Dr-9WZQh0xJgVq19W_-p6_SxoYc6pE-5iw9q4ZF14DnicoOBkpkKH0wW8rjnlM5uteuBcBqrh77BtC2Xk9F2M4DLUfZ4RBc-FBFkS_6bqfcH683RWVIr_8hSGQgDTzyFXxfcKUApm3IoONbbC57uRMEFlQVpCkfS8BgDxjnKW8IQ0GSnh9zdUTRg8Cq1r6ojIbC3nluVgJOnq6_WDG9VJaB7yKwmmXed2SJSr1J7sDfeeEkk-vmTbnGky8elGAorEm4Ef8QWmEwvFSHChzlivv9EBE7Pp4ZZvwxzofmSq6JZ7KSrMxUGG2rHFcwk0Nm40b-GqsBvhTyA4AXJw_et0bpYZDRZrHQGqIBE_KIXc0pNwXwIa1_cdZm6kx2x2HZtquaiQR9CcaBXEoZt55l0uKTZuVjq6qNLQZ3SXaJBjrJvzPVBSlpp8mafDn_xhd",
       "art": "cardigan",
       "color": "#3a3c40",
-      "keywords": "패딩 숏패딩 점퍼 아우터 겨울 차콜 spao"
+      "keywords": "옷 패딩 숏패딩 점퍼 아우터 겨울 차콜 spao"
     },
     {
       "no": 108,
       "name": "어그 로고 퍼 귀마개 20955",
-      "tab": "clothes",
+      "why": "귀를 덮는 퍼 소재 겨울 소품, 품번 20955",
+      "tab": "fashion",
       "link": "https://link.coupang.com/a/jUKu8hMlPM",
       "price": null,
       "priceDate": "",
@@ -93,6 +100,7 @@
     {
       "no": 109,
       "name": "에스트라 아토베리어365 크림 플러스 90ml",
+      "why": "90ml 용량이라 10ml당 3,204원",
       "tab": "beauty",
       "link": "https://link.coupang.com/a/jVDeoSEa7M",
       "price": 28840,
@@ -105,6 +113,7 @@
     {
       "no": 110,
       "name": "롬앤 글래스팅 컬러 글로스",
+      "why": "7천 원대에 고르는 컬러 립글로스",
       "tab": "beauty",
       "link": "https://link.coupang.com/a/jW8aVQTNHo",
       "price": 7620,
@@ -113,6 +122,21 @@
       "art": "gloss",
       "color": "#c9596b",
       "keywords": "립글로스 립 화장품 메이크업 romand"
+    },
+    {
+      "no": 111,
+      "name": "세잔느 페이스 아이 팔레트",
+      "why": "팔레트 하나로 얼굴과 눈가에 쓰는 1만 원대 제품",
+      "tab": "beauty",
+      "productId": 9490079762,
+      "link": "https://link.coupang.com/a/jYA960TeHA",
+      "price": 14540,
+      "priceDate": "2027-01-02",
+      "image": "https://ads-partners.coupang.com/image1/x9K_Y4hYAh_pa9CXx5iopSLiH2pWGhE5n-GEO49be5--HjMi8nNrphgUkeCVk4hCuX6HeMBnwWU16jjB12sFcw6krNA8AZymm1INwOmFn1VuMJTKubfm0QeVtnCzJCHkjqNIl3tfsKU3RotOFS8B93lxTKFbiLxjw2JuDBkJA-zO9yKZRkDsX_Ay0T5EeK62Oc7gj7nQ21lso1TmLN92VlnmheVWNJ0TVgONHFAwEaO4MvgHckQcnMkiFWgtDD4jussuaC23Go8B68xtycjBSOZ0N35nUHeR1z6XdRqUti-z-KYWr7fgqNRbwQZqiAa9vKBN8xmBMJvBmovPkfc0dl3DC9VFbi_wu-m3JMk-RDCPzGtyG6wtRF-O92Csdfs606G_oH_zgJfOSaPM_eEXuZ7t2mJDAYWP_rOhe7n7AWoas8uiHD8qMz_NbiyB4LjC2E-2B4FCPl6DQb0PgO6yk5xzu57ErLlNX0HEg9h_uICi62h4Dov3M01Apkmtj4sFq_odtE17kSb-wM6QfsEgVEOhdKhotZ5Bljlflsal",
+      "art": "palette",
+      "color": "#c98f86",
+      "keywords": "아이섀도 섀도우 하이라이터 화장품 메이크업 cezanne",
+      "post": "https://www.threads.com/@yoony.daily/post/Dhrl9man0_j"
     }
   ]
 }

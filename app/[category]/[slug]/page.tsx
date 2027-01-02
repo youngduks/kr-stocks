@@ -643,6 +643,11 @@ export default async function SymbolPage({ params }: Props) {
               내 평단 넣고 손익 보기
             </Link>
           )}
+          {CALC_LINK_SLUGS.has(row.slug) && (
+            <Link href="/korea/samjeonnix" prefetch={false} className="inline-flex items-center min-h-[44px] -mt-2 mb-2 ml-3 px-1 text-[15px] font-semibold text-link underline">
+              삼전닉스 한눈에
+            </Link>
+          )}
 
           {/* ② 차트 */}
           {showPriceChart && (

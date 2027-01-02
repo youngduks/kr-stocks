@@ -46,10 +46,10 @@ export const CATEGORIES: Category[] = [
     desc: "한국·미국·비상장·글로벌 지수 24시간 시세",
     tabs: [
       { href: "/markets", label: "전체 시세", match: eq("/markets") },
+      { href: "/korea/samjeonnix", label: "삼전닉스", match: eq("/korea/samjeonnix") },
+      { href: "/calc", label: "내 주식 계산", match: under("/calc") },
       { href: "/korea/kospi-night", label: "코스피 야간", match: eq("/korea/kospi-night") },
       { href: "/korea/koru", label: "KORU", match: eq("/korea/koru") },
-      { href: "/korea/samjeonnix", label: "삼전닉스", match: eq("/korea/samjeonnix") },
-      { href: "/calc", label: "계산기", match: under("/calc") },
     ],
   },
   {

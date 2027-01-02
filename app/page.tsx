@@ -22,6 +22,9 @@ import { openPoll } from "@/lib/pollSchedule";
 import { lastPollLine } from "@/lib/pollHistory";
 import { SIGNAL_METHOD_A } from "@/components/signals/SignalCards";
 import { groupRest } from "@/components/markets/MarketLists";
+import { HomeSnap } from "@/components/home/HomeSnap";
+import { fetchKrQuotes } from "@/lib/krQuotes";
+import { buildSnap } from "@/lib/snap";
 import sky from "@/components/home/sky.module.css";
 
 export const revalidate = 120; // ISR 캐시 30s → 120s (Free tier 최적화, 5/25)
@@ -84,12 +87,13 @@ const HOME_JSON_LD = [
 ];
 
 export default async function Home() {
-  const [data, semiSignal, deals, signalLog, samsungClose] = await Promise.all([
+  const [data, semiSignal, deals, signalLog, samsungClose, quotes] = await Promise.all([
     fetchAllPrices(),
     fetchSemiSignal(),
     fetchDealsPreview(5),
     getSignalLog(),
     fetchOfficialClose("005930"),
+    fetchKrQuotes(), // 위 fetchAllPrices 와 같은 캐시 — 새 바깥 호출 없음
   ]);
 
   // is_fx(원화 환율)는 헤더 환율 위젯과 소스가 달라(HL perp vs 업비트) 숫자가 어긋나 보임 → 리스트 제외
@@ -111,6 +115,9 @@ export default async function Home() {
         </h1>
 
         <div className={sky.body}>
+          {/* ⓪ 삼전닉스 지금 가격 — 보러 오는 값을 첫 화면 맨 위에(2027-01-02 대표님 "너무 숨어있다") */}
+          <HomeSnap snap={buildSnap(quotes.rows, quotes.fetchedAt)} />
+
           {/* ① 오늘 한눈에 — 머리 문장 + 24시간 하늘띠 + 장 시간 + 환율·외국인 + 다가오는 일정 D-day (Redis 없음) */}
           <TodayBrief
             rows={data.symbols}

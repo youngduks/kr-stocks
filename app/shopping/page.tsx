@@ -68,7 +68,7 @@ const SHOP_TITLE = "오늘의 핫딜 — 쿠팡·토스쇼핑 특가·최저가 
 const SHOP_DESC =
   "오늘의 쿠팡·토스쇼핑 핫딜을 약 30분마다 모아 할인율과 '최근 2개월 최저가' 여부를 함께 보여줘요. 육아·식품·생활·가전·뷰티로 나눠 보고, 가격오류 의심 초특가는 따로 표시해요.";
 export const metadata: Metadata = {
-  // 사이트 접미사 "· KR Stocks"(주식 브랜드)는 붙이지 않음 — /pick 과 같은 방식(absolute)
+  // 사이트 접미사 "· 멘징24"(주식 브랜드)는 붙이지 않음 — /pick 과 같은 방식(absolute)
   title: { absolute: SHOP_TITLE },
   description: SHOP_DESC,
   keywords: ["오늘의 핫딜", "쿠팡 핫딜", "토스쇼핑 핫딜", "쿠팡 특가", "쿠팡 최저가", "가격오류", "육아 핫딜", "줍줍쇼핑"],
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     url: "https://kr-stocks.com/shopping",
     type: "website",
     locale: "ko_KR",
-    siteName: "KR Stocks",
+    siteName: "멘징24",
     images: ["/opengraph-image"],
   },
   // 트위터 카드는 루트(주식 문구)를 상속하므로 같은 제목·설명으로 덮음. 전용 OG 이미지는 아직 없음(현재 og:image 비어 있음).
@@ -111,7 +111,7 @@ function shoppingLd(asOfSec: number | null) {
       "@type": "BreadcrumbList",
       "@id": `${url}#breadcrumb`,
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "KR Stocks", item: "https://kr-stocks.com" },
+        { "@type": "ListItem", position: 1, name: "멘징24", item: "https://kr-stocks.com" },
         { "@type": "ListItem", position: 2, name: "줍줍쇼핑 핫딜", item: url },
       ],
     },

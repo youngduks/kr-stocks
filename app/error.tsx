@@ -28,7 +28,7 @@ export default function Error({
               href="/"
               className="text-base font-bold text-text tracking-tight hover:text-accent-blue transition"
             >
-              KR Stocks
+              멘징24
             </Link>
             <span className="text-[11px] text-accent-amber hidden sm:inline">일시 오류</span>
           </div>

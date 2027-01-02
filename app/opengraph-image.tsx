@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "KR Stocks — 24시간 글로벌 자산 시세";
+export const alt = "멘징24 — 24시간 글로벌 자산 시세";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -41,7 +41,7 @@ export default async function OGImage() {
               fontWeight: 600,
             }}
           >
-            KR STOCKS · LIVE
+            멘징24 · LIVE
           </div>
         </div>
 

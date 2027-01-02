@@ -9,7 +9,7 @@ export default function Loading() {
       <header className="border-b border-line">
         <div className="max-w-3xl mx-auto px-4 sm:px-5 py-4 flex items-center gap-3">
           <div className="w-2.5 h-2.5 rounded-full bg-accent-green animate-pulse-soft" />
-          <div className="text-base font-bold text-text tracking-tight">KR Stocks</div>
+          <div className="text-base font-bold text-text tracking-tight">멘징24</div>
           <span className="text-[11px] text-text-dim hidden sm:inline">24h Global Markets</span>
         </div>
       </header>

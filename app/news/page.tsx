@@ -23,14 +23,14 @@ export const metadata: Metadata = {
   description: NEWS_DESC,
   openGraph: {
     type: "website",
-    siteName: "KR Stocks",
+    siteName: "멘징24",
     locale: "ko_KR",
-    title: `${NEWS_TITLE} · KR Stocks`,
+    title: `${NEWS_TITLE} · 멘징24`,
     description: NEWS_DESC,
     url: NEWS_URL,
     images: ["/opengraph-image"],
   },
-  twitter: { card: "summary_large_image", title: `${NEWS_TITLE} · KR Stocks`, description: NEWS_DESC },
+  twitter: { card: "summary_large_image", title: `${NEWS_TITLE} · 멘징24`, description: NEWS_DESC },
   alternates: { canonical: NEWS_URL },
 };
 

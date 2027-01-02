@@ -14,7 +14,7 @@ import type { Metadata } from "next";
 export const revalidate = 120;
 
 export const metadata: Metadata = {
-  title: "24h Global Asset Prices — Korean stocks, Private Big Tech, US",
+  title: { absolute: "24h Global Asset Prices — Korean stocks, Private Big Tech, US · KR Stocks" }, // 영어 화면은 KR Stocks 유지
   description:
     "Live 24-hour prices for Korean stocks, US stocks, newly listed SpaceX · Anthropic, and unlisted private big tech (OpenAI). Binance & Hyperliquid perps + Upbit KRW/USDT FX feed.",
   keywords: [

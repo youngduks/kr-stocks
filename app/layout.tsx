@@ -12,8 +12,8 @@ import { AutoAds } from "@/components/AutoAds";
 export const metadata: Metadata = {
   metadataBase: new URL("https://kr-stocks.com"),
   title: {
-    default: "KR Stocks · 24시간 글로벌 자산 시세",
-    template: "%s · KR Stocks",
+    default: "멘징24 · 24시간 글로벌 자산 시세",
+    template: "%s · 멘징24",
   },
   description:
     "삼성전자·SK하이닉스·현대차·테슬라·엔비디아·SpaceX·OpenAI·Anthropic 24시간 실시간 시세. 한국 야간/주말에도 끊김 없이 추적. 바이낸스·Hyperliquid 무기한 선물 + 업비트 KRW/USDT 연동.",
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
     "비상장 빅테크 시세",
     "하이퍼리퀴드 한국 주식",
   ],
-  authors: [{ name: "KR Stocks" }],
+  authors: [{ name: "멘징24" }],
   category: "finance",
-  applicationName: "KR Stocks",
+  applicationName: "멘징24",
   // 홈 화면 추가 시 이름·아이콘(2026-11-08). 화면을 가리는 설치 배너는 넣지 않음 — 광고 오클릭 위험·첫 화면 공간 때문.
   //   2026-12-30: 대신 네 화면의 본문 맨 끝에 한 줄 안내만(components/InstallHint.tsx).
   // 2026-12-21: app/manifest.ts(파일 규칙) → public/manifest.webmanifest + 이 설정으로 옮김(내용 같음).
@@ -43,8 +43,8 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   openGraph: {
     type: "website",
-    siteName: "KR Stocks",
-    title: "KR Stocks · 24시간 글로벌 자산 시세",
+    siteName: "멘징24",
+    title: "멘징24 · 24시간 글로벌 자산 시세",
     description:
       "한국·미국(SpaceX·Anthropic)·비상장(OpenAI)·글로벌 지수 63종목 24시간 실시간. 야간·주말 끊김 없이 추적.",
     url: "https://kr-stocks.com",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "KR Stocks · 24시간 글로벌 자산 시세",
+    title: "멘징24 · 24시간 글로벌 자산 시세",
     description:
       "한국·미국·비상장·글로벌 지수 63종목 24시간 실시간. 야간·주말도 끊김 없이.",
   },

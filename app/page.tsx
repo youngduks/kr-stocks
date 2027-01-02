@@ -58,7 +58,7 @@ const HOME_JSON_LD = [
     "@type": "WebSite",
     "@id": "https://kr-stocks.com/#website", // 다른 페이지 JSON-LD(isPartOf)가 이 @id를 참조 — 바꾸지 말 것
     name: "KR Stocks",
-    alternateName: "kr-stocks.com",
+    alternateName: ["멘징24", "kr-stocks.com"],
     url: "https://kr-stocks.com",
     inLanguage: "ko-KR",
   },

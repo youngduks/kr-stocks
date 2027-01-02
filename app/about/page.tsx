@@ -94,9 +94,13 @@ export default async function AboutPage() {
 
           <div className="space-y-6 text-sm text-text-muted leading-relaxed">
             <p>
-              kr-stocks.com(이하 "사이트")은 한국 정규장이 닫힌 시간에도 주요 종목의 가격 흐름을 볼 수 있도록 공개
+              멘징24(kr-stocks.com, 이하 "사이트")는 한국 정규장이 닫힌 시간에도 주요 종목의 가격 흐름을 볼 수 있도록 공개
               시세와 통계를 모아 보여주는 정보 사이트입니다. 이 페이지는 화면의 숫자가 어디서 오는지, 얼마나 자주
               바뀌는지, 무엇을 할 수 없는지를 정리한 것입니다.
+            </p>
+            <p>
+              &lsquo;멘징&rsquo;은 투자하는 분들이 본전을 되찾는다는 뜻으로 쓰는 말이고, 24는 24시간 시세를 뜻합니다. 영어 이름은 KR
+              Stocks입니다. 이름과 달리 원금 회복이나 수익을 약속하는 서비스는 아니며, 시세와 계산 결과만 보여줍니다.
             </p>
 
             <section>

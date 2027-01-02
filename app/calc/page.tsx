@@ -3,6 +3,7 @@
 //   평단·수량은 방문자 기기에만 남긴다(lib/calcStore.ts). 입력 칸이 많아 광고 제외 경로(lib/adsPolicy.ts).
 import type { Metadata } from "next";
 import { fetchKrQuotes } from "@/lib/krQuotes";
+import { SITE_NAME } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PageTitle } from "@/components/ui/PageTitle";
@@ -17,7 +18,7 @@ const DESC =
   "지금 평단과 수량, 추가로 살 가격과 수량을 넣으면 새 평단가와 총 투자금이 바로 나와요. 평단을 낮추는 데 몇 주가 필요한지도 계산하고, 삼성전자·SK하이닉스는 정규장 종가와 24시간 시세 기준 손익을 나란히 보여줘요.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: `${TITLE} · ${SITE_NAME}` },
   description: DESC,
   keywords: ["물타기 계산기", "주식 물타기 계산기", "평단가 계산기", "평단 계산기", "주식 수익률 계산기", "주식 계산기", "추가 매수 계산기"],
   alternates: { canonical: URL },

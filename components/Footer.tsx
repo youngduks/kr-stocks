@@ -1,3 +1,4 @@
+import { SITE_NAME, SITE_NAME_EN } from "@/lib/site";
 import Link from "next/link";
 
 import { CATEGORIES } from "@/lib/nav";
@@ -249,7 +250,7 @@ export function Footer({ locale = "ko" }: { locale?: Locale } = {}) {
         <div className="mb-3 text-text-muted font-semibold">{t.disclaimer}</div>
         <p className="mb-3">{t.disclaimerBody}</p>
         <p className="text-text-dim">
-          © 2026 KR Stocks. {t.copyrightSuffix}{" "}
+          © 2026 {locale === "ko" ? `${SITE_NAME} (${SITE_NAME_EN})` : SITE_NAME_EN}. {t.copyrightSuffix}{" "}
           <Link href={t.privacyHref as any} prefetch={false} className="text-accent-blue hover:underline">
             {t.privacyLabel}
           </Link>

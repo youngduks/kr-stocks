@@ -1,6 +1,7 @@
 // 삼전닉스 한 화면 (2027-01-02 대표님 승인) — 삼성전자·SK하이닉스(와 현대차)의 지금 값을 캡처하기 좋은 카드 하나로.
 //   검색어: 삼전닉스 실시간 · 삼전닉스 주가 · 삼성전자 하이닉스 주가
 //   ⚠ 제목에 '24시간 시세'를 쓰지 말 것 — /korea/samsung 과 같은 검색어에서 서로 밀어낸다.
+import { SITE_NAME } from "@/lib/site";
 import type { Metadata } from "next";
 import { fetchKrQuotes, type KrQuotes } from "@/lib/krQuotes";
 import { buildSnap, mdOf, pctText, priceText, snapTime } from "@/lib/snap";
@@ -31,7 +32,7 @@ function describe(d: KrQuotes): string {
 export async function generateMetadata(): Promise<Metadata> {
   const desc = describe(await fetchKrQuotes({ hl: true }));
   return {
-    title: TITLE,
+    title: { absolute: `${TITLE} · ${SITE_NAME}` },
     description: desc,
     keywords: ["삼전닉스", "삼전닉스 실시간", "삼전닉스 주가", "삼성전자 하이닉스 주가", "삼성전자 야간 시세", "SK하이닉스 야간 시세", "삼성전자 야간선물"],
     alternates: { canonical: URL },

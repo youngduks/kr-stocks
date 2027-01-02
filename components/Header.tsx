@@ -6,6 +6,7 @@
 //  ③ sticky 카테고리 내비 — 6칸 고정 한 줄, 가로 스크롤 없음 (2026-11-16 정보 구조 재정비, lib/nav.ts)
 //  ④ 하위 탭 — 같은 카테고리 안 페이지 이동 (sticky 아님)
 
+import { SITE_NAME, SITE_NAME_EN } from "@/lib/site";
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -133,7 +134,7 @@ export function Header({
       <header className="max-w-3xl mx-auto px-4 sm:px-5 pt-3">
         <div className="flex items-center justify-between gap-3">
           <Link href={(isEn ? "/en" : "/") as any} prefetch={false} className="min-w-0">
-            <div className="text-[12px] font-extrabold text-live leading-tight">KR Stocks</div>
+            <div className="text-[12px] font-extrabold text-live leading-tight">{isEn ? SITE_NAME_EN : SITE_NAME}</div>
             <div className="text-[20px] sm:text-[22px] font-extrabold tracking-tight leading-tight text-text truncate">
               {isEn ? "24h Korea Market" : "오늘의 주식 관제실"}
             </div>

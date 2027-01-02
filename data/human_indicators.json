@@ -7,10 +7,28 @@
       "channel": "전인구경제연구소",
       "channel_url": "https://www.youtube.com/@moneydo",
       "channel_id": "UCznImSIaxZR7fdLCICLdgaQ",
-      "last_checked_video_id": "8fX5arLw2UE",
+      "last_checked_video_id": "QgqBr_3dE_k",
       "tagline": "\"고점 판독기\" — 나무위키에도 등재된 별명. 2023년 이후 증시 전망이 반대로 맞는 걸로 유명",
       "note": "본인 문서(나무위키)에 \"시장 전망 영상 대부분이 틀리는 걸 넘어 반대로 맞히는 예지력\"이라는 비판이 있고, 댓글창에서 \"고점 판독기\"·\"어둠의 고수\"로 불림. 역발상 참고용으로 소개합니다 — 조롱이 목적이 아니라, 실제로 존재하는 밈이라 재미로 트래킹합니다.",
       "opinions": [
+        {
+          "date": "2027-01-02",
+          "title": "이란 전쟁으로 더 난이도가 올라간 증시, 이 주식들은 피하세요.",
+          "summary": "화자는 유가만 변해도 증시 방향을 맞추기 매우 어렵다면서도, 이란 전쟁으로 유가가 오르면 물가·금리 압력이 커져 증시에 악재가 될 수 있다고 봤다. 금리·경기에 민감한 업종과 적자 기술기업 등은 피하고 살아남는 투자 전략을 취하라고 조언했다.",
+          "summary_short": "유가 급등, 증시 경계",
+          "stance": "cautious",
+          "video_url": "https://www.youtube.com/watch?v=QgqBr_3dE_k",
+          "published_at": "2027-01-02T11:37:12.000Z"
+        },
+        {
+          "date": "2027-01-02",
+          "title": "유가, 물가, 금리를 포기하면서도 트럼프가 이란을 공습한 이유",
+          "summary": "화자는 유가의 물가 압력과 높은 국채 금리를 언급하며 경기 침체·둔화에 초점을 두고 투자하는 게 낫지 않겠느냐고 말했습니다. 올해는 작년 같은 상승장이 아닌 난이도 높은 장세일 수 있어 연 7% 수익률을 목표로 리스크를 줄이라고 조언했습니다.",
+          "summary_short": "어려운 장, 리스크 관리",
+          "stance": "cautious",
+          "video_url": "https://www.youtube.com/watch?v=Ddu-R-ozVFY",
+          "published_at": "2027-01-02T05:08:15.000Z"
+        },
         {
           "date": "2026-12-30",
           "title": "노후 자금 예금하면 후회합니다. 무조건 채권하세요(ft.마경환 대표 1부)",
@@ -82,24 +100,6 @@
           "stance": "cautious",
           "video_url": "https://www.youtube.com/watch?v=n8UsXd_WaVU",
           "published_at": "2026-12-25T11:42:03.000Z"
-        },
-        {
-          "date": "2026-12-23",
-          "title": "개인과 외국인이 엇갈린 코스피, 누가 맞는 걸까?",
-          "summary": "화자는 외국인이 저점 매수를 이어간다면 연말 이후 천천히 상승할 수 있어 분할 매수를 고민할 만하지만 바닥 시점은 예상하기 어렵다고 말했다. 또한 체감 경기 악화, AI·투자 호황 둔화 가능성, 내년 재정 적자를 우려 요인으로 꼽았다.",
-          "summary_short": "신중한 분할매수 고민",
-          "stance": "cautious",
-          "video_url": "https://www.youtube.com/watch?v=p1f3c1Q0YAc",
-          "published_at": "2026-12-23T02:19:11.000Z"
-        },
-        {
-          "date": "2026-12-21",
-          "title": "미국 대표 지수 ETF 이렇게만 모아가세요(ft.김세종 대표 1부)",
-          "summary": "S&P 500은 미국 경제 성장에 투자하는 지수로 단기 조정을 받고 있지만 내년이나 내후년에 다시 반등할 것으로 기대하며, 장기적으로 가장 안전한 투자라고 본다. 나스닥 100은 AI·기술주 모멘텀 시 더 높은 수익이 가능하나 흔들릴 때 변동성이 크다고 보고, 최근에는 국내 메모리 반도체와 전력 인프라 관련 ETF를 눈여겨보고 있다.",
-          "summary_short": "조정 후 반등 기대",
-          "stance": "bullish",
-          "video_url": "https://www.youtube.com/watch?v=Q9oeO6mPsfs",
-          "published_at": "2026-12-21T03:46:32.000Z"
         }
       ],
       "pending": []

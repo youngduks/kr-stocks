@@ -6,6 +6,7 @@
 //  ③ sticky 카테고리 내비 — 6칸 고정 한 줄, 가로 스크롤 없음 (2026-11-16 정보 구조 재정비, lib/nav.ts)
 //  ④ 하위 탭 — 같은 카테고리 안 페이지 이동 (sticky 아님)
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { StatsBar } from "./StatsBar";
@@ -86,9 +87,18 @@ function SubTabs() {
   const { pathname, isEn } = useIsEn();
   const key = categoryOf(pathname);
   const cat = key ? CATEGORIES.find((c) => c.key === key) : null;
+  const ref = useRef<HTMLElement>(null);
+  // 좁은 화면에서 지금 탭이 오른쪽에 잘리면 그만큼만 옆으로 민다(2027-01-02)
+  useEffect(() => {
+    const nav = ref.current;
+    const cur = nav?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!nav || !cur) return;
+    const over = cur.getBoundingClientRect().right - nav.getBoundingClientRect().right;
+    if (over > 0) nav.scrollLeft += over + 16;
+  }, [pathname]);
   if (isEn || !cat || cat.tabs.length < 2) return null;
   return (
-    <nav aria-label={`${cat.ko} 메뉴`} className="ds-subtabs ds-chipnav max-w-3xl mx-auto px-4 sm:px-5 mb-2">
+    <nav ref={ref} aria-label={`${cat.ko} 메뉴`} className="ds-subtabs ds-chipnav max-w-3xl mx-auto px-4 sm:px-5 mb-2">
       {cat.tabs.map((t) => (
         <Link
           key={t.href}

@@ -32,10 +32,11 @@ export const AUTOADS_ENABLED = process.env.NEXT_PUBLIC_AUTOADS === "1";
  *  /community 게시판(글 목록 링크·글쓰기·댓글 버튼 밀집)
  *  /poll      투표 기록(투표 위젯과 같은 계열, 2026-09 오클릭 의심 구역)
  *  /news      뉴스룸(외부 기사 링크 밀집 — 애드센스 화면 '페이지 제외' 설정과 일치시킴, 2026-12-11)
+ *  /calc      물타기 계산기(입력 칸·단추 밀집 + 평단·수량을 넣는 화면이라 바깥 스크립트를 두지 않음, 2027-01-02)
  * ⚠ 애드센스 화면 '페이지 제외(Page exclusions)'에도 같은 주소를 'All pages under this section'으로 넣을 것
  *   (이중 방어 — 다른 경로에서 스크립트가 이미 로드된 채 클라이언트 이동해 오는 경우까지 막기 위함).
  */
-export const AUTOADS_EXCLUDED_PREFIXES = ["/pick", "/shopping", "/community", "/poll", "/news"] as const;
+export const AUTOADS_EXCLUDED_PREFIXES = ["/pick", "/shopping", "/community", "/poll", "/news", "/calc"] as const;
 
 /** 경로가 제외 대상인가? ("/pick", "/pick/stay/1" → true, "/picker" → false) */
 export function isAutoAdsExcludedPath(pathname: string | null | undefined): boolean {

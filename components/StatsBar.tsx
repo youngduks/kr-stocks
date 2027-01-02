@@ -14,15 +14,19 @@ const I18N = {
 
 function getOrCreateSessionId(): string {
   if (typeof window === "undefined") return "";
-  let sid = localStorage.getItem(SESSION_KEY);
-  if (!sid) {
-    sid =
-      typeof crypto !== "undefined" && crypto.randomUUID
-        ? crypto.randomUUID()
-        : Math.random().toString(36).slice(2) + Date.now().toString(36);
-    localStorage.setItem(SESSION_KEY, sid);
+  try {
+    let sid = localStorage.getItem(SESSION_KEY);
+    if (!sid) {
+      sid =
+        typeof crypto !== "undefined" && crypto.randomUUID
+          ? crypto.randomUUID()
+          : Math.random().toString(36).slice(2) + Date.now().toString(36);
+      localStorage.setItem(SESSION_KEY, sid);
+    }
+    return sid;
+  } catch {
+    return ""; // 저장이 막힌 브라우저 — 여기서 오류가 나면 화면 전체가 멈춘다(2027-01-02)
   }
-  return sid;
 }
 
 function fmt(n: number, locale: "ko" | "en" = "ko"): string {
@@ -55,7 +59,7 @@ export function StatsBar({ compact = false }: { compact?: boolean } = {}) {
       if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
       try {
         const now = Date.now();
-        const needVisit = now - lastVisitTs >= VISIT_REFRESH_MS;
+        const needVisit = sid !== "" && now - lastVisitTs >= VISIT_REFRESH_MS;
         if (needVisit) {
           lastVisitTs = now;
           // path 동봉 — 서버 로그의 requestPath는 next/link 프리페치까지 섞여

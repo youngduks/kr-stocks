@@ -119,6 +119,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9, // "코스피 야간선물"(네이버 월 18.8만) — EWY 24h 대용 지표 (2026-11-08)
     },
     { url: `${base}/korea/koru`, ...lm(src("/korea/koru")), changeFrequency: "hourly", priority: 0.88 }, // KORU 34,150 · 코루 6,280 (2026-11-09)
+    { url: `${base}/korea/samjeonnix`, ...lm(src("/korea/samjeonnix")), changeFrequency: "hourly", priority: 0.88 }, // 삼전닉스 실시간·주가 (2027-01-02)
+    { url: `${base}/calc`, ...lm(src("/calc")), changeFrequency: "weekly", priority: 0.88 }, // 물타기 계산기 16,140 · 평단가 계산기 7,350 (2027-01-02)
     // 검증형 리서치 (2026-11-09)
     { url: `${base}/research`, ...lm(src("/research")), changeFrequency: "weekly", priority: 0.7 },
     ...RESEARCH.map((r) => ({

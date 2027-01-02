@@ -14,7 +14,7 @@ import {
  *
  *  ① 로드 조건(전부 만족해야 함):
  *     - 빌드 플래그 NEXT_PUBLIC_AUTOADS === "1" (layout 이 enabled prop 으로 전달)
- *     - 현재 경로가 제외 경로(/pick·/shopping·/community·/poll·/news 및 하위)가 아님
+ *     - 현재 경로가 제외 경로(/pick·/shopping·/community·/poll·/news·/calc 및 하위)가 아님
  *     - adsAllowed(): krs_noads 내부 방문자 아님, navigator.webdriver 아님, 운영 빌드, kr-stocks.com 호스트만
  *       (localhost·*.workers.dev·*.vercel.app 등 비운영 호스트 제외)
  *  ② 스크립트는 문서당 1회 — AdSlot 과 같은 표시(data-krs-adsense="1")를 공유해 중복 로드 없음.

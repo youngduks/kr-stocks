@@ -39,6 +39,8 @@ const ROUTES = {
   ],
   "/korea/kospi-night": ["app/korea/kospi-night", "lib/ewy.ts"],
   "/korea/koru": ["app/korea/koru", "lib/leverageEtf.ts", "components/LeverageEtfChart.tsx"],
+  "/korea/samjeonnix": ["app/korea/samjeonnix", "components/SnapCard.tsx", "components/NextOpen.tsx", "lib/snap.ts"],
+  "/calc": ["app/calc", "components/calc", "lib/avgCost.ts"],
   "/research": ["app/research/page.tsx", "lib/research.ts"],
   "/guide/vix-index": ["app/guide/vix-index"],
   "/guide/kospi-night-futures-hours": ["app/guide/kospi-night-futures-hours"],

@@ -116,6 +116,9 @@ const META_OVERRIDE: Record<string, { title?: string; h1?: string; desc: string 
 /** 홈 화면 추가 안내를 두는 종목 화면(본문 맨 끝, 코스피 야간 화면은 자기 파일에서) */
 const INSTALL_HINT_SLUGS: ReadonlySet<string> = new Set(["samsung", "hynix", "hynix_adr"]);
 
+/** '내 평단 넣고 손익 보기' 글자 링크를 두는 종목 */
+const CALC_LINK_SLUGS: ReadonlySet<string> = new Set(["samsung", "hynix"]);
+
 /** 종목 메타 설명(meta description · FinancialProduct JSON-LD 공용) — universe_map 실제 출처 기준 */
 function buildSymbolDesc(meta: SymbolMeta): string {
   const ov = META_OVERRIDE[meta.slug];
@@ -633,6 +636,13 @@ export default async function SymbolPage({ params }: Props) {
                 : undefined
             }
           />
+
+          {/* 내 손익 계산 링크(2027-01-02) — 가격 카드와 차트 사이. 아래 광고 칸까지는 차트·2×2 가 사이에 있다 */}
+          {CALC_LINK_SLUGS.has(row.slug) && (
+            <Link href="/calc#my" prefetch={false} className="inline-flex items-center min-h-[44px] -mt-2 mb-2 px-1 text-[15px] font-semibold text-link underline">
+              내 평단 넣고 손익 보기
+            </Link>
+          )}
 
           {/* ② 차트 */}
           {showPriceChart && (

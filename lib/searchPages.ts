@@ -15,6 +15,8 @@ export type SearchPage = {
 };
 
 const PAGES: SearchPage[] = [
+  { href: "/korea/samjeonnix", title: "삼전닉스 실시간 주가", desc: "삼성전자·SK하이닉스·현대차 지금 가격을 카드 한 장에", emoji: "⚡", kind: "화면", words: ["삼전닉스", "삼전", "닉스", "삼성전자 하이닉스", "야간선물", "하이퍼리퀴드"] },
+  { href: "/calc", title: "물타기·평단가 계산기", desc: "새 평단, 필요한 수량, 내 주식 손익", emoji: "🧮", kind: "화면", words: ["계산기", "물타기", "평단", "평단가", "수익률", "추가 매수", "손익", "내 주식"] },
   { href: "/korea/kospi-night", title: "코스피 야간 시세", desc: "코스피 야간선물 대신 보는 한국 ETF(EWY) 24시간 시세", emoji: "🌙", kind: "지수", words: ["코스피", "코스피200", "kospi", "야간선물", "야간 선물", "한국 지수", "지수", "ewy"] },
   { href: "/korea/koru", title: "KORU", desc: "한국 증시 3배 ETF의 밤 움직임", emoji: "🇰🇷", kind: "화면", words: ["코루", "한국 3배", "레버리지", "etf"] },
   { href: "/markets", title: "전체 시세", desc: "한국·미국·비상장·글로벌 지수 24시간 시세", emoji: "📈", kind: "화면", words: ["시세", "종목", "글로벌 지수", "미국 주식", "비상장"] },

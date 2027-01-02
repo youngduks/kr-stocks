@@ -19,7 +19,7 @@ type Saved = { n?: number; t?: number; x?: 1 };
 
 const KEY = "krs:a2hs";
 const VISIT_GAP_MS = 30 * 60 * 1000;
-const IN_APP = /NAVER|KAKAOTALK|Instagram|Barcelona|FBAN|FBAV|Line\/|DaumApps|GSA\/|; wv\)/i;
+export const IN_APP = /NAVER|KAKAOTALK|Instagram|Barcelona|FBAN|FBAV|Line\/|DaumApps|GSA\/|; wv\)/i;
 
 const TEXT: Record<Mode, string> = {
   button: "아이콘으로 바로 열 수 있어요.",

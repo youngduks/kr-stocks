@@ -48,6 +48,8 @@ export const CATEGORIES: Category[] = [
       { href: "/markets", label: "전체 시세", match: eq("/markets") },
       { href: "/korea/kospi-night", label: "코스피 야간", match: eq("/korea/kospi-night") },
       { href: "/korea/koru", label: "KORU", match: eq("/korea/koru") },
+      { href: "/korea/samjeonnix", label: "삼전닉스", match: eq("/korea/samjeonnix") },
+      { href: "/calc", label: "계산기", match: under("/calc") },
     ],
   },
   {

@@ -28,6 +28,13 @@ const ART = {
     <path fill="${c}" d="M112 24h40l-4 104q0 10 12 16l18 8q8 4 8 14h-60l-4-36z"/>
     <path fill="#fff" fill-opacity=".16" d="M60 30h9l-2 96-7 4zM120 30h9l-2 96-7 4z"/>
     <path fill="#0f0c0d" d="M52 166h76v6H72v8H52zM124 166h64v6h-44v8h-18z"/></g>`,
+  earmuff: (c) => `<path fill="none" stroke="#3b302c" stroke-width="9" stroke-linecap="round" d="M48 112C48 26 152 26 152 112"/>
+    <ellipse cx="48" cy="122" rx="27" ry="33" fill="${c}"/><ellipse cx="152" cy="122" rx="27" ry="33" fill="${c}"/>
+    <path fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-dasharray="4 7" d="M34 104q-8 20 4 38M138 104q-8 20 4 38"/>`,
+  cream: (c) => `<path fill="${c}" d="M62 60h76l10 104q-48 12-96 0z"/><rect x="70" y="30" width="60" height="32" rx="6" fill="#fff" stroke="${c}" stroke-width="4"/>
+    <path fill="#fff" fill-opacity=".8" d="M74 92h52v34H74z"/>`,
+  gloss: (c) => `<rect x="82" y="22" width="36" height="66" rx="6" fill="#2b2628"/><rect x="78" y="88" width="44" height="86" rx="9" fill="${c}"/>
+    <path fill="#fff" fill-opacity=".45" d="M86 98h7v64h-7z"/>`,
   device: (c) => `<rect x="34" y="48" width="132" height="88" rx="9" fill="${c}"/><rect x="42" y="56" width="116" height="72" rx="3" fill="#fff" fill-opacity=".85"/>
     <path fill="${c}" d="M18 140h164l-8 14H26z"/><path fill="#000" fill-opacity=".2" d="M80 140h40l-4 6H84z"/>`,
 };

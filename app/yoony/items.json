@@ -2,6 +2,7 @@
   "tabs": [
     { "id": "clothes", "name": "옷" },
     { "id": "bagshoes", "name": "가방·신발" },
+    { "id": "beauty", "name": "뷰티" },
     { "id": "digital", "name": "디지털·가전" }
   ],
   "items": [
@@ -76,6 +77,42 @@
       "art": "cardigan",
       "color": "#3a3c40",
       "keywords": "패딩 숏패딩 점퍼 아우터 겨울 차콜 spao"
+    },
+    {
+      "no": 108,
+      "name": "어그 로고 퍼 귀마개 20955",
+      "tab": "clothes",
+      "link": "https://link.coupang.com/a/jUKu8hMlPM",
+      "price": null,
+      "priceDate": "",
+      "image": "",
+      "art": "earmuff",
+      "color": "#b98b62",
+      "keywords": "귀도리 방한 겨울 털 ugg 소품"
+    },
+    {
+      "no": 109,
+      "name": "에스트라 아토베리어365 크림 플러스 90ml",
+      "tab": "beauty",
+      "link": "https://link.coupang.com/a/jVDeoSEa7M",
+      "price": 28840,
+      "priceDate": "2027-01-02",
+      "image": "https://ads-partners.coupang.com/image1/jkQNmfjJ5It6f7TDjrTbDXqX4D3S7H0etrwWVA-pG4yoygPahCNa2sOPTwsPO5ykuD9E6HWRLk-35gcXOa9hLNZVETg4gdKt9qBOIIjs35ntJ7iG9TGEK--iw3r76Q0QT_pK-y1a2xDTw2lUb9OzXTRFfGCUlg1e3cH36VLJjoT6Y797p07Srb4L_whEf1pxL4MpOaNOi_Nc-Ev7vXqzdrul17-subAXa9yX0yJHg44_lT8W0Hho0s31HqQN6HoRyyISuDv1Zz6Sote_8WtRDYy7GQyV-PLzF2p-50jVIrLKYUJHFT1jY6dwToR2E6MYDfhVaojIxl97SdcytbP3ZvUsh3UjcsGc1RLaaRcHkonb5jM4jlLSUiYqKniyZtLH0rpM_1M20WFMOzfoj3t4rpqryhC2mcQ0pYu6GjBJ5Mfw3h3-Bbga_z2x-iFP0w5tj3_aThyWRGZHB8OCpQlj8L7bUNWO0kCwtk_TQlJsJZjj5SVIG5epoRgzodWU1sCv96ttI-0JJrXJbnq8JlD0kvs_5PamksGKNsU=",
+      "art": "cream",
+      "color": "#8fb3cf",
+      "keywords": "수분크림 보습 화장품 스킨케어 aestura"
+    },
+    {
+      "no": 110,
+      "name": "롬앤 글래스팅 컬러 글로스",
+      "tab": "beauty",
+      "link": "https://link.coupang.com/a/jW8aVQTNHo",
+      "price": 7620,
+      "priceDate": "2027-01-02",
+      "image": "https://ads-partners.coupang.com/image1/r6uMnC31xq9-Ol2cr4YIOz3bbsRxpZthUB8BSA8ijOQKUxV7le0oZco6U6IDZekeI5BTR1MjRaCmlhSDkf0dZ361d3AXbppU0E9idaZlwELRT96ncVaDt9BeyQQv4e0asRrOYd1h3IckGdhYVZNLNNx_5byttY3ZFJZoP7ESQHk48r86D-cOhYmsUy8wolxv6tOy8BYkL5sH5A71-w7pjXS9fZZkJ6kBiaN8JVLLGgFfnfysmm1oNNf2MSYb6bfJUXQLejdsHI4po9gpZHZOu3vGXcKju11tuj4qZ3w2gyrlv-u8eDwOuV1Xo1VL8MEWnKL-mAi7HuHVtQz45yADiOtZLBU5tw7nrtbjC0iZMM6lopPfW9p17_7P2enKOQ1OTOh-tkXVtP9LZEWERQmftc1_5uHPWrRx9hdvAuSwrPvKZu-l1WZyEkbUmWjBthTsFPsMyfTo-z1sHjuvm-42t-WULOBKTkgBDQjntZt3kuhZpE6SJFPAcWlL8tiRCNYGsZ9B_AZxA26j0i2FWhHRU6FUp0CPRVS_QYr0",
+      "art": "gloss",
+      "color": "#c9596b",
+      "keywords": "립글로스 립 화장품 메이크업 romand"
     }
   ]
 }
